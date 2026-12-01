@@ -19,7 +19,7 @@ As etapas E01 a E04 são o item 2 do MVP. Antes de pegar uma etapa, leia o [plan
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Identidade do agente e autonomia nível 0 (MVP) | infra, backend, GitHub | planejada | — | — | — | — |
+| E01 | Identidade do agente e autonomia nível 0 (MVP) | infra, backend, GitHub | em-andamento | zzNICK | `chore-spec-01-e01-nivel-zero` | — | 2026-12-01 |
 | E02 | Proteção nativa com rulesets (MVP) | GitHub, infra | planejada | — | — | — | — |
 | E03 | Programação incremental com limite de 500 linhas (MVP) | infra, sql, backend, frontend | planejada | — | — | — | — |
 | E04 | Hooks que falham fechado (MVP) | infra, sql, backend, frontend | planejada | — | — | — | — |
