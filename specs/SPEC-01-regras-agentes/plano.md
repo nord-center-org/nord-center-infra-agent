@@ -42,7 +42,7 @@ E05, E08 e E10: independentes
 
 **O que fazer:**
 
-1. **Identidade própria do agente** na organização, com papel `write` (nunca admin) e token fine-grained por repositório. É uma **conta de máquina** (resposta P1): um usuário próprio do GitHub, sem admin, com token fine-grained por repositório. O GitHub App fica para a SPEC-02 E04. O MCP local, a Lugia e o `vigia-issue` passam a usar essa credencial.
+1. **Identidade própria do agente** na organização, com papel `write` (nunca admin) e token fine-grained por repositório. É uma **conta de máquina** (resposta P1): um usuário próprio do GitHub, sem admin, com token fine-grained por repositório. O GitHub App fica para a SPEC-02 E04. O MCP local e a Lugia passam a usar essa credencial. O `vigia-issue` foi removido (D12).
 2. **Arquivo de níveis** `config/autonomia.json`, lido pelo MCP: nível por projeto e por tipo de mudança, com o histórico de mudanças de nível (data, motivo e PRs que justificam). Começa tudo em 0.
 3. **MCP consulta o nível** num módulo novo, `mcp/server/autonomia.ts`, com a função pura `podeMesclar(projeto, base, head)`:
    - nível 0: nunca mescla; devolve o PR com `aguardando: "confirmação humana"`;
@@ -52,17 +52,15 @@ E05, E08 e E10: independentes
 
    `merge_pull_request` e `apply_changes_and_merge` (`mcp/tools/github/`) chamam a função antes do merge.
 4. **Policies:** nova `policies/autonomia.md` (níveis, como sobe e como desce). Reescrever o item 7 de `git-workflow.md`, os itens 9, 10 e 15 de `protected-branches.md`, `permissions.md` e o `AGENTS.md` da infra: em vez de "faça squash merge automaticamente", "abra o PR e siga o nível de autonomia". Conferir os `AGENTS.md` e `steering/*/git-workflow.md` dos consumidores.
-5. **Os outros caminhos de agente:**
-   - prompt do modo agente da Lugia (`LugiaAgenteClaudeClient`, instrução "faça o squash merge"): passa a abrir o PR e parar;
-   - prompt do `vigia-issue` (`vigia-issue/lib.mjs`): o mesmo.
+5. **O outro caminho de agente:** o prompt do modo agente da Lugia (`LugiaAgenteClaudeClient`, instrução "faça o squash merge") passa a abrir o PR e parar. A Lugia lê o token do GitHub da variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway e o guarda sozinha num vault da Anthropic, recriado quando o token muda.
 
 **Execução:**
 
 1. 🤖 `config/autonomia.json` e `mcp/server/autonomia.ts` (`podeMesclar`), com testes, e a chamada em `merge_pull_request` e `apply_changes_and_merge`.
 2. 🤖 `policies/autonomia.md` e a reescrita de `git-workflow.md`, `protected-branches.md`, `permissions.md` e dos `AGENTS.md`.
-3. 🤖 Prompts da Lugia (`LugiaAgenteClaudeClient`, backend) e do `vigia-issue`: abrir o PR e parar.
-4. 👤 **Dono, pelo GitHub:** criar a conta de máquina e convidá-la para os 4 repositórios e a infra com papel `write`. Conferir: a conta aparece em Settings > Collaborators sem admin. **Confirmado:** pendente
-5. 👤 **Dono:** gerar o token fine-grained da conta (repositórios da Nord, escopos da E07) e colocá-lo no `GITHUB_TOKEN` local do MCP, no vault da Lugia (Railway) e no secret do `vigia-issue`. O token nunca passa pelo agente nem entra no repositório. Conferir: `git ls-remote` com o token responde. **Confirmado:** pendente
+3. 🤖 Prompt da Lugia (`LugiaAgenteClaudeClient`, backend): abrir o PR e parar.
+4. 👤 **Dono, pelo GitHub:** criar a conta de máquina e convidá-la para os 4 repositórios (os 3 consumidores e a infra) com papel `write`. Conferir: a conta aparece em Settings > Collaborators sem admin. **Confirmado:** pendente
+5. 👤 **Dono:** gerar o token fine-grained da conta (repositórios da Nord, escopos da E07) e colocá-lo no `GITHUB_TOKEN` local do MCP e na variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway (com redeploy). O token nunca passa pelo agente nem entra no repositório. Conferir: `git ls-remote` com o token responde, e um pedido simples no modo agente da Lugia abre o PR sem erro. **Confirmado:** pendente
 6. 🤖 Abrir um PR de teste pelo MCP e conferir que aparece com a conta de máquina e que `merge_pull_request` devolve `merged: false`.
 7. 👤 **Dono:** revisar e mesclar os PRs da etapa (no nível 0 o agente não mescla). Conferir: os PRs aparecem como merged. **Confirmado:** pendente
 
@@ -85,7 +83,7 @@ E05, E08 e E10: independentes
    - `develop.json`: exigir PR com 1 aprovação, descartar aprovação antiga a cada push, exigir aprovação do último push, status checks obrigatórios, bloquear force push e exclusão;
    - `master.json`: o mesmo, sem bypass;
    - `checks.json`: os checks obrigatórios por repositório.
-3. **Sem bypass para ninguém** (resposta P3): nem admin, nem a identidade do agente, nem a Lugia, nem o `vigia-issue`. A aprovação só acontece depois de todas as validações passarem: os checks obrigatórios, mais "exigir aprovação do último push", impedem aprovar antes do CI verde ou mudar o código depois da aprovação. Como o autor não aprova o próprio PR, os PRs desses repositórios são abertos pela identidade do agente, e o dono aprova (resposta P7).
+3. **Sem bypass para ninguém** (resposta P3): nem admin, nem a identidade do agente, nem a Lugia. A aprovação só acontece depois de todas as validações passarem: os checks obrigatórios, mais "exigir aprovação do último push", impedem aprovar antes do CI verde ou mudar o código depois da aprovação. Como o autor não aprova o próprio PR, os PRs desses repositórios são abertos pela identidade do agente, e o dono aprova (resposta P7).
 4. **Checks obrigatórios** (nomes dos jobs de hoje; confirmar ao aplicar):
    - backend: `Build & Testes`, `Qualidade de Código`, `Secret Scanning`, `Resumo de Alertas`;
    - frontend: `Lint, Build & Testes`, `Secret Scanning`, `Resumo de Alertas`;
@@ -240,14 +238,14 @@ E05, E08 e E10: independentes
    - validade de até 90 dias.
 
    Sem a permissão Workflows, o GitHub recusa push que altere `.github/workflows/`. Isso cumpre a regra "nenhuma mudança de pipeline fora de um PR `ci-`".
-2. **Mesmo escopo** para o token da Lugia (até a migração na SPEC-02) e do `vigia-issue`.
+2. **Mesmo escopo** para o token da Lugia (`LUGIA_GITHUB_TOKEN`, até a migração na SPEC-02).
 3. **`policies/permissions.md`:** matriz de credenciais (quem, escopo, validade, rotação). O agente não acessa o banco de produção nem tem shell em servidor.
 
 **Execução:**
 
 1. 🤖 Matriz de credenciais em `policies/permissions.md`.
 2. 👤 **Dono:** recriar o token da conta de máquina só com Contents e Pull requests de escrita, Actions e Metadata de leitura, validade de até 90 dias, e trocá-lo no MCP local. Conferir: a página do token mostra só esses escopos. **Confirmado:** pendente
-3. 👤 **Dono:** fazer o mesmo com o token da Lugia (vault no Railway) e o do `vigia-issue` (secret do repositório), revogar os tokens antigos e criar um lembrete de rotação antes do vencimento. Conferir: a página de tokens mostra só os novos, com a data de expiração. **Confirmado:** pendente
+3. 👤 **Dono:** trocar o mesmo token na variável `LUGIA_GITHUB_TOKEN` do backend no Railway (com redeploy), revogar os tokens antigos (inclusive os pessoais que o MCP e a Lugia usavam) e criar um lembrete de rotação antes do vencimento. Conferir: a página de tokens mostra só os novos, com a data de expiração. **Confirmado:** pendente
 4. 🤖 Testes de aceite com o token novo: mudar configuração, ler secret e enviar commit em workflow, todos recusados.
 
 **Aceite:** com o token do agente, mudar uma configuração do repositório, ler secrets ou enviar um commit que altera um workflow é recusado.

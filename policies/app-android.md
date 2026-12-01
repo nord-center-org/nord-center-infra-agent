@@ -4,7 +4,7 @@ O NordTool tem um app Android (feature [`app-android`](../features/app-android/R
 
 ## Como isso é garantido
 
-- O app é uma WebView do NordTool publicado. **Toda mudança do site** (frontend, backend, SQL, `lugia-center`) chega ao app sozinha, depois do deploy, sem novo APK. Quem já instalou também recebe tudo na hora.
+- O app é uma WebView do NordTool publicado. **Toda mudança do site** (frontend, backend, SQL) chega ao app sozinha, depois do deploy, sem novo APK. Quem já instalou também recebe tudo na hora.
 - Desde a v3 o app instalado também se atualiza: ao abrir, confere `public/app/versao.json` e, havendo versão nova, baixa e pede a confirmação da instalação.
 - O APK só precisa ser gerado de novo quando muda **o próprio app**: qualquer arquivo em `nord-tool-frontend/android/`, o endereço publicado do NordTool ou o ícone em `public/icones/`.
 

@@ -14,7 +14,7 @@ Conferido em `develop` em 2026-11-26.
 - **Ferramentas `git_*`** (`mcp/tools/git/index.ts`) operam nos clones locais (`localPath` em `mcp/server/projects.ts`). No serviço remoto, esses caminhos não existem.
 - **`roadmap.md`:** a fase 8 tem o HTTP, a separação de credenciais e as allowlists prontos; faltam HTTPS, segredos e domínio no Railway e a avaliação de OAuth 2.1. A fase 9 está toda pendente.
 - **Pastas:** não existem `agents/` nem `config/`.
-- **`vigia-issue/`:** outro caminho de agente generalista (Gemini CLI ou Claude Code local, disparados por comentário de issue).
+- **`vigia-issue/`:** removido em 2026-12-01 (SPEC-01, decisão D12).
 - **Testes do MCP:** só os scripts `smoke:*`, sem testes unitários.
 
 ## Muda nesta spec

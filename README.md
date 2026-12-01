@@ -13,14 +13,12 @@ Infraestrutura compartilhada para apoiar agentes de desenvolvimento nos projetos
 - `specs/`: specs do plano de evolução (regras dos agentes, segurança, plataforma), com etapas, responsável e status, para ninguém refazer o que já foi entregue ([todas as specs](specs/todas-as-specs.md)).
 - `templates/`: modelos da documentação de feature, de spec e dos workflows de CI.
 - `scripts/`: ferramentas de linha de comando ([scripts/README.md](scripts/README.md)): registro de specs, Maven e testes pelo IntelliJ (`java/java-local-run.ps1`) e collections com o Newman (`api/newman-run.ps1`).
-- `vigia-issue/`: script local que transforma uma issue do GitHub num chat com a IA (Gemini CLI ou Claude Code, sem API paga); veja [vigia-issue/README.md](vigia-issue/README.md).
 
 ## Projetos configurados
 
 - [nord-tool-backend](projects/nord-tool-backend.md)
 - [nord-tool-frontend](projects/nord-tool-frontend.md)
 - [nord-tool-scripts-sql](projects/nord-tool-scripts-sql.md)
-- [lugia-center](projects/lugia-center.md) (fora da allowlist do MCP por enquanto)
 
 ## Estado do MCP
 
