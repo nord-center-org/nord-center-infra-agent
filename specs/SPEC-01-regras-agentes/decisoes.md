@@ -77,6 +77,22 @@ Decisões já tomadas no plano de origem, decisões do agente ao montar o plano 
 - **Por quê:** o ADR-013 foi usado pelo registro de specs, entregue junto com este plano.
 - **Decidido por:** agente.
 
+## Mudanças depois da aprovação (2026-12-01)
+
+### D12 — `vigia-issue` descartado
+
+- **Decisão:** remover o `vigia-issue/` da infra. Ele deixa de ser caminho de agente, e a E01 e a E07 não tratam mais do prompt nem do token dele.
+- **Por quê:** o responsável não vê necessidade nele. Era um script local que rodava o Gemini CLI com `--yolo` ou o Claude Code e fazia squash merge com o login `gh` pessoal do dono (admin). Removê-lo fecha um caminho de merge automático sem depender da E01.
+- **Mudou no plano:** E01 (item 5 e passos 3 e 5), E02 (item 3) e E07 (item 2 e passo 3).
+- **Decidido por:** zzNICK.
+
+### D13 — `lugia-center` excluído; token da Lugia em `LUGIA_GITHUB_TOKEN`
+
+- **Decisão:** o repositório `nord-center-org/lugia-center` foi excluído pelo responsável. A Lugia que o app usa é a do backend. O backend tirou o repositório da lista padrão do modo agente (`nord-tool-backend`, `fix-lugia-sem-lugia-center`), e a infra tirou o perfil `projects/lugia-center.md` e as menções nas policies.
+- **Por quê:** ele tinha um único commit, de 25/10/2026, e nunca foi ligado ao app (`features/lugia/v2.md`, D6).
+- **Mudou no plano:** o token da Lugia não fica num "vault" que a pessoa configura. Ele fica na variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway, e o backend recria sozinho o vault da Anthropic quando o token muda (E01 passo 5 e E07 passo 3).
+- **Decidido por:** zzNICK.
+
 ## Perguntas ao responsável
 
 Cada pergunta diz quando precisa de resposta: `antes da aprovação` do plano ou antes de a etapa indicada entrar em andamento. O CI e o `pegar` cobram as respostas nesse momento (policies/specs.md, seção 3).

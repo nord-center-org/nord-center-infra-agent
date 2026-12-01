@@ -13,7 +13,7 @@ Conferido em `develop` em 2026-11-26.
   - `tools/projects/index.ts` tem `get_project_context`, com limite de 100 mil caracteres. Com o registro de specs, usa de 44 mil (front) a 62 mil (SQL) por projeto.
 - **CI:** `.github/workflows/mcp-ci.yml` (job `mcp-build`: `npm ci` e build) e `.github/workflows/specs.yml` (job `specs`, entregue com este plano).
 - **Policies que mandam mesclar sozinho:** `git-workflow.md` (item 7), `protected-branches.md` (itens 9, 10 e 15), `permissions.md` e `AGENTS.md`.
-- **`vigia-issue/`:** script local que entrega comentários de uma issue ao Gemini CLI (`--yolo`) ou ao Claude Code (`acceptEdits`). O prompt manda fazer squash merge quando o CI passar, e a IA usa o login `gh` da máquina.
+- **`vigia-issue/`:** removido em 2026-12-01 (decisão D12); não é mais caminho de agente.
 - **ADRs:** de 001 a 012 em `decisions.md`, mais o 013 (registro de specs).
 - **Skills:** backend (`bug-fix`, `feature`, `java-spring`, `jdbc`, `postgres`), front (`bug-fix`, `escadinha-projetos`, `feature`, `react-typescript`) e SQL (`bug-fix`, `feature`, `postgres`).
 
@@ -21,7 +21,7 @@ Conferido em `develop` em 2026-11-26.
 
 | Etapa | Arquivos |
 |---|---|
-| E01 | `config/autonomia.json`, `mcp/server/autonomia.ts`, `mcp/tools/github/index.ts`, `mcp/tools/github/apply-and-merge.ts`, `policies/autonomia.md`, `policies/git-workflow.md`, `policies/protected-branches.md`, `policies/permissions.md`, `AGENTS.md`, `vigia-issue/lib.mjs` |
+| E01 | `config/autonomia.json`, `mcp/server/autonomia.ts`, `mcp/tools/github/index.ts`, `mcp/tools/github/apply-and-merge.ts`, `policies/autonomia.md`, `policies/git-workflow.md`, `policies/protected-branches.md`, `policies/permissions.md`, `AGENTS.md` |
 | E02 | `config/rulesets/develop.json`, `master.json` e `checks.json`, `policies/protected-branches.md`, ADR novo no lugar do "opcional" do ADR-006 (`decisions.md`, `architecture.md`), `roadmap.md`; configuração dos 4 repositórios no GitHub |
 | E03 | `config/programacao-incremental.json`, `mcp/server/limite-linhas.ts`, `mcp/server/branches.ts`, `mcp/tools/github/*`, `policies/features.md`, `templates/github-workflows/*`, job novo no `mcp-ci.yml` |
 | E04 | `templates/githooks/`, `mcp/tools/git/index.ts`, `policies/git-workflow.md` |
