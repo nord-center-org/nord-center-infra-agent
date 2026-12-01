@@ -112,13 +112,17 @@ Cada pergunta diz quando precisa de resposta: `antes da aprovação` do plano ou
 - **Contexto:** o pacote `builder` tem uma única classe; o mapeamento é manual e explícito.
 - **Recomendação:** não adotar agora. Reavaliar na SPEC-09, que redesenha os módulos e os mapeadores. Ao decidir, tirar o MapStruct dos requisitos ou registrar a adoção como ADR.
 - **Decidir em:** E10
-- **Resposta:** pendente
+- **Resposta:** adiar, como recomendado: não adotar o MapStruct agora e reavaliar na SPEC-09. Na E10, o ADR registra o adiamento e tira o MapStruct dos requisitos até lá. (2026-12-01, zzNICK)
 
 ### P6 — Nomes e pastas das quatro categorias de teste
 
 - **Recomendação:** Testcontainers em `*IT.java`; guardas em `guard/`; testes de domínio em `dominio/`; benchmarks em `src/jmh/`, no profile `jmh`.
 - **Decidir em:** E05
-- **Resposta:** pendente
+- **Resposta:** usar os nomes mais conhecidos do ecossistema Java/Maven e os padrões que o backend já usa (2026-12-01, zzNICK). Conferido no `nord-tool-backend` (`develop`): os testes espelham o pacote de `src/main` e terminam em `*Test` (62 arquivos), as guardas ficam em `guard/*GuardTest.java`, e o pacote de domínio se chama `domain`, não `dominio`. Ficou assim:
+  - **Integração com Testcontainers** (repository, RLS e concorrência): sufixo `*IT.java` no pacote espelhado da classe testada (ex.: `repository/UsuarioRepositoryIT.java`), rodando no `mvn verify` pelo Failsafe, separado dos unitários do Surefire;
+  - **Guardas de segurança:** `guard/*GuardTest.java`, como as duas que já existem;
+  - **Domínio** (entidades e objetos de valor): `domain/*Test.java`, espelhando o pacote `domain`;
+  - **Benchmarks JMH:** `src/jmh/java`, com sufixo `*Benchmark.java`, só no profile Maven `jmh`.
 
 ### P7 — PRs feitos à mão nos repositórios públicos
 

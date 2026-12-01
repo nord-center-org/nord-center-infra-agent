@@ -1,6 +1,6 @@
 # SPEC-01 — Plano de implementação
 
-**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)). Nenhuma etapa entra em andamento antes da aprovação.
+**Situação do plano:** aprovado em 2026-12-01 por zzNICK (campo `Plano` da [ficha](README.md)).
 
 ## Visão geral
 

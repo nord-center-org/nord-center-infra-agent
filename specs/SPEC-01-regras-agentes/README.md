@@ -5,7 +5,7 @@
 | ID | SPEC-01 |
 | Tipo | implementacao |
 | Prioridade | P0 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-01 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | SPEC-11 (backup) pronta antes, de preferência |
