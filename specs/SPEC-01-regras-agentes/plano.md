@@ -59,8 +59,8 @@ E05, E08 e E10: independentes
 1. 🤖 `config/autonomia.json` e `mcp/server/autonomia.ts` (`podeMesclar`), com testes, e a chamada em `merge_pull_request` e `apply_changes_and_merge`.
 2. 🤖 `policies/autonomia.md` e a reescrita de `git-workflow.md`, `protected-branches.md`, `permissions.md` e dos `AGENTS.md`.
 3. 🤖 Prompt da Lugia (`LugiaAgenteClaudeClient`, backend): abrir o PR e parar.
-4. 👤 **Dono, pelo GitHub:** criar a conta de máquina e convidá-la para os 4 repositórios (os 3 consumidores e a infra) com papel `write`. Conferir: a conta aparece em Settings > Collaborators sem admin. **Confirmado:** pendente
-5. 👤 **Dono:** gerar o token fine-grained da conta (repositórios da Nord, escopos da E07) e colocá-lo no `GITHUB_TOKEN` local do MCP e na variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway (com redeploy). O token nunca passa pelo agente nem entra no repositório. Conferir: `git ls-remote` com o token responde, e um pedido simples no modo agente da Lugia abre o PR sem erro. **Confirmado:** pendente
+4. 👤 **Dono, pelo GitHub:** criar a conta de máquina e convidá-la para os 4 repositórios (os 3 consumidores e a infra) com papel `write`. Conferir: a conta aparece em Settings > Collaborators sem admin. **Confirmado:** sim (2026-12-02, zzNICK)
+5. 👤 **Dono:** gerar o token fine-grained da conta (repositórios da Nord, escopos da E07) e colocá-lo no `GITHUB_TOKEN` local do MCP e na variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway (com redeploy). O token nunca passa pelo agente nem entra no repositório. Conferir: `git ls-remote` com o token responde, e um pedido simples no modo agente da Lugia abre o PR sem erro. **Confirmado:** sim (2026-12-02, zzNICK)
 6. 🤖 Abrir um PR de teste pelo MCP e conferir que aparece com a conta de máquina e que `merge_pull_request` devolve `merged: false`.
 7. 👤 **Dono:** revisar e mesclar os PRs da etapa (no nível 0 o agente não mescla). Conferir: os PRs aparecem como merged. **Confirmado:** pendente
 
