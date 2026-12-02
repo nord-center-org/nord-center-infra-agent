@@ -93,6 +93,16 @@ Decisões já tomadas no plano de origem, decisões do agente ao montar o plano 
 - **Mudou no plano:** o token da Lugia não fica num "vault" que a pessoa configura. Ele fica na variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway, e o backend recria sozinho o vault da Anthropic quando o token muda (E01 passo 5 e E07 passo 3).
 - **Decidido por:** zzNICK.
 
+## Entregas
+
+### E01 — concluída em 2026-12-02
+
+- **Infra** (nord-center-infra-agent#136): `config/autonomia.json` com todos os projetos no nível 0; `mcp/server/autonomia.ts` (`podeMesclar`, falha fechada no nível 0) com 8 testes no `mcp-ci.yml`; `merge_pull_request` e `apply_changes_and_merge` devolvem `merged: false` e `aguardando: "confirmação humana"` quando o nível não permite; `policies/autonomia.md` nova e o merge automático retirado do `AGENTS.md`, das policies, do `mcp/README.md`, das skills e das steerings.
+- **Backend** (nord-tool-backend#145): o prompt do modo agente da Lugia abre o PR, acompanha o CI e para com o link, sem merge.
+- **GitHub:** conta de máquina `tester-machine` com papel Write (sem admin) nos 4 repositórios; token fine-grained dela no `GITHUB_TOKEN` local e em `LUGIA_GITHUB_TOKEN` no Railway.
+- **Conferência:** PR de teste pelo MCP (nord-tool-scripts-sql#85) saiu com autor e commit da `tester-machine`, e `merge_pull_request` devolveu `merged: false`, nível 0; o PR foi fechado sem merge e a branch apagada.
+- **Limite até a E02:** a Lugia ainda tem a ferramenta de merge do MCP do GitHub e um token com Write; o que a segura é o prompt. A trava nativa vem com os rulesets da E02.
+
 ## Perguntas ao responsável
 
 Cada pergunta diz quando precisa de resposta: `antes da aprovação` do plano ou antes de a etapa indicada entrar em andamento. O CI e o `pegar` cobram as respostas nesse momento (policies/specs.md, seção 3).

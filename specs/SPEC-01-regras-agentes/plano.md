@@ -62,7 +62,7 @@ E05, E08 e E10: independentes
 4. 👤 **Dono, pelo GitHub:** criar a conta de máquina e convidá-la para os 4 repositórios (os 3 consumidores e a infra) com papel `write`. Conferir: a conta aparece em Settings > Collaborators sem admin. **Confirmado:** sim (2026-12-02, zzNICK)
 5. 👤 **Dono:** gerar o token fine-grained da conta (repositórios da Nord, escopos da E07) e colocá-lo no `GITHUB_TOKEN` local do MCP e na variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway (com redeploy). O token nunca passa pelo agente nem entra no repositório. Conferir: `git ls-remote` com o token responde, e um pedido simples no modo agente da Lugia abre o PR sem erro. **Confirmado:** sim (2026-12-02, zzNICK)
 6. 🤖 Abrir um PR de teste pelo MCP e conferir que aparece com a conta de máquina e que `merge_pull_request` devolve `merged: false`.
-7. 👤 **Dono:** revisar e mesclar os PRs da etapa (no nível 0 o agente não mescla). Conferir: os PRs aparecem como merged. **Confirmado:** pendente
+7. 👤 **Dono:** revisar e mesclar os PRs da etapa (no nível 0 o agente não mescla). Conferir: os PRs aparecem como merged. **Confirmado:** sim (2026-12-02, zzNICK)
 
 **Aceite:**
 

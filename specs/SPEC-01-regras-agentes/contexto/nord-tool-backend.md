@@ -24,6 +24,11 @@ Conferido em `origin/develop` em 2026-11-26.
   - política "sempre permitir" nas ferramentas;
   - o prompt manda fazer o squash merge quando o CI estiver verde.
 
+## Depois da E01 (2026-12-02)
+
+- O prompt do modo agente da Lugia abre o PR e para, sem merge (nord-tool-backend#145).
+- `LUGIA_GITHUB_TOKEN` no Railway é o token da conta de máquina `tester-machine`.
+
 ## Muda nesta spec
 
 | Etapa | Arquivos |

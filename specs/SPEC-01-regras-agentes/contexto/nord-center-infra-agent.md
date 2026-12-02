@@ -17,6 +17,13 @@ Conferido em `develop` em 2026-11-26.
 - **ADRs:** de 001 a 012 em `decisions.md`, mais o 013 (registro de specs).
 - **Skills:** backend (`bug-fix`, `feature`, `java-spring`, `jdbc`, `postgres`), front (`bug-fix`, `escadinha-projetos`, `feature`, `react-typescript`) e SQL (`bug-fix`, `feature`, `postgres`).
 
+## Depois da E01 (2026-12-02)
+
+- O MCP consulta `config/autonomia.json` antes de mesclar; todos os projetos estão no nível 0, e `merge_pull_request` e `apply_changes_and_merge` devolvem `merged: false`.
+- O MCP tem testes unitários (`npm test`, `server/autonomia.test.ts`), que rodam no `mcp-ci.yml`.
+- As policies não mandam mais mesclar sozinho; a regra está em `policies/autonomia.md`.
+- O `GITHUB_TOKEN` local do MCP é da conta de máquina `tester-machine` (Write, sem admin).
+
 ## Muda nesta spec
 
 | Etapa | Arquivos |
