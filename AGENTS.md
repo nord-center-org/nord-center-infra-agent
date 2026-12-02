@@ -9,7 +9,7 @@ Este repositório, `nord-center-infra-agent`, mantém infraestrutura compartilha
 - `mcp/`: servidor e ferramentas MCP. O servidor é independente do agente cliente.
 - `skills/<projeto>/`: procedimentos especializados, aplicáveis conforme a tarefa e o projeto alvo.
 - `steering/<projeto>/`: regras permanentes de arquitetura, código, segurança e validação específicas de cada projeto.
-- `policies/`: permissões e proteção de branches.
+- `policies/`: permissões, proteção de branches e níveis de autonomia do agente (`autonomia.md`).
 - `projects/`: contexto específico de cada repositório consumidor.
 - `features/`: registro de cada funcionalidade do NordTool, uma pasta por feature com a ficha atual e um arquivo por versão.
 - `templates/`: modelos da documentação de feature e dos workflows de CI.
@@ -22,7 +22,7 @@ Quando usar o MCP, chame `get_project_context` para o projeto alvo antes de qual
 
 - Nunca versionar PATs, API keys, segredos, senhas ou credenciais; use ambiente ou secret manager.
 - Em qualquer repositório trabalhado por esta infra, inclusive este repositório quando tiver `develop`, todo trabalho — também planos e documentação — começa em uma branch dedicada criada a partir de `develop`; nunca edite, commite, faça push ou integre alterações diretamente em `develop`.
-- Finalize o escopo e as validações na branch de trabalho, publique somente essa branch e abra um Pull Request para `develop`. Quando o PR estiver mergeable e todas as verificações e proteções exigidas passarem, faça squash merge automaticamente pelo fluxo de PR, sem aguardar nova solicitação. Nunca faça merge direto/local em `develop` nem contorne uma revisão exigida.
+- Finalize o escopo e as validações na branch de trabalho, publique somente essa branch e abra um Pull Request para `develop`. Depois, siga o nível de autonomia do projeto (`policies/autonomia.md`): no nível 0 o agente abre o PR e para, e uma pessoa mescla; o merge, quando o nível permitir, é sempre squash pelo PR, com CI e proteções exigidas aprovados. Nunca faça merge direto/local em `develop` nem contorne uma revisão exigida.
 - `master` espelha produção; promoção para ela ocorre em fluxo de release separado. `develop` pode continuar como branch padrão. O MCP bloqueia operações automáticas em `master` mesmo sem proteção nativa no GitHub. `main`, se existir, também não é destino automático.
 - Se `develop` não existir, não puder ser atualizado, houver conflitos ou as validações falharem, pare e informe o motivo; não trabalhe em `develop` nem tente outro destino.
 - Não execute comandos arbitrários por meio de ferramentas MCP.

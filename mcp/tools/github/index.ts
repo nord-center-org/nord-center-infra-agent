@@ -4,6 +4,7 @@ import type { ServerConfig } from "../../server/config.js";
 import { getProject } from "../../server/projects.js";
 import { projectInputSchema } from "../../server/config.js";
 import { requireContextToken } from "../../server/context-gate.js";
+import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isWorkBranch } from "../../server/branches.js";
 import { encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 
@@ -116,12 +117,16 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
   });
 
   server.registerTool("merge_pull_request", {
-    description: "Mescla um PR exclusivamente para develop após confirmar que o GitHub reporta o PR mergeable e as execuções relevantes do GitHub Actions passaram.",
+    description: "Mescla um PR para develop só quando o nível de autonomia do projeto permite (config/autonomia.json, policies/autonomia.md) e depois de confirmar que o GitHub reporta o PR mergeable e as execuções do GitHub Actions passaram. No nível 0 nunca mescla: devolve merged=false e aguardando=\"confirmação humana\".",
     inputSchema: { project: projectSchema, context_token: z.string().min(32), number: z.number().int().positive(), method: z.enum(["squash", "merge", "rebase"]).default("squash") },
   }, async ({ project, context_token, number, method }) => {
     try {
       requireContextToken(project, context_token);
       const pr = await githubRequest<PullRequest>(config, repoPath(project, `/pulls/${number}`));
+      const autonomia = podeMesclar(carregarAutonomia(), project, pr.base.ref, pr.head.ref);
+      if (!autonomia.permitido) {
+        return text({ project, number, url: pr.html_url, base: pr.base.ref, head: pr.head.ref, merged: false, nivel: autonomia.nivel, aguardando: autonomia.aguardando, motivo: autonomia.motivo });
+      }
       if (pr.base.ref !== "develop") throw new Error(`Merge bloqueado: o PR aponta para '${pr.base.ref}', mas somente develop é permitido.`);
       if (pr.state !== "open" || pr.merged) throw new Error("Merge bloqueado: o Pull Request não está aberto.");
       if (pr.draft) throw new Error("Merge bloqueado: o Pull Request está em rascunho.");

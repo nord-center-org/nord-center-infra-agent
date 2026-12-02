@@ -5,6 +5,7 @@ import type { ServerConfig } from "../../server/config.js";
 import { getProject, type ProjectName } from "../../server/projects.js";
 import { projectInputSchema } from "../../server/config.js";
 import { requireContextToken } from "../../server/context-gate.js";
+import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isWorkBranch } from "../../server/branches.js";
 import { GitHubApiError, encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 
@@ -174,8 +175,8 @@ async function waitAndMerge(config: ServerConfig, project: ProjectName, number: 
 export function registerApplyAndMergeTool(server: McpServer, config: ServerConfig): void {
   const projectSchema = projectInputSchema(config);
   server.registerTool("apply_changes_and_merge", {
-    title: "Aplicar alterações e integrar em develop",
-    description: "Cria um único commit multi-arquivo numa branch de trabalho, abre/reutiliza PR para develop, aguarda GitHub Actions para o SHA atual e faz squash merge somente após sucesso. Em falha ou timeout, mantém o PR aberto e informa o motivo.",
+    title: "Aplicar alterações e abrir PR para develop",
+    description: "Cria um único commit multi-arquivo numa branch de trabalho e abre/reutiliza PR para develop. Só aguarda o GitHub Actions e faz squash merge quando o nível de autonomia do projeto permite (config/autonomia.json); no nível 0 devolve o PR com merged=false e aguardando=\"confirmação humana\". Em falha ou timeout, mantém o PR aberto e informa o motivo.",
     inputSchema: { ...inputSchema, project: projectSchema, context_token: z.string().min(32) },
   }, async ({ project, context_token, branch, changes, message, title, body, timeout_seconds }) => {
     try {
@@ -194,6 +195,10 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
 
       const pull = await ensurePull(config, project, branch, commitSha, title, body);
       if (pull.merged_at) return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", merged: true, alreadyMerged: true });
+      const autonomia = podeMesclar(carregarAutonomia(), project, "develop", branch);
+      if (!autonomia.permitido) {
+        return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", merged: false, nivel: autonomia.nivel, aguardando: autonomia.aguardando, motivo: autonomia.motivo });
+      }
       const result = await waitAndMerge(config, project, pull.number, timeout_seconds);
       return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", ...result });
     } catch (error) {

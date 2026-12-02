@@ -1,0 +1,20 @@
+{
+  "$comentario": "Níveis de autonomia do agente por projeto (policies/autonomia.md). 0: nunca mescla; 1: mescla partes na branch mãe; 2: também docs-, test- e chore- em develop. master e main nunca. Mudança de nível entra no histórico, com data, motivo e PRs.",
+  "padrao": 0,
+  "projetos": {
+    "nord-tool-backend": 0,
+    "nord-tool-frontend": 0,
+    "nord-tool-scripts-sql": 0,
+    "nord-center-infra-agent": 0
+  },
+  "historico": [
+    {
+      "data": "2026-12-01",
+      "projeto": "todos",
+      "de": 0,
+      "para": 0,
+      "motivo": "Início da autonomia progressiva (SPEC-01 E01, decisão D2): todo projeto começa no nível 0.",
+      "prs": []
+    }
+  ]
+}
