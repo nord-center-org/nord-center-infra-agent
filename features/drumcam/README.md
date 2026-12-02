@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `drumcam` |
 | Status | ativa |
-| Versão atual | [v5](v5.md) |
+| Versão atual | [v6](v6.md) |
 | Repositórios | nord-tool-backend, nord-tool-frontend |
 | Onde no app | Estúdio (antigo Repertório) → Gravação, e o modo câmera dentro do app NordTool (6.0+) |
 
@@ -61,6 +61,10 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 - **RN-35** Destaque de áudio por trecho: no intervalo, a câmera escolhida sobe de 0 a 18 dB e as outras descem de 0 a 40 dB, com rampa de 0 a 2 s (0,3 s por padrão) na entrada e na saída; fora dele, volta à mixagem normal (volume, mudo e pan por câmera). _(v5)_
 - **RN-36** Tratamento do áudio no mestre: corte de ronco (80 Hz), corte de chiado (12 kHz), EQ de graves, médios e agudos (±12 dB), compressor, ganho final (−12 a +18 dB) e limitador em −1 dB. Áudio externo (mesa ou live, inclusive dentro de um vídeo): ao importar, sincroniza sozinho pela correlação dos ataques com a câmera de referência e mostra a qualidade do encaixe. O ajuste fino é em ms; tem volume próprio e a opção de usar só ele (as câmeras ficam mudas). Fica no aparelho junto do projeto. _(v5)_
 - **RN-37** O Estúdio não tem mais a aba "Recebidas": as cifras compartilhadas com a pessoa aparecem em Músicas, na seção "Compartilhadas com você" (só quando há alguma), e o número de novas fica na aba Músicas. `?aba=recebidas` abre Músicas. _(v5)_
+- **RN-38** A câmera ao vivo manda o som do microfone junto com a imagem; no app Android isso exige o app 13.0 ([app-android](../app-android/README.md) v11). Se o pedido de vídeo e som juntos falhar, a câmera tenta o som à parte. Sem som, a Mesa avisa no mixer ("Sem som", com o motivo, ou "Mic desligado", com o botão para ligar), e a tela da câmera e a faixa da câmera em segundo plano também avisam. _(v6)_
+- **RN-39** Mesa → **Música de fundo**: escolhe uma música do Repertório (do aparelho e da conta) ou envia uma. O envio é o mesmo da aba Músicas, então a música aparece nos dois lugares. Tem tocar, pausar, voltar ao começo, posição e volume (0 a 150%). "Entra na gravação" (ligado) põe a música no mestre. "Tocar no alto-falante deste aparelho" (desligado) avisa do eco. "Tocar ao iniciar a gravação" (ligado) começa a música junto com a gravação. A última música escolhida reabre sozinha. _(v6)_
+- **RN-40** Enquanto a música toca, o painel mostra o acorde de agora e o próximo, com quanto falta. Os acordes vêm da cifra sincronizada da música (com o transpor e a notação escolhidos) ou, sem cifra, da análise. Sem nenhum dos dois, o painel orienta a analisar ou escrever a cifra no Repertório. _(v6)_
+- **RN-41** A gravação guarda a música e onde ela estava no início, desde que tenha tocado direto, sem pausa nem pulo depois de começar. A montagem em alta qualidade inclui a música no mesmo ponto. No editor da Galeria, o vídeo abre com ela como áudio importado, já sincronizado, com o volume usado. Apagar o vídeo apaga a cópia da música. _(v6)_
 
 ## Onde está no código
 
@@ -75,6 +79,12 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
     - `assets/painel.html`: painel servido pela câmera.
   - `public/app/drumcam.apk`: o APK publicado.
   - Editor de vídeo (v5): `src/react-app/components/drumcam/editor/` (`EditorVideo.tsx`, `motor.ts`) e as regras em `src/react-app/utils/editorVideo.ts` (com teste); as câmeras separadas e os projetos ficam nas lojas `faixas` e `edicoes` de `components/drumcam/armazenamento.ts`.
+  - Som e música de fundo (v6):
+    - `components/drumcam/MusicaDeFundo.tsx`;
+    - `utils/musica/musicaDeFundo.ts`;
+    - `adicionarMusica` em `components/repertorio/sincronizacao.ts`;
+    - `compositor.musica()`;
+    - `avisoDeAudio` em `utils/drumcamAoVivo.ts`, mostrado pelo `AvisoAudioCamera` da Mesa.
 
 ## Versões
 
@@ -85,6 +95,7 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 | [v3](v3.md) | 2026-11-23 | Estúdio: várias câmeras ao vivo (WebRTC), cenas, filtros, mixer, gravação rápida e em alta qualidade, galeria e monitoramento | `feature-drumcam-v3` | backend, frontend (links nos PRs), infra (este PR) |
 | [v4](v4.md) | 2026-11-23 | Repertório vira Estúdio (ambiente próprio, cifras no estilo musical); câmera ao vivo com a tela apagada no app 9.0 | `feature-drumcam-v4` | frontend (link no PR), infra (este PR) |
 | [v5](v5.md) | 2026-11-24 | Editor de vídeo na Galeria: layout das câmeras e destaque de áudio por trecho, tratamento do áudio, áudio da mesa sincronizado sozinho; sem a aba Recebidas | `feature-drumcam-v5` | [frontend#250](https://github.com/nord-center-org/nord-tool-frontend/pull/250), infra (este PR) |
+| [v6](v6.md) | 2026-12-02 | Som das câmeras (app 13.0) com aviso na Mesa; música de fundo na Mesa com os acordes da cifra, na gravação e no editor | `feature-drumcam-v6` | [frontend#256](https://github.com/nord-center-org/nord-tool-frontend/pull/256), infra (este PR) |
 
 ## Correções
 
