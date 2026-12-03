@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `bloco-notas` |
 | Status | ativa |
-| Versão atual | [v8](v8.md) |
+| Versão atual | [v9](v9.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Mapeamentos > Bloco de notas (`/mapeamentos/bloco-notas`) |
 
@@ -43,6 +43,9 @@ Tudo fica numa lista só, com filtro e busca.
 - **RN-22** A barra de ferramentas do desenho fica em cima, numa das laterais ou flutuante (arrastável, sem sair da área do caderno); a escolha é do aparelho. _(v7)_
 - **RN-23** No painel de páginas dá para marcar páginas e baixar só elas em PDF, JPEG ou PNG; várias imagens vêm num .zip. O PDF das páginas marcadas não leva o texto do caderno. _(v7)_
 - **RN-24** Planilha nova tem 100 linhas e ganha mais 100 quando a seleção chega perto do fim. O botão de moeda formata em R$ (R$ 1.234,50). A largura da coluna gravada é a da prévia em qualquer zoom. Ctrl + roda dá zoom de 10% a 400%. No toque, a planilha anda junto com o dedo (inércia só no gesto rápido) e a pinça dá zoom. "Ajuda das fórmulas" mostra sintaxe, descrição e exemplo de cada função. _(v8)_
+- **RN-25** Na tela inicial, "Recentes" mostra até 6 itens abertos por último neste aparelho (só os que existem), completando com os alterados por último; some durante a busca. _(v9)_
+- **RN-26** No caderno, a rodinha rola, Shift + rodinha vai para os lados e Ctrl + rodinha dá zoom no cursor; sem ferramenta, o cursor é a mãozinha e arrastar move a folha. _(v9, altera a RN-19)_
+- **RN-27** As cores das ferramentas aceitam qualquer cor: paleta, hexadecimal, RGB, conta-gotas (onde o navegador tem) e as 10 recentes do aparelho. _(v9)_
 
 ## Onde está no código
 
@@ -64,6 +67,7 @@ Tudo fica numa lista só, com filtro e busca.
 | [v6](v6.md) | 2026-11-13 | Caderno: zoom com a rodinha no cursor até 1600%, arrastar com a rodinha, PDF na barra e atalhos que respeitam o texto | `feature-bloco-notas-v6` | [frontend#183](https://github.com/nord-center-org/nord-tool-frontend/pull/183), [infra#54](https://github.com/nord-center-org/nord-center-infra-agent/pull/54) |
 | [v7](v7.md) | 2026-11-16 | Editar a página no editor de imagens (PDF também), barra de ferramentas em cima/laterais/flutuante e baixar páginas marcadas em PDF, JPEG ou PNG | `feature-bloco-notas-v7` | [frontend#204](https://github.com/nord-center-org/nord-tool-frontend/pull/204), [infra#75](https://github.com/nord-center-org/nord-center-infra-agent/pull/75) |
 | [v8](v8.md) | 2026-12-03 | Planilhas: R$, zoom, toque 1:1 e ajuda das fórmulas | `feature-bloco-notas-v8` | frontend#268 |
+| [v9](v9.md) | 2026-12-03 | Recentes, rodinha rola (Ctrl dá zoom), mãozinha e seletor de cores completo | `feature-bloco-notas-v9` | frontend#269 |
 
 ## Correções
 

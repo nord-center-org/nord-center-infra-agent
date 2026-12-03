@@ -39,6 +39,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 - **RN-22** Ao ligar, o app pede câmera, microfone e notificações e sugere "Aparecer sobre outros apps" (só para segurar a câmera com o app fechado; nada aparece na tela). Sem essa permissão a câmera liga mesmo assim, e a faixa avisa que alguns celulares podem desligá-la com o app fechado. _(v10)_
 - **RN-23** No Monitoramento, a tela cheia de uma câmera ao vivo tem "Desligar" (com confirmação): ela sai do ar (no app 11.0, o serviço desliga; no navegador ou app antigo, a tela da câmera fecha). Para voltar, alguém liga de novo no aparelho dela. _(v10)_
 - **RN-24** (app 13.0+) O app tem a permissão `MODIFY_AUDIO_SETTINGS`, que o WebView exige para abrir o microfone pelo WebRTC: a câmera ao vivo manda o som junto com a imagem ([drumcam](../drumcam/README.md) RN-38). _(v11)_
+- **RN-25** (app 14.0+) Downloads gerados na página (blob/data) chegam à ponte em pedaços de 1 MB (`inicioArquivo`, `parteArquivo`, `fimArquivo`), vão para um arquivo no cache e depois são copiados por stream para Downloads; vídeos grandes não estouram a memória. Apps antigos seguem no `salvar` de uma vez. _(v12)_
 
 ## Onde está no código
 
@@ -60,6 +61,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v3](v3.md) | 2026-11-18 | O app se atualiza sozinho (baixa e só pede para confirmar) | `feature-app-android-v3` | [frontend#208](https://github.com/nord-center-org/nord-tool-frontend/pull/208), [infra#79](https://github.com/nord-center-org/nord-center-infra-agent/pull/79) |
 | [v4](v4.md) | 2026-11-21 | Botão "Verificar atualizações" nas Configurações (app 5.0) | `feature-app-android-v4` | frontend (link no PR), infra (este PR) |
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
+| v12 | 2026-12-03 | Download em pedaços de 1 MB (vídeos grandes sem estourar a memória, app 14.0); detalhes em [drumcam v7](../drumcam/v7.md) | `feature-drumcam-v7` | ver drumcam v7 |
 | v11 | 2026-12-02 | Som do microfone na câmera ao vivo (permissão `MODIFY_AUDIO_SETTINGS`, app 13.0); detalhes em [drumcam v6](../drumcam/v6.md) | `feature-drumcam-v6` | ver drumcam v6 |
 | [v10](v10.md) | 2026-11-23 | Câmera ao vivo em segundo plano de verdade (página própria no serviço; celular livre; não para ao fechar) e desligar pelo Monitoramento (app 11.0) | `feature-app-android-v10` | frontend (link no PR), infra (este PR) |
 | [v9](v9.md) | 2026-11-23 | Câmera ao vivo não para ao fechar o app; botão "Instalar a última versão" (app 10.0) | `feature-app-android-v9` | frontend (link no PR), infra (este PR) |
