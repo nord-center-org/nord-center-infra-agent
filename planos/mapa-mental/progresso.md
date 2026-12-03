@@ -1,0 +1,37 @@
+# Plano de funcionalidades (FUNC-01 a FUNC-23): progresso da execução
+
+Execução contínua pelo agente, a partir de 2026-12-03, na ordem de prioridade do plano (etapa 1 primeiro).
+Cada entrega tem branch própria (`feature-<slug>[-vN]`), PR para `develop`, testes, novidade e docs em `features/`,
+e é mesclada assim que o CI fica verde (autorização do dono para esta execução). Ao retomar depois de uma parada,
+continue do primeiro item que não está ✅.
+
+Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ depende de decisão ou de algo de fora
+
+## Fila
+
+| # | Spec | Parte | Situação | PRs |
+|---|---|---|---|---|
+| 1 | FUNC-06 | Relatório fotográfico: título do item uma vez por seção; status Concluído | ⏳ | |
+| 2 | FUNC-01 | Layout responsivo (largura toda no desktop), fonte única de navegação (cards = menu), busca no menu | ⏳ | |
+| 3 | FUNC-04 | Entrega numa tela só (lista + dashboard), filtro por obra, indicadores na mesma base, mensagem de vazio | ⏳ | |
+| 4 | FUNC-10 | Escadinha 2D: tela cheia, marcar no 2D, 2D e 3D ligados, cabeçalho fixo | ⏳ | |
+| 5 | FUNC-05 | Mapeamento de pendências (A: apartamentos/Escadinha; B: pendências de canteiro), Lote de Cerâmica sem dados fictícios | ⏳ | |
+| 6 | FUNC-12 | Controle de treinamentos: modelos de importação, importação, checklist e painel | ⏳ | |
+| 7 | FUNC-14 | Controle de projetos: entregas de folhas com reentrega | ⏳ | |
+| 8 | FUNC-13 | Controle de FVs por ciclo (manual; integração externa fica para depois) | ⏳ | |
+| 9 | FUNC-23 | Controle de acessos: matriz por aba e presets por cargo | ⏳ | |
+| 10 | FUNC-08 | Planilhas: moeda R$, redimensionar exato e autoajuste, ajuda das fórmulas, 100 linhas, rolagem e zoom | ⏳ | |
+| 11 | FUNC-08 | Bloco de notas: Recentes, rolagem/zoom padrão, seletor de cores completo | ⏳ | |
+| 12 | FUNC-22 | Configurações por categoria com busca; doação por Pix | ⏳ | |
+| 13 | FUNC-20 | Marketing: erro ao abrir a tela | ⏳ | |
+| 14 | FUNC-16 | Estúdio: girar/espelhar câmera, zoom com arrasto, sem aba Câmeras, download da Galeria | ⏳ | |
+| 15 | FUNC-15 | Treinos: treino, dieta e medidas | ⏳ | |
+| 16 | FUNC-17 | Desenvolvimento acadêmico | ⏳ | |
+| 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | ⏳ | |
+| 18 | FUNC-09 | Diário de obra com PDF do dia | ⏳ | |
+| 19 | FUNC-07 | Editor livre de design (Placas) | ⏳ | |
+| 20 | FUNC-21 | PWA instalável no iPhone | ⏳ | |
+| — | FUNC-02, 03, 18, 19, partes de 08/10/16/20 | Dependem de decisões pendentes (pontos a confirmar), de serviços pagos ou da arquitetura (SPEC-21/22) | ⏸️ | |
+
+## Registro
+
