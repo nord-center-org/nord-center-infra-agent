@@ -24,8 +24,8 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 11 | FUNC-08 | Bloco de notas: Recentes, rolagem/zoom padrão, seletor de cores completo | ✅ (modo Texto estilo Word, PDF vetorial, editor estilo Canva nas páginas e Lado a lado independente ⏸️) | front#269, infra#151 |
 | 12 | FUNC-22 | Configurações por categoria com busca; doação por Pix | ✅ | sql#93, back#155, front#270, infra#152 (v1 retroativo + v2) |
 | 13 | FUNC-20 | Marketing: erro ao abrir a tela | ✅ | back#156, front#271, infra#153 (⏸️ gerador de material: fora do MVP) |
-| 14 | FUNC-16 | Estúdio: girar/espelhar câmera, zoom com arrasto, sem aba Câmeras, download da Galeria | 🔄 | |
-| 15 | FUNC-15 | Treinos: treino, dieta e medidas | ⏳ | |
+| 14 | FUNC-16 | Estúdio: girar/espelhar câmera, zoom com arrasto, sem aba Câmeras, download da Galeria | ✅ | front#272 (APK 14.0), infra#154 (⏸️ galeria na nuvem, playback completo, excluir músicas, editor de áudio multipista, editor de vídeo ampliado, exportação no servidor) |
+| 15 | FUNC-15 | Treinos: treino, dieta e medidas | 🔄 | |
 | 16 | FUNC-17 | Desenvolvimento acadêmico | ⏳ | |
 | 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | ⏳ | |
 | 18 | FUNC-09 | Diário de obra com PDF do dia | ⏳ | |
