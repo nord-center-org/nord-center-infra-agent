@@ -36,6 +36,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
 | Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
 | Base de interface | [`interface-base`](interface-base/README.md) | [v1](interface-base/v1.md) | frontend | ativa |
+| Desenvolvimento acadêmico | [`academico`](academico/README.md) | [v1](academico/v1.md) | sql, backend, frontend | ativa |
 | Treinos | [`treinos`](treinos/README.md) | [v2](treinos/v2.md) | sql, backend, frontend | ativa |
 
 `Status` é `ativa` ou `descontinuada`. Uma feature descontinuada mantém a pasta como histórico.
@@ -47,7 +48,7 @@ Estas telas já existiam no app quando o registro começou (rotas do frontend em
 - Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/configuracoes` (registrado em `configuracoes` desde 2026-12-03)
 - Início e painel: `/`, `/dashboard`
 - `/apartamentos`, `/entregas`, `/treinamentos`
-- Gestão: `/gestao/academico`, `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
+- Gestão: `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
 - Organizacional: `/organizacional/controle-chaves`, `/organizacional/diario-obras`, `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
 
