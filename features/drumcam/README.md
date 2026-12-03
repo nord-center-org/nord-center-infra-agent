@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `drumcam` |
 | Status | ativa |
-| Versão atual | [v6](v6.md) |
+| Versão atual | [v7](v7.md) |
 | Repositórios | nord-tool-backend, nord-tool-frontend |
 | Onde no app | Estúdio (antigo Repertório) → Gravação, e o modo câmera dentro do app NordTool (6.0+) |
 
@@ -65,6 +65,10 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 - **RN-39** Mesa → **Música de fundo**: escolhe uma música do Repertório (do aparelho e da conta) ou envia uma. O envio é o mesmo da aba Músicas, então a música aparece nos dois lugares. Tem tocar, pausar, voltar ao começo, posição e volume (0 a 150%). "Entra na gravação" (ligado) põe a música no mestre. "Tocar no alto-falante deste aparelho" (desligado) avisa do eco. "Tocar ao iniciar a gravação" (ligado) começa a música junto com a gravação. A última música escolhida reabre sozinha. _(v6)_
 - **RN-40** Enquanto a música toca, o painel mostra o acorde de agora e o próximo, com quanto falta. Os acordes vêm da cifra sincronizada da música (com o transpor e a notação escolhidos) ou, sem cifra, da análise. Sem nenhum dos dois, o painel orienta a analisar ou escrever a cifra no Repertório. _(v6)_
 - **RN-41** A gravação guarda a música e onde ela estava no início, desde que tenha tocado direto, sem pausa nem pulo depois de começar. A montagem em alta qualidade inclui a música no mesmo ponto. No editor da Galeria, o vídeo abre com ela como áudio importado, já sincronizado, com o volume usado. Apagar o vídeo apaga a cópia da música. _(v6)_
+- **RN-42** Cada câmera tem **Girar 90°** e **Espelhar**, no Monitoramento (tela de foco) e na Mesa. O ajuste fica guardado pelo nome da câmera no aparelho que monitora e vale na prévia e na gravação: o compositor gira antes de recortar. _(v7)_
+- **RN-43** Com zoom digital maior que 1×, um dedo ou o mouse arrasta a imagem para qualquer lado, sem sair da borda; duplo clique volta a 1×. _(v7)_
+- **RN-44** Não há mais aba Câmeras. O conteúdo dela (este aparelho como câmera, câmeras da conta, câmera do app) é a seção recolhível **Ligar câmeras** no fim do Monitoramento, e a aba salva antiga abre o Monitoramento. Substitui o local da RN-28. _(v7)_
+- **RN-45** Na Galeria, clicar num vídeo abre só a prévia, com Editar, Renomear, Baixar e Apagar; a claquete no canto abre o editor direto. Substitui a RN-32 nesse ponto. **Baixar** salva com nome limpo e a extensão real do formato. No app 14.0, o arquivo vai em pedaços de 1 MB para os Downloads, sem estourar a memória com vídeos grandes. _(v7)_
 
 ## Onde está no código
 
@@ -96,6 +100,7 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 | [v4](v4.md) | 2026-11-23 | Repertório vira Estúdio (ambiente próprio, cifras no estilo musical); câmera ao vivo com a tela apagada no app 9.0 | `feature-drumcam-v4` | frontend (link no PR), infra (este PR) |
 | [v5](v5.md) | 2026-11-24 | Editor de vídeo na Galeria: layout das câmeras e destaque de áudio por trecho, tratamento do áudio, áudio da mesa sincronizado sozinho; sem a aba Recebidas | `feature-drumcam-v5` | [frontend#250](https://github.com/nord-center-org/nord-tool-frontend/pull/250), infra (este PR) |
 | [v6](v6.md) | 2026-12-02 | Som das câmeras (app 13.0) com aviso na Mesa; música de fundo na Mesa com os acordes da cifra, na gravação e no editor | `feature-drumcam-v6` | [frontend#256](https://github.com/nord-center-org/nord-tool-frontend/pull/256), infra (este PR) |
+| [v7](v7.md) | 2026-12-03 | Girar e espelhar por câmera, arrastar o zoom, Ligar câmeras no Monitoramento e download grande no app 14.0 | `feature-drumcam-v7` | frontend#272 |
 
 ## Correções
 
