@@ -27,11 +27,12 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 14 | FUNC-16 | Estúdio: girar/espelhar câmera, zoom com arrasto, sem aba Câmeras, download da Galeria | ✅ | front#272 (APK 14.0), infra#154 (⏸️ galeria na nuvem, playback completo, excluir músicas, editor de áudio multipista, editor de vídeo ampliado, exportação no servidor) |
 | 15 | FUNC-15 | Treinos: treino, dieta e medidas | ✅ | sql#94, back#157, front#273, infra#155 (⏸️ banco de alimentos completo, código de barras, fotos de evolução) |
 | 16 | FUNC-17 | Desenvolvimento acadêmico | ✅ | sql#95, backend#158, frontend#274, infra#156 |
-| 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | 🔄 | |
-| 18 | FUNC-09 | Diário de obra com PDF do dia | ⏳ | |
+| 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | ✅ | sql#96, sql#97, backend#159, frontend#275, infra#157 |
+| 18 | FUNC-09 | Diário de obra com PDF do dia | 🔄 | |
 | 19 | FUNC-07 | Editor livre de design (Placas) | ⏳ | |
 | 20 | FUNC-21 | PWA instalável no iPhone | ⏳ | |
 | — | FUNC-02, 03, 18, 19, partes de 08/10/16/20 | Dependem de decisões pendentes (pontos a confirmar), de serviços pagos ou da arquitetura (SPEC-21/22) | ⏸️ | |
 
 ## Registro
 - 2026-12-03: FUNC-17 entregue (cursos, matérias por semestre, material do Bloco com etiqueta, provas no Cronograma). Fica para depois: editor de imagem/livre dentro da matéria. Próximo: FUNC-11.
+- 2026-12-03: FUNC-11 entregue (editor de mapas com teclado, layouts, PNG/PDF; Fluxo de atividades da equipe com etapas no Cronograma; grupo Ferramentas com Mapas mentais e Editor de imagem). Fica para depois: editor livre de design (FUNC-07) e áudio/vídeo independentes (FUNC-16) no grupo. Próximo: FUNC-09.
