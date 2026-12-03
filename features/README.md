@@ -28,6 +28,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Relatório fotográfico | [`relatorio-fotografico`](relatorio-fotografico/README.md) | [v5](relatorio-fotografico/v5.md) | scripts-sql, backend, frontend | ativa |
 | Repertório (Estúdio) | [`repertorio`](repertorio/README.md) | [v21](repertorio/v21.md) | scripts-sql, backend, frontend | ativa |
 | SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
+| Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
 | Base de interface | [`interface-base`](interface-base/README.md) | [v1](interface-base/v1.md) | frontend | ativa |
 
 `Status` é `ativa` ou `descontinuada`. Uma feature descontinuada mantém a pasta como histórico.
