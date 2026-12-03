@@ -11,13 +11,14 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Aparência | [`aparencia`](aparencia/README.md) | [v2](aparencia/v2.md) | frontend | ativa |
 | Avatar | [`avatar`](avatar/README.md) | [v3](avatar/v3.md) | backend, frontend | ativa |
 | Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v9](bloco-notas/v9.md) | scripts-sql, backend, frontend | ativa |
+| Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v8](bloco-notas/v8.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
 | Cronograma semanal | [`cronograma-semanal`](cronograma-semanal/README.md) | [v4](cronograma-semanal/v4.md) | scripts-sql, backend, frontend | ativa |
 | Drumcam | [`drumcam`](drumcam/README.md) | [v6](drumcam/v6.md) | backend, frontend | ativa |
 | Editor de imagens | [`editor-imagens`](editor-imagens/README.md) | [v2](editor-imagens/v2.md) | frontend | ativa |
-| Escadinha | [`escadinha`](escadinha/README.md) | [v2](escadinha/v2.md) | scripts-sql, backend, frontend | ativa |
+| Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Games | [`games`](games/README.md) | [v27](games/v27.md) | scripts-sql, backend, frontend | ativa |
 | Lugia | [`lugia`](lugia/README.md) | [v2](lugia/v2.md) | backend, frontend | ativa |
@@ -30,6 +31,10 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
 | Controle de projetos | [`controle-projetos`](controle-projetos/README.md) | [v1](controle-projetos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v1](controle-fvs/v1.md) | scripts-sql, backend, frontend | ativa |
+| Mapeamento de pendências | [`pendencias-canteiro`](pendencias-canteiro/README.md) | [v1](pendencias-canteiro/v1.md) | scripts-sql, backend, frontend | ativa |
+| Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
+| Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
+| Base de interface | [`interface-base`](interface-base/README.md) | [v1](interface-base/v1.md) | frontend | ativa |
 
 `Status` é `ativa` ou `descontinuada`. Uma feature descontinuada mantém a pasta como histórico.
 
