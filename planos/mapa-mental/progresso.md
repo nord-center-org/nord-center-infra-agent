@@ -30,7 +30,7 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | ✅ | sql#96, sql#97, backend#159, frontend#275, infra#157 |
 | 18 | FUNC-09 | Diário de obra com PDF do dia | ✅ | sql#98, back#160, front#277, infra#158 |
 | 19 | FUNC-07 | Editor livre de design (Placas) | ✅ | back#161, front#282, infra#159 |
-| 20 | FUNC-21 | PWA instalável no iPhone | 🔄 | |
+| 20 | FUNC-21 | PWA instalável no iPhone | ✅ | front#284, infra#160 |
 | — | FUNC-02, 03, 18, 19, partes de 08/10/16/20 | Dependem de decisões pendentes (pontos a confirmar), de serviços pagos ou da arquitetura (SPEC-21/22) | ⏸️ | |
 
 ## Registro
@@ -38,3 +38,4 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 - 2026-12-03: FUNC-11 entregue (editor de mapas com teclado, layouts, PNG/PDF; Fluxo de atividades da equipe com etapas no Cronograma; grupo Ferramentas com Mapas mentais e Editor de imagem). Fica para depois: editor livre de design (FUNC-07) e áudio/vídeo independentes (FUNC-16) no grupo. Próximo: FUNC-09.
 - 2026-12-03: FUNC-09 entregue (Diário de obras: fotos do dia com legenda, PDF ao fechar, PDF e vídeo de evolução do período gerados no aparelho, compartilhar pelo WhatsApp). Próximo: FUNC-07.
 - 2026-12-03: FUNC-07 entregue (editor livre de design em Placas e no Caderno: elementos soltos, camadas, grupos, cores hex/RGB, {obra}, PNG/PDF, salvar como modelo). Card em Ferramentas entra quando o grupo (front#275) estiver no develop. Próximo: FUNC-21.
+- 2026-12-03: FUNC-21 entregue (app-android v12: "Instalar no iPhone" com o passo a passo da Tela de Início, tela cheia e sempre atualizado pelo ícone; Android já recebia telas e APK novo sozinho). App nativo iOS e Play Store ficam de fora (contas pagas). Próximo: card do editor de design em Ferramentas, fila, teste final e merge.
