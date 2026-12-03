@@ -12,6 +12,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Avatar | [`avatar`](avatar/README.md) | [v3](avatar/v3.md) | backend, frontend | ativa |
 | Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v9](bloco-notas/v9.md) | scripts-sql, backend, frontend | ativa |
 | Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v8](bloco-notas/v8.md) | scripts-sql, backend, frontend | ativa |
+| Caixinha | [`caixinha`](caixinha/README.md) | [v2](caixinha/v2.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
@@ -50,6 +51,7 @@ Estas telas já existiam no app quando o registro começou (rotas do frontend em
 - Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/configuracoes` (registrado em `configuracoes` desde 2026-12-03)
 - Início e painel: `/`, `/dashboard`
 - `/apartamentos`, `/entregas`, `/treinamentos`
+- Gestão: `/gestao/academico`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Gestão: `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
 - Organizacional: `/organizacional/controle-chaves`, `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
