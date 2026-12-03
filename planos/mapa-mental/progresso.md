@@ -13,10 +13,10 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 |---|---|---|---|---|
 | 1 | FUNC-06 | Relatório fotográfico: título do item uma vez por seção; status Concluído | ✅ | front#257, infra#139 |
 | 2 | FUNC-01 | Layout responsivo (largura toda no desktop), fonte única de navegação (cards = menu), busca no menu | ✅ (fundo por obra ⏸️ v2) | front#258, infra#140 |
-| 3 | FUNC-04 | Entrega numa tela só (lista + dashboard), filtro por obra, indicadores na mesma base, mensagem de vazio | 🔄 | |
-| 4 | FUNC-10 | Escadinha 2D: tela cheia, marcar no 2D, 2D e 3D ligados, cabeçalho fixo | ⏳ | |
-| 5 | FUNC-05 | Mapeamento de pendências (A: apartamentos/Escadinha; B: pendências de canteiro), Lote de Cerâmica sem dados fictícios | ⏳ | |
-| 6 | FUNC-12 | Controle de treinamentos: modelos de importação, importação, checklist e painel | ⏳ | |
+| 3 | FUNC-04 | Entrega numa tela só (lista + dashboard), filtro por obra, indicadores na mesma base, mensagem de vazio | ✅ | back#146, front#259, infra#141 |
+| 4 | FUNC-10 | Escadinha 2D: tela cheia, marcar no 2D, 2D e 3D ligados, cabeçalho fixo | ✅ (3D por IA ⏸️) | front#260, infra#142 |
+| 5 | FUNC-05 | Mapeamento de pendências (A: apartamentos/Escadinha; B: pendências de canteiro), Lote de Cerâmica sem dados fictícios | ✅ (Contagens já filtram pela obra; sem mudança) | sql#86-88, back#147-149, front#261-263, infra#143-145 |
+| 6 | FUNC-12 | Controle de treinamentos: modelos de importação, importação, checklist e painel | 🔄 | |
 | 7 | FUNC-14 | Controle de projetos: entregas de folhas com reentrega | ⏳ | |
 | 8 | FUNC-13 | Controle de FVs por ciclo (manual; integração externa fica para depois) | ⏳ | |
 | 9 | FUNC-23 | Controle de acessos: matriz por aba e presets por cargo | ⏳ | |
