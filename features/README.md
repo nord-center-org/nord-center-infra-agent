@@ -10,7 +10,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | App Android | [`app-android`](app-android/README.md) | [v10](app-android/v10.md) | scripts-sql, backend, frontend | ativa |
 | Aparência | [`aparencia`](aparencia/README.md) | [v2](aparencia/v2.md) | frontend | ativa |
 | Avatar | [`avatar`](avatar/README.md) | [v3](avatar/v3.md) | backend, frontend | ativa |
-| Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v8](bloco-notas/v8.md) | scripts-sql, backend, frontend | ativa |
+| Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v9](bloco-notas/v9.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
