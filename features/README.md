@@ -34,6 +34,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
 | Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
 | Base de interface | [`interface-base`](interface-base/README.md) | [v1](interface-base/v1.md) | frontend | ativa |
+| Treinos | [`treinos`](treinos/README.md) | [v2](treinos/v2.md) | sql, backend, frontend | ativa |
 
 `Status` é `ativa` ou `descontinuada`. Uma feature descontinuada mantém a pasta como histórico.
 
