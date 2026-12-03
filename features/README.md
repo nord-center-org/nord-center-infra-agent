@@ -17,7 +17,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Cronograma semanal | [`cronograma-semanal`](cronograma-semanal/README.md) | [v4](cronograma-semanal/v4.md) | scripts-sql, backend, frontend | ativa |
 | Drumcam | [`drumcam`](drumcam/README.md) | [v6](drumcam/v6.md) | backend, frontend | ativa |
 | Editor de imagens | [`editor-imagens`](editor-imagens/README.md) | [v2](editor-imagens/v2.md) | frontend | ativa |
-| Escadinha | [`escadinha`](escadinha/README.md) | [v2](escadinha/v2.md) | scripts-sql, backend, frontend | ativa |
+| Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Games | [`games`](games/README.md) | [v27](games/v27.md) | scripts-sql, backend, frontend | ativa |
 | Lugia | [`lugia`](lugia/README.md) | [v2](lugia/v2.md) | backend, frontend | ativa |
@@ -29,6 +29,8 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Repertório (Estúdio) | [`repertorio`](repertorio/README.md) | [v21](repertorio/v21.md) | scripts-sql, backend, frontend | ativa |
 | SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
+| Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
+| Base de interface | [`interface-base`](interface-base/README.md) | [v1](interface-base/v1.md) | frontend | ativa |
 
 `Status` é `ativa` ou `descontinuada`. Uma feature descontinuada mantém a pasta como histórico.
 
