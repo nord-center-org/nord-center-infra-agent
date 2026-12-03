@@ -4,9 +4,9 @@
 |---|---|
 | Slug | `acessos` |
 | Status | ativa |
-| Versão atual | [v2](v2.md) |
+| Versão atual | [v3](v3.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
-| Onde no app | Configurações > Acessos e Configurações > Equipe e cargos (administradores) |
+| Onde no app | Configurações > Acessos (Por pessoa, Matriz, Histórico) e Configurações > Equipe e cargos (administradores) |
 
 ## O que faz
 
@@ -22,6 +22,9 @@ Define o que cada pessoa pode ver e fazer no NordTool, por módulo e nível (Sem
 - **RN-06** "Telas em construção" e "Manter conectado no app" são liga/desliga (Sem acesso ou Liberado). _(v2)_
 - **RN-07** Sem "Manter conectado no app", o app Android não registra o aparelho. Se o acesso for tirado, na próxima renovação o aparelho é desconectado e o app pede a senha. _(v2)_
 - **RN-08** Ao entrar um módulo novo, os perfis recebem o nível que já valia na prática, para nada mudar no dia; o administrador ajusta depois. _(v2)_
+- **RN-09** Toda mudança de acesso (pessoa: nível efetivo por módulo, perfil e situação; cargo: valor por módulo) fica no histórico com autor e hora; os nomes são copiados. _(v3)_
+- **RN-10** Modelos de cargo e atalhos são pontos de partida: viram acessos normais e editáveis. "Registrar" vale como Editar até ter nível próprio. Atalhos nunca sobem Cadastros/Administração. _(v3)_
+- **RN-11** Salvar um cargo avisa antes quantas pessoas serão afetadas; quem tem o cargo entra de novo com os acessos novos. _(v3)_
 
 ## Onde está no código
 
@@ -41,6 +44,7 @@ Define o que cada pessoa pode ver e fazer no NordTool, por módulo e nível (Sem
 |---|---|---|---|---|
 | [v1](v1.md) | (retroativo) | Acessos por módulo e nível, perfil, cargo, exceções e subacessos do Cronograma | — | — |
 | [v2](v2.md) | 2026-11-18 | Telas sem controle ganham acesso; "Manter conectado no app" | `feature-acessos-v2` | [sql#80](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/80), [backend#131](https://github.com/nord-center-org/nord-tool-backend/pull/131), [frontend#210](https://github.com/nord-center-org/nord-tool-frontend/pull/210), [infra#81](https://github.com/nord-center-org/nord-center-infra-agent/pull/81) |
+| [v3](v3.md) | 2026-12-03 | Matriz de acessos, modelos prontos de cargo, cópia de cargo, atalhos por pessoa, voltar ao padrão, ver como e histórico (auditoria) | `feature-acessos-v3` | [sql#92](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/92), [backend#154](https://github.com/nord-center-org/nord-tool-backend/pull/154), [frontend#267](https://github.com/nord-center-org/nord-tool-frontend/pull/267) |
 
 ## Correções
 
