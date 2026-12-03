@@ -31,6 +31,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
 | Controle de projetos | [`controle-projetos`](controle-projetos/README.md) | [v1](controle-projetos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v1](controle-fvs/v1.md) | scripts-sql, backend, frontend | ativa |
+| Configurações | [`configuracoes`](configuracoes/README.md) | [v2](configuracoes/v2.md) | scripts-sql, backend, frontend | ativa |
 | Mapeamento de pendências | [`pendencias-canteiro`](pendencias-canteiro/README.md) | [v1](pendencias-canteiro/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
 | Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
@@ -42,7 +43,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 
 Estas telas já existiam no app quando o registro começou (rotas do frontend em 2026-10-30) e ainda não têm pasta. Um pedido que mexa em uma delas é tratado como legado: registre o estado atual em `v1.md` retroativo e entregue o pedido como v2, conforme a policy.
 
-- Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/configuracoes` (exceto Acessos, registrado em `acessos`)
+- Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/configuracoes` (registrado em `configuracoes` desde 2026-12-03)
 - Início e painel: `/`, `/dashboard`
 - `/apartamentos`, `/entregas`, `/treinamentos`
 - Gestão: `/gestao/academico`, `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
