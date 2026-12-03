@@ -42,6 +42,6 @@ Estas telas já existiam no app quando o registro começou (rotas do frontend em
 - `/apartamentos`, `/entregas`, `/treinamentos`
 - Gestão: `/gestao/academico`, `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
-- Organizacional: `/organizacional/controle-chaves`, `/organizacional/diario-obras`, `/organizacional/fluxograma`, `/organizacional/fvs`, `/organizacional/medicoes`, `/organizacional/projetos`, `/organizacional/rte`
+- Organizacional: `/organizacional/controle-chaves`, `/organizacional/diario-obras`, `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
 
 Ao registrar uma delas, retire-a desta lista no mesmo PR.
