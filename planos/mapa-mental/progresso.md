@@ -25,8 +25,8 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 12 | FUNC-22 | Configurações por categoria com busca; doação por Pix | ✅ | sql#93, back#155, front#270, infra#152 (v1 retroativo + v2) |
 | 13 | FUNC-20 | Marketing: erro ao abrir a tela | ✅ | back#156, front#271, infra#153 (⏸️ gerador de material: fora do MVP) |
 | 14 | FUNC-16 | Estúdio: girar/espelhar câmera, zoom com arrasto, sem aba Câmeras, download da Galeria | ✅ | front#272 (APK 14.0), infra#154 (⏸️ galeria na nuvem, playback completo, excluir músicas, editor de áudio multipista, editor de vídeo ampliado, exportação no servidor) |
-| 15 | FUNC-15 | Treinos: treino, dieta e medidas | 🔄 | |
-| 16 | FUNC-17 | Desenvolvimento acadêmico | ⏳ | |
+| 15 | FUNC-15 | Treinos: treino, dieta e medidas | ✅ | sql#94, back#157, front#273, infra#155 (⏸️ banco de alimentos completo, código de barras, fotos de evolução) |
+| 16 | FUNC-17 | Desenvolvimento acadêmico | 🔄 | |
 | 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | ⏳ | |
 | 18 | FUNC-09 | Diário de obra com PDF do dia | ⏳ | |
 | 19 | FUNC-07 | Editor livre de design (Placas) | ⏳ | |
