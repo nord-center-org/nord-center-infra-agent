@@ -26,12 +26,12 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 13 | FUNC-20 | Marketing: erro ao abrir a tela | ✅ | back#156, front#271, infra#153 (⏸️ gerador de material: fora do MVP) |
 | 14 | FUNC-16 | Estúdio: girar/espelhar câmera, zoom com arrasto, sem aba Câmeras, download da Galeria | ✅ | front#272 (APK 14.0), infra#154 (⏸️ galeria na nuvem, playback completo, excluir músicas, editor de áudio multipista, editor de vídeo ampliado, exportação no servidor) |
 | 15 | FUNC-15 | Treinos: treino, dieta e medidas | ✅ | sql#94, back#157, front#273, infra#155 (⏸️ banco de alimentos completo, código de barras, fotos de evolução) |
-| 16 | FUNC-17 | Desenvolvimento acadêmico | 🔄 | |
-| 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | ⏳ | |
+| 16 | FUNC-17 | Desenvolvimento acadêmico | ✅ | sql#95, backend#158, frontend#274, infra#156 |
+| 17 | FUNC-11 | Mapas mentais e módulo Ferramentas | 🔄 | |
 | 18 | FUNC-09 | Diário de obra com PDF do dia | ⏳ | |
 | 19 | FUNC-07 | Editor livre de design (Placas) | ⏳ | |
 | 20 | FUNC-21 | PWA instalável no iPhone | ⏳ | |
 | — | FUNC-02, 03, 18, 19, partes de 08/10/16/20 | Dependem de decisões pendentes (pontos a confirmar), de serviços pagos ou da arquitetura (SPEC-21/22) | ⏸️ | |
 
 ## Registro
-
+- 2026-12-03: FUNC-17 entregue (cursos, matérias por semestre, material do Bloco com etiqueta, provas no Cronograma). Fica para depois: editor de imagem/livre dentro da matéria. Próximo: FUNC-11.
