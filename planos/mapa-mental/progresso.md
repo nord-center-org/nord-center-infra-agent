@@ -31,7 +31,9 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 18 | FUNC-09 | Diário de obra com PDF do dia | ✅ | sql#98, back#160, front#277, infra#158 |
 | 19 | FUNC-07 | Editor livre de design (Placas) | ✅ | back#161, front#282, infra#159 |
 | 20 | FUNC-21 | PWA instalável no iPhone | ✅ | front#284, infra#160 |
-| — | FUNC-02, 03, 18, 19, partes de 08/10/16/20 | Dependem de decisões pendentes (pontos a confirmar), de serviços pagos ou da arquitetura (SPEC-21/22) | ⏸️ | |
+| 21 | FUNC-19 | Caixinha: planilha modelo da empresa preenchida na exportação | ✅ (modelo guardado no aparelho; na conta ⏸️; categoria quando o lançamento tiver) | front#286, infra#161 |
+| 22 | FUNC-07 | Design livre também em Ferramentas | ⏳ (abre sozinho quando front#275 e #282 entrarem) | placas v4 |
+| — | FUNC-02, 03, 18, partes de 08/10/16/20 | Dependem de decisões pendentes (pontos a confirmar), de serviços pagos ou da arquitetura (SPEC-21/22) | ⏸️ | |
 
 ## Registro
 - 2026-12-03: FUNC-17 entregue (cursos, matérias por semestre, material do Bloco com etiqueta, provas no Cronograma). Fica para depois: editor de imagem/livre dentro da matéria. Próximo: FUNC-11.
@@ -39,3 +41,4 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 - 2026-12-03: FUNC-09 entregue (Diário de obras: fotos do dia com legenda, PDF ao fechar, PDF e vídeo de evolução do período gerados no aparelho, compartilhar pelo WhatsApp). Próximo: FUNC-07.
 - 2026-12-03: FUNC-07 entregue (editor livre de design em Placas e no Caderno: elementos soltos, camadas, grupos, cores hex/RGB, {obra}, PNG/PDF, salvar como modelo). Card em Ferramentas entra quando o grupo (front#275) estiver no develop. Próximo: FUNC-21.
 - 2026-12-03: FUNC-21 entregue (app-android v12: "Instalar no iPhone" com o passo a passo da Tela de Início, tela cheia e sempre atualizado pelo ícone; Android já recebia telas e APK novo sozinho). App nativo iOS e Play Store ficam de fora (contas pagas). Próximo: card do editor de design em Ferramentas, fila, teste final e merge.
+- 2026-12-03: FUNC-19 entregue (Caixinha v2: Excel da empresa preenchido direto no XML, mantendo formatação e fórmulas, baixado junto com o PDF único; modelo no aparelho). Design livre em Ferramentas preparado (placas v4), abre sozinho quando o grupo Ferramentas e a Placas v3 entrarem.
