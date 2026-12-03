@@ -32,7 +32,7 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 19 | FUNC-07 | Editor livre de design (Placas) | ✅ | back#161, front#282, infra#159 |
 | 20 | FUNC-21 | PWA instalável no iPhone | ✅ | front#284, infra#160 |
 | 21 | FUNC-19 | Caixinha: planilha modelo da empresa preenchida na exportação | ✅ (modelo guardado no aparelho; na conta ⏸️; categoria quando o lançamento tiver) | front#286, infra#161 |
-| 22 | FUNC-07 | Design livre também em Ferramentas | ⏳ (abre sozinho quando front#275 e #282 entrarem) | placas v4 |
+| 22 | FUNC-07 | Design livre também em Ferramentas | ✅ | front#291, infra#163 |
 | — | FUNC-02, 03, 18, partes de 08/10/16/20 | Dependem de decisões pendentes (pontos a confirmar), de serviços pagos ou da arquitetura (SPEC-21/22) | ⏸️ | |
 
 ## Registro
