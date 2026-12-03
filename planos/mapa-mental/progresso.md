@@ -22,8 +22,8 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 9 | FUNC-23 | Controle de acessos: matriz por aba e presets por cargo | ✅ (nível Registrar, escopo por obra, acesso temporário, convite com cargo e arquivar cargos ⏸️) | sql#92, back#154, front#267, infra#149 |
 | 10 | FUNC-08 | Planilhas: moeda R$, redimensionar exato e autoajuste, ajuda das fórmulas, 100 linhas, rolagem e zoom | ✅ (imagem no editor estilo Canva, ferramenta unificada e trecho vivo no caderno ⏸️) | front#268, infra#150 |
 | 11 | FUNC-08 | Bloco de notas: Recentes, rolagem/zoom padrão, seletor de cores completo | ✅ (modo Texto estilo Word, PDF vetorial, editor estilo Canva nas páginas e Lado a lado independente ⏸️) | front#269, infra#151 |
-| 12 | FUNC-22 | Configurações por categoria com busca; doação por Pix | 🔄 | |
-| 13 | FUNC-20 | Marketing: erro ao abrir a tela | ⏳ | |
+| 12 | FUNC-22 | Configurações por categoria com busca; doação por Pix | ✅ | sql#93, back#155, front#270, infra#152 (v1 retroativo + v2) |
+| 13 | FUNC-20 | Marketing: erro ao abrir a tela | 🔄 | |
 | 14 | FUNC-16 | Estúdio: girar/espelhar câmera, zoom com arrasto, sem aba Câmeras, download da Galeria | ⏳ | |
 | 15 | FUNC-15 | Treinos: treino, dieta e medidas | ⏳ | |
 | 16 | FUNC-17 | Desenvolvimento acadêmico | ⏳ | |
