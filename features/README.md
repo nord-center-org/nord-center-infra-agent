@@ -36,6 +36,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
 | Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
 | Base de interface | [`interface-base`](interface-base/README.md) | [v1](interface-base/v1.md) | frontend | ativa |
+| Diário de obras | [`diario-obra`](diario-obra/README.md) | [v1](diario-obra/v1.md) | scripts-sql, backend, frontend | ativa |
 | Mapas mentais e Fluxo de atividades | [`mapas-mentais`](mapas-mentais/README.md) | [v1](mapas-mentais/v1.md) | sql, backend, frontend | ativa |
 | Desenvolvimento acadêmico | [`academico`](academico/README.md) | [v1](academico/v1.md) | sql, backend, frontend | ativa |
 | Treinos | [`treinos`](treinos/README.md) | [v2](treinos/v2.md) | sql, backend, frontend | ativa |
@@ -51,6 +52,7 @@ Estas telas já existiam no app quando o registro começou (rotas do frontend em
 - `/apartamentos`, `/entregas`, `/treinamentos`
 - Gestão: `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
+- Organizacional: `/organizacional/controle-chaves`, `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
 - Organizacional: `/organizacional/controle-chaves`, `/organizacional/diario-obras`, `/organizacional/medicoes`, `/organizacional/rte`
 
 Ao registrar uma delas, retire-a desta lista no mesmo PR.
