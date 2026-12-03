@@ -4,9 +4,9 @@
 |---|---|
 | Slug | `app-android` |
 | Status | ativa |
-| Versão atual | [v10](v10.md) |
+| Versão atual | [v12](v12.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
-| Onde no app | Menu lateral > Baixar app Android |
+| Onde no app | Menu lateral > Baixar app Android (no iPhone/iPad, Instalar no iPhone) |
 
 ## O que faz
 
@@ -39,6 +39,8 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 - **RN-22** Ao ligar, o app pede câmera, microfone e notificações e sugere "Aparecer sobre outros apps" (só para segurar a câmera com o app fechado; nada aparece na tela). Sem essa permissão a câmera liga mesmo assim, e a faixa avisa que alguns celulares podem desligá-la com o app fechado. _(v10)_
 - **RN-23** No Monitoramento, a tela cheia de uma câmera ao vivo tem "Desligar" (com confirmação): ela sai do ar (no app 11.0, o serviço desliga; no navegador ou app antigo, a tela da câmera fecha). Para voltar, alguém liga de novo no aparelho dela. _(v10)_
 - **RN-24** (app 13.0+) O app tem a permissão `MODIFY_AUDIO_SETTINGS`, que o WebView exige para abrir o microfone pelo WebRTC: a câmera ao vivo manda o som junto com a imagem ([drumcam](../drumcam/README.md) RN-38). _(v11)_
+- **RN-25** No iPhone e no iPad (inclusive o iPad que se apresenta como Mac), o menu lateral mostra "Instalar no iPhone" no lugar do APK, com o passo a passo Safari → Compartilhar → Adicionar à Tela de Início. Some quando o NordTool já está aberto pelo ícone. _(v12)_
+- **RN-26** Pelo ícone da Tela de Início, o NordTool abre em tela cheia e sempre na versão publicada (o `sw.js` não guarda páginas). Avisos no iPhone a partir do iOS 16.4, ativados em Configurações. App nativo de iOS e Play Store ficam de fora (contas pagas). _(v12)_
 - **RN-25** (app 14.0+) Downloads gerados na página (blob/data) chegam à ponte em pedaços de 1 MB (`inicioArquivo`, `parteArquivo`, `fimArquivo`), vão para um arquivo no cache e depois são copiados por stream para Downloads; vídeos grandes não estouram a memória. Apps antigos seguem no `salvar` de uma vez. _(v12)_
 
 ## Onde está no código
@@ -47,7 +49,8 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
   - `android/`: projeto Gradle, `MainActivity.java` (WebView e ponte), `ServicoSegundoPlano.java`, `Inicializacao.java`, `Atualizador.java`, `Api.java` e `Armazenamento.java`;
   - `services/sessaoApp.ts` e `components/AuthProvider.tsx`: a sessão pelo aparelho;
   - `public/app/nordtool.apk` e `public/app/versao.json`: APK publicado e a versão dele;
-  - `utils/appAndroid.ts`: regra do botão;
+  - `utils/appAndroid.ts`: regra do botão e do guia do iPhone;
+  - `components/appAndroid/InstalarIphone.tsx`: o guia "Instalar no iPhone";
   - o botão no rodapé de `components/Layout.tsx`.
 - **Backend:** `/auth/aparelho*` em `AuthWriteController` e `AuthServiceImpl`, `AppAparelhoRepositoryImpl`, `query/app-aparelho.properties`.
 - **SQL:** `DDL/76.app_android_atividade_ddl.sql` (`app_aparelho`).
@@ -63,6 +66,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
 | v12 | 2026-12-03 | Download em pedaços de 1 MB (vídeos grandes sem estourar a memória, app 14.0); detalhes em [drumcam v7](../drumcam/v7.md) | `feature-drumcam-v7` | ver drumcam v7 |
 | v11 | 2026-12-02 | Som do microfone na câmera ao vivo (permissão `MODIFY_AUDIO_SETTINGS`, app 13.0); detalhes em [drumcam v6](../drumcam/v6.md) | `feature-drumcam-v6` | ver drumcam v6 |
+| [v12](v12.md) | 2026-12-03 | NordTool no iPhone pela Tela de Início (guia "Instalar no iPhone"), tela cheia e sempre atualizado; metatags do NordTool | `feature-app-android-v12` | [frontend#284](https://github.com/nord-center-org/nord-tool-frontend/pull/284), infra (este PR) |
 | [v10](v10.md) | 2026-11-23 | Câmera ao vivo em segundo plano de verdade (página própria no serviço; celular livre; não para ao fechar) e desligar pelo Monitoramento (app 11.0) | `feature-app-android-v10` | frontend (link no PR), infra (este PR) |
 | [v9](v9.md) | 2026-11-23 | Câmera ao vivo não para ao fechar o app; botão "Instalar a última versão" (app 10.0) | `feature-app-android-v9` | frontend (link no PR), infra (este PR) |
 | v8 | 2026-11-23 | Câmera ao vivo com a tela apagada e em segundo plano (app 9.0); detalhes em [drumcam v4](../drumcam/v4.md) | `feature-drumcam-v4` | ver drumcam v4 |
