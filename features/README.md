@@ -28,6 +28,8 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Relatório fotográfico | [`relatorio-fotografico`](relatorio-fotografico/README.md) | [v5](relatorio-fotografico/v5.md) | scripts-sql, backend, frontend | ativa |
 | Repertório (Estúdio) | [`repertorio`](repertorio/README.md) | [v21](repertorio/v21.md) | scripts-sql, backend, frontend | ativa |
 | SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
+| Controle de projetos | [`controle-projetos`](controle-projetos/README.md) | [v1](controle-projetos/v1.md) | scripts-sql, backend, frontend | ativa |
+| Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v1](controle-fvs/v1.md) | scripts-sql, backend, frontend | ativa |
 | Mapeamento de pendências | [`pendencias-canteiro`](pendencias-canteiro/README.md) | [v1](pendencias-canteiro/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
 | Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
@@ -44,6 +46,6 @@ Estas telas já existiam no app quando o registro começou (rotas do frontend em
 - `/apartamentos`, `/entregas`, `/treinamentos`
 - Gestão: `/gestao/academico`, `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
-- Organizacional: `/organizacional/controle-chaves`, `/organizacional/diario-obras`, `/organizacional/fluxograma`, `/organizacional/fvs`, `/organizacional/medicoes`, `/organizacional/projetos`, `/organizacional/rte`
+- Organizacional: `/organizacional/controle-chaves`, `/organizacional/diario-obras`, `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
 
 Ao registrar uma delas, retire-a desta lista no mesmo PR.
