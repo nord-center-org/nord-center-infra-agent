@@ -18,8 +18,8 @@ Legenda: ✅ entregue e mesclado · 🔄 em andamento · ⏳ na fila · ⏸️ d
 | 5 | FUNC-05 | Mapeamento de pendências (A: apartamentos/Escadinha; B: pendências de canteiro), Lote de Cerâmica sem dados fictícios | ✅ (Contagens já filtram pela obra; sem mudança) | sql#86-88, back#147-149, front#261-263, infra#143-145 |
 | 6 | FUNC-12 | Controle de treinamentos: modelos de importação, importação, checklist e painel | ✅ | sql#89, back#150-151, front#264, infra#146 |
 | 7 | FUNC-14 | Controle de projetos: entregas de folhas com reentrega | ✅ | sql#90, back#152, front#265, infra#147 |
-| 8 | FUNC-13 | Controle de FVs por ciclo (manual; integração externa fica para depois) | 🔄 | |
-| 9 | FUNC-23 | Controle de acessos: matriz por aba e presets por cargo | ⏳ | |
+| 8 | FUNC-13 | Controle de FVs por ciclo (manual; integração externa fica para depois) | ✅ (integração com o Snag ⏸️) | sql#91, back#153, front#266, infra#148 |
+| 9 | FUNC-23 | Controle de acessos: matriz por aba e presets por cargo | 🔄 | |
 | 10 | FUNC-08 | Planilhas: moeda R$, redimensionar exato e autoajuste, ajuda das fórmulas, 100 linhas, rolagem e zoom | ⏳ | |
 | 11 | FUNC-08 | Bloco de notas: Recentes, rolagem/zoom padrão, seletor de cores completo | ⏳ | |
 | 12 | FUNC-22 | Configurações por categoria com busca; doação por Pix | ⏳ | |
