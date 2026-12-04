@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `placas` |
 | Status | ativa |
-| Versão atual | [v4](v4.md) |
+| Versão atual | [v5](v5.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Mapeamentos > Placas (`/mapeamentos/placas`); Ferramentas > Design livre (`/ferramentas/design`) |
 
@@ -25,6 +25,7 @@ Monta placas de aviso da obra para imprimir. Cada placa sai de um modelo de form
 - **RN-09** O editor livre tem folha de tamanho escolhido, texto, imagens e formas (com ícones de segurança) arrastáveis, redimensionáveis e giráveis, camadas, grupos, travar, guias de alinhamento, cor em hex/RGB, transparência, borda, cantos e sombra; até 150 elementos. _(v3)_
 - **RN-10** `{obra}` e `{data}` se preenchem sozinhos; "Salvar como modelo" é de Admin; exporta PNG e PDF no tamanho da folha. O mesmo editor abre no Caderno e entra na página como imagem. _(v3)_
 - **RN-11** Ferramentas → Design livre abre o mesmo editor sozinho; rascunho e imagens ficam só no aparelho (IndexedDB), com PNG e PDF. Acesso do Bloco de notas. _(v4)_
+- **RN-12** No Design livre, rascunho e imagens só são lidos pela mesma conta neste aparelho. O banco legado sem identificação de dono não é reaproveitado automaticamente. “Guardar rascunho” confirma somente após a gravação. _(v5)_
 
 ## Onde está no código
 
@@ -40,6 +41,7 @@ Monta placas de aviso da obra para imprimir. Cada placa sai de um modelo de form
 | [v2](v2.md) | 2026-11-10 | Imagens na folha (modelo e placa), editadas como no Canva | `feature-placas-v2` | [sql#70](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/70), [backend#115](https://github.com/nord-center-org/nord-tool-backend/pull/115), [frontend#160](https://github.com/nord-center-org/nord-tool-frontend/pull/160), [infra#31](https://github.com/nord-center-org/nord-center-infra-agent/pull/31) |
 | [v4](v4.md) | 2026-12-03 | Design livre também em Ferramentas (rascunho no aparelho) | `feature-placas-v4` | [frontend#291](https://github.com/nord-center-org/nord-tool-frontend/pull/291), infra (este PR) |
 | [v3](v3.md) | 2026-12-03 | Editor livre de design (estilo Canva) em Placas e no Caderno | `feature-placas-v3` | [backend#161](https://github.com/nord-center-org/nord-tool-backend/pull/161), [frontend#282](https://github.com/nord-center-org/nord-tool-frontend/pull/282) |
+| [v5](v5.md) | 2026-12-04 | Rascunho e imagens do Design livre por conta; confirmação depois da gravação. | `feature-placas-v5` | [frontend#294](https://github.com/nord-center-org/nord-tool-frontend/pull/294) |
 
 ## Correções
 
