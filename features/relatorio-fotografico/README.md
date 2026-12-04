@@ -44,6 +44,8 @@ Relatórios com fotos organizadas por item (observação + fotos), criados livre
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
 
+| 2026-12-04 | `fix-relatorio-fotografico-ajuda-mover-foto` | VIS-07: ajuda visível junto às fotos e associada ao botão de mover enquanto não houver outro item salvo. Nenhuma mudança na API. | [frontend#293](https://github.com/nord-center-org/nord-tool-frontend/pull/293) |
+
 ## Dependências e impactos
 
 Usa as pessoas (hierarquia) e as equipes do [cronograma semanal](../cronograma-semanal/README.md) para compartilhar e o armazenamento de arquivos para as fotos e imagens dos modelos.
