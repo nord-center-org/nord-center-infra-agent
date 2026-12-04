@@ -25,3 +25,4 @@ Ver [v1](v1.md).
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-04 | `fix-interface-base-foco-menu` | VIS-05: o menu fechado deixa de receber Tab; Esc fecha e restaura foco ao botão de abrir. Sem alteração visual. | [frontend #297](https://github.com/nord-center-org/nord-tool-frontend/pull/297) |
