@@ -75,3 +75,9 @@ A pessoa conecta as próprias contas do YouTube, do Instagram e do TikTok pelo l
 
 - [acessos](../acessos/README.md): novo módulo MARKETING.
 - Depende dos apps de desenvolvedor de cada rede, criados pelo dono do NordTool, e das variáveis de ambiente no Railway.
+
+## v2 em revisão
+
+O [piloto v2](v2.md) adiciona produção promocional no Marketing e revisão das
+peças antes do envio privado ao TikTok. Ainda não está ativo em produção; até a
+integração e habilitação, as regras da v1 seguem vigentes.
