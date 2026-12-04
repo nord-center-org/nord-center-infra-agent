@@ -123,3 +123,7 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 ## Dependências e impactos
 
 Desde a v2 depende do backend só para o relé (`/drumcam/bilhete` e o WebSocket `/drumcam/ws`, em memória, sem banco) e vive dentro do app NordTool ([app-android](../app-android/README.md) v5, APK 6.0, assinado com a chave do NordTool). O painel é um arquivo só (`public/drumcam/painel.html`), servido pela câmera no Wi-Fi e pelo NordTool no modo relé. O `drumcam/` da v1 continua no repositório, mas não precisa mais ser instalado.
+
+## v10 em revisão
+
+[Salas de voz abertas e ingresso sem código](v10.md). A listagem é restrita a quem já pode usar o Estúdio; não muda a mídia WebRTC.
