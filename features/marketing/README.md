@@ -69,8 +69,15 @@ A pessoa conecta as próprias contas do YouTube, do Instagram e do TikTok pelo l
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-03 | `fix-marketing-erro-tela` | FUNC-20: a tela dava "Erro nos servidores internos" quando uma rede respondia fora do esperado no Painel (exceção diferente de `FalhaRedeException`). Agora o erro vira aviso só naquela conta (com log do tipo e da conta) e a tela ganhou "Tentar de novo". O gerador de material promocional da FUNC-20 fica para depois (fora do MVP). | back#156, front#271 |
 
 ## Dependências e impactos
 
 - [acessos](../acessos/README.md): novo módulo MARKETING.
 - Depende dos apps de desenvolvedor de cada rede, criados pelo dono do NordTool, e das variáveis de ambiente no Railway.
+
+## v2 em revisão
+
+O [piloto v2](v2.md) adiciona produção promocional no Marketing e revisão das
+peças antes do envio privado ao TikTok. Ainda não está ativo em produção; até a
+integração e habilitação, as regras da v1 seguem vigentes.
