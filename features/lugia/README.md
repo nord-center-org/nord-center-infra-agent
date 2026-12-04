@@ -52,3 +52,7 @@ nos repositórios.
 - A secretária local depende do PC do dono ligado, com o Ollama e o `cloudflared` rodando. Fora disso, o Automático usa a nuvem.
 - Nenhuma dependência nova no código.
 - O chat dos cadernos e o chat do cronograma usam (ou poderão usar) a mesma Lugia.
+
+## v3 em revisão
+
+Veja [Lugia v3: orquestração no chat](v3.md). O piloto aguarda integração e configuração; as regras atuais continuam em v2.
