@@ -31,6 +31,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Relatório fotográfico | [`relatorio-fotografico`](relatorio-fotografico/README.md) | [v5](relatorio-fotografico/v5.md) | scripts-sql, backend, frontend | ativa |
 | Repertório (Estúdio) | [`repertorio`](repertorio/README.md) | [v21](repertorio/v21.md) | scripts-sql, backend, frontend | ativa |
 | SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
+| Controle de treinamentos | [`controle-treinamentos`](controle-treinamentos/README.md) | [v1](controle-treinamentos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de projetos | [`controle-projetos`](controle-projetos/README.md) | [v1](controle-projetos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v1](controle-fvs/v1.md) | scripts-sql, backend, frontend | ativa |
 | Configurações | [`configuracoes`](configuracoes/README.md) | [v2](configuracoes/v2.md) | scripts-sql, backend, frontend | ativa |
@@ -51,7 +52,7 @@ Estas telas já existiam no app quando o registro começou (rotas do frontend em
 
 - Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/configuracoes` (registrado em `configuracoes` desde 2026-12-03)
 - Início e painel: `/`, `/dashboard`
-- `/apartamentos`, `/entregas`, `/treinamentos`
+- `/apartamentos`, `/entregas`
 - Gestão: `/gestao/academico`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Gestão: `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
