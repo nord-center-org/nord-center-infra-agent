@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `drumcam` |
 | Status | ativa |
-| Versão atual | [v8](v8.md) |
+| Versão atual | [v9](v9.md) |
 | Repositórios | nord-tool-backend, nord-tool-frontend |
 | Onde no app | Estúdio (antigo Repertório) → Gravação, e o modo câmera dentro do app NordTool (6.0+) |
 
@@ -75,6 +75,9 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 - **RN-49** Sincronia com as câmeras: a Mesa mede a latência das câmeras e atrasa a música e o metrônomo só no caminho da gravação, para o som bater com a imagem; há o modo Auto e o ajuste manual (0 a 1500 ms, salvo no aparelho). A alta qualidade, alinhada pelo relógio, não usa esse atraso. _(v8)_
 - **RN-50** Editor da Galeria: a prévia segue o vídeo de referência ajustando a velocidade (sem saltos que pixelavam a imagem), e o áudio importado pode ser trocado por qualquer música do Repertório ou voltar para a música da gravação. _(v8)_
 
+- **RN-51** Fechar o editor pelo botão ou por Esc grava a última edição no aparelho antes de sair. Se não for possível salvar, o editor permanece aberto e indica que a pessoa pode tentar novamente. _(v9)_
+- **RN-52** Cancelar uma exportação interrompe o vídeo, encerra o gravador e descarta o arquivo parcial. Um novo envio só começa depois da limpeza. _(v9)_
+
 ## Onde está no código
 
 - **Frontend:**
@@ -109,6 +112,8 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 | [v6](v6.md) | 2026-12-02 | Som das câmeras (app 13.0) com aviso na Mesa; música de fundo na Mesa com os acordes da cifra, na gravação e no editor | `feature-drumcam-v6` | [frontend#256](https://github.com/nord-center-org/nord-tool-frontend/pull/256), infra (este PR) |
 | [v7](v7.md) | 2026-12-03 | Girar e espelhar por câmera, arrastar o zoom, Ligar câmeras no Monitoramento e download grande no app 14.0 | `feature-drumcam-v7` | frontend#272 |
 | [v8](v8.md) | 2026-12-03 | Sala de Voz (call em áudio até 8), trilha por participante na gravação, som sincronizado com as câmeras, editor sem saltos e troca de faixa | `feature-drumcam-v8` | [backend#163](https://github.com/nord-center-org/nord-tool-backend/pull/163), [frontend#289](https://github.com/nord-center-org/nord-tool-frontend/pull/289), infra (este PR) |
+
+| [v9](v9.md) | 2026-12-04 | Cancelamento seguro e salvamento da edição ao fechar | `feature-drumcam-v9` | [frontend#295](https://github.com/nord-center-org/nord-tool-frontend/pull/295), infra (este PR) |
 
 ## Correções
 
