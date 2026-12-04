@@ -25,3 +25,4 @@ Ver [v1](v1.md).
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-04 | `fix-controle-projetos-combobox` | O campo “Liberado para” mantém o foco na entrada, anuncia a sugestão destacada pelas setas e limpa a referência quando a lista some. Escape fecha as sugestões sem perder o formulário. Navegação, filtro, seleção e fechamento conferidos em 390 e 1280 px com TRC simulado; sem ensaio com leitor de tela nativo. | [front#296](https://github.com/nord-center-org/nord-tool-frontend/pull/296) |
