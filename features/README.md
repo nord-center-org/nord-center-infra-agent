@@ -15,6 +15,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Caixinha | [`caixinha`](caixinha/README.md) | [v2](caixinha/v2.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
+| Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
 | Cronograma semanal | [`cronograma-semanal`](cronograma-semanal/README.md) | [v4](cronograma-semanal/v4.md) | scripts-sql, backend, frontend | ativa |
 | Drumcam | [`drumcam`](drumcam/README.md) | [v9](drumcam/v9.md) | backend, frontend | ativa |
@@ -54,7 +55,7 @@ Estas telas já existiam no app quando o registro começou (rotas do frontend em
 - Gestão: `/gestao/academico`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Gestão: `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
 - Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
-- Organizacional: `/organizacional/controle-chaves`, `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
-- Organizacional: `/organizacional/controle-chaves`, `/organizacional/diario-obras`, `/organizacional/medicoes`, `/organizacional/rte`
+- Organizacional: `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
+- Organizacional: `/organizacional/diario-obras`, `/organizacional/medicoes`, `/organizacional/rte`
 
 Ao registrar uma delas, retire-a desta lista no mesmo PR.
