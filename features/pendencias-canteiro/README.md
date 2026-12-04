@@ -13,7 +13,7 @@ Pendências do canteiro com foto, revisão diária com antes e depois e relatór
 
 ## Regras de negócio vigentes
 
-Ver [v1](v1.md).
+Ver [v2](v2.md).
 
 ## Versões
 
