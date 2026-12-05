@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Slug | `compartilhamento` |
-| Status | planejada (só especificação; ainda não implementada) |
+| Status | em implementação: fase 1 (caderno) em PR; planilhas, documentos, mapas, design e Fluxo ainda planejados |
 | Versão atual | [v1](v1.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Bloco de notas (`/bloco`), Ferramentas > Mapas mentais, Ferramentas > Design livre, Fluxo de atividades |
@@ -14,7 +14,7 @@ Hoje, cadernos e arquivos do Bloco de notas, mapas mentais e designs do Design l
 
 ## Regras de negócio vigentes
 
-Ainda não implementadas. As regras planejadas estão em [v1](v1.md):
+Na fase 1, RN-01 a RN-04 e RN-07 a RN-09 valem para o caderno; as demais continuam planejadas ([v1](v1.md)):
 
 - **RN-01** Só o dono compartilha, muda alcance, tira acesso e exclui; o administrador remove acessos sem ver o conteúdo. _(v1)_
 - **RN-02** Os alcances são pessoa, equipe da obra e obra inteira, e podem ser combinados. _(v1)_
@@ -28,7 +28,7 @@ Ainda não implementadas. As regras planejadas estão em [v1](v1.md):
 
 ## Onde está no código
 
-Planejado (ver [v1](v1.md)):
+Fase 1 (caderno) e o que falta (ver [v1](v1.md)):
 
 - **SQL:**
   - `arquivo_compartilhamento` e `arquivo_compartilhamento_historico`;
@@ -37,16 +37,19 @@ Planejado (ver [v1](v1.md)):
 - **Backend:**
   - `service/compartilhamento/CompartilhamentoService`;
   - `/compartilhamentos/...` e `/design/...`;
-  - `escopo=meus|comigo|todos` nas listas do Bloco e dos Mapas.
+  - `CompartilhamentoServiceImpl`, `CompartilhamentoRead/WriteController`, `NivelArquivo` (fase 1);
+  - `BlocoNotasServiceImpl` com o nível de acesso e `GET /blocos-notas?escopo=comigo` (fase 1);
+  - `escopo=comigo` em arquivos do Bloco e Mapas (próximas fases).
 - **Frontend:**
   - `components/compartilhamento/PainelCompartilhar.tsx`;
-  - filtros "Meus · Compartilhados comigo".
+  - filtro "Meus arquivos · Compartilhados comigo" e modo só ver em `EditorCaderno`/`DocumentoCaderno` (fase 1);
+  - `utils/compartilhamentoArquivo.ts`, `services/CompartilhamentoService.ts`.
 
 ## Versões
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
-| [v1](v1.md) | 2026-12-05 | Especificação: compartilhar com pessoa, equipe ou obra, "Quem tem acesso", Design livre na conta e Fluxo por obra | `feature-compartilhamento` | [infra#175](https://github.com/nord-center-org/nord-center-infra-agent/pull/175) (spec) |
+| [v1](v1.md) | 2026-12-05 | Especificação: compartilhar com pessoa, equipe ou obra, "Quem tem acesso", Design livre na conta e Fluxo por obra | `feature-compartilhamento` | [infra#175](https://github.com/nord-center-org/nord-center-infra-agent/pull/175) (spec); fase 1: [sql#102](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/102), [backend#171](https://github.com/nord-center-org/nord-tool-backend/pull/171), [frontend#305](https://github.com/nord-center-org/nord-tool-frontend/pull/305) |
 
 ## Correções
 
