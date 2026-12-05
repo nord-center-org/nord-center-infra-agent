@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Slug | `compartilhamento` |
-| Status | em implementação: fase 1 (caderno) em PR; planilhas, documentos, mapas, design e Fluxo ainda planejados |
+| Status | em implementação: fase 1 (caderno) integrada ao develop; planilhas, documentos, mapas, design e Fluxo ainda planejados |
 | Versão atual | [v1](v1.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Bloco de notas (`/bloco`), Ferramentas > Mapas mentais, Ferramentas > Design livre, Fluxo de atividades |
