@@ -43,6 +43,8 @@ não lidas, e nenhuma IA é chamada.
 - **RN-14** Não lidas: mensagens de outra pessoa mais novas que a última leitura de quem está logado. _(v5)_
 - **RN-15** A pessoa precisa do módulo `LUGIA` (LEITURA) para abrir a conversa. _(v5)_
 
+- **RN-16** No chat de IA, escolha Lugia ou Rodolfo na mesma conversa; cada resposta guarda quem respondeu. Rodolfo só conversa e não recebe ferramentas. _(v6)_
+
 ## Onde está no código
 
 - **Backend:**
@@ -61,6 +63,7 @@ não lidas, e nenhuma IA é chamada.
 | [v3](v3.md) | 2026-12-04 | Piloto do orquestrador no chat (desligado por padrão) | `feature-lugia-v3` | [frontend#299](https://github.com/nord-center-org/nord-tool-frontend/pull/299), [backend#166](https://github.com/nord-center-org/nord-tool-backend/pull/166), [infra#171](https://github.com/nord-center-org/nord-center-infra-agent/pull/171) |
 | [v4](v4.md) | 2026-12-05 | Proativa: sugestões de dia mais livre no Início e no Cronograma, por regras | `feature-lugia-v4` | [frontend#302](https://github.com/nord-center-org/nord-tool-frontend/pull/302), [infra#174](https://github.com/nord-center-org/nord-center-infra-agent/pull/174) |
 | [v5](v5.md) | 2026-12-05 | Conversa com uma pessoa da equipe dentro do chat (fase 1, sem IA) | `feature-lugia-v5` | [scripts-sql#103](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/103), [backend#172](https://github.com/nord-center-org/nord-tool-backend/pull/172), [frontend#307](https://github.com/nord-center-org/nord-tool-frontend/pull/307), [infra#182](https://github.com/nord-center-org/nord-center-infra-agent/pull/182) |
+| [v6](v6.md) | 2026-12-05 | Rodolfo dentro da conversa de IA que já existe | `feature-lugia-v6` | Ver v6 |
 
 ## Correções
 
