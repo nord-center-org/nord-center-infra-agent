@@ -53,7 +53,7 @@ Planejado (ver [v1](v1.md)):
 
 ## Dependências e impactos
 
-- `compartilhamento` v1: é pré-requisito (a tabela de compartilhamento e o Design livre na conta).
+- `compartilhamento` v1 ([infra#175](https://github.com/nord-center-org/nord-center-infra-agent/pull/175)): é pré-requisito (a tabela de compartilhamento e o Design livre na conta).
 - [Bloco de notas](../bloco-notas/README.md): ganha o tipo Documento, e o editor ganha o modo embutido.
 - [Placas](../placas/README.md): o editor do Design livre ganha o modo embutido.
 - [Cronograma semanal](../cronograma-semanal/README.md): os blocos de Fluxo continuam sincronizando as etapas com prazo.
