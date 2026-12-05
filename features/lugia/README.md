@@ -76,7 +76,7 @@ está fora recebe uma notificação com o nome e o começo da mensagem, que abre
 | [v4](v4.md) | 2026-12-05 | Proativa: sugestões de dia mais livre no Início e no Cronograma, por regras | `feature-lugia-v4` | [frontend#302](https://github.com/nord-center-org/nord-tool-frontend/pull/302), [infra#174](https://github.com/nord-center-org/nord-center-infra-agent/pull/174) |
 | [v5](v5.md) | 2026-12-05 | Conversa com uma pessoa da equipe dentro do chat (fase 1, sem IA) | `feature-lugia-v5` | [scripts-sql#103](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/103), [backend#172](https://github.com/nord-center-org/nord-tool-backend/pull/172), [frontend#307](https://github.com/nord-center-org/nord-tool-frontend/pull/307), [infra#182](https://github.com/nord-center-org/nord-center-infra-agent/pull/182) |
 | [v7](v7.md) | 2026-12-05 | O Rodolfo real responde no chat, pelo login ligado à ficha dele (substitui o Rodolfo-IA da v6) | `feature-lugia-v7` | [scripts-sql#105](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/105), [backend#174](https://github.com/nord-center-org/nord-tool-backend/pull/174), [frontend#309](https://github.com/nord-center-org/nord-tool-frontend/pull/309) |
-| [v8](v8.md) | 2026-12-05 | Chat com pessoa em tempo real: mensagem na hora e notificação para quem recebe | `feature-lugia-v8` | backend, frontend (PRs abaixo) |
+| [v8](v8.md) | 2026-12-05 | Chat com pessoa em tempo real: mensagem na hora e notificação para quem recebe | `feature-lugia-v8` | [backend#176](https://github.com/nord-center-org/nord-tool-backend/pull/176), [frontend#312](https://github.com/nord-center-org/nord-tool-frontend/pull/312) |
 
 ## Correções
 
