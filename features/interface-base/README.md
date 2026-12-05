@@ -20,7 +20,7 @@ Ver [v1](v1.md) e [v2](v2.md). Na v2: todo controle tem 40px no ponteiro grosso,
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-12-03 | Menu e cards do início com fonte única, busca no menu lateral e telas em largura total. | `feature-interface-base` | nord-tool-frontend#258 |
-| [v2](v2.md) | 2026-12-05 | Revisão geral de layout e toque: regra de 40px no celular/tablet, espaço para SAC/Pix, `Botao` e `Segmentado`, Gravação 2×2 no celular, roteiro E1–E7 para o Nexus. | `feature-interface-base-v2` | a abrir |
+| [v2](v2.md) | 2026-12-05 | Revisão geral de layout e toque: regra de 40px no celular/tablet, espaço para SAC/Pix, `Botao` e `Segmentado`, Gravação 2×2 no celular, roteiro E1–E7 para o Nexus. | `feature-interface-base-v2` | nord-tool-frontend#301, nord-center-infra-agent#173 |
 
 ## Correções
 
