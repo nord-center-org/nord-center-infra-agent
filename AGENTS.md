@@ -44,6 +44,10 @@ Trabalho de uma spec do plano de evolução (SPEC-01 a SPEC-24) começa pelo pai
 
 Regras em `policies/specs.md`; o workflow `Specs` recusa reservas duplicadas e mudanças em etapas concluídas.
 
+## Só o NordTool
+
+Tudo o que o Nicolas pedir é entregue usando somente o NordTool. Se faltar a função, a equipe a desenvolve; nada de página externa ou ferramenta de fora. Veja `policies/so-nordtool.md`.
+
 ## Novidades
 
 Toda entrega visível para quem usa o NordTool atualiza as novidades da tela inicial (contadas pelo avatar do dono; sem ele, pelo mascote Lugia Nexus); veja `policies/novidades.md`.
