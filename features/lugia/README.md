@@ -50,7 +50,7 @@ regras, sem IA paga.
 | [v1](v1.md) | 2026-11-13 | Registro retroativo: chat multi-IA, Automático, agente | — | — |
 | [v2](v2.md) | 2026-11-13 | Secretária local: Ollama na máquina do dono, via Cloudflare Tunnel + Access, com protetor do hardware | `feature-lugia-v2` | [backend#125](https://github.com/nord-center-org/nord-tool-backend/pull/125), [frontend#181](https://github.com/nord-center-org/nord-tool-frontend/pull/181), [infra#52](https://github.com/nord-center-org/nord-center-infra-agent/pull/52) |
 | [v3](v3.md) | 2026-12-04 | Piloto do orquestrador no chat (desligado por padrão) | `feature-lugia-v3` | [frontend#299](https://github.com/nord-center-org/nord-tool-frontend/pull/299), [backend#166](https://github.com/nord-center-org/nord-tool-backend/pull/166), [infra#171](https://github.com/nord-center-org/nord-center-infra-agent/pull/171) |
-| [v4](v4.md) | 2026-12-05 | Proativa: sugestões de dia mais livre no Início e no Cronograma, por regras | `feature-lugia-v4` | frontend e infra (a abrir) |
+| [v4](v4.md) | 2026-12-05 | Proativa: sugestões de dia mais livre no Início e no Cronograma, por regras | `feature-lugia-v4` | [frontend#302](https://github.com/nord-center-org/nord-tool-frontend/pull/302), [infra#174](https://github.com/nord-center-org/nord-center-infra-agent/pull/174) |
 
 ## Correções
 
