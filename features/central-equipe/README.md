@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Slug | `central-equipe` |
-| Status | planejada (só especificação; ainda não implementada) |
-| Versão atual | [v1](v1.md) |
+| Status | ativa |
+| Versão atual | [v2](v2.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Menu > Visão Geral > Central da Equipe (`/central-equipe`) |
 
@@ -15,6 +15,12 @@ Uma tela em que o Nicolas vê a equipe trabalhando num **escritório isométrico
 Ao tocar num integrante, aparecem o nome, o cargo e o crachá com a história. A tela também tem uma visão em lista de cards.
 
 Na v1, os status são **simulados**, com o selo sempre visível **"Cenas ilustrativas"**. Os avatares são **provisórios** até o Nicolas decidir quem produz as artes; só a imagem da Lívia Guedes existe e é a referência oficial.
+
+## Entregas (v2)
+
+Para ADMIN da Central, a visão **Entregas** mostra as implementações entrando: PRs abertos (com CI) e mesclados de
+cada repositório da organização e as Actions (builds e deploys), lidos do GitHub só para leitura e atualizados a cada
+15 s. Ver [v2](v2.md).
 
 ## Regras de negócio vigentes
 
@@ -51,6 +57,7 @@ Planejado (ver [v1](v1.md)):
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-12-05 | Especificação: escritório isométrico na Visão Geral, fichas da equipe, avatares animados com provisório, cenas ilustrativas | `feature-central-equipe` | infra (spec) |
+| [v2](v2.md) | 2026-12-05 | Entregas: PRs e Actions do GitHub ao vivo, só leitura, para ADMIN da Central | `feature-central-equipe-v2` | [backend#175](https://github.com/nord-center-org/nord-tool-backend/pull/175), [frontend#310](https://github.com/nord-center-org/nord-tool-frontend/pull/310) |
 
 ## Correções
 
