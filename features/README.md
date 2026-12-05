@@ -17,7 +17,6 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v2](central-equipe/v2.md) | scripts-sql, backend, frontend | ativa |
 | Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | fase 1 (caderno) em PR |
-| Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v1](central-equipe/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
