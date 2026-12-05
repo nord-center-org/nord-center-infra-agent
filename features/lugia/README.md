@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `lugia` |
 | Status | ativa |
-| Versão atual | [v7](v7.md) |
+| Versão atual | [v8](v8.md) |
 | Repositórios | nord-tool-backend, nord-tool-frontend, nord-tool-scripts-sql |
 | Onde no app | Lugia (`/lugia`); chat dos cadernos no bloco de notas; "Sugestões da Lugia" no Início e dica no Cronograma semanal |
 
@@ -28,6 +28,9 @@ não lidas, e nenhuma IA é chamada.
 Na v7 o Rodolfo real entra no chat: em "Falar com: Rodolfo", a mensagem vai para o login ligado à ficha dele na
 Central da Equipe, e cada resposta fica registrada como dele.
 
+Na v8 a conversa com pessoa fica em tempo real: a mensagem aparece na hora para quem está com a Lugia aberta, e quem
+está fora recebe uma notificação com o nome e o começo da mensagem, que abre a conversa.
+
 ## Regras de negócio vigentes
 
 - **RN-01** Conversas são da pessoa logada; precisa do módulo `LUGIA` (LEITURA para o chat, ADMIN para o agente). _(v1)_
@@ -49,6 +52,10 @@ Central da Equipe, e cada resposta fica registrada como dele.
 - **RN-17** Só ADMIN da Lugia liga o login de uma ficha; login ativo e aprovado, no máximo uma ficha por login. _(v7)_
 - **RN-18** Sem login ligado, a conversa com o Rodolfo não começa. _(v7)_
 - **RN-19** A resposta de quem responde pelo Rodolfo guarda o assistente e o autor real. _(v7)_
+- **RN-20** Mensagem para uma pessoa aparece na hora para quem está com a Lugia aberta. _(v8)_
+- **RN-21** Quem recebe é notificado com o nome de quem escreveu e o começo da mensagem; ninguém notifica a si mesmo. _(v8)_
+- **RN-22** O aviso em tempo real não leva o conteúdo; o conteúdo segue as permissões da API. _(v8)_
+- **RN-23** Canal caído reconecta sozinho; a conferência periódica continua como reserva. _(v8)_
 
 ## Onde está no código
 
@@ -69,6 +76,7 @@ Central da Equipe, e cada resposta fica registrada como dele.
 | [v4](v4.md) | 2026-12-05 | Proativa: sugestões de dia mais livre no Início e no Cronograma, por regras | `feature-lugia-v4` | [frontend#302](https://github.com/nord-center-org/nord-tool-frontend/pull/302), [infra#174](https://github.com/nord-center-org/nord-center-infra-agent/pull/174) |
 | [v5](v5.md) | 2026-12-05 | Conversa com uma pessoa da equipe dentro do chat (fase 1, sem IA) | `feature-lugia-v5` | [scripts-sql#103](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/103), [backend#172](https://github.com/nord-center-org/nord-tool-backend/pull/172), [frontend#307](https://github.com/nord-center-org/nord-tool-frontend/pull/307), [infra#182](https://github.com/nord-center-org/nord-center-infra-agent/pull/182) |
 | [v7](v7.md) | 2026-12-05 | O Rodolfo real responde no chat, pelo login ligado à ficha dele (substitui o Rodolfo-IA da v6) | `feature-lugia-v7` | [scripts-sql#105](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/105), [backend#174](https://github.com/nord-center-org/nord-tool-backend/pull/174), [frontend#309](https://github.com/nord-center-org/nord-tool-frontend/pull/309) |
+| [v8](v8.md) | 2026-12-05 | Chat com pessoa em tempo real: mensagem na hora e notificação para quem recebe | `feature-lugia-v8` | backend, frontend (PRs abaixo) |
 
 ## Correções
 
