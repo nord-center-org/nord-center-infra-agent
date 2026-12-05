@@ -64,6 +64,7 @@ A pessoa conecta as próprias contas do YouTube, do Instagram e do TikTok pelo l
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-11-24 | Conectar YouTube, Instagram e TikTok, publicar vídeo em todas de uma vez e painel de views | `feature-marketing` | sql, backend, frontend (links nos PRs), infra (este PR) |
+| [v3](v3.md) | 2026-12-05 | Especificação do Gerador de Vídeos: projeto em 3 atos, captura do app, voz local, mockup, legenda palavra por palavra, fila no Postgres e biblioteca de vídeos (ainda não implementada) | `feature-marketing-v3` | infra (spec) |
 
 ## Correções
 
@@ -81,3 +82,19 @@ A pessoa conecta as próprias contas do YouTube, do Instagram e do TikTok pelo l
 O [piloto v2](v2.md) adiciona produção promocional no Marketing e revisão das
 peças antes do envio privado ao TikTok. Ainda não está ativo em produção; até a
 integração e habilitação, as regras da v1 seguem vigentes.
+
+## v3 em especificação
+
+A [v3](v3.md) especifica o **Gerador de Vídeos** do Marketing:
+
+- desenho funcional do Ark (Lívia Guedes);
+- projeto em 3 atos, de 24 a 35 s, em 1080×1920;
+- captura do próprio app, com roteiro no servidor ou gravação no navegador;
+- voz Kokoro local com dicionário técnico;
+- tela do app em mockup com perspectiva;
+- mixagem com ducking;
+- legenda `.ass` palavra por palavra;
+- fila no Postgres com trabalhador externo à API;
+- biblioteca de vídeos.
+
+Ainda não está implementada; até lá, as regras da v1 (e o piloto da v2) seguem vigentes.
