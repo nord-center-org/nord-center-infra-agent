@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `lugia` |
 | Status | ativa |
-| Versão atual | [v5](v5.md) |
+| Versão atual | [v7](v7.md) |
 | Repositórios | nord-tool-backend, nord-tool-frontend, nord-tool-scripts-sql |
 | Onde no app | Lugia (`/lugia`); chat dos cadernos no bloco de notas; "Sugestões da Lugia" no Início e dica no Cronograma semanal |
 
@@ -25,6 +25,9 @@ regras, sem IA paga.
 Na v5 uma conversa pode ser com uma pessoa da equipe no lugar da IA: os dois veem a conversa, com "Lida" e contador de
 não lidas, e nenhuma IA é chamada.
 
+Na v7 o Rodolfo real entra no chat: em "Falar com: Rodolfo", a mensagem vai para o login ligado à ficha dele na
+Central da Equipe, e cada resposta fica registrada como dele.
+
 ## Regras de negócio vigentes
 
 - **RN-01** Conversas são da pessoa logada; precisa do módulo `LUGIA` (LEITURA para o chat, ADMIN para o agente). _(v1)_
@@ -42,6 +45,10 @@ não lidas, e nenhuma IA é chamada.
 - **RN-13** Abrir ou enviar marca a leitura de quem fez; "Lida" quando o outro abriu depois do envio. _(v5)_
 - **RN-14** Não lidas: mensagens de outra pessoa mais novas que a última leitura de quem está logado. _(v5)_
 - **RN-15** A pessoa precisa do módulo `LUGIA` (LEITURA) para abrir a conversa. _(v5)_
+- **RN-16** O Rodolfo do chat é a pessoa ligada à ficha `rodolfo` da Central da Equipe; nenhuma IA responde por ele. _(v7)_
+- **RN-17** Só ADMIN da Lugia liga o login de uma ficha; login ativo e aprovado, no máximo uma ficha por login. _(v7)_
+- **RN-18** Sem login ligado, a conversa com o Rodolfo não começa. _(v7)_
+- **RN-19** A resposta de quem responde pelo Rodolfo guarda o assistente e o autor real. _(v7)_
 
 ## Onde está no código
 
@@ -61,6 +68,7 @@ não lidas, e nenhuma IA é chamada.
 | [v3](v3.md) | 2026-12-04 | Piloto do orquestrador no chat (desligado por padrão) | `feature-lugia-v3` | [frontend#299](https://github.com/nord-center-org/nord-tool-frontend/pull/299), [backend#166](https://github.com/nord-center-org/nord-tool-backend/pull/166), [infra#171](https://github.com/nord-center-org/nord-center-infra-agent/pull/171) |
 | [v4](v4.md) | 2026-12-05 | Proativa: sugestões de dia mais livre no Início e no Cronograma, por regras | `feature-lugia-v4` | [frontend#302](https://github.com/nord-center-org/nord-tool-frontend/pull/302), [infra#174](https://github.com/nord-center-org/nord-center-infra-agent/pull/174) |
 | [v5](v5.md) | 2026-12-05 | Conversa com uma pessoa da equipe dentro do chat (fase 1, sem IA) | `feature-lugia-v5` | [scripts-sql#103](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/103), [backend#172](https://github.com/nord-center-org/nord-tool-backend/pull/172), [frontend#307](https://github.com/nord-center-org/nord-tool-frontend/pull/307), [infra#182](https://github.com/nord-center-org/nord-center-infra-agent/pull/182) |
+| [v7](v7.md) | 2026-12-05 | O Rodolfo real responde no chat, pelo login ligado à ficha dele (substitui o Rodolfo-IA da v6) | `feature-lugia-v7` | [scripts-sql#105](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/105), [backend#174](https://github.com/nord-center-org/nord-tool-backend/pull/174), [frontend#309](https://github.com/nord-center-org/nord-tool-frontend/pull/309) |
 
 ## Correções
 
