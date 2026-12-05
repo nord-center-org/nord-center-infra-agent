@@ -38,7 +38,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Mapeamento de pendências | [`pendencias-canteiro`](pendencias-canteiro/README.md) | [v2](pendencias-canteiro/v2.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
 | Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
-| Base de interface | [`interface-base`](interface-base/README.md) | [v1](interface-base/v1.md) | frontend | ativa |
+| Base de interface | [`interface-base`](interface-base/README.md) | [v2](interface-base/v2.md) | frontend | ativa |
 | Diário de obras | [`diario-obra`](diario-obra/README.md) | [v1](diario-obra/v1.md) | scripts-sql, backend, frontend | ativa |
 | Mapas mentais e Fluxo de atividades | [`mapas-mentais`](mapas-mentais/README.md) | [v1](mapas-mentais/v1.md) | sql, backend, frontend | ativa |
 | Desenvolvimento acadêmico | [`academico`](academico/README.md) | [v1](academico/v1.md) | sql, backend, frontend | ativa |
