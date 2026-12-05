@@ -14,9 +14,8 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v8](bloco-notas/v8.md) | scripts-sql, backend, frontend | ativa |
 | Caixinha | [`caixinha`](caixinha/README.md) | [v2](caixinha/v2.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
-| Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v2](central-equipe/v2.md) | scripts-sql, backend, frontend | ativa |
-| Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | fase 1 (caderno) em PR |
+| Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | fase 1 (caderno) ativa |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
