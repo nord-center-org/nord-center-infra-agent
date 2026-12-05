@@ -18,6 +18,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
 | Cronograma semanal | [`cronograma-semanal`](cronograma-semanal/README.md) | [v4](cronograma-semanal/v4.md) | scripts-sql, backend, frontend | ativa |
+| Documento unificado | [`documento-unificado`](documento-unificado/README.md) | [v1](documento-unificado/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Drumcam | [`drumcam`](drumcam/README.md) | [v9](drumcam/v9.md) | backend, frontend | ativa |
 | Editor de imagens | [`editor-imagens`](editor-imagens/README.md) | [v2](editor-imagens/v2.md) | frontend | ativa |
 | Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
