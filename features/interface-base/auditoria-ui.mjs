@@ -2,7 +2,16 @@
 // uso: NT_EMAIL=… NT_SENHA=… [LARGURAS=375,1280] [SO_TELA=1] node auditoria-ui.mjs <saida> "<rotas separadas por vírgula>"
 // Interface base v2: ver v2.md. Precisa do frontend local (NT_BASE, padrão http://127.0.0.1:5199) já apontando para um backend.
 import { createRequire } from "node:module";
-const { chromium } = createRequire(import.meta.url)("playwright");
+// O Playwright não é dependência deste repositório nem do frontend: procura na pasta de onde o script é rodado,
+// depois ao lado do script e por fim no NODE_PATH. Instalação (gratuita): npm i --no-save playwright && npx playwright install chromium
+function carregarPlaywright() {
+  for (const base of [process.cwd() + "/", import.meta.url]) {
+    try { return createRequire(base)("playwright"); } catch { /* tenta a próxima */ }
+  }
+  console.error("Playwright não encontrado. Na pasta de onde vai rodar: npm i --no-save playwright && npx playwright install chromium");
+  process.exit(1);
+}
+const { chromium } = carregarPlaywright();
 import fs from "node:fs";
 import path from "node:path";
 
