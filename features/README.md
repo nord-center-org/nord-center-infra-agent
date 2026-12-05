@@ -16,6 +16,8 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
 | Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v2](central-equipe/v2.md) | scripts-sql, backend, frontend | ativa |
+| Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | fase 1 (caderno) em PR |
+| Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v1](central-equipe/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
@@ -26,7 +28,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Games | [`games`](games/README.md) | [v27](games/v27.md) | scripts-sql, backend, frontend | ativa |
-| Lugia | [`lugia`](lugia/README.md) | [v5](lugia/v5.md) | scripts-sql, backend, frontend | ativa |
+| Lugia | [`lugia`](lugia/README.md) | [v7](lugia/v7.md) | scripts-sql, backend, frontend | ativa |
 | Marketing | [`marketing`](marketing/README.md) | [v1](marketing/v1.md) | scripts-sql, backend, frontend | ativa |
 | Meus dados | [`meus-dados`](meus-dados/README.md) | [v1](meus-dados/v1.md) | backend, frontend | ativa |
 | Notificações no celular | [`notificacoes`](notificacoes/README.md) | [v2](notificacoes/v2.md) | scripts-sql, backend, frontend | ativa |
