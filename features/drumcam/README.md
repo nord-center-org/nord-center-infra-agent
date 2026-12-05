@@ -119,6 +119,7 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-05 | `fix-drumcam-download-tablet` | [Cópia para Downloads sem alterar a gravação](fix-download-tablet.md) | PRs da branch |
 
 ## Dependências e impactos
 
