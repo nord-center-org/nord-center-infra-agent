@@ -4,8 +4,8 @@
 |---|---|
 | Slug | `lugia` |
 | Status | ativa |
-| Versão atual | [v4](v4.md) |
-| Repositórios | nord-tool-backend, nord-tool-frontend |
+| Versão atual | [v5](v5.md) |
+| Repositórios | nord-tool-backend, nord-tool-frontend, nord-tool-scripts-sql |
 | Onde no app | Lugia (`/lugia`); chat dos cadernos no bloco de notas; "Sugestões da Lugia" no Início e dica no Cronograma semanal |
 
 ## O que faz
@@ -22,6 +22,9 @@ Na v4 ela fica proativa: olha o Cronograma semanal dos próximos 7 dias e, quand
 sugere no Início mover uma demanda. Ao agendar num dia cheio, mostra um dia mais livre no formulário. Funciona por
 regras, sem IA paga.
 
+Na v5 uma conversa pode ser com uma pessoa da equipe no lugar da IA: os dois veem a conversa, com "Lida" e contador de
+não lidas, e nenhuma IA é chamada.
+
 ## Regras de negócio vigentes
 
 - **RN-01** Conversas são da pessoa logada; precisa do módulo `LUGIA` (LEITURA para o chat, ADMIN para o agente). _(v1)_
@@ -33,6 +36,12 @@ regras, sem IA paga.
 - **RN-07** Dia cheio: mais de 5 demandas, nos 7 dias depois de hoje. Destino: de segunda a sábado, com até 3 e pelo menos 2 a menos. Só a própria pontual de um dia, sem passar do prazo. No máximo 3 sugestões. _(v4)_
 - **RN-08** No formulário, a dica aparece quando o dia já tem 5 demandas (sem contar a editada), com destino entre 3 dias antes e 7 depois, nunca no passado. _(v4)_
 - **RN-09** A Lugia nunca move sozinha. "Agora não" vale por demanda e dia, no aparelho. _(v4)_
+- **RN-10** Conversa com pessoa: dono e uma pessoa leem e escrevem; só o dono renomeia e exclui. _(v5)_
+- **RN-11** Conversa com pessoa nunca chama IA; o modo Executar é recusado. _(v5)_
+- **RN-12** A pessoa é um usuário ativo e aprovado, diferente de quem cria. _(v5)_
+- **RN-13** Abrir ou enviar marca a leitura de quem fez; "Lida" quando o outro abriu depois do envio. _(v5)_
+- **RN-14** Não lidas: mensagens de outra pessoa mais novas que a última leitura de quem está logado. _(v5)_
+- **RN-15** A pessoa precisa do módulo `LUGIA` (LEITURA) para abrir a conversa. _(v5)_
 
 ## Onde está no código
 
@@ -40,8 +49,8 @@ regras, sem IA paga.
   - `service/impl/LugiaServiceImpl` e `service/lugia/`, com os provedores, `LugiaSseHttp` e, na v2, `LugiaOllamaProvider`, `LugiaOllamaProperties` e `LugiaProtetor`;
   - configuração em `application.yaml` (`nord-tool.lugia.*`);
   - guia da secretária local: `docs/lugia-secretaria-local.md`.
-- **Frontend:** `pages/Lugia.tsx`, `services/LugiaService.ts`, `utils/lugia.ts` e o chat dos cadernos (`components/bloco/assistente/ChatCadernos.tsx`); na v4, `utils/lugiaProativa.ts`, `components/lugia/SugestoesLugia.tsx` e a dica em `pages/Cronograma_semanal.tsx`.
-- **SQL:** `lugia_conversa` e `lugia_mensagem`.
+- **Frontend:** `pages/Lugia.tsx`, `services/LugiaService.ts`, `utils/lugia.ts` e o chat dos cadernos (`components/bloco/assistente/ChatCadernos.tsx`); na v4, `utils/lugiaProativa.ts`, `components/lugia/SugestoesLugia.tsx` e a dica em `pages/Cronograma_semanal.tsx`; na v5, `utils/lugiaPessoa.ts`.
+- **SQL:** `lugia_conversa` e `lugia_mensagem`; na v5, `DDL/104.lugia_conversa_pessoa_ddl.sql` (pessoa, leituras e autor).
 
 ## Versões
 
@@ -51,6 +60,7 @@ regras, sem IA paga.
 | [v2](v2.md) | 2026-11-13 | Secretária local: Ollama na máquina do dono, via Cloudflare Tunnel + Access, com protetor do hardware | `feature-lugia-v2` | [backend#125](https://github.com/nord-center-org/nord-tool-backend/pull/125), [frontend#181](https://github.com/nord-center-org/nord-tool-frontend/pull/181), [infra#52](https://github.com/nord-center-org/nord-center-infra-agent/pull/52) |
 | [v3](v3.md) | 2026-12-04 | Piloto do orquestrador no chat (desligado por padrão) | `feature-lugia-v3` | [frontend#299](https://github.com/nord-center-org/nord-tool-frontend/pull/299), [backend#166](https://github.com/nord-center-org/nord-tool-backend/pull/166), [infra#171](https://github.com/nord-center-org/nord-center-infra-agent/pull/171) |
 | [v4](v4.md) | 2026-12-05 | Proativa: sugestões de dia mais livre no Início e no Cronograma, por regras | `feature-lugia-v4` | [frontend#302](https://github.com/nord-center-org/nord-tool-frontend/pull/302), [infra#174](https://github.com/nord-center-org/nord-center-infra-agent/pull/174) |
+| [v5](v5.md) | 2026-12-05 | Conversa com uma pessoa da equipe dentro do chat (fase 1, sem IA) | `feature-lugia-v5` | [scripts-sql#103](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/103), [backend#172](https://github.com/nord-center-org/nord-tool-backend/pull/172), [frontend#307](https://github.com/nord-center-org/nord-tool-frontend/pull/307), [infra#182](https://github.com/nord-center-org/nord-center-infra-agent/pull/182) |
 
 ## Correções
 
