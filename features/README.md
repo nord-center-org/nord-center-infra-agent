@@ -14,6 +14,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v8](bloco-notas/v8.md) | scripts-sql, backend, frontend | ativa |
 | Caixinha | [`caixinha`](caixinha/README.md) | [v2](caixinha/v2.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
+| Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
@@ -44,7 +45,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Desenvolvimento acadêmico | [`academico`](academico/README.md) | [v1](academico/v1.md) | sql, backend, frontend | ativa |
 | Treinos | [`treinos`](treinos/README.md) | [v2](treinos/v2.md) | sql, backend, frontend | ativa |
 
-`Status` é `ativa` ou `descontinuada`. Uma feature descontinuada mantém a pasta como histórico.
+`Status` é `ativa`, `descontinuada` ou `planejada (só spec)`, quando a versão ainda é só especificação, sem código entregue. Uma feature descontinuada mantém a pasta como histórico.
 
 ## Funcionalidades ainda sem registro
 
