@@ -44,7 +44,7 @@ Planejado (ver [v1](v1.md)):
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
-| [v1](v1.md) | 2026-12-05 | Especificação: documento com blocos de texto, página, mapa, fluxo, design e planilha; "Juntar num documento" | `feature-documento-unificado` | infra: este PR (spec) |
+| [v1](v1.md) | 2026-12-05 | Especificação: documento com blocos de texto, página, mapa, fluxo, design e planilha; "Juntar num documento" | `feature-documento-unificado` | [infra#176](https://github.com/nord-center-org/nord-center-infra-agent/pull/176) (spec) |
 
 ## Correções
 
