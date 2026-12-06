@@ -258,7 +258,7 @@ A Central de Jogos do NordTool, no estilo launcher. Mostra jogos com capas, filt
 ## Biblioteca importada (v32)
 
 - **Neste aparelho:** .sfc/.smc e .iso continuam privados no navegador quando importados.
-- **Catálogo compartilhado:** cartuchos Super Nintendo publicados por um administrador com autorização explícita, até 8 MiB por título e 20 títulos ou 64 MiB na instalação. Disponível a todos com acesso ao Nord Games.
+- **Catálogo compartilhado:** cartuchos Super Nintendo publicados por um administrador com autorização explícita, até 8 MiB por título e 20 títulos ou 64 MiB na instalação. Disponível a todos com acesso ao Nord Games. Administradores podem colocar e trocar a capa sem tocar no jogo ou nos saves.
 - **Jogar em outro aparelho:** abra um cartucho do catálogo compartilhado pela capa. A cópia local verificada e o SRAM, quando houver, são separados por usuário e navegador. ISOs não sobem ao banco.
 
 ## Correções
