@@ -257,7 +257,7 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v25](v25.md) | 2026-11-23 | Batalha de Banda (ritmo em 4 trilhas com música gerada, Show, Duelo com obstáculos e Banda) | `feature-games-v25` | [frontend#239](https://github.com/nord-center-org/nord-tool-frontend/pull/239), [infra#110](https://github.com/nord-center-org/nord-center-infra-agent/pull/110) |
 | [v26](v26.md) | 2026-11-23 | Chefão Colossal (chefe em três fases, ataques avisados, escudo de pilares, esquiva; Cooperativo, Competitivo e Boss Rush) — fecha o catálogo | `feature-games-v26` | frontend (link no PR), infra (este PR) |
 | [v27](v27.md) | 2026-11-25 | Bombas Táticas: campanha cooperativa original, montarias, revanche e controles refinados | `feature-games-v27` | [frontend#251](https://github.com/nord-center-org/nord-tool-frontend/pull/251), infra (este PR) |
-| [v29](v29.md) | 2026-12-06 | Launcher com carrossel e biblioteca completa | `feature-games-v29` | frontend e infra |
+| [v29](v29.md) | 2026-12-06 | Launcher com carrossel e biblioteca completa | `feature-games-v29` | [frontend #314](https://github.com/nord-center-org/nord-tool-frontend/pull/314), [infra #190](https://github.com/nord-center-org/nord-center-infra-agent/pull/190) |
 
 ## Correções
 
