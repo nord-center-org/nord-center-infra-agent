@@ -4,14 +4,14 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v27](v27.md) |
+| Versão atual | [v32](v32.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
 ## O que faz
 
-A Central de Jogos do NordTool, no estilo launcher. Mostra 21 jogos com capas, filtros, favoritos e detalhes. Dá para jogar sozinho contra bots, no celular (modo portátil) e, a partir da fase 3, com até 8 celulares como controle. A especificação foi estruturada pelo Lugia Ark, assistente do Nick, e é entregue em fases.
+A Central de Jogos do NordTool, no estilo launcher. Mostra jogos com capas, filtros, favoritos e detalhes. A biblioteca também importa ROMs e ISOs privadas. Na v32, cartuchos de Super Nintendo podem ser salvos na conta e jogados em outro dispositivo. Dá para jogar sozinho contra bots, no celular (modo portátil) e, a partir da fase 3, com até 8 celulares como controle. A especificação foi estruturada pelo Lugia Ark, assistente do Nick, e é entregue em fases.
 
 ## Regras de negócio vigentes
 
@@ -254,6 +254,12 @@ A Central de Jogos do NordTool, no estilo launcher. Mostra 21 jogos com capas, f
 | [v25](v25.md) | 2026-11-23 | Batalha de Banda (ritmo em 4 trilhas com música gerada, Show, Duelo com obstáculos e Banda) | `feature-games-v25` | [frontend#239](https://github.com/nord-center-org/nord-tool-frontend/pull/239), [infra#110](https://github.com/nord-center-org/nord-center-infra-agent/pull/110) |
 | [v26](v26.md) | 2026-11-23 | Chefão Colossal (chefe em três fases, ataques avisados, escudo de pilares, esquiva; Cooperativo, Competitivo e Boss Rush) — fecha o catálogo | `feature-games-v26` | frontend (link no PR), infra (este PR) |
 | [v27](v27.md) | 2026-11-25 | Bombas Táticas: campanha cooperativa original, montarias, revanche e controles refinados | `feature-games-v27` | [frontend#251](https://github.com/nord-center-org/nord-tool-frontend/pull/251), infra (este PR) |
+
+## Biblioteca importada (v32)
+
+- **Neste aparelho:** .sfc/.smc e .iso continuam privados no navegador quando importados.
+- **Na sua conta:** cartuchos Super Nintendo somente com escolha explícita, até 8 MiB por título, 20 títulos ou 64 MiB por conta. A cópia e o acesso são restritos à conta autenticada.
+- **Jogar em outro aparelho:** a biblioteca baixa o cartucho para o próprio navegador e abre pela capa. Limpar os dados do site remove as cópias locais. Capa personalizada e SRAM continuam locais; ISOs não sobem ao banco.
 
 ## Correções
 
