@@ -120,6 +120,7 @@ Um app Android (APK) que transforma um celular antigo em câmera fixa e outro ce
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
 | 2026-12-06 | `fix-drumcam-baixar-gravacao` | [Baixar da Galeria do Estúdio no app 14.0](fix-baixar-gravacao.md) ("Não foi possível baixar o arquivo.") | [frontend#313](https://github.com/nord-center-org/nord-tool-frontend/pull/313) |
+| 2026-12-06 | `fix-drumcam-duracao-download` | [Duração WebM e aviso de cópia parcial](fix-duracao-download.md) | Frontend e este PR |
 
 ## Dependências e impactos
 
