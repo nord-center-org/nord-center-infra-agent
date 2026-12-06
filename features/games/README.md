@@ -11,7 +11,7 @@
 
 ## O que faz
 
-A Central de Jogos do NordTool, no estilo launcher. Mostra jogos com capas, filtros, favoritos e detalhes. A biblioteca também importa ROMs e ISOs privadas. Na v32, cartuchos de Super Nintendo podem ser salvos na conta e jogados em outro dispositivo. Dá para jogar sozinho contra bots, no celular (modo portátil) e, a partir da fase 3, com até 8 celulares como controle. A especificação foi estruturada pelo Lugia Ark, assistente do Nick, e é entregue em fases.
+A Central de Jogos do NordTool, no estilo launcher. Mostra jogos com capas, filtros, favoritos e detalhes. A biblioteca também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Dá para jogar sozinho contra bots, no celular (modo portátil) e, a partir da fase 3, com até 8 celulares como controle. A especificação foi estruturada pelo Lugia Ark, assistente do Nick, e é entregue em fases.
 
 ## Regras de negócio vigentes
 
@@ -258,8 +258,8 @@ A Central de Jogos do NordTool, no estilo launcher. Mostra jogos com capas, filt
 ## Biblioteca importada (v32)
 
 - **Neste aparelho:** .sfc/.smc e .iso continuam privados no navegador quando importados.
-- **Na sua conta:** cartuchos Super Nintendo somente com escolha explícita, até 8 MiB por título, 20 títulos ou 64 MiB por conta. A cópia e o acesso são restritos à conta autenticada.
-- **Jogar em outro aparelho:** a biblioteca baixa o cartucho para o próprio navegador e abre pela capa. Limpar os dados do site remove as cópias locais. Capa personalizada e SRAM continuam locais; ISOs não sobem ao banco.
+- **Catálogo compartilhado:** cartuchos Super Nintendo publicados por um administrador com autorização explícita, até 8 MiB por título e 20 títulos ou 64 MiB na instalação. Disponível a todos com acesso ao Nord Games.
+- **Jogar em outro aparelho:** abra um cartucho do catálogo compartilhado pela capa. A cópia local verificada e o SRAM, quando houver, são separados por usuário e navegador. ISOs não sobem ao banco.
 
 ## Correções
 
