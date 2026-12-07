@@ -24,6 +24,7 @@ Quando usar o MCP, chame `get_project_context` para o projeto alvo antes de qual
 - Em qualquer repositório trabalhado por esta infra, inclusive este repositório quando tiver `develop`, todo trabalho — também planos e documentação — começa em uma branch dedicada criada a partir de `develop`; nunca edite, commite, faça push ou integre alterações diretamente em `develop`.
 - Finalize o escopo e as validações na branch de trabalho, publique somente essa branch e abra um Pull Request para `develop`. Depois, siga o nível de autonomia do projeto (`policies/autonomia.md`): no nível 0 o agente abre o PR e para, e uma pessoa mescla; o merge, quando o nível permitir, é sempre squash pelo PR, com CI e proteções exigidas aprovados. Nunca faça merge direto/local em `develop` nem contorne uma revisão exigida.
 - `master` espelha produção; promoção para ela ocorre em fluxo de release separado. `develop` pode continuar como branch padrão. O MCP bloqueia operações automáticas em `master` mesmo sem proteção nativa no GitHub. `main`, se existir, também não é destino automático.
+- Numa entrega com vários repositórios, nenhum PR é mesclado antes do antecessor: a ordem é sempre SQL → backend → frontend → infra (`policies/features.md`, "Ordem de merge").
 - Se `develop` não existir, não puder ser atualizado, houver conflitos ou as validações falharem, pare e informe o motivo; não trabalhe em `develop` nem tente outro destino.
 - Não execute comandos arbitrários por meio de ferramentas MCP.
 
