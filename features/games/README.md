@@ -4,14 +4,14 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v27](v27.md) |
+| Versão atual | [v29](v29.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
 ## O que faz
 
-A Central de Jogos do NordTool, no estilo launcher. Mostra 21 jogos com capas, filtros, favoritos e detalhes. Dá para jogar sozinho contra bots, no celular (modo portátil) e, a partir da fase 3, com até 8 celulares como controle. A especificação foi estruturada pelo Lugia Ark, assistente do Nick, e é entregue em fases.
+A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
 
 ## Regras de negócio vigentes
 
@@ -211,10 +211,13 @@ A Central de Jogos do NordTool, no estilo launcher. Mostra 21 jogos com capas, f
   - inimigos têm comportamentos distintos; montarias originais Brasa, Vento e Pedra alteram o uso da bomba e absorvem um golpe; no competitivo, quem cai pode voltar à borda em carrinho e retornar após eliminar rival;
   - cooperação local e espelhamento mantêm os controles, com diagonais normalizadas e câmera/arena 3D com avatar articulado. _(v27)_
 
+- **RN-51** Início com carrossel e seleção editorial; Biblioteca com todos os jogos integrados e filtros. _(v29)_
+- **RN-52** A seleção editorial não é um ranking de partidas; a v29 não publica nem incorpora jogos externos. _(v29)_
+
 ## Onde está no código
 
 - **Frontend:**
-  - `pages/Games.tsx`;
+  - `pages/Games.tsx`, `components/games/central/LauncherGames.tsx`;
   - `components/games/`: `motor2d`, `audio`, `entrada`, `central` e `jogos/<jogo>`;
   - `utils/games/`: regras puras, com teste.
 - **Backend:** `Modulo.GAMES`; `GameServiceImpl`, `GameRepositoryImpl`, `query/game.properties` e os controllers em `/api/v1/nord-tool/games` (`partidas`, `resumo`, `conquistas`, `favoritos`, `copas`).
@@ -254,6 +257,7 @@ A Central de Jogos do NordTool, no estilo launcher. Mostra 21 jogos com capas, f
 | [v25](v25.md) | 2026-11-23 | Batalha de Banda (ritmo em 4 trilhas com música gerada, Show, Duelo com obstáculos e Banda) | `feature-games-v25` | [frontend#239](https://github.com/nord-center-org/nord-tool-frontend/pull/239), [infra#110](https://github.com/nord-center-org/nord-center-infra-agent/pull/110) |
 | [v26](v26.md) | 2026-11-23 | Chefão Colossal (chefe em três fases, ataques avisados, escudo de pilares, esquiva; Cooperativo, Competitivo e Boss Rush) — fecha o catálogo | `feature-games-v26` | frontend (link no PR), infra (este PR) |
 | [v27](v27.md) | 2026-11-25 | Bombas Táticas: campanha cooperativa original, montarias, revanche e controles refinados | `feature-games-v27` | [frontend#251](https://github.com/nord-center-org/nord-tool-frontend/pull/251), infra (este PR) |
+| [v29](v29.md) | 2026-12-06 | Launcher com carrossel e biblioteca completa | `feature-games-v29` | [frontend #314](https://github.com/nord-center-org/nord-tool-frontend/pull/314), [infra #190](https://github.com/nord-center-org/nord-center-infra-agent/pull/190) |
 
 ## Correções
 
