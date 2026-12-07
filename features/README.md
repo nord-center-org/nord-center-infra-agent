@@ -23,6 +23,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Documento unificado | [`documento-unificado`](documento-unificado/README.md) | [v1](documento-unificado/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Drumcam | [`drumcam`](drumcam/README.md) | [v9](drumcam/v9.md) | backend, frontend | ativa |
 | Editor de imagens | [`editor-imagens`](editor-imagens/README.md) | [v2](editor-imagens/v2.md) | frontend | ativa |
+| Emulação de Super Nintendo | [`emulacao-snes`](emulacao-snes/README.md) | [v1](emulacao-snes/v1.md) | frontend | piloto |
 | Emulação no Nord Games | [`emulacao-games`](emulacao-games/README.md) | [v1](emulacao-games/v1.md) | frontend | piloto |
 | Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
