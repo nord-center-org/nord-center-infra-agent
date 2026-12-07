@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v27](v27.md) |
+| Versão atual | [v34](v34.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
@@ -12,6 +12,8 @@
 ## O que faz
 
 A Central de Jogos do NordTool, no estilo launcher. Mostra 21 jogos com capas, filtros, favoritos e detalhes. Dá para jogar sozinho contra bots, no celular (modo portátil) e, a partir da fase 3, com até 8 celulares como controle. A especificação foi estruturada pelo Lugia Ark, assistente do Nick, e é entregue em fases.
+
+A engrenagem reúne vídeo, áudio, ambiente e a entrada para os controles. As abas isoladas de SNES e PS2 mostram o favicon oficial. _(v34)_
 
 ## Regras de negócio vigentes
 
@@ -224,6 +226,8 @@ A Central de Jogos do NordTool, no estilo launcher. Mostra 21 jogos com capas, f
 - **Visual e corpo (v4):** `utils/games/corpo.ts` (avatar de corpo inteiro), `components/games/central/sprites.ts` (`folhaDoCorpo`, `desenharCorpo`), `AvatarCorpo.tsx`, `FundoGamer.tsx`, `ConfigPartida.tsx`, `ModoTela.tsx` e `utils/games/configBombas.ts`.
 
 ## Versões
+
+- [v34](v34.md) — ajustes de partida e identificação das abas dos emuladores.
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
