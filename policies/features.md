@@ -33,7 +33,17 @@ Leia o [catálogo de features](../features/README.md), confira o código afetado
 
 Uma feature costuma atravessar mais de um repositório. Use **o mesmo nome de branch** em cada repositório alterado (SQL, backend, frontend) e também neste repositório de infra, onde fica a documentação. Cada repositório tem seu próprio PR para `develop`, conforme o [fluxo Git global](git-workflow.md), e cada PR cita os demais e o caminho da documentação.
 
-Integre na ordem das dependências (normalmente SQL, depois backend, depois frontend) e a documentação junto com o último PR. A entrega só termina quando todos os PRs, inclusive o da documentação, estiverem integrados.
+### Ordem de merge (obrigatória)
+
+Decisão do Nicolas: os PRs de uma entrega são integrados **sempre** nesta ordem, **SQL → backend → frontend → infra** (a documentação vai por último, junto com ou depois do frontend). Mesclar fora de ordem pode deixar o `develop` com uma tela que chama um endpoint que ainda não existe, ou um backend que lê uma coluna que ainda não foi criada, e gera conflito entre as partes.
+
+- **Nenhum PR é mesclado sem que o antecessor da mesma entrega já esteja mesclado.** O frontend espera o backend; o backend espera o SQL; a infra espera o frontend (ou o último PR de código, quando não há frontend).
+- Quando a entrega não tem um dos repositórios, pule esse degrau: sem SQL, o backend é o primeiro.
+- O corpo de cada PR traz a linha `Ordem de merge:` com a cadeia completa, os números dos PRs e qual deles vem antes. Quem for mesclar confere que o antecessor está mesclado.
+- Se o antecessor foi fechado sem merge, o sucessor também não é mesclado: volta para revisão.
+- Isso vale para todos os agentes e pessoas, em qualquer nível de autonomia ([autonomia.md](autonomia.md)).
+
+A entrega só termina quando todos os PRs, inclusive o da documentação, estiverem integrados.
 
 ## 4. Documentação da feature
 
