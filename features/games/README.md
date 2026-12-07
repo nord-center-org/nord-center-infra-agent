@@ -4,14 +4,14 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v29](v29.md) |
+| Versão atual | [v32](v32.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
 ## O que faz
 
-A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
+A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
 
 ## Regras de negócio vigentes
 
@@ -258,6 +258,13 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v26](v26.md) | 2026-11-23 | Chefão Colossal (chefe em três fases, ataques avisados, escudo de pilares, esquiva; Cooperativo, Competitivo e Boss Rush) — fecha o catálogo | `feature-games-v26` | frontend (link no PR), infra (este PR) |
 | [v27](v27.md) | 2026-11-25 | Bombas Táticas: campanha cooperativa original, montarias, revanche e controles refinados | `feature-games-v27` | [frontend#251](https://github.com/nord-center-org/nord-tool-frontend/pull/251), infra (este PR) |
 | [v29](v29.md) | 2026-12-06 | Launcher com carrossel e biblioteca completa | `feature-games-v29` | [frontend #314](https://github.com/nord-center-org/nord-tool-frontend/pull/314), [infra #190](https://github.com/nord-center-org/nord-center-infra-agent/pull/190) |
+| [v32](v32.md) | 2026-12-07 | Catálogo compartilhado de Super Nintendo publicado pelo administrador | `feature-games-v32` | [sql #106](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/106), [backend #178](https://github.com/nord-center-org/nord-tool-backend/pull/178), [frontend #318](https://github.com/nord-center-org/nord-tool-frontend/pull/318), [infra #193](https://github.com/nord-center-org/nord-center-infra-agent/pull/193) |
+
+## Biblioteca importada (v32)
+
+- **Neste aparelho:** .sfc/.smc e .iso continuam privados no navegador quando importados.
+- **Catálogo compartilhado:** cartuchos Super Nintendo publicados por um administrador com autorização explícita, até 8 MiB por título e 20 títulos ou 64 MiB na instalação. Disponível a todos com acesso ao Nord Games. Administradores podem colocar e trocar a capa sem tocar no jogo ou nos saves.
+- **Jogar em outro aparelho:** abra um cartucho do catálogo compartilhado pela capa. A cópia local verificada e o SRAM, quando houver, são separados por usuário e navegador. ISOs não sobem ao banco.
 
 ## Correções
 
