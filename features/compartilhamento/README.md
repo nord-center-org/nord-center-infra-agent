@@ -56,7 +56,7 @@ Fase 1 (caderno) e o que falta (ver [v1](v1.md)):
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-12-05 | Especificação: compartilhar com pessoa, equipe ou obra, "Quem tem acesso", Design livre na conta e Fluxo por obra | `feature-compartilhamento` | [infra#175](https://github.com/nord-center-org/nord-center-infra-agent/pull/175) (spec); fase 1: [sql#102](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/102), [backend#171](https://github.com/nord-center-org/nord-tool-backend/pull/171), [frontend#305](https://github.com/nord-center-org/nord-tool-frontend/pull/305) |
-| [v2](v2.md) | 2026-12-07 | Planilhas e documentos compartilháveis, versões anteriores no servidor, rascunho no aparelho e investigação do sumiço de 22:01 | `feature-compartilhamento-v2` | a abrir |
+| [v2](v2.md) | 2026-12-07 | Planilhas e documentos compartilháveis, versões anteriores no servidor, rascunho no aparelho e investigação do sumiço de 22:01 | `feature-compartilhamento-v2` | [sql#107](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/107), [backend#179](https://github.com/nord-center-org/nord-tool-backend/pull/179), [frontend#321](https://github.com/nord-center-org/nord-tool-frontend/pull/321), [infra#196](https://github.com/nord-center-org/nord-center-infra-agent/pull/196) |
 
 ## Correções
 
