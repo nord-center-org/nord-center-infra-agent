@@ -15,7 +15,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Caixinha | [`caixinha`](caixinha/README.md) | [v2](caixinha/v2.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
 | Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v2](central-equipe/v2.md) | scripts-sql, backend, frontend | ativa |
-| Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v1](compartilhamento/v1.md) | scripts-sql, backend, frontend | fase 1 (caderno) ativa |
+| Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v2](compartilhamento/v2.md) | scripts-sql, backend, frontend | cadernos ativos; planilhas, documentos e versões em revisão |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
@@ -23,9 +23,11 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Documento unificado | [`documento-unificado`](documento-unificado/README.md) | [v1](documento-unificado/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
 | Drumcam | [`drumcam`](drumcam/README.md) | [v9](drumcam/v9.md) | backend, frontend | ativa |
 | Editor de imagens | [`editor-imagens`](editor-imagens/README.md) | [v2](editor-imagens/v2.md) | frontend | ativa |
+| Emulação no Nord Games | [`emulacao-games`](emulacao-games/README.md) | [v1](emulacao-games/v1.md) | frontend | piloto |
 | Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Games | [`games`](games/README.md) | [v32](games/v32.md) | scripts-sql, backend, frontend | ativa |
+| Games | [`games`](games/README.md) | [v29](games/v29.md) | scripts-sql, backend, frontend | ativa |
 | Lugia | [`lugia`](lugia/README.md) | [v8](lugia/v8.md) | scripts-sql, backend, frontend | ativa |
 | Marketing | [`marketing`](marketing/README.md) | [v1](marketing/v1.md) | scripts-sql, backend, frontend | ativa |
 | Meus dados | [`meus-dados`](meus-dados/README.md) | [v1](meus-dados/v1.md) | backend, frontend | ativa |

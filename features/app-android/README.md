@@ -78,6 +78,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
 | 2026-11-18 | `fix-app-android-barra-status` | No Android 15 a barra de horário ficava por cima da página (o app ocupa a tela toda com targetSdk 35). A página agora fica entre as barras: faixa azul em cima e o espaço da navegação e do teclado embaixo. APK 4.0, entregue pela atualização automática da v3. | [frontend#209](https://github.com/nord-center-org/nord-tool-frontend/pull/209), [infra#80](https://github.com/nord-center-org/nord-center-infra-agent/pull/80) |
+| 2026-12-07 | `fix-app-android-copia-galeria` | O código Android do frontend#311 (cópia da gravação da Galeria direto para Downloads, com acesso ao Downloads no Android antigo) foi mesclado sem APK novo, e quem baixava o app não recebia essa parte. APK 15.0 assinado com a chave original (mesmo certificado do 14.0), entregue pela atualização automática. | [frontend#325](https://github.com/nord-center-org/nord-tool-frontend/pull/325), [infra#199](https://github.com/nord-center-org/nord-center-infra-agent/pull/199) |
 
 ## Dependências e impactos
 
