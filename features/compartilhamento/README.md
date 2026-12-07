@@ -3,10 +3,10 @@
 | | |
 |---|---|
 | Slug | `compartilhamento` |
-| Status | em implementação: fase 1 (caderno) integrada ao develop; planilhas, documentos, mapas, design e Fluxo ainda planejados |
-| Versão atual | [v1](v1.md) |
+| Status | em implementação: cadernos (v1) integrados ao develop; planilhas, documentos e versões em revisão (v2); mapas, design e Fluxo ainda planejados |
+| Versão atual | [v2](v2.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
-| Onde no app | Bloco de notas (`/bloco`), Ferramentas > Mapas mentais, Ferramentas > Design livre, Fluxo de atividades |
+| Onde no app | Bloco de notas (`/mapeamentos/bloco-notas`), Ferramentas > Mapas mentais, Ferramentas > Design livre, Fluxo de atividades |
 
 ## O que faz
 
@@ -14,7 +14,7 @@ Hoje, cadernos e arquivos do Bloco de notas, mapas mentais e designs do Design l
 
 ## Regras de negócio vigentes
 
-Na fase 1, RN-01 a RN-04 e RN-07 a RN-09 valem para o caderno; as demais continuam planejadas ([v1](v1.md)):
+RN-01 a RN-04 e RN-07 a RN-09 valem para cadernos (v1) e para planilhas e documentos (v2); RN-05 e RN-06 continuam planejadas ([v1](v1.md)):
 
 - **RN-01** Só o dono compartilha, muda alcance, tira acesso e exclui; o administrador remove acessos sem ver o conteúdo. _(v1)_
 - **RN-02** Os alcances são pessoa, equipe da obra e obra inteira, e podem ser combinados. _(v1)_
@@ -25,6 +25,9 @@ Na fase 1, RN-01 a RN-04 e RN-07 a RN-09 valem para o caderno; as demais continu
 - **RN-07** Conflitos são resolvidos pela trava de versão (`nr_versao`). _(v1)_
 - **RN-08** Toda mudança de acesso fica registrada no histórico. _(v1)_
 - **RN-09** Excluir o arquivo ou o usuário limpa os compartilhamentos. _(v1)_
+- **RN-10** Antes de um salvamento substituir o texto de um documento ou planilha, o servidor guarda a versão anterior (texto encolheu, outro autor ou mais de 10 min); restaurar guarda a atual antes. _(v2)_
+- **RN-11** Quem pode editar muda só o conteúdo; renomear, mudar a cor, excluir e compartilhar são do dono. _(v2)_
+- **RN-12** O texto que não chegou ao servidor fica guardado no aparelho e só é apagado depois de um salvamento que bate com a tela, ou quando a pessoa escolhe descartar. _(v2)_
 
 ## Onde está no código
 
@@ -39,17 +42,21 @@ Fase 1 (caderno) e o que falta (ver [v1](v1.md)):
   - `/compartilhamentos/...` e `/design/...`;
   - `CompartilhamentoServiceImpl`, `CompartilhamentoRead/WriteController`, `NivelArquivo` (fase 1);
   - `BlocoNotasServiceImpl` com o nível de acesso e `GET /blocos-notas?escopo=comigo` (fase 1);
-  - `escopo=comigo` em arquivos do Bloco e Mapas (próximas fases).
+  - `BlocoArquivoServiceImpl` com nível de acesso e `GET /blocos-notas/arquivos?escopo=comigo` (v2);
+  - `BlocoVersaoGuardaService` e `BlocoVersaoService`, `/blocos-notas/versoes` (v2); tabela `bloco_versao`;
+  - `escopo=comigo` em Mapas (próximas fases).
 - **Frontend:**
   - `components/compartilhamento/PainelCompartilhar.tsx`;
   - filtro "Meus arquivos · Compartilhados comigo" e modo só ver em `EditorCaderno`/`DocumentoCaderno` (fase 1);
-  - `utils/compartilhamentoArquivo.ts`, `services/CompartilhamentoService.ts`.
+  - `utils/compartilhamentoArquivo.ts`, `services/CompartilhamentoService.ts`;
+  - `components/bloco/PainelVersoes.tsx`, `utils/versoesBloco.ts`, `utils/rascunhoBloco.ts`; Compartilhar e só ver em `EditorDocumentoAvulso` e `EditorPlanilha` (v2).
 
 ## Versões
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-12-05 | Especificação: compartilhar com pessoa, equipe ou obra, "Quem tem acesso", Design livre na conta e Fluxo por obra | `feature-compartilhamento` | [infra#175](https://github.com/nord-center-org/nord-center-infra-agent/pull/175) (spec); fase 1: [sql#102](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/102), [backend#171](https://github.com/nord-center-org/nord-tool-backend/pull/171), [frontend#305](https://github.com/nord-center-org/nord-tool-frontend/pull/305) |
+| [v2](v2.md) | 2026-12-07 | Planilhas e documentos compartilháveis, versões anteriores no servidor, rascunho no aparelho e investigação do sumiço de 22:01 | `feature-compartilhamento-v2` | a abrir |
 
 ## Correções
 
