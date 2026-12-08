@@ -1,0 +1,29 @@
+# Pesquisa e ferramentas para jogos
+
+Estrelas consultadas na API pública do GitHub em **08/12/2026**; valores arredondados, ordenados por categoria. Estrelas contam adoção/interesse, não adequação nem qualidade. As licenças listadas são metadados da raiz na data da consulta; leia os arquivos aplicáveis e verifique dependências e ativos separadamente.
+
+| Categoria | Repositório | Estrelas | Licença | Aplicação |
+|---|---|---:|---|---|
+| Engine/framework | [godotengine/godot](https://github.com/godotengine/godot) | 121,8 mil | MIT | Escolha inicial para jogo autônomo com editor e múltiplos alvos. |
+| Engine/framework | [bevyengine/bevy](https://github.com/bevyengine/bevy) | 50,3 mil | Apache-2.0/MIT | Avalie em projeto que já queira Rust/ECS e aceite editor/pipeline próprios. A API reportava Apache-2.0; confira também a licença MIT no arquivo de raiz. |
+| Engine/framework | [phaserjs/phaser](https://github.com/phaserjs/phaser) | 41,0 mil | MIT | Primeira opção a comparar para 2D web com cenas e input integrados. |
+| Render e 3D web | [mrdoob/three.js](https://github.com/mrdoob/three.js) | 120,7 mil | MIT | Visualização ou jogo 3D web com domínio/simulação a cargo do projeto. |
+| Render e 3D web | [pixijs/pixijs](https://github.com/pixijs/pixijs) | 49,1 mil | MIT | Render e UI 2D com sistema próprio preexistente; não substitui lógica. |
+| Render e 3D web | [BabylonJS/Babylon.js](https://github.com/BabylonJS/Babylon.js) | 26,6 mil | Apache-2.0 | Mais infraestrutura 3D web; meça custo e compare com o runtime existente. |
+| QA/infra | [microsoft/playwright](https://github.com/microsoft/playwright) | 102,1 mil | Apache-2.0 | Smoke web, teclas, tamanhos e erros de carregamento. Não substitui teste físico. |
+| QA/infra | [Colyseus/colyseus](https://github.com/Colyseus/colyseus) | 7,6 mil | MIT | Backend de salas e sincronização para online quando realmente requerido. Não adiciona design, política de reconexão ou operação por si só. |
+| Ativos 3D | [donmccurdy/glTF-Transform](https://github.com/donmccurdy/glTF-Transform) | 2,1 mil | MIT | Inspecionar e transformar glTF/GLB; comparar resultado e compatibilidade no motor. |
+| Ativos 3D | [KhronosGroup/glTF-Validator](https://github.com/KhronosGroup/glTF-Validator) | 0,5 mil | Apache-2.0 | Validação de formato, independente da lib mais popular. Sem erros não prova qualidade ou performance. |
+
+## Integração opcional, não automática
+
+1. Abra a documentação da **versão já instalada** e teste a lacuna do projeto sem novo pacote. Se precisar, baixe uma versão oficial fixada em sandbox, registre SHA/versão/licença, inspecione scripts de instalação e valide em uma cena fora da aplicação.
+2. Para explorar Godot, use [editor e templates oficiais](https://godotengine.org/download/); não compile o motor do GitHub se o export oficial atende. Para Phaser/Three, reaproveite o gerenciador e lockfile do projeto. Para glTF, rode validador local em cópia autorizada do arquivo; não faça upload de ativos privados por conveniência.
+3. Só incorpore após provar benefício e checar custo de distribuição, transitive dependencies, suporte a alvos e manutenção. Não copie exemplos inteiros, arte ou mídia sem confirmar licença e atribuições. Sem rede ou opção adicional, mantenha roteiros de teste manuais e instrumentos do motor/navegador.
+
+## Fontes e o que testam
+
+- [Godot: web](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html) e [física](https://docs.godotengine.org/en/stable/tutorials/physics/interpolation/physics_interpolation_introduction.html): escolhem export adequado, separam tick da apresentação.
+- [Phaser: input](https://docs.phaser.io/phaser/concepts/input), [Khronos glTF](https://www.khronos.org/gltf/) e [MDN Gamepad](https://developer.mozilla.org/en-US/docs/Web/API/Gamepad_API/Using_the_Gamepad_API): embasam abstração de entrada e teste de troca de dispositivo/asset.
+- [XAG](https://learn.microsoft.com/gaming/accessibility/guidelines) e [Playwright: emulação](https://playwright.dev/docs/emulation): critérios para opções acessíveis e limites de teste que só imita o aparelho.
+- [itch.io](https://itch.io/docs/creators/html5) e [CrazyGames](https://docs.crazygames.com/requirements/technical/): o build que roda local não necessariamente atende a uma incorporação ou publicação.
