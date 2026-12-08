@@ -16,7 +16,7 @@ Tudo roda localmente, sem serviços de terceiros. Os scripts estão em `scripts/
 
 ## Ferramentas (fora do OneDrive, não versionar binários)
 
-Pasta de trabalho: `C:\Users\nickg\nord-work\gerador-3d\`
+Pasta de trabalho: a pasta de `GERADOR_3D` (fora do OneDrive)
 
 - `Hunyuan3D-2/` — clone de https://github.com/Tencent/Hunyuan3D-2 (licença Tencent Hunyuan Community: não vale na UE, Reino Unido e Coreia do Sul; Brasil ok).
 - `venv/` — Python com torch cu124, `transformers==4.46.3` (versões novas renomeiam as camadas e o modelo não carrega), diffusers, trimesh, pymeshlab, scikit-image.
@@ -28,7 +28,7 @@ Tudo roda local, sem serviços de terceiros: não enviar as ilustrações para S
 
 ## Pipeline
 
-Rode a partir de `C:\Users\nickg\nord-work\gerador-3d\` (copie os scripts desta skill para lá ou passe o caminho completo).
+Rode a partir de a pasta de `GERADOR_3D` (fora do OneDrive) (copie os scripts desta skill para lá ou passe o caminho completo).
 
 Atalho: `bash scripts/processar.sh <slug>` faz os passos 1 a 6 (a forma é reaproveitada se já existir).
 

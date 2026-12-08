@@ -6,7 +6,7 @@ import sys, os, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 from PIL import Image, ImageFilter
 
 entrada, saida = sys.argv[1:3]
-pesos = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.environ.get("GERADOR_3D", r"C:\Users\nickg\nord-work\gerador-3d"), "modelos", "RealESRGAN_x4plus.pth")
+pesos = sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.environ.get("GERADOR_3D", os.getcwd()), "modelos", "RealESRGAN_x4plus.pth")
 
 # Arquitetura RRDBNet (ESRGAN), a mesma do basicsr, sem depender do pacote.
 class RDB(nn.Module):
