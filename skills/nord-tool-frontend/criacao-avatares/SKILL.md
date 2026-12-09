@@ -1,8 +1,8 @@
 ---
 name: criacao-avatares
-description: "Cria e revisa avatares originais para apps e jogos, inclusive a partir de foto ou ilustração: identidade, silhueta, rosto, modelagem estilizada, rig, pesos, expressões, animação, retargeting e entrega em GLB ou VRM. Use para personagens, mascotes e pilotos 2D/3D animados; para modelagem geral de objetos e cenas, use a skill correspondente."
+description: "Cria e revisa avatares originais para apps e jogos, inclusive a partir de foto ou ilustração: identidade, silhueta, rosto, modelagem estilizada, rig, pesos, expressões, animação, retargeting e entrega em GLB ou VRM. Use para personagens, mascotes, pilotos 2D/3D animados e editores anatômicos com geração procedural local; para modelagem geral de objetos e cenas, use a skill correspondente."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Criação de avatares
@@ -19,6 +19,8 @@ Objetivo: entregar um personagem reconhecível em repouso e em movimento, editá
 - [Pipeline local e perfil 3D da equipe](references/pipeline-local-e-central.md): preparo, forma, pintura, rig, auditoria e critérios do visualizador; use só quando a tarefa pedir esse pipeline.
 
 - [Direção visual da Central](references/direcao-visual-central.md): régua de cartoon 3D isométrico, escala e aprovação em movimento.
+
+- [Editor 3D e geração procedural local](references/estudio-3d-local.md): realismo, seleção 3D, gerador sem cota e testes do Estúdio.
 
 ## Fluxo e decisões
 
