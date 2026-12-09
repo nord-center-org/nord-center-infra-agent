@@ -2,7 +2,7 @@
 name: criacao-avatares
 description: "Cria e revisa avatares originais para apps e jogos, inclusive a partir de foto ou ilustração: identidade, silhueta, rosto, modelagem estilizada, rig, pesos, expressões, animação, retargeting e entrega em GLB ou VRM. Use para personagens, mascotes e pilotos 2D/3D animados; para modelagem geral de objetos e cenas, use a skill correspondente."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Criação de avatares
@@ -17,6 +17,8 @@ Objetivo: entregar um personagem reconhecível em repouso e em movimento, editá
 - [Piloto e aprovação](references/piloto.md): caso sintético completo, matriz observável e modelos de entrega.
 - [Foto ou ilustração para avatar](references/foto-para-avatar.md): autorização, teste de identidade, rota 2D/3D e API opcional.
 - [Pipeline local e perfil 3D da equipe](references/pipeline-local-e-central.md): preparo, forma, pintura, rig, auditoria e critérios do visualizador; use só quando a tarefa pedir esse pipeline.
+
+- [Direção visual da Central](references/direcao-visual-central.md): régua de cartoon 3D isométrico, escala e aprovação em movimento.
 
 ## Fluxo e decisões
 
