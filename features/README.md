@@ -27,6 +27,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Emulação no Nord Games | [`emulacao-games`](emulacao-games/README.md) | [v1](emulacao-games/v1.md) | frontend | piloto |
 | Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
+| Menu principal | [`menu-principal`](menu-principal/README.md) | [v2](menu-principal/v2.md) | frontend | ativa |
 | Games | [`games`](games/README.md) | [v32](games/v32.md) | scripts-sql, backend, frontend | ativa |
 | Games | [`games`](games/README.md) | [v29](games/v29.md) | scripts-sql, backend, frontend | ativa |
 | Lugia | [`lugia`](lugia/README.md) | [v8](lugia/v8.md) | scripts-sql, backend, frontend | ativa |
