@@ -1,7 +1,7 @@
 # Esqueleto automático no Blender para personagens gerados a partir das ilustrações.
 # Uso: blender -b -P rigar.py -- <entrada.glb> <saida.glb>
 # Normaliza a altura (1,85 m, pés no chão, centro entre as pernas, frente para +Z do glTF),
-# mede as juntas na malha e liga a malha ao esqueleto com pesos automáticos (heat map).
+# mede as juntas na malha e liga a malha ao esqueleto com pesos heurísticos por região (não heat map).
 import bpy, sys, numpy as np
 from mathutils import Vector
 

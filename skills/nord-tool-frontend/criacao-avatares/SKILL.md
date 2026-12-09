@@ -1,8 +1,8 @@
 ---
 name: criacao-avatares
-description: "Cria e revisa avatares originais para apps e jogos: identidade, silhueta, rosto, modelagem estilizada, rig, pesos, expressões, animação, retargeting e entrega em GLB ou VRM. Use para personagens, mascotes e pilotos 2D/3D animados; para modelagem geral de objetos e cenas, use a skill correspondente."
+description: "Cria e revisa avatares originais para apps e jogos, inclusive a partir de foto ou ilustração: identidade, silhueta, rosto, modelagem estilizada, rig, pesos, expressões, animação, retargeting e entrega em GLB ou VRM. Use para personagens, mascotes, pilotos 2D/3D animados e editores anatômicos com geração procedural local; para modelagem geral de objetos e cenas, use a skill correspondente."
 metadata:
-  version: "1.0.0"
+  version: "1.3.0"
 ---
 
 # Criação de avatares
@@ -11,10 +11,18 @@ Objetivo: entregar um personagem reconhecível em repouso e em movimento, editá
 
 ## Roteamento
 
+- [Bancada local de produção](references/bancada-producao.md): instalar ferramentas, validar o GLB e produzir o avatar e a primeira caminhada em etapas.
+
 - [Identidade e pré-produção](references/identidade.md): briefing, consentimento, reconhecimento e quando usar 2D.
 - [Personagem 3D, rig e movimento](references/personagem-3d.md): forma, rosto, deformação, expressões, retarget e animação.
 - [Entrega e integração](references/integracao.md): formato, ferramentas, runtime, desempenho, acessibilidade e licenças.
 - [Piloto e aprovação](references/piloto.md): caso sintético completo, matriz observável e modelos de entrega.
+- [Foto ou ilustração para avatar](references/foto-para-avatar.md): autorização, teste de identidade, rota 2D/3D e API opcional.
+- [Pipeline local e perfil 3D da equipe](references/pipeline-local-e-central.md): preparo, forma, pintura, rig, auditoria e critérios do visualizador; use só quando a tarefa pedir esse pipeline.
+
+- [Direção visual da Central](references/direcao-visual-central.md): régua de cartoon 3D isométrico, escala e aprovação em movimento.
+
+- [Editor 3D e geração procedural local](references/estudio-3d-local.md): realismo, seleção 3D, gerador sem cota e testes do Estúdio.
 
 ## Fluxo e decisões
 

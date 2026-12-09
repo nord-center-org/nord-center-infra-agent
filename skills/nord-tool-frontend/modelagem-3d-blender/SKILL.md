@@ -2,7 +2,7 @@
 name: modelagem-3d-blender
 description: "Planeja, modela, revisa e entrega objetos, props, cenários, maquetes e assets no Blender para web, jogos, renders ou impressão 3D. Use para hard surface, materiais PBR, UV, topologia, bake, performance, glTF/GLB e automação de exportação; avatares com rig e BIM executivo exigem o fluxo especializado."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Modelagem 3D com Blender
@@ -10,6 +10,8 @@ metadata:
 A malha editável e o produto entregue têm objetivos diferentes. Modele uma fonte reutilizável e aprove a cópia exatamente no destino que a pessoa usa.
 
 ## Escolha o fluxo
+
+- [Bancada de produção para avatares](../criacao-avatares/references/bancada-producao.md): modelo humano, rig, captura de movimento e testes GLB. Use a skill de avatares para a validação anatômica.
 
 - [Produção de objetos e cenas](references/modelagem.md): brief, escala, hard surface, topologia, UV, materiais, iluminação.
 - [Entrega por destino](references/entrega-e-qa.md): GLB, app/jogo, render, STL/3MF, lote e triagem de falhas.
