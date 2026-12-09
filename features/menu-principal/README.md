@@ -33,7 +33,7 @@ Organiza as telas do NordTool em grupos, numa lista só que alimenta o menu late
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | (retroativo) | Grupos Visão Geral, Entrega, Mapeamentos, Organizacional, Gestão Individual e Ferramentas | — | — |
-| [v2](v2.md) | 2026-12-09 | Grupos por uso: primeiro ferramentas e vida pessoal, depois a obra por etapa; cards vazios somem | `feature-menu-principal-v2` | (preencher) |
+| [v2](v2.md) | 2026-12-09 | Grupos por uso: primeiro ferramentas e vida pessoal, depois a obra por etapa; cards vazios somem | `feature-menu-principal-v2` | [frontend#329](https://github.com/nord-center-org/nord-tool-frontend/pull/329), [infra#205](https://github.com/nord-center-org/nord-center-infra-agent/pull/205) |
 
 ## Correções
 
