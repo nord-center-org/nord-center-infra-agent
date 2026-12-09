@@ -48,7 +48,7 @@ Quem cria a conta sozinho entra na hora no perfil Básico (só telas de dados pr
 |---|---|---|---|---|
 | [v1](v1.md) | (retroativo) | Acessos por módulo e nível, perfil, cargo, exceções e subacessos do Cronograma | — | — |
 | [v2](v2.md) | 2026-11-18 | Telas sem controle ganham acesso; "Manter conectado no app" | `feature-acessos-v2` | [sql#80](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/80), [backend#131](https://github.com/nord-center-org/nord-tool-backend/pull/131), [frontend#210](https://github.com/nord-center-org/nord-tool-frontend/pull/210), [infra#81](https://github.com/nord-center-org/nord-center-infra-agent/pull/81) |
-| [v4](v4.md) | 2026-12-09 | Cadastro aberto sem aprovação, perfil Básico e confirmação de e-mail | `feature-acessos-v4` | (preencher) |
+| [v4](v4.md) | 2026-12-09 | Cadastro aberto sem aprovação, perfil Básico e confirmação de e-mail | `feature-acessos-v4` | [sql#109](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/109), [backend#184](https://github.com/nord-center-org/nord-tool-backend/pull/184), [frontend#328](https://github.com/nord-center-org/nord-tool-frontend/pull/328), [infra#204](https://github.com/nord-center-org/nord-center-infra-agent/pull/204) |
 | [v3](v3.md) | 2026-12-03 | Matriz de acessos, modelos prontos de cargo, cópia de cargo, atalhos por pessoa, voltar ao padrão, ver como e histórico (auditoria) | `feature-acessos-v3` | [sql#92](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/92), [backend#154](https://github.com/nord-center-org/nord-tool-backend/pull/154), [frontend#267](https://github.com/nord-center-org/nord-tool-frontend/pull/267) |
 
 ## Correções
