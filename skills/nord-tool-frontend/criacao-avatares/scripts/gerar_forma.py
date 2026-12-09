@@ -1,6 +1,9 @@
 # Gera a malha 3D (só a forma) de um personagem a partir da ilustração, rodando localmente.
 # Uso: python gerar_forma.py <imagem.png com fundo transparente> <saida.glb> [passos] [octree]
 import sys, time, os
+# Não baixe pesos na execução nem envie imagem a serviço externo.
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
 # O clone do Hunyuan3D-2 fica na pasta de trabalho (GERADOR_3D ou a pasta atual), não na skill.
 sys.path.insert(0, os.path.join(os.environ.get("GERADOR_3D", os.getcwd()), "Hunyuan3D-2"))
 import torch

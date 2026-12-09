@@ -11,6 +11,8 @@
 
 No manifesto, liste arquivo, versão/hash, dimensões/unidades, orientação, pose-base, mapas de clipes e expressões, duração e política de loop, dependências de extensão/decoders, fallback e origem/licença. No pacote público não inclua referências internas, LUTs/fontes sem direito de redistribuição, dados de navegador ou arquivos temporários. Configure export somente dos objetos necessários; verifique se a câmera, luz de produção, clipes protótipos ou texturas descartadas entraram no pacote.
 
+Para humanoides preparados para a Central da Equipe, confira o [contrato de ossos, integração e bancada](pipeline-local-e-central.md).
+
 ## Fidelidade e erro isolável
 
 1. Abra a mesma revisão na cena de origem, reimporte o arquivo em cena limpa e veja no runtime. Use câmera/fundo neutros equivalentes; se diferença de color management for intencional, anote. Compare 3 ângulos, 3 tempos de cada clipe crítico e pelo menos 2 expressões combinadas.
