@@ -4,13 +4,13 @@
 |---|---|
 | Slug | `acessos` |
 | Status | ativa |
-| Versão atual | [v3](v3.md) |
+| Versão atual | [v4](v4.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Configurações > Acessos (Por pessoa, Matriz, Histórico) e Configurações > Equipe e cargos (administradores) |
 
 ## O que faz
 
-Define o que cada pessoa pode ver e fazer no NordTool, por módulo e nível (Sem acesso, Ver, Editar, Admin). O nível vem do perfil, do cargo e das exceções da pessoa. O backend confere cada ação; o frontend esconde do menu, do Início e da rota o que a pessoa não pode abrir.
+Quem cria a conta sozinho entra na hora no perfil Básico (só telas de dados próprios) e confirma o e-mail por link. Define o que cada pessoa pode ver e fazer no NordTool, por módulo e nível (Sem acesso, Ver, Editar, Admin). O nível vem do perfil, do cargo e das exceções da pessoa. O backend confere cada ação; o frontend esconde do menu, do Início e da rota o que a pessoa não pode abrir.
 
 ## Regras de negócio vigentes
 
@@ -25,6 +25,9 @@ Define o que cada pessoa pode ver e fazer no NordTool, por módulo e nível (Sem
 - **RN-09** Toda mudança de acesso (pessoa: nível efetivo por módulo, perfil e situação; cargo: valor por módulo) fica no histórico com autor e hora; os nomes são copiados. _(v3)_
 - **RN-10** Modelos de cargo e atalhos são pontos de partida: viram acessos normais e editáveis. "Registrar" vale como Editar até ter nível próprio. Atalhos nunca sobem Cadastros/Administração. _(v3)_
 - **RN-11** Salvar um cargo avisa antes quantas pessoas serão afetadas; quem tem o cargo entra de novo com os acessos novos. _(v3)_
+- **RN-12** A conta criada pela própria pessoa nasce ativa no perfil `BASICO`: Bloco de notas e editores, Mapas mentais, Treinos, Acadêmico, Caixinha, Games e SAC. Obra, telas compartilhadas e Lugia dependem do admin. _(v4)_
+- **RN-13** O e-mail é confirmado por link (7 dias, uso único). Sem confirmação, a conta entra por 7 dias a partir do cadastro; depois, o login pede a confirmação e oferece um novo link. _(v4)_
+- **RN-14** Os editores (PDF, imagem, vídeo, áudio e Design livre) dependem do módulo Bloco de notas. _(v4)_
 
 ## Onde está no código
 
@@ -36,7 +39,8 @@ Define o que cada pessoa pode ver e fazer no NordTool, por módulo e nível (Sem
   - `utils/sessao.ts` (`MODULO_POR_ROTA`, `podeAbrirRota`);
   - `utils/acessos.ts` (nomes, liga/desliga);
   - `components/administracao/AcessosModal.tsx` e `EquipeModal.tsx`.
-- **SQL:** `perfil_permissao`, `cargo_permissao`, `usuario_permissao`; `DML/09.acessos_telas_sem_controle_dml.sql`.
+- **SQL:** `perfil_permissao`, `cargo_permissao`, `usuario_permissao`, `email_confirmacao`; `DML/09.acessos_telas_sem_controle_dml.sql` e `DML/16.perfil_basico_dml.sql` (perfil Básico).
+- **Cadastro (v4):** backend `CadastroServiceImpl` e a regra de confirmação no `AuthServiceImpl`; frontend `pages/Cadastro.tsx`, `pages/ConfirmarEmail.tsx` e `pages/Login.tsx`.
 
 ## Versões
 
@@ -44,6 +48,7 @@ Define o que cada pessoa pode ver e fazer no NordTool, por módulo e nível (Sem
 |---|---|---|---|---|
 | [v1](v1.md) | (retroativo) | Acessos por módulo e nível, perfil, cargo, exceções e subacessos do Cronograma | — | — |
 | [v2](v2.md) | 2026-11-18 | Telas sem controle ganham acesso; "Manter conectado no app" | `feature-acessos-v2` | [sql#80](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/80), [backend#131](https://github.com/nord-center-org/nord-tool-backend/pull/131), [frontend#210](https://github.com/nord-center-org/nord-tool-frontend/pull/210), [infra#81](https://github.com/nord-center-org/nord-center-infra-agent/pull/81) |
+| [v4](v4.md) | 2026-12-09 | Cadastro aberto sem aprovação, perfil Básico e confirmação de e-mail | `feature-acessos-v4` | (preencher) |
 | [v3](v3.md) | 2026-12-03 | Matriz de acessos, modelos prontos de cargo, cópia de cargo, atalhos por pessoa, voltar ao padrão, ver como e histórico (auditoria) | `feature-acessos-v3` | [sql#92](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/92), [backend#154](https://github.com/nord-center-org/nord-tool-backend/pull/154), [frontend#267](https://github.com/nord-center-org/nord-tool-frontend/pull/267) |
 
 ## Correções
