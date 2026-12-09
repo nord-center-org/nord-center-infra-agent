@@ -23,3 +23,5 @@ Use este fluxo quando a pessoa pedir um editor tipo Criar um Sim: montar uma pes
 - Teste com dados sintéticos: pelo menos frente/perfil/3⁄4, corpo/rosto, valores mínimo e máximo de três controles, uma opção de cada guia e dois avatares gerados. Olhe a imagem final, não só a existência do canvas.
 - Trave o rosto e confirme que gerar muda o resto, não os controles faciais. Teste desfazer, persistência local após recarregar e que o avatar clássico está intacto. Verifique em largura móvel e teclado. Itens 3D não podem cair silenciosamente para pixel art.
 - Teste o gerador com sementes reprodutíveis; verifique variedade, ranges, round-trip da configuração e a ausência de POST/HTTP para geração. Se o sistema não salva/exporta/sincroniza ou alguma geometria ainda é provisória, diga exatamente o que foi medido.
+
+Para remodelar o corpo de produção e preparar a caminhada, use a [bancada verificável de Blender, MPFB, Rigify e GLB](bancada-producao.md). O fluxo procedural deste documento serve como estudo e não deve substituir a malha-mestra aprovada.

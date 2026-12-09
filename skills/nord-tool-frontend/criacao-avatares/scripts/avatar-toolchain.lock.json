@@ -1,0 +1,49 @@
+{
+  "blender": {
+    "version": "5.2.5",
+    "source": "https://www.blender.org/download/lts/",
+    "rigify": "Incluído no Blender 5.2.5 testado; não instalar addon de terceiros."
+  },
+  "mpfb": {
+    "version": "2.0.18",
+    "source": "https://extensions.blender.org/add-ons/mpfb/",
+    "url": "https://extensions.blender.org/download/sha256:c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad/add-on-mpfb-v2.0.18.zip",
+    "sha256": "c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad",
+    "bytes": 45956992
+  },
+  "cmu": {
+    "source": "https://mocap.cs.cmu.edu/search.php?subjectnumber=35",
+    "fps": 120,
+    "frames": 358,
+    "files": [
+      {
+        "name": "35.asf",
+        "url": "https://mocap.cs.cmu.edu/subjects/35/35.asf",
+        "sha256": "2a8e2eda3c0d7d828566b2a9a8ab36b2b8b3864110574e8b73c8f069fded416c",
+        "bytes": 7261
+      },
+      {
+        "name": "35_01.amc",
+        "url": "https://mocap.cs.cmu.edu/subjects/35/35_01.amc",
+        "sha256": "0743f4ea48e7e199cd56b2810b5ce81f8ede08d32ff79aa4e363c44cc4fe33aa",
+        "bytes": 286988
+      },
+      {
+        "name": "35_01.c3d",
+        "url": "https://mocap.cs.cmu.edu/subjects/35/35_01.c3d",
+        "sha256": "678e0036a8dc32d90273642aa79e8e2b4257f2782cfda504c442bff180a3a2b8",
+        "bytes": 969696
+      }
+    ]
+  },
+  "npm": {
+    "gltf-validator": {
+      "version": "2.0.0-dev.3.10",
+      "integrity": "sha512-odJ4k0tRkGXiDGn78yDBg+fBbAIvBnXxh3RwAta0emSxGtyagFE8B4xELB1oYe3S5RD8Ci3uZAsZaascH2LAEQ=="
+    },
+    "@gltf-transform/core": {
+      "version": "4.5.1",
+      "integrity": "sha512-OWgBYssKHKoXMIrMb2N20jXqWRnMP9HdtcTFQBEAJtz4P+OOxx5fozl5eAeK7nktIs5uDE/lu4NbkE5VCZaR9g=="
+    }
+  }
+}

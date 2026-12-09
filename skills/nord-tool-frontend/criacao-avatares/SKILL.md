@@ -2,7 +2,7 @@
 name: criacao-avatares
 description: "Cria e revisa avatares originais para apps e jogos, inclusive a partir de foto ou ilustração: identidade, silhueta, rosto, modelagem estilizada, rig, pesos, expressões, animação, retargeting e entrega em GLB ou VRM. Use para personagens, mascotes, pilotos 2D/3D animados e editores anatômicos com geração procedural local; para modelagem geral de objetos e cenas, use a skill correspondente."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Criação de avatares
@@ -10,6 +10,8 @@ metadata:
 Objetivo: entregar um personagem reconhecível em repouso e em movimento, editável na origem e igual ao que a pessoa verá no destino. Uma imagem bonita ou um arquivo que abre não comprovam isso.
 
 ## Roteamento
+
+- [Bancada local de produção](references/bancada-producao.md): instalar ferramentas, validar o GLB e produzir o avatar e a primeira caminhada em etapas.
 
 - [Identidade e pré-produção](references/identidade.md): briefing, consentimento, reconhecimento e quando usar 2D.
 - [Personagem 3D, rig e movimento](references/personagem-3d.md): forma, rosto, deformação, expressões, retarget e animação.
