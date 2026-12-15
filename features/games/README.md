@@ -4,16 +4,20 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v40](v40.md) |
+| Versão atual | [v42](v42.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
 ## O que faz
 
+Usurper tem três pistas em 2.5D; corredores, plataformas e objetivos usam o mesmo estado dos modos originais (v42).
+
 A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
 
 ## Regras de negócio vigentes
+
+- **RN-v42 (Usurper):** as plataformas modeladas alinham o topo à altura de colisão. Coroa, Pega-Pega e Caça às moedas continuam disponíveis com fallback 2D e sem alterações nos slots. _(v42)_
 
 - **RN-v40:** catálogo público, busca e tela de partida usam somente o título aprovado para cada ID. IDs de salas, saves e histórico não mudam. Metal Slug, 1945, Hot Potato e Parkour têm modelos em 3D e fallback 2D. _(v40)_
 
@@ -266,6 +270,7 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v38](v38.md) | 2026-12-15 | Hot Potato em 3D | Consolidado na v40 | PR frontend #348 e infra #208 |
 | [v39](v39.md) | 2026-12-15 | Parkour em 2.5D | Consolidado na v40 | PR frontend #349 e infra #209 |
 | [v40](v40.md) | 2026-12-15 | Nomes oficiais e quatro jogos repaginados | feature-games-v40 | PRs de frontend e infra |
+| [v42](v42.md) | 2026-12-15 | Usurper: três arenas e personagens em 2.5D | `feature-games-v42` | PRs de frontend e infra |
 
 ## Biblioteca importada (v32)
 
