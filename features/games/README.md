@@ -4,16 +4,20 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v40](v40.md) |
+| Versão atual | [v46](v46.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
 ## O que faz
 
+Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetórias e modos (v46).
+
 A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
 
 ## Regras de negócio vigentes
+
+- **RN-v46 (Arkanoid):** o campo de cada vaga preserva coordenadas de colisão, e a grade adapta a distribuição dos tabuleiros. A ausência/perda do WebGL não altera a partida. _(v46)_
 
 - **RN-v40:** catálogo público, busca e tela de partida usam somente o título aprovado para cada ID. IDs de salas, saves e histórico não mudam. Metal Slug, 1945, Hot Potato e Parkour têm modelos em 3D e fallback 2D. _(v40)_
 
@@ -266,6 +270,7 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v38](v38.md) | 2026-12-15 | Hot Potato em 3D | Consolidado na v40 | PR frontend #348 e infra #208 |
 | [v39](v39.md) | 2026-12-15 | Parkour em 2.5D | Consolidado na v40 | PR frontend #349 e infra #209 |
 | [v40](v40.md) | 2026-12-15 | Nomes oficiais e quatro jogos repaginados | feature-games-v40 | PRs de frontend e infra |
+| [v46](v46.md) | 2026-12-15 | Arkanoid em 3D com grade responsiva | `feature-games-v46` | PRs de frontend e infra |
 
 ## Biblioteca importada (v32)
 
