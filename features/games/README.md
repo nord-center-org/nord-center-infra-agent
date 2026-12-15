@@ -4,16 +4,20 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v40](v40.md) |
+| Versão atual | [v41](v41.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
 ## O que faz
 
+Dungeon Knight tem três ambientes em 3D, mantendo o roguelite cooperativo, o desafio diário e o minimapa (v41).
+
 A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
 
 ## Regras de negócio vigentes
+
+- **RN-v41 (Dungeon Knight):** personagens, sala, armadilhas, portas e monstros são modelados em 3D; o mapa conserva a visibilidade de antes, inclusive no fallback 2D. _(v41)_
 
 - **RN-v40:** catálogo público, busca e tela de partida usam somente o título aprovado para cada ID. IDs de salas, saves e histórico não mudam. Metal Slug, 1945, Hot Potato e Parkour têm modelos em 3D e fallback 2D. _(v40)_
 
@@ -266,6 +270,7 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v38](v38.md) | 2026-12-15 | Hot Potato em 3D | Consolidado na v40 | PR frontend #348 e infra #208 |
 | [v39](v39.md) | 2026-12-15 | Parkour em 2.5D | Consolidado na v40 | PR frontend #349 e infra #209 |
 | [v40](v40.md) | 2026-12-15 | Nomes oficiais e quatro jogos repaginados | feature-games-v40 | PRs de frontend e infra |
+| [v41](v41.md) | 2026-12-15 | Dungeon Knight em 3D | `feature-games-v41` | PRs de frontend e infra |
 
 ## Biblioteca importada (v32)
 
