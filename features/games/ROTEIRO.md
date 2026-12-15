@@ -20,7 +20,7 @@ Documento de passagem de trabalho. Quem continuar o desenvolvimento dos Games (C
 
 ## Receita de um jogo novo (frontend)
 
-Os seis primeiros jogos seguem este molde. A Guerra Naval (`naval`) e as Cartas (`cartas`) são bons exemplos para copiar.
+Os seis primeiros jogos seguem este molde. A Naval war (`naval`) e as Cartas (`cartas`) são bons exemplos para copiar.
 
 1. **Regras puras em `src/react-app/utils/games/<id>.ts`**, sem DOM e com 60 passos por segundo:
    - `novaPartidaX({ modo, semente, jogadores: [{ bot }] })`;
@@ -61,30 +61,30 @@ Os usuários de teste ficam só no banco local; nunca vão para o repositório.
 
 | Versão | Jogo | Situação |
 |---|---|---|
-| v1–v4 | Bombas Táticas | pronto |
-| v5 | Sumô dos Hexágonos (3D) | pronto |
-| v6 | Encaixe Versus | pronto |
+| v1–v4 | Bomberman | pronto |
+| v5 | Splef (3D) | pronto |
+| v6 | Tetris | pronto |
 | v7 | Duelo ao Meio-Dia | pronto |
-| v8 | Guerra Naval | pronto |
-| v9 | Cartas da Virada | pronto |
+| v8 | Naval war | pronto |
+| v9 | UNO | pronto |
 | v10 | Controles (teclas, toque, gamepad) | pronto |
 | v11 | Jogo inteiro em cada celular (espelho) | pronto |
-| v12 | Horda Zumbi | pronto |
-| v13 | Fuga da Masmorra | pronto |
-| v14 | Coroa Maldita | pronto |
-| v15 | Corrida Espacial | pronto |
-| v16 | Torres em Colapso | pronto |
-| v17 | Defesa de Base | pronto |
-| v18 | Pescaria & Submarino | pronto |
-| v19 | Corrida do Ouro | pronto |
-| v20 | Kart Turbo & Balões (3D) | pronto |
-| v21 | Tanques de Aço (3D) | pronto |
-| v22 | Caos Urbano (3D) | pronto |
-| v23 | Arena Voxel (3D FPS) | pronto |
-| v24 | Cozinha Caótica (3D) | pronto |
-| v25 | Batalha de Banda | pronto |
-| v26 | Chefão Colossal | pronto — todos os jogos do catálogo estão jogáveis |
-| v27 | Bombas Táticas (acabamento) | pronto no código; aguarda integração e validação de uso do Nick |
+| v12 | Call of zombie | pronto |
+| v13 | Dungeon Knight | pronto |
+| v14 | Usurper | pronto |
+| v15 | Space Run | pronto |
+| v16 | Worms | pronto |
+| v17 | Tower Defense | pronto |
+| v18 | Deep fishing | pronto |
+| v19 | Dynamike Rush | pronto |
+| v20 | Nord Kart Deluxe (3D) | pronto |
+| v21 | Tank war (3D) | pronto |
+| v22 | Fast and Furious (3D) | pronto |
+| v23 | Krunker (3D FPS) | pronto |
+| v24 | Overcooked (3D) | pronto |
+| v25 | Guitar hero | pronto |
+| v26 | Big Boss | pronto — todos os jogos do catálogo estão jogáveis |
+| v27 | Bomberman (acabamento) | pronto no código; aguarda integração e validação de uso do Nick |
 
 > Desde a v18, um modo pode ter os próprios nomes de botões no celular (`botoes` dentro do modo, em `registroJogos.ts`); o aviso `lugar` leva o modo até o celular.
 
@@ -94,27 +94,27 @@ As regras estão resumidas para cada agente seguir; os modos vêm do catálogo (
 
 | Ordem | id | Jogo | Gênero de referência e regras essenciais |
 |---|---|---|---|
-| 1 | `horda` | Horda Zumbi | Sobrevivência cooperativa vista de cima. Ondas crescentes de zumbis; entre as ondas, compra de melhorias com o dinheiro das mortes; barricadas consertáveis; aliado caído pode ser revivido; lanterna e escuridão. Modos: Ondas, Resgate (levar sobreviventes à saída) e Chefe. |
-| 2 | `masmorra` | Fuga da Masmorra | Roguelite de salas: mapa procedural de salas com portas, chaves, armadilhas e baús, chefe no fim. Morreu, recomeça. Desafio Diário com semente do dia. |
-| 3 | `coroa` | Coroa Maldita | Plataforma de arena: pegar a coroa e ficar com ela; quem encosta rouba. Vence quem somar mais tempo. Pega-Pega como modo alternativo. |
-| 4 | `espacial` | Corrida Espacial | Naves com inércia (girar e empurrar), gravidade de planetas, lasers e escudo. Corrida por anéis, Asteroides (destruir) e Coleta. |
-| 5 | `torres` | Torres em Colapso | Artilharia por turnos: ângulo e força, vento, materiais com resistência e estruturas que desabam. |
-| 6 | `defesa` | Defesa de Base | Tower defense cooperativo: coletar recursos, construir e melhorar torres e defender a base das ondas. |
-| 7 | `pescaria` | Pescaria & Submarino | Pescaria com linha e tensão, mais um submarino com oxigênio, arpão e tesouros. |
-| 8 | `mineracao` | Corrida do Ouro | Cavar blocos, dinamite, carga com peso e entrega no carrinho para pontuar. |
-| 9 | `kart` | Kart Turbo & Balões (3D) | Kart com drift que gera turbo, itens em caixas, voltas, e arena de balões (3 balões cada). |
-| 10 | `tanques` | Tanques de Aço (3D) | Arena com muros destrutíveis, tiros que ricocheteiam e minas. |
-| 11 | `caos` | Caos Urbano (3D) | Cidade procedural: fuga, entregas, derby e corrida. |
-| 12 | `fps` | Arena Voxel (3D FPS) | Tiro rápido em primeira pessoa: slide, pulo encadeado e quatro armas; mata-mata e times. |
-| 13 | `cozinha` | Cozinha Caótica | Cooperativo de pedidos: cortar, cozinhar, montar, lavar pratos e apagar fogo, contra o relógio. |
-| 14 | `ritmo` | Batalha de Banda | Ritmo: notas caindo em pistas, janela de acerto, combos e versus que manda obstáculos. |
-| 15 | `chefao` | Chefão Colossal | Cooperativo contra um chefe gigante com fases e padrões de ataque. |
+| 1 | `horda` | Call of zombie | Sobrevivência cooperativa vista de cima. Ondas crescentes de zumbis; entre as ondas, compra de melhorias com o dinheiro das mortes; barricadas consertáveis; aliado caído pode ser revivido; lanterna e escuridão. Modos: Ondas, Resgate (levar sobreviventes à saída) e Chefe. |
+| 2 | `masmorra` | Dungeon Knight | Roguelite de salas: mapa procedural de salas com portas, chaves, armadilhas e baús, chefe no fim. Morreu, recomeça. Desafio Diário com semente do dia. |
+| 3 | `coroa` | Usurper | Plataforma de arena: pegar a coroa e ficar com ela; quem encosta rouba. Vence quem somar mais tempo. Pega-Pega como modo alternativo. |
+| 4 | `espacial` | Space Run | Naves com inércia (girar e empurrar), gravidade de planetas, lasers e escudo. Corrida por anéis, Asteroides (destruir) e Coleta. |
+| 5 | `torres` | Worms | Artilharia por turnos: ângulo e força, vento, materiais com resistência e estruturas que desabam. |
+| 6 | `defesa` | Tower Defense | Tower defense cooperativo: coletar recursos, construir e melhorar torres e defender a base das ondas. |
+| 7 | `pescaria` | Deep fishing | Pescaria com linha e tensão, mais um submarino com oxigênio, arpão e tesouros. |
+| 8 | `mineracao` | Dynamike Rush | Cavar blocos, dinamite, carga com peso e entrega no carrinho para pontuar. |
+| 9 | `kart` | Nord Kart Deluxe (3D) | Kart com drift que gera turbo, itens em caixas, voltas, e arena de balões (3 balões cada). |
+| 10 | `tanques` | Tank war (3D) | Arena com muros destrutíveis, tiros que ricocheteiam e minas. |
+| 11 | `caos` | Fast and Furious (3D) | Cidade procedural: fuga, entregas, derby e corrida. |
+| 12 | `fps` | Krunker (3D FPS) | Tiro rápido em primeira pessoa: slide, pulo encadeado e quatro armas; mata-mata e times. |
+| 13 | `cozinha` | Overcooked | Cooperativo de pedidos: cortar, cozinhar, montar, lavar pratos e apagar fogo, contra o relógio. |
+| 14 | `ritmo` | Guitar hero | Ritmo: notas caindo em pistas, janela de acerto, combos e versus que manda obstáculos. |
+| 15 | `chefao` | Big Boss | Cooperativo contra um chefe gigante com fases e padrões de ataque. |
 
 Depois dos jogos vem uma fase de acabamento: revisar os jogos um por um com o Nick.
 
 ## Itens para o acabamento
 
-- **Corrida Espacial:** os bots ainda explodem cerca de 8 vezes em 90 s nos Asteroides; calibrar o desvio.
+- **Space Run:** os bots ainda explodem cerca de 8 vezes em 90 s nos Asteroides; calibrar o desvio.
 - **Jogos cooperativos (Horda, Masmorra):** o cartão de fim da moldura diz "Empate!" quando o time perde; trocar por um texto de equipe.
 
 ## Pendências com o Nick (perguntar quando ele aparecer)
