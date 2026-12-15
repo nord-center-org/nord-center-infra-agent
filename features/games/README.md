@@ -4,16 +4,20 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v32](v32.md) |
+| Versão atual | [v39](v39.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
 ## O que faz
 
+Parkour de Precisão tem três pistas em 2.5D e corredores animados com fallback 2D (v39).
+
 A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
 
 ## Regras de negócio vigentes
+
+- **RN-v39 (Parkour de Precisão):** renderização 2.5D segue as coordenadas, altitudes, obstáculos e checkpoints da simulação existente. O 2D usa o mesmo estado. _(v39)_
 
 - **RN-01** Nenhum arquivo de imagem ou de som. Capas, cenários, personagens, efeitos e músicas são gerados por código (Canvas, Three.js e Web Audio). Um teste do frontend falha se aparecer arquivo de mídia nas pastas dos jogos. _(v1)_
 - **RN-02** Regras e jogabilidade iguais às dos jogos de referência de cada gênero. Nomes, personagens, arte, mapas e sons são próprios do NordTool; nenhum nome comercial aparece nos jogos. _(v1)_
@@ -259,6 +263,7 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v27](v27.md) | 2026-11-25 | Bombas Táticas: campanha cooperativa original, montarias, revanche e controles refinados | `feature-games-v27` | [frontend#251](https://github.com/nord-center-org/nord-tool-frontend/pull/251), infra (este PR) |
 | [v29](v29.md) | 2026-12-06 | Launcher com carrossel e biblioteca completa | `feature-games-v29` | [frontend #314](https://github.com/nord-center-org/nord-tool-frontend/pull/314), [infra #190](https://github.com/nord-center-org/nord-center-infra-agent/pull/190) |
 | [v32](v32.md) | 2026-12-07 | Catálogo compartilhado de Super Nintendo publicado pelo administrador | `feature-games-v32` | [sql #106](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/106), [backend #178](https://github.com/nord-center-org/nord-tool-backend/pull/178), [frontend #318](https://github.com/nord-center-org/nord-tool-frontend/pull/318), [infra #193](https://github.com/nord-center-org/nord-center-infra-agent/pull/193) |
+| [v39](v39.md) | 2026-12-15 | Parkour de Precisão: três pistas 2.5D e corredores articulados | `feature-games-v39` | PRs de frontend e infra |
 
 ## Biblioteca importada (v32)
 
