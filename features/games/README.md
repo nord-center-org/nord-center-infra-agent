@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v40](v40.md) |
+| Versão atual | [v56](v56.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
@@ -14,6 +14,22 @@
 A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
 
 ## Regras de negócio vigentes
+
+- **RN-v55:** Dynamike Rush usa cenário lateral, minérios, avatares e carrinhos 3D sem alterar a grade, física ou slots; fallback Canvas. _(v55)_
+- **RN-v54:** Naval war apresenta grades 3D com peças estilizadas e fallback; as posições da frota alheia não afundada continuam privadas, inclusive no fim. _(v54)_
+- **RN-v53:** Truco tem mesa e cartas 3D, preserva a mão privada e a face das cartas cobertas, e mantém fallback e regras. _(v53)_
+- **RN-v52:** Guitar hero apresenta pista e notas 3D com grade adaptativa e fallback; simulação e sincronismo são os mesmos. _(v52)_
+- **RN-v51:** Banco imobiliário tem 40 posições distintas, cidade, peões e lotes em 3D, com fallback 2D; regras e slots seguem iguais. _(v51)_
+- **RN-v50:** UNO usa mesa e baralho em 3D com fallback 2D sem alterar regras, animações de distribuição ou controles. O espelho só exibe a mão da própria vaga. _(v50)_
+- **RN-v49:** Dominó apresenta a ordem real da cadeia em uma mesa 3D; só mãos autorizadas e a contagem do monte saem no espelho. _(v49)_
+- **RN-v48:** Fifa Street tem quadras e atletas 3D com fallback visual sem mudar as regras nem os saves. _(v48)_
+- **RN-v47:** Tetris tem tabuleiros 3D adaptáveis, com retorno a 2D sem perder o estado nem mudar as regras. _(v47)_
+- **RN-v46 (Arkanoid):** o campo de cada vaga preserva coordenadas de colisão, e a grade adapta a distribuição dos tabuleiros. A ausência/perda do WebGL não altera a partida. _(v46)_
+- **RN-v45 (Deep fishing):** a superfície e o fundo 3D usam as alturas originais. A linha acompanha o peixe fisgado e o HUD preserva tensão/oxigênio também no 2D. _(v45)_
+- **RN-v44 (Tower Defense):** cenário, torres e personagens em 3D seguem a estrada, pontos de obra e alcance do motor. Fallback 2D preserva a mesma partida. _(v44)_
+- **RN-v43 (Space Run):** a câmera 3D mantém o mesmo plano do motor, e os anéis coincidentes têm um marcador legível; física, checkpoints e modos não mudam. _(v43)_
+- **RN-v42 (Usurper):** as plataformas modeladas alinham o topo à altura de colisão. Coroa, Pega-Pega e Caça às moedas continuam disponíveis com fallback 2D e sem alterações nos slots. _(v42)_
+- **RN-v41 (Dungeon Knight):** personagens, sala, armadilhas, portas e monstros são modelados em 3D; o mapa conserva a visibilidade de antes, inclusive no fallback 2D. _(v41)_
 
 - **RN-v40:** catálogo público, busca e tela de partida usam somente o título aprovado para cada ID. IDs de salas, saves e histórico não mudam. Metal Slug, 1945, Hot Potato e Parkour têm modelos em 3D e fallback 2D. _(v40)_
 
@@ -266,6 +282,22 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v38](v38.md) | 2026-12-15 | Hot Potato em 3D | Consolidado na v40 | PR frontend #348 e infra #208 |
 | [v39](v39.md) | 2026-12-15 | Parkour em 2.5D | Consolidado na v40 | PR frontend #349 e infra #209 |
 | [v40](v40.md) | 2026-12-15 | Nomes oficiais e quatro jogos repaginados | feature-games-v40 | PRs de frontend e infra |
+| [v41](v41.md) | 2026-12-15 | Dungeon Knight em 3D | `feature-games-v41` | PRs de frontend e infra |
+| [v42](v42.md) | 2026-12-15 | Usurper: três arenas e personagens em 2.5D | `feature-games-v42` | PRs de frontend e infra |
+| [v43](v43.md) | 2026-12-15 | Naves e setores 3D de Space Run | `feature-games-v43` | PRs de frontend e infra |
+| [v44](v44.md) | 2026-12-15 | Tower Defense: cenários, engenheiros e torres em 3D | `feature-games-v44` | PRs de frontend e infra |
+| [v45](v45.md) | 2026-12-15 | Deep fishing em 3D, nos dois modos | `feature-games-v45` | PRs de frontend e infra |
+| [v46](v46.md) | 2026-12-15 | Arkanoid em 3D com grade responsiva | `feature-games-v46` | PRs de frontend e infra |
+| [v47](v47.md) | 2026-12-15 | Tetris em 3D com fallback | feature-games-v47 | PRs de frontend e infra |
+| [v48](v48.md) | 2026-12-15 | Fifa Street em 3D com fallback | feature-games-v48 | PRs de frontend e infra |
+| [v49](v49.md) | 2026-12-15 | Dominó em 3D com fallback | feature-games-v49 | PRs de frontend e infra |
+| [v50](v50.md) | 2026-12-15 | UNO em 3D com fallback | feature-games-v50 | PRs de frontend e infra |
+| [v51](v51.md) | 2026-12-15 | Banco imobiliário em 3D com fallback | feature-games-v51 | PRs de frontend e infra |
+| [v52](v52.md) | 2026-12-15 | Guitar hero em 3D com fallback | feature-games-v52 | PRs de frontend e infra |
+| [v53](v53.md) | 2026-12-15 | Truco em 3D com fallback | feature-games-v53 | PRs de frontend e infra |
+| [v54](v54.md) | 2026-12-15 | Naval war em 3D com fallback | feature-games-v54 | PRs de frontend e infra |
+| [v55](v55.md) | 2026-12-15 | Dynamike Rush em 3D com fallback | feature-games-v55 | PRs de frontend e infra |
+| [v56](v56.md) | 2026-12-15 | Consolidação dos 15 jogos em 3D | feature-games-release-v56 | Publicação no Develop |
 
 ## Biblioteca importada (v32)
 
