@@ -28,7 +28,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Menu principal | [`menu-principal`](menu-principal/README.md) | [v2](menu-principal/v2.md) | frontend | ativa |
-| Games | [`games`](games/README.md) | [v32](games/v32.md) | scripts-sql, backend, frontend | ativa |
+| Games | [`games`](games/README.md) | [v38](games/v38.md) | scripts-sql, backend, frontend | ativa |
 | Games | [`games`](games/README.md) | [v29](games/v29.md) | scripts-sql, backend, frontend | ativa |
 | Lugia | [`lugia`](lugia/README.md) | [v8](lugia/v8.md) | scripts-sql, backend, frontend | ativa |
 | Marketing | [`marketing`](marketing/README.md) | [v1](marketing/v1.md) | scripts-sql, backend, frontend | ativa |
