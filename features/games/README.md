@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v56](v56.md) |
+| Versão atual | [v59](v59.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
@@ -12,6 +12,20 @@
 ## O que faz
 
 A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
+
+Resumo das entregas 3D anteriores:
+
+Dungeon Knight tem três ambientes em 3D, mantendo o roguelite cooperativo, o desafio diário e o minimapa (v41).
+
+Usurper tem três pistas em 2.5D; corredores, plataformas e objetivos usam o mesmo estado dos modos originais (v42).
+
+Space Run tem naves e cenários em 3D em seus três setores, com a mesma simulação e fallback 2D (v43).
+
+Tower Defense tem três campos 3D, mantendo trajetória, alcance e regras cooperativas (v44).
+
+Deep fishing tem três mares em 3D, mantendo a câmera lateral e os modos Pescaria e Mergulho (v45).
+
+Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetórias e modos (v46).
 
 ## Regras de negócio vigentes
 
@@ -298,6 +312,9 @@ A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrosse
 | [v54](v54.md) | 2026-12-15 | Naval war em 3D com fallback | feature-games-v54 | PRs de frontend e infra |
 | [v55](v55.md) | 2026-12-15 | Dynamike Rush em 3D com fallback | feature-games-v55 | PRs de frontend e infra |
 | [v56](v56.md) | 2026-12-15 | Consolidação dos 15 jogos em 3D | feature-games-release-v56 | Publicação no Develop |
+| [v57](v57.md) | 2026-12-15 | Big Boss em 3D | feature-games-release-v59 | Publicado no Develop |
+| [v58](v58.md) | 2026-12-16 | Call of zombie FPS | feature-games-release-v59 | Publicado no Develop |
+| [v59](v59.md) | 2026-12-16 | Worms em 3D e lote final | feature-games-release-v59 | Publicado no Develop |
 
 ## Biblioteca importada (v32)
 
