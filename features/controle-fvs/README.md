@@ -49,7 +49,7 @@ A visão por ciclo mostra, torre a torre ou na obra toda, o que está pendente o
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-12-03 | Controle das Fichas de Verificação (FVs) por ciclo da Escadinha: cada ciclo tem a sua lista de FVs, que viram pendências "Pendente criar" quando o ciclo começa num pavimento; o link do Snag é registrado e a FV acompanha o status. | `feature-controle-fvs` | nord-tool-scripts-sql#91, nord-tool-backend#153, nord-tool-frontend#266 |
-| [v2](v2.md) | 2026-12-16 | Pack P3: reprovadas contam na visão por ciclo, status sem link é recusado, pergunta antes de criar FVs de ciclos já começados, cancelar com motivo, histórico, reinspeção, dias pendente, "Obra toda", status em lote e exportação para Excel. | `feature-controle-fvs-v2` | (a preencher) |
+| [v2](v2.md) | 2026-12-16 | Pack P3: reprovadas contam na visão por ciclo, status sem link é recusado, pergunta antes de criar FVs de ciclos já começados, cancelar com motivo, histórico, reinspeção, dias pendente, "Obra toda", status em lote e exportação para Excel. | `feature-controle-fvs-v2` | nord-tool-scripts-sql#112, nord-tool-backend#197, nord-tool-frontend#373, nord-center-infra-agent#232 |
 
 ## Correções
 
