@@ -17,7 +17,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v2](central-equipe/v2.md) | scripts-sql, backend, frontend | ativa |
 | Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v2](compartilhamento/v2.md) | scripts-sql, backend, frontend | cadernos ativos; planilhas, documentos e versões em revisão |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
-| Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
+| Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v3](controle-chaves/v3.md) | scripts-sql, backend, frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
 | Cronograma semanal | [`cronograma-semanal`](cronograma-semanal/README.md) | [v4](cronograma-semanal/v4.md) | scripts-sql, backend, frontend | ativa |
 | Documento unificado | [`documento-unificado`](documento-unificado/README.md) | [v1](documento-unificado/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
