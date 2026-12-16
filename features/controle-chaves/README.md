@@ -45,7 +45,7 @@ e mostra a linha do tempo de cada chave. Quem liberou recebe aviso quando a chav
 |---|---|---|---|---|
 | [v1](v1.md) | — | Registro retroativo do módulo já existente. | — | — |
 | [v2](v2.md) | 2026-12-04 | Corrige o rótulo de ferramentas na confirmação e na edição. | — | [frontend #298](https://github.com/nord-center-org/nord-tool-frontend/pull/298) |
-| [v3](v3.md) | 2026-12-16 | Pack P1: contas no backend, retirada duplicada bloqueada, previsão, motivo, lote, cancelamento, recebimento por código/QR, aviso de atraso, histórico paginado com exportação, cargos liberadores. | `feature-controle-chaves-v3` | ver [v3](v3.md) |
+| [v3](v3.md) | 2026-12-16 | Pack P1: contas no backend, retirada duplicada bloqueada, previsão, motivo, lote, cancelamento, recebimento por código/QR, aviso de atraso, histórico paginado com exportação, cargos liberadores. | `feature-controle-chaves-v3` | [scripts-sql #115](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/115), [backend #200](https://github.com/nord-center-org/nord-tool-backend/pull/200), [frontend #377](https://github.com/nord-center-org/nord-tool-frontend/pull/377), [infra #236](https://github.com/nord-center-org/nord-center-infra-agent/pull/236) |
 
 ## Correções
 
