@@ -38,7 +38,7 @@ Registro diário da obra: cada dia tem resumo e fotos com legenda, em ordem esco
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-12-03 | Fotos do dia com legenda, PDF ao fechar o dia e PDF/vídeo de evolução do período | `feature-diario-obra` | sql#98, back#160, front#277 |
-| [v2](v2.md) | 2026-12-16 | Confirmações, histórico do dia com PDFs anteriores, ordem e limite de fotos, lista paginada, busca e lembrete das 17h | `feature-diario-obra-v2` | (preenchido depois de abrir os PRs) |
+| [v2](v2.md) | 2026-12-16 | Confirmações, histórico do dia com PDFs anteriores, ordem e limite de fotos, lista paginada, busca e lembrete das 17h | `feature-diario-obra-v2` | [scripts-sql#114](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/114), [backend#199](https://github.com/nord-center-org/nord-tool-backend/pull/199), [frontend#375](https://github.com/nord-center-org/nord-tool-frontend/pull/375), [infra#234](https://github.com/nord-center-org/nord-center-infra-agent/pull/234) |
 
 ## Correções
 
