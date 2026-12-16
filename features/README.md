@@ -39,7 +39,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
 | Controle de treinamentos | [`controle-treinamentos`](controle-treinamentos/README.md) | [v1](controle-treinamentos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de projetos | [`controle-projetos`](controle-projetos/README.md) | [v1](controle-projetos/v1.md) | scripts-sql, backend, frontend | ativa |
-| Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v1](controle-fvs/v1.md) | scripts-sql, backend, frontend | ativa |
+| Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v2](controle-fvs/v2.md) | scripts-sql, backend, frontend | ativa |
 | Configurações | [`configuracoes`](configuracoes/README.md) | [v2](configuracoes/v2.md) | scripts-sql, backend, frontend | ativa |
 | Mapeamento de pendências | [`pendencias-canteiro`](pendencias-canteiro/README.md) | [v2](pendencias-canteiro/v2.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
