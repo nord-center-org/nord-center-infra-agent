@@ -47,4 +47,4 @@ Manda avisos do NordTool direto para o celular (ou computador), mesmo com o app 
 
 ## Dependências e impactos
 
-Ouve eventos do [cronograma semanal](../cronograma-semanal/README.md) e do [SAC](../sac/README.md). Configuração opcional no backend: `NORD_PUSH_VAPID_PUBLIC`/`NORD_PUSH_VAPID_PRIVATE` (senão o par é gerado e guardado no banco), `NORD_PUSH_SUBJECT` (ou `NORD_APP_URL`) e `NORD_PUSH_LEMBRETES=false` para desligar os lembretes numa instância.
+Ouve eventos do [cronograma semanal](../cronograma-semanal/README.md) e do [SAC](../sac/README.md). Desde a [SAC v6](../sac/v6.md), a preferência "SAC" também leva a quem tem ADMIN no SAC os avisos de chamado novo, chamado reaberto e mensagem de quem abriu, e a quem abriu as mensagens dos administradores na conversa (regra RN-15 do SAC). Configuração opcional no backend: `NORD_PUSH_VAPID_PUBLIC`/`NORD_PUSH_VAPID_PRIVATE` (senão o par é gerado e guardado no banco), `NORD_PUSH_SUBJECT` (ou `NORD_APP_URL`) e `NORD_PUSH_LEMBRETES=false` para desligar os lembretes numa instância.

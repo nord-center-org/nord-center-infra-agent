@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `games` |
 | Status | ativa |
-| Versão atual | [v59](v59.md) |
+| Versão atual | [v61](v61.md) |
 | Para continuar | [ROTEIRO.md](ROTEIRO.md) (receita de jogo novo, regras dos próximos jogos e pendências) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
@@ -28,6 +28,8 @@ Deep fishing tem três mares em 3D, mantendo a câmera lateral e os modos Pescar
 Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetórias e modos (v46).
 
 ## Regras de negócio vigentes
+
+- **RN-v61:** ao escolher Jogar online, a partida nativa abre assim que a sala aceita o anfitrião. Salas disponíveis e Modo Tela seguem separados. O controle virtual tem analógico fixo ou dinâmico. No Dominó o toque escolhe a peça e a ponta; no UNO a mesa volta ao visual clássico e o Espelhinho joga as cartas de mesmo número. O 1945 mantém o jogo de naves com a capa anterior. _(v61)_
 
 - **RN-v55:** Dynamike Rush usa cenário lateral, minérios, avatares e carrinhos 3D sem alterar a grade, física ou slots; fallback Canvas. _(v55)_
 - **RN-v54:** Naval war apresenta grades 3D com peças estilizadas e fallback; as posições da frota alheia não afundada continuam privadas, inclusive no fim. _(v54)_
@@ -315,6 +317,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 | [v57](v57.md) | 2026-12-15 | Big Boss em 3D | feature-games-release-v59 | Publicado no Develop |
 | [v58](v58.md) | 2026-12-16 | Call of zombie FPS | feature-games-release-v59 | Publicado no Develop |
 | [v59](v59.md) | 2026-12-16 | Worms em 3D e lote final | feature-games-release-v59 | Publicado no Develop |
+| [v61](v61.md) | 2026-12-16 | Entrada direta, analógico, UNO, Dominó e capa do 1945 | feature-games-v61 | PRs de frontend e infra |
 
 ## Biblioteca importada (v32)
 
