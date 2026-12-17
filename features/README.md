@@ -17,7 +17,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v2](central-equipe/v2.md) | scripts-sql, backend, frontend | ativa |
 | Compartilhamento de arquivos | [`compartilhamento`](compartilhamento/README.md) | [v2](compartilhamento/v2.md) | scripts-sql, backend, frontend | cadernos ativos; planilhas, documentos e versões em revisão |
 | Cubicagem | [`cubicagem`](cubicagem/README.md) | [v1](cubicagem/v1.md) | scripts-sql, backend, frontend | ativa |
-| Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v2](controle-chaves/v2.md) | frontend | ativa |
+| Controle de Chaves | [`controle-chaves`](controle-chaves/README.md) | [v3](controle-chaves/v3.md) | scripts-sql, backend, frontend | ativa |
 | Conversor de arquivos | [`conversor-arquivos`](conversor-arquivos/README.md) | [v1](conversor-arquivos/v1.md) | frontend | ativa |
 | Cronograma semanal | [`cronograma-semanal`](cronograma-semanal/README.md) | [v4](cronograma-semanal/v4.md) | scripts-sql, backend, frontend | ativa |
 | Documento unificado | [`documento-unificado`](documento-unificado/README.md) | [v1](documento-unificado/v1.md) | scripts-sql, backend, frontend | planejada (só spec) |
@@ -36,16 +36,16 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Placas | [`placas`](placas/README.md) | [v5](placas/v5.md) | scripts-sql, backend, frontend | ativa |
 | Relatório fotográfico | [`relatorio-fotografico`](relatorio-fotografico/README.md) | [v5](relatorio-fotografico/v5.md) | scripts-sql, backend, frontend | ativa |
 | Repertório (Estúdio) | [`repertorio`](repertorio/README.md) | [v21](repertorio/v21.md) | scripts-sql, backend, frontend | ativa |
-| SAC | [`sac`](sac/README.md) | [v5](sac/v5.md) | scripts-sql, backend, frontend | ativa |
+| SAC | [`sac`](sac/README.md) | [v6](sac/v6.md) | scripts-sql, backend, frontend | ativa |
 | Controle de treinamentos | [`controle-treinamentos`](controle-treinamentos/README.md) | [v1](controle-treinamentos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Controle de projetos | [`controle-projetos`](controle-projetos/README.md) | [v1](controle-projetos/v1.md) | scripts-sql, backend, frontend | ativa |
-| Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v1](controle-fvs/v1.md) | scripts-sql, backend, frontend | ativa |
+| Controle de FVs | [`controle-fvs`](controle-fvs/README.md) | [v2](controle-fvs/v2.md) | scripts-sql, backend, frontend | ativa |
 | Configurações | [`configuracoes`](configuracoes/README.md) | [v2](configuracoes/v2.md) | scripts-sql, backend, frontend | ativa |
 | Mapeamento de pendências | [`pendencias-canteiro`](pendencias-canteiro/README.md) | [v2](pendencias-canteiro/v2.md) | scripts-sql, backend, frontend | ativa |
 | Controle de Lote de Cerâmica | [`lote-ceramica`](lote-ceramica/README.md) | [v2](lote-ceramica/v2.md) | frontend | ativa |
 | Entrega | [`entrega`](entrega/README.md) | [v1](entrega/v1.md) | frontend | ativa |
 | Base de interface | [`interface-base`](interface-base/README.md) | [v2](interface-base/v2.md) | frontend | ativa |
-| Diário de obras | [`diario-obra`](diario-obra/README.md) | [v1](diario-obra/v1.md) | scripts-sql, backend, frontend | ativa |
+| Diário de obras | [`diario-obra`](diario-obra/README.md) | [v2](diario-obra/v2.md) | scripts-sql, backend, frontend | ativa |
 | Mapas mentais e Fluxo de atividades | [`mapas-mentais`](mapas-mentais/README.md) | [v1](mapas-mentais/v1.md) | sql, backend, frontend | ativa |
 | Desenvolvimento acadêmico | [`academico`](academico/README.md) | [v1](academico/v1.md) | sql, backend, frontend | ativa |
 | Treinos | [`treinos`](treinos/README.md) | [v2](treinos/v2.md) | sql, backend, frontend | ativa |
