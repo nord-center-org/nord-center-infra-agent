@@ -12,12 +12,12 @@ A spec vira 10 etapas: cinco no backend (Helena) e cinco no frontend (Bento), co
 | E02 jjwt 0.12 | parte do back 1 | backend | 4–6 h | E01 |
 | E03 Spring Boot 3.5 e Jakarta | back 1 | backend | 24–32 h | E02 |
 | E04 Spring Boot 4.x e Jackson 3 | back 1 e 2 | backend | 16–24 h | E03 |
-| E05 Gates bloqueantes no backend | gates 1 a 3 | backend | 4–6 h | E04 |
+| E05 Gates bloqueantes no backend | gates 1 a 3 | backend | 4–6 h | E04; o bloqueio no merge, SPEC-01 E02 |
 | E06 Node 24, `npm ci`, nginx sem root e Dependabot | front 1 e 5 | frontend | 4–6 h | — |
 | E07 Fim dos resíduos do Mocha | front 2 | frontend | 3–4 h | — |
 | E08 Troca do `xlsx` | front 3 | frontend | 6–8 h | — |
 | E09 Dependências com major atrasado | front 4 | frontend | 12–20 h | E06 |
-| E10 Gates bloqueantes no frontend | gates 1 a 3 | frontend | 3–4 h | E08 e E09 |
+| E10 Gates bloqueantes no frontend | gates 1 a 3 | frontend | 3–4 h | E08 e E09; o bloqueio no merge, SPEC-01 E02 |
 
 **Total:** 82 a 118 horas, dentro dos 88 a 128 horas da spec (o `SecurityFilterChain` já existe, o que encurta a E03).
 
@@ -99,18 +99,18 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 1. 🤖 `.github/workflows/pipeline-dev.yml`, `osv-scanner.toml`, `.trivyignore` e a checagem de expiração.
 2. 👤 **Nicolas (dono):** marcar os jobs de scan como obrigatórios na proteção da `develop` do backend (Settings → Rules), se a SPEC-01 E02 já tiver criado o ruleset. Conferir: um PR de teste com dependência vulnerável fica bloqueado. **Confirmado:** pendente
 
-**Aceite:** critério 4 da spec no backend.
+**Aceite:** critério 4 da spec no backend. Como na E10, o bloqueio no merge só fecha depois da SPEC-01 E02.
 
 ## E06 — Node 24, `npm ci`, nginx sem root e Dependabot
 
-**O que fazer:** `node:24-alpine` por digest no `dockerfile` e `node-version: 24` nos jobs do `pipeline.yml`; `npm ci` no build da imagem; `nginxinc/nginx-unprivileged` por digest, com `nginx.conf` ouvindo na porta 8080 (o `EXPOSE` e a porta do serviço no Railway mudam juntos); `.github/dependabot.yml` com npm, docker e github-actions, semanal, para `develop`.
+**O que fazer:** `node:24-alpine` por digest no `dockerfile` e `node-version: 24` nos jobs do `pipeline.yml`; `npm ci` no build da imagem; `nginxinc/nginx-unprivileged` por digest. A porta externa não muda nesta etapa: o `nginx.conf` vira template e ouve na porta que o Railway passa em `PORT` (hoje 80 no arquivo), para imagem e roteador nunca esperarem portas diferentes; `.github/dependabot.yml` com npm, docker e github-actions, semanal, para `develop`.
 
 **Execução:**
 
-1. 🤖 `dockerfile`, `nginx.conf`, `.github/workflows/pipeline.yml` e `.github/dependabot.yml`. O PR diz no topo que o merge precisa da troca de porta do passo 2 e não é mesclado sem ela.
-2. 👤 **Nicolas (dono):** no mesmo momento do merge, trocar a porta do serviço do frontend no Railway para 8080 (variável `PORT` ou Networking do serviço). Conferir: o site abre depois do deploy. **Confirmado:** pendente
+1. 🤖 `dockerfile`, `nginx.conf` (template com `PORT`), `.github/workflows/pipeline.yml` e `.github/dependabot.yml`, mais um teste de fumaça no CI que sobe a imagem e confere a raiz, uma rota aberta direto (por exemplo `/obras`), um asset do build e um arquivo de `/games-player/`. O PR traz o rollback: reimplantar no Railway o deploy anterior (Deployments → Redeploy).
+2. 👤 **Nicolas (dono):** depois do merge, conferir no site publicado a raiz, uma rota aberta direto pelo endereço, os assets (tela sem erro de carregamento) e uma tela que chama a API (o nginx não faz proxy da API; o navegador chama o backend direto). Se algo falhar, reimplantar o deploy anterior. Conferir: as quatro checagens passam. **Confirmado:** pendente
 
-**Aceite:** build da imagem em Node 24 com `npm ci`; o container roda sem root; o site publicado abre.
+**Aceite:** build da imagem em Node 24 com `npm ci`; o container roda sem root na mesma porta externa; o teste de fumaça do CI e as checagens no site publicado passam.
 
 ## E07 — Fim dos resíduos do Mocha
 
@@ -124,12 +124,13 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 
 ## E08 — Troca do `xlsx`
 
-**O que fazer:** `xlsx@0.18.5` (abandonado no npm, com vulnerabilidades) é usado em 16 arquivos. Trocar pela versão atual do SheetJS, pelo tarball do CDN oficial fixado no lockfile, mantendo a mesma API (P4). Testes das importações e exportações de planilha afetadas.
+**O que fazer:** `xlsx@0.18.5` (abandonado no npm, com vulnerabilidades) é usado em 16 arquivos. Trocar pela versão atual do SheetJS, pelo tarball do CDN oficial fixado no lockfile, mantendo a mesma API (P4). A mesma API não garante o mesmo comportamento nas telas: antes da troca entram fixtures sintéticas (sem dados reais) de Entrega, Treinamentos e Cronograma, com testes de importação e de reexportação que cobrem datas brasileiras, zeros à esquerda, células vazias e planilha inválida; os testes rodam na versão antiga e na nova.
 
 **Execução:**
 
-1. 🤖 `package.json`, `package-lock.json` e os ajustes nos 16 arquivos, se a API mudar.
-2. 👤 **Nicolas (dono):** no ambiente publicado, importar e exportar uma planilha em duas telas que usam (por exemplo convidados e relatório de Obras). Conferir: os arquivos abrem no Excel e no LibreOffice. **Confirmado:** pendente
+1. 🤖 Fixtures e testes de importação e reexportação (Entrega, Treinamentos, Cronograma), verdes na versão atual.
+2. 🤖 `package.json`, `package-lock.json` e os ajustes nos 16 arquivos, com os mesmos testes verdes na versão nova.
+3. 👤 **Nicolas (dono):** no ambiente publicado, importar e exportar uma planilha em duas telas que usam (por exemplo convidados e relatório de Obras). Conferir: os arquivos abrem no Excel e no LibreOffice. **Confirmado:** pendente
 
 **Aceite:** nenhum `xlsx@0.18.5` no lockfile; importação e exportação conferidas.
 
@@ -152,7 +153,7 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 1. 🤖 `.github/workflows/pipeline.yml`, arquivo de exceções e checagem de expiração.
 2. 👤 **Nicolas (dono):** marcar os jobs de scan como obrigatórios na proteção da `develop` do frontend, se o ruleset da SPEC-01 E02 existir. Conferir: um PR de teste com dependência vulnerável fica bloqueado. **Confirmado:** pendente
 
-**Aceite:** critério 4 da spec no frontend; com a E05, a spec inteira.
+**Aceite:** critério 4 da spec no frontend; com a E05, a spec inteira. O bloqueio no merge (check obrigatório) só fecha depois da SPEC-01 E02, que cria os rulesets; até lá, a etapa entrega o scanner falhando no CI e fica `em-andamento` no passo 2.
 
 ## Branches sugeridas
 
@@ -174,7 +175,7 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 - **Rotas que dependiam do `ant_path_matcher`:** uma regra de segurança que deixa de casar pode abrir ou fechar uma rota. As duas guardas cobrem as rotas protegidas; a E03 roda a lista completa de rotas antes e depois.
 - **Boot 4.0 sai do suporte em 31/12/2026:** a E04 mira a 4.1 ou a mais recente; se a E04 começar antes da 4.1 sair, P2 decide.
 - **Sessões em uso na troca do jjwt:** coberto pelo teste de token antigo da E02.
-- **Porta do nginx sem root:** a troca para 8080 precisa ser feita no Railway junto do merge da E06, senão o site sai do ar.
+- **Porta do nginx sem root:** evitada na E06 mantendo a porta externa (template com `PORT`); teste de fumaça no CI e rollback pelo deploy anterior.
 - **Gates que bloqueiam no primeiro dia:** o que já estiver vulnerável sem correção entra como exceção com prazo, nunca com `continue-on-error`.
 - **Deploy direto em `develop`:** hoje o Railway publica a partir da `develop`. Se a produção separada (MVP item 7) vier antes, as conferências 👤 passam a ser no ambiente de desenvolvimento.
 
