@@ -88,4 +88,4 @@
 - **Contexto:** hoje o front não usa cookie próprio nem analytics; usa `sessionStorage` (sessão por aba e avisos) e `localStorage` (preferências, filtros e progresso dos games), tudo estritamente necessário ou de preferência do próprio usuário.
 - **Recomendação:** sem banner; só a página `/cookies` informando. O banner entra quando a SPEC-06 trouxer RUM ou analytics.
 - **Decidir em:** E03
-- **Resposta:** pendente
+- **Resposta:** sem banner; só a página `/cookies` informando. O banner entra quando a SPEC-06 trouxer RUM ou analytics. A captura de erros do front (SPEC-06 E04) não conta: não guarda nada no navegador nem identifica a pessoa (D2 da SPEC-06). Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)

@@ -54,6 +54,8 @@
 
 **Aceite:** os textos têm versão e data, citam todos os grupos de dados do inventário e foram aprovados por uma pessoa.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou com o [inventário](inventario-dados.md) (20 grupos, 147 tabelas conferidas, armazenamento no navegador e suboperadores) e os quatro rascunhos em [textos/](textos/), todos na versão 1, marcados como provisórios e sem revisão de advogado (P1). O país de cada suboperador, fora o Sentry, fica para a E07. A P7 foi respondida pela recomendação. A etapa segue em andamento até o passo 👤 2 (o Nicolas revisa e aprova os textos).
+
 ## E02 — Aceite registrado (MVP)
 
 - **SQL:** tabela nova `aceite_documento` com usuário, documento (`privacidade`, `termos_uso`, `termos_assinatura`), versão e data e hora. Sem IP nem navegador (P3).
