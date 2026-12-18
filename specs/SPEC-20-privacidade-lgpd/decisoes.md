@@ -39,7 +39,11 @@
 ### P1 — Quem revisa os textos, já que o jurídico pago seria custo adicional?
 
 - **Contexto:** a spec pede revisão jurídica. A regra é não ter custo adicional. Advogado pago é custo; sem revisão, há risco legal.
-- **Recomendação:** o Nicolas revisa com base nos guias públicos da ANPD (gratuitos), e a revisão por advogado entra antes da primeira venda (SPEC-17/SPEC-22), quando houver receita. Até lá, os textos ficam marcados "versão 1, sujeita a revisão jurídica".
+- **Recomendação:** duas revisões separadas, sem misturar uma com a outra:
+  - **revisão de produto:** o Nicolas confere se o texto descreve o que o NordTool faz de verdade, com base no inventário da E01 e nos guias públicos da ANPD;
+  - **revisão jurídica:** etapa própria, com o caminho sem custo procurado primeiro (por exemplo, núcleo de prática jurídica de faculdade). Se só houver caminho pago, quem decide é o Nicolas; a revisão não fica condicionada à receita da primeira venda.
+  - Enquanto a revisão jurídica não acontecer, a página mostra que é uma versão provisória ainda não revisada por advogado. O texto provisório nunca aparece como definitivo.
+- **Revisão do Bento (#249):** pediu exatamente essa separação e que a revisão jurídica não dependa da receita. Recomendação ajustada.
 - **Decidir em:** E01
 - **Resposta:** pendente
 
@@ -68,6 +72,7 @@
 
 - **Contexto:** a SPEC-21 (multi-tenancy) já prevê na E11 exportar, excluir e restaurar uma conta. A SPEC-20 fala em "exportação e exclusão por conta". Fazer nas duas duplica.
 - **Recomendação:** a SPEC-20 cobre a pessoa (titular, qualquer usuário); a conta B2B inteira fica na SPEC-21 E11, reaproveitando o serviço de exportação da E04 desta spec.
+- **Revisão do Bento (#249):** concorda com o recorte: direitos da pessoa na SPEC-20 e operação da empresa inteira na SPEC-21 E11, com ações e mensagens distintas na tela.
 - **Decidir em:** antes da aprovação
 - **Resposta:** pendente
 

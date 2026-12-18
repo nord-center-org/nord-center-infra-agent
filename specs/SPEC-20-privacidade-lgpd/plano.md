@@ -62,14 +62,18 @@
   - endpoint público que devolve a versão vigente;
   - o cadastro grava o aceite junto com o usuário, na mesma transação;
   - endpoint autenticado para aceitar uma versão nova;
-  - a sessão informa quais documentos estão pendentes.
+  - a sessão informa quais documentos estão pendentes;
+  - o cadastro e o aceite enviam a versão que a pessoa leu. Se não for a vigente, o servidor recusa com um código próprio (`VERSAO_DESATUALIZADA`) e devolve a versão nova, sem gravar nem o aceite nem o cadastro.
 - **Testes** no padrão dos `*ServiceImplTest` (cobertura de 90%).
 
 **Execução:**
 
 1. 🤖 DDL e entrada no `filelist.txt` (SQL), serviço, endpoints e testes (backend), em partes pela branch mãe.
 
-**Aceite:** um cadastro de teste grava o aceite com a versão vigente. Depois de publicar uma versão nova, o mesmo usuário aparece com o aceite pendente.
+**Aceite:**
+- um cadastro de teste grava o aceite com a versão vigente;
+- depois de publicar uma versão nova, o mesmo usuário aparece com o aceite pendente;
+- um cadastro enviado com a versão anterior é recusado com `VERSAO_DESATUALIZADA` e não deixa usuário nem aceite parcial no banco.
 
 ## E03 — Telas públicas e aceite (MVP, Bento)
 
@@ -77,13 +81,21 @@
 - Caixa de aceite obrigatória no `/cadastro`, com links para os textos.
 - Aviso de nova versão para quem já usa: aceitar para continuar.
 - Links no rodapé do login e em Configurações.
-- Novidade na tela inicial (`policies/novidades.md`). O app Android é a WebView do site, então não precisa de APK novo.
+- **Versão desatualizada no cadastro:** se o servidor recusar com `VERSAO_DESATUALIZADA`, a tela mantém os campos, avisa que o texto mudou, abre a versão nova e pede o aceite de novo.
+- **Ida e volta:** abrir Termos ou Privacidade a partir do cadastro e voltar não apaga o formulário, no navegador e no celular.
+- Novidade na tela inicial (`policies/novidades.md`).
+- **App Android:** a necessidade de APK novo é decidida pela `policies/app-android.md` e pelos arquivos que o PR realmente muda (`android/`, endereço publicado, ícone), não por suposição. O teste no Android entra no aceite.
 
 **Execução:**
 
 1. 🤖 Rotas, páginas, aceite no cadastro e aviso de versão, com testes, num PR do frontend.
 
-**Aceite:** as telas abrem sem login; o cadastro não envia sem o aceite; um usuário com versão pendente vê o aviso.
+**Aceite:**
+- as telas abrem sem login;
+- o cadastro não envia sem o aceite;
+- um usuário com versão pendente vê o aviso;
+- com o cadastro preenchido, publicar uma versão nova e enviar: a tela pede o novo aceite sem perder os campos;
+- no app Android: abrir as rotas públicas, voltar ao cadastro e aceitar sem perder os campos.
 
 ## E04 — Exportar meus dados (MVP)
 
@@ -91,6 +103,7 @@
 - **Escopo:** só os dados em que ele é o titular. Dados de outras pessoas que ele cadastrou, como convidados do casamento, entram como dados do módulo dele, sem nada além do que ele mesmo digitou.
 - **Execução síncrona** com limite de tamanho. Acima do limite, a mensagem pede para tentar mais tarde; a fila da SPEC-19 entra quando existir.
 - **Uso:** uma exportação por usuário a cada 24 horas.
+- **Erros distintos:** a falha da exportação e o limite (24 horas ou tamanho) voltam com códigos diferentes, para a tela mostrar cada um do seu jeito.
 
 **Execução:**
 
@@ -106,20 +119,34 @@
   - anonimiza o usuário onde o registro precisa ficar, como a autoria de uma vistoria da empresa;
   - apaga os arquivos dele.
 - **O que fica:** o que a lei obriga a manter, como os registros de acesso por 6 meses (Marco Civil), conforme o inventário.
-- **Último administrador:** o último administrador de uma conta não pode se excluir sem transferir a administração (regra já existente em Acessos: `ULTIMO_ADMIN`).
+- **Escopo:** a exclusão é só do perfil pessoal. Nada nesta etapa apaga, transfere ou altera a empresa (P5).
+- **Último administrador:** a pessoa que é a última administradora ativa não pode se excluir sem antes transferir a administração. A regra já existe em Acessos (`ULTIMO_ADMIN`, `AcessoServiceImpl`), mas hoje é **global**: conta todos os usuários do sistema, não por empresa. Enquanto a SPEC-21 não separar as contas, a E05 usa a regra global. Quando a SPEC-21 E02 trouxer `id_conta_cliente`, a checagem passa a ser por empresa, e a E05 depende dessa versão.
+- **Prazo:** o servidor devolve a data-limite do cancelamento, e a tela mostra essa data, sem calcular por conta própria.
 
 **Execução:**
 
 1. 🤖 DDL, serviço, job e testes, em partes pela branch mãe.
 
-**Aceite:** um usuário de teste pede a exclusão e cancela; pede de novo e, depois do prazo (simulado no teste), some dos módulos pessoais e aparece anonimizado nos registros da empresa.
+**Aceite:**
+- um usuário de teste pede a exclusão e cancela;
+- pede de novo e, depois do prazo (simulado no teste), some dos módulos pessoais e aparece anonimizado nos registros da empresa;
+- casos de QA:
+  - pessoa em duas empresas;
+  - administradora única em uma delas, que recebe `ULTIMO_ADMIN` com o próximo passo de transferência;
+  - pessoa sem empresa.
 
 ## E06 — Telas de direitos do titular (MVP, Bento)
 
 - **"Minha conta":**
   - "Baixar meus dados";
   - "Corrigir dados", que já existe em `features/meus-dados`;
-  - "Excluir minha conta", com confirmação pelo nome, prazo de arrependimento e cancelamento.
+  - "Excluir meu perfil pessoal", com confirmação pelo nome, prazo de arrependimento e cancelamento. O texto deixa claro que a empresa não é afetada; operar a empresa inteira fica na SPEC-21 E11.
+- **Estados:**
+  - solicitação registrada, com a data-limite que o servidor devolveu;
+  - cancelamento depois de recarregar a página;
+  - prazo expirado;
+  - última administradora, com o próximo passo de transferência.
+- **Download:** a falha e o limite temporário aparecem como mensagens diferentes.
 - **Novidade na tela inicial.**
 
 **Execução:**
