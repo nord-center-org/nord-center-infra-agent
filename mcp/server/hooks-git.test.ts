@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { chmodSync, mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, mkdtempSync, unlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { INFRA_ROOT } from "./projects.js";
@@ -13,8 +13,10 @@ const BASH = "/bin/bash";
 /** PATH com git, coreutils e, opcionalmente, um gitleaks falso que sai com o código pedido. */
 function pathFalso(codigoGitleaks?: number): string {
   const pasta = mkdtempSync(path.join(tmpdir(), "bin-"));
-  for (const ferramenta of ["git", "timeout", "cat", "tr", "grep", "jq", "node", "dirname", "env"]) {
-    const origem = spawnSync("sh", ["-c", `command -v ${ferramenta}`], { encoding: "utf8" }).stdout.trim();
+  for (const ferramenta of ["git", "timeout", "cat", "tr", "grep", "jq", "node", "dirname", "env", "mktemp", "rm", "bash", "sh"]) {
+    // Prefere o binário do sistema: wrappers no PATH do ambiente podem depender de outras variáveis.
+    const doSistema = ["/usr/bin", "/bin"].map(p => path.join(p, ferramenta)).find(p => existsSync(p));
+    const origem = doSistema ?? spawnSync("sh", ["-c", `command -v ${ferramenta}`], { encoding: "utf8" }).stdout.trim();
     if (origem) execFileSync("ln", ["-s", origem, path.join(pasta, ferramenta)]);
   }
   if (codigoGitleaks !== undefined) {
@@ -67,6 +69,59 @@ test("pre-commit bloqueia quando o Gitleaks acha segredo, falha ou passa do temp
   assert.match(rodar("pre-commit", raiz, pathFalso(2)).stderr, /falhou \(código 2\)/);
   assert.match(rodar("pre-commit", raiz, pathFalso(124)).stderr, /passou de/);
   assert.equal(rodar("pre-commit", raiz, pathFalso(0)).status, 0);
+});
+
+/** Repositório com ESLint falso que lê o stdin e reprova o texto RUIM. */
+function repoComEslint(): string {
+  const raiz = repoTemporario();
+  writeFileSync(path.join(raiz, "package.json"), '{"devDependencies":{"eslint":"9"}}');
+  mkdirSync(path.join(raiz, "node_modules", ".bin"), { recursive: true });
+  const eslint = path.join(raiz, "node_modules", ".bin", "eslint");
+  writeFileSync(eslint, "#!/bin/sh\nif grep -q RUIM; then echo ruim >&2; exit 1; fi\n");
+  chmodSync(eslint, 0o755);
+  return raiz;
+}
+
+test("pre-commit: o ESLint lê a versão staged, nos dois sentidos do staging parcial", () => {
+  const raiz = repoComEslint();
+  writeFileSync(path.join(raiz, "x.ts"), "const ok = 1;\n");
+  execFileSync("git", ["add", "x.ts"], { cwd: raiz });
+  writeFileSync(path.join(raiz, "x.ts"), "RUIM\n");
+  const bom = rodar("pre-commit", raiz, pathFalso(0));
+  assert.equal(bom.status, 0, `staged bom, cópia ruim: passa (${bom.stderr})`);
+  execFileSync("git", ["add", "x.ts"], { cwd: raiz });
+  writeFileSync(path.join(raiz, "x.ts"), "const ok = 1;\n");
+  const r = rodar("pre-commit", raiz, pathFalso(0));
+  assert.equal(r.status, 1, "staged ruim, cópia boa: bloqueia");
+  assert.match(r.stderr, /versão staged de x\.ts/);
+});
+
+test("pre-commit: falha ao listar os staged bloqueia em vez de parecer lista vazia", () => {
+  const raiz = repoComEslint();
+  writeFileSync(path.join(raiz, "x.ts"), "RUIM\n");
+  execFileSync("git", ["add", "x.ts"], { cwd: raiz });
+  const bin = pathFalso(0);
+  const gitReal = execFileSync("sh", ["-c", "command -v git"], { encoding: "utf8" }).trim();
+  unlinkSync(path.join(bin, "git"));
+  writeFileSync(path.join(bin, "git"), `#!/bin/sh\n[ "$1" = diff ] && exit 128\nexec ${gitReal} "$@"\n`);
+  chmodSync(path.join(bin, "git"), 0o755);
+  const r = rodar("pre-commit", raiz, bin);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /não consegui listar/);
+});
+
+test("integração: git commit de verdade com os argumentos do MCP roda o hook, mesmo com hooksPath trocado no clone", () => {
+  const raiz = repoTemporario();
+  mkdirSync(path.join(raiz, ".githooks"));
+  execFileSync("cp", [path.join(MODELOS, "pre-commit"), path.join(raiz, ".githooks", "pre-commit")]);
+  execFileSync("git", ["config", "core.hooksPath", "/dev/null"], { cwd: raiz });
+  const commit = (codigo: number) => spawnSync("git", argumentosCommit(raiz, "teste", ["a.txt"]), { cwd: raiz, encoding: "utf8", env: { PATH: pathFalso(codigo), HOME: raiz } });
+  const bloqueado = commit(1);
+  assert.notEqual(bloqueado.status, 0);
+  assert.match(bloqueado.stderr, /possível segredo/);
+  assert.equal(spawnSync("git", ["rev-parse", "--verify", "HEAD"], { cwd: raiz }).status, 128, "nenhum commit criado");
+  assert.equal(commit(0).status, 0);
+  assert.equal(spawnSync("git", ["rev-parse", "--verify", "HEAD"], { cwd: raiz }).status, 0);
 });
 
 test("pre-push recusa develop, master e main e exige a base", () => {
