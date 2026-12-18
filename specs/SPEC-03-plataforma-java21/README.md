@@ -21,7 +21,7 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Java 21 no Spring Boot 2.7 | backend | planejada | — | — | — | — |
+| E01 | Java 21 no Spring Boot 2.7 | backend | em-andamento | zzNICK | `chore-spec-03-e01-java21` | — | 2026-12-18 |
 | E02 | jjwt 0.12 | backend | planejada | — | — | — | — |
 | E03 | Spring Boot 3.5 e Jakarta | backend | planejada | — | — | — | — |
 | E04 | Spring Boot 4.x e Jackson 3 | backend | planejada | — | — | — | — |
