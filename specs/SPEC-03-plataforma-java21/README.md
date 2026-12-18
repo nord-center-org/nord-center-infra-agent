@@ -5,7 +5,7 @@
 | ID | SPEC-03 |
 | Tipo | correcao |
 | Prioridade | P0 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | SPEC-01 (tamanho de PR). Deve vir antes das SPEC-04, 06, 07, 09, 12, 14 e 15, que já assumem a versão nova. |
@@ -13,7 +13,7 @@
 
 Levar backend e frontend para versões com suporte de segurança. Depois disso, o scan de vulnerabilidades deixa de só alertar e passa a bloquear merge e deploy. As duas coisas andam juntas: hoje o scan não bloqueia justamente porque a versão do Spring tem CVEs sem correção.
 
-Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) espera a aprovação do responsável, com as perguntas em [decisoes.md](decisoes.md). Backend (E01 a E05) com a Helena; frontend (E06 a E10) com o Bento.
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). Backend (E01 a E05) com a Helena; frontend (E06 a E10) com o Bento.
 
 ## Etapas
 
