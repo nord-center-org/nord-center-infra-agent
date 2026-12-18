@@ -77,6 +77,8 @@
 - depois de publicar uma versão nova, o mesmo usuário aparece com o aceite pendente;
 - um cadastro enviado com a versão anterior é recusado com `VERSAO_DESATUALIZADA` e não deixa usuário nem aceite parcial no banco.
 
+**Nota da execução (2026-12-18):** entrou em [nord-tool-scripts-sql#124](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/124) (`documento_versao` e `aceite_documento`, carga da versão 1) e [nord-tool-backend#222](https://github.com/nord-center-org/nord-tool-backend/pull/222). Os endpoints são `GET /publico/documentos` (sem login), `POST /conta/aceites` e `documentosPendentes` em `/auth/me`. O cadastro aceita `versaoPrivacidade` e `versaoTermosUso`. A versão é conferida antes de qualquer gravação: com a versão antiga, a resposta é 409 `VERSAO_DESATUALIZADA` e não fica usuário nem aceite. A mensagem diz qual texto mudou e para qual versão, e a tela lê a nova em `/publico/documentos`. O cadastro sem versões, como a tela de hoje, continua funcionando e deixa os dois textos pendentes até a E03. Os Termos da Assinatura não são exigidos no cadastro. Os três critérios de aceite foram conferidos de ponta a ponta, com a jar contra um PostgreSQL local.
+
 ## E03 — Telas públicas e aceite (MVP, Bento)
 
 - Páginas públicas `/privacidade`, `/cookies` e `/termos`, com versão e data, a partir dos textos aprovados.
@@ -118,6 +120,19 @@
 - nenhum dado de outro usuário aparece;
 - um usuário com arquivos acima do antigo limite de memória baixa o ZIP completo e também cada módulo separado;
 - um download interrompido no meio do ZIP não aparece como concluído: a tela mostra a falha, e a tentativa não conta para o limite de 24 horas.
+
+**Nota da execução (2026-12-18):** entrou em quatro PRs do backend, cada um abaixo de 500 linhas e funcionando sozinho: [#223](https://github.com/nord-center-org/nord-tool-backend/pull/223) (a base e o módulo Conta), [#224](https://github.com/nord-center-org/nord-tool-backend/pull/224) (módulos pessoais), [#225](https://github.com/nord-center-org/nord-tool-backend/pull/225) (arquivos enviados e Música) e [#226](https://github.com/nord-center-org/nord-tool-backend/pull/226) (acessos, notificações, compartilhamentos, obras, marketing e equipe). A parte SQL é o [nord-tool-scripts-sql#125](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/125) (`exportacao_dados`).
+- **Endpoints:** `GET /conta/dados/exportacao` devolve o ZIP com todos os módulos, e `?modulo=` devolve um só. `GET /conta/dados/exportacao/modulos` lista os módulos.
+- **Conteúdo:** 16 módulos, cada item vira um JSON e os arquivos ficam em `<módulo>/arquivos/`.
+- **Como é gerado:** o ZIP é escrito na própria requisição, com cursor de 500 linhas e um arquivo por vez na memória.
+- **Limite:** a segunda completa em 24 horas volta 429 `EXPORTACAO_LIMITE`, com a data de liberação, e o módulo avulso não conta. A conclusão é gravada só depois do último byte.
+
+Conferido de ponta a ponta:
+- dois usuários com dados nos mesmos módulos: nenhum dado do outro aparece;
+- tokens marcados numa conta de marketing não aparecem no ZIP, nem hash;
+- com a JVM em 128 MB de heap, 75 MB de arquivos saem no ZIP completo e no do módulo, sem erro de memória.
+
+O corte no meio do download está coberto em teste de unidade (não grava a conclusão). A parte do critério em que a tela mostra a falha é da E06.
 
 ## E05 — Solicitar exclusão (MVP)
 
