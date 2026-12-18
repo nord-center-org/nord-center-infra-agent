@@ -2,7 +2,7 @@
 
 1. Leia `projects/nord-tool-backend.md` e `steering/nord-tool-backend/`. Classifique o pedido e defina slug, versão e nome da branch conforme `policies/features.md`; se a feature já tiver pasta em `features/<slug>/`, leia a ficha e todas as versões.
 2. Inspecione os controllers, services, repositories, entidades e testes relevantes antes de escolher onde mudar.
-3. Preserve Java 11 e Spring Boot 2.7.x; valide entradas e mantenha regras de negócio fora dos controllers.
+3. Siga o Java e o Spring Boot do `pom.xml` (a migração é a SPEC-03); valide entradas e mantenha regras de negócio fora dos controllers.
 4. Considere transações, autorização, compatibilidade de API e migrações no repositório SQL.
 5. Para testes automatizados, siga a regra obrigatória: somente testes de classes `*ServiceImpl`, nomeados `*ServiceImplTest`, exercitando seus métodos públicos com JUnit 5 e Mockito. Não crie testes de controller, DTO/form, repository, handler, configuração, segurança ou integração. Quando o comportamento não puder ser coberto no `ServiceImpl`, registre a lacuna e inclua uma verificação manual objetiva no plano de validação. A única exceção são as duas guardas de segurança em `guard/` descritas em `steering/nord-tool-backend/testing.md`; se a funcionalidade criar rota pública, atualize a allowlist de `RotasProtegidasGuardTest`.
 6. Antes do push, rode `scripts/verificar.sh`; se a entrega passar de 500 linhas contadas, use a skill `parte-incremental`. Rode as verificações Maven documentadas no steering do backend, deixando claro quais testes foram executados e se a suíte existente ainda contém testes legados fora do padrão.
