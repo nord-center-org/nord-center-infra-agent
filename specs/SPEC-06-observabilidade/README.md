@@ -24,7 +24,7 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 | E01 | Health check real (MVP) | backend | em-andamento | zzNICK | `feature-spec-06-e01-health` | — | 2026-12-18 |
 | E02 | Escolha da ferramenta (MVP) | infra | em-andamento | zzNICK | `docs-spec-06-e02-ferramenta` | — | 2026-12-18 |
 | E03 | Captura de erros no backend (MVP) | backend | em-andamento | zzNICK | `feature-spec-06-e03-erros-backend` | — | 2026-12-18 |
-| E04 | Captura de erros no front (MVP) | frontend | planejada | — | — | — | — |
+| E04 | Captura de erros no front (MVP) | frontend | em-andamento | zzNICK | `feature-spec-06-e04-erros-front` | — | 2026-12-18 |
 | E05 | Alertas básicos (MVP) | infra | em-andamento | zzNICK | `docs-spec-06-e05-alertas` | — | 2026-12-18 |
 | E06 | Logs em JSON, envio e guia de logs | backend, infra | bloqueada | — | — | — | — |
 | E07 | Métricas, traces e dashboards | backend, frontend, infra | bloqueada | — | — | — | — |
