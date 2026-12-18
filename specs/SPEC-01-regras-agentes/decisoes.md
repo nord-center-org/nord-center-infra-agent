@@ -156,3 +156,10 @@ Cada pergunta diz quando precisa de resposta: `antes da aprovação` do plano ou
 - **Recomendação:** todo PR desses dois repositórios passa a ser aberto pela identidade do agente (P1), e o dono aprova. Quando entrar um segundo dev, um aprova o do outro.
 - **Decidir em:** E02
 - **Resposta:** seguir a recomendação: os PRs do backend e do frontend são abertos pela identidade do agente, e o dono aprova depois de todas as validações passarem. (2026-11-26, zzNICK)
+
+### P8 — Método de merge na promoção `develop` → `master`
+
+- **Contexto:** com "merge só por squash" também em `master`, cada promoção vira um commit só em `master`, que deixa de ter os commits de `develop`. Na promoção seguinte o GitHub compara histórias diferentes: o diff repete mudanças já promovidas e pode dar conflito sem motivo.
+- **Recomendação:** `develop` continua só squash; o ruleset de `master` aceita só merge commit, já que nela entra apenas o PR de promoção (`policies/release.md`). Nos repositórios, ficam ligados squash e merge commit, e o rebase fica desligado.
+- **Decidir em:** E02
+- **Resposta:** seguir a recomendação. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)

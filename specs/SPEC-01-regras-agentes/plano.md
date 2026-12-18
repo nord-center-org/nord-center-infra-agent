@@ -89,7 +89,7 @@ E05, E08 e E10: independentes
    - frontend: `Lint, Build & Testes`, `Secret Scanning`, `Resumo de Alertas`;
 
    As E03 e E04 acrescentam os checks novos. SQL (`Validação SQL`, `Secret Scanning`) e infra (`mcp-build`, `specs`) entram se a organização passar para um plano pago.
-5. **Repositório:** permitir só squash merge e apagar a branch depois do merge.
+5. **Repositório:** permitir squash e merge commit (o ruleset de `develop` aceita só squash; o de `master`, só merge commit, resposta P8) e apagar a branch depois do merge.
 6. **`protected-branches.md`:** regras nativas obrigatórias, com o passo a passo para aplicar e conferir; remover a ressalva "sem proteção nativa…".
 7. **Tirar o "opcional"** do ADR-006 (`decisions.md` e `architecture.md`) com um ADR novo que o substitui, e marcar no `roadmap.md` (fase 6) que as regras nativas passaram a ser obrigatórias.
 
@@ -98,7 +98,7 @@ E05, E08 e E10: independentes
 1. 🤖 `config/rulesets/develop.json`, `master.json` e `checks.json`.
 2. 🤖 `protected-branches.md` com o passo a passo, o ADR novo e o `roadmap.md`.
 3. 👤 **Dono (admin):** importar os rulesets em Settings > Rules do backend e do frontend, com a lista de bypass vazia, e conferir os nomes dos checks com os jobs de hoje. Conferir: os rulesets aparecem como "Active". **Confirmado:** pendente
-4. 👤 **Dono (admin):** em Settings > General dos dois repositórios, deixar só squash merge e ligar "apagar a branch depois do merge". Conferir: só "Allow squash merging" fica marcado. **Confirmado:** pendente
+4. 👤 **Dono (admin):** em Settings > General dos dois repositórios, deixar marcados squash merge e merge commit (sem rebase) e ligar "apagar a branch depois do merge" (resposta P8). Conferir: "Allow squash merging" e "Allow merge commits" marcados, "Allow rebase merging" desmarcado. **Confirmado:** pendente
 5. 🤖 Testes de aceite com o token do agente: push direto e force push em `develop` (esperado `GH013`) e merge sem aprovação, com o resultado no PR.
 
 **Aceite:**
