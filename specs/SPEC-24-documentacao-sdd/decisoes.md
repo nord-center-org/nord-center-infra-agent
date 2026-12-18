@@ -74,3 +74,7 @@
 ## Registro da E02
 
 - O PR [#279](https://github.com/nord-center-org/nord-center-infra-agent/pull/279) integrou a validação de fichas e collections em Develop. Corrigir uma versão histórica não exige criar contexto; uma ficha ou versão nova exige o contexto dos repositórios envolvidos. A leitura dinâmica em JavaScript do Postman não é tratada como valor literal.
+
+## Registro da E03
+
+- O PR [#283](https://github.com/nord-center-org/nord-center-infra-agent/pull/283) integrou a consulta de contexto por funcionalidade em Develop. A consulta é de leitura, limitada ao catálogo e ao contexto do repositório solicitado; não exige token de GitHub nem devolve o contexto de outro projeto.

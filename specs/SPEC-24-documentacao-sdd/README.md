@@ -23,7 +23,7 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 |---|---|---|---|---|---|---|---|
 | E01 | Estrutura, policy e templates (MVP) | infra | concluida | zzNICK | `docs-spec-24-e01-estrutura` | [nord-center-infra-agent#267](https://github.com/nord-center-org/nord-center-infra-agent/pull/267) | 2026-12-18 |
 | E02 | Validador da documentação no CI da infra (MVP) | infra | concluida | zzNICK | `ci-spec-24-e02-validador-docs` | [nord-center-infra-agent#279](https://github.com/nord-center-org/nord-center-infra-agent/pull/279) | 2026-12-18 |
-| E03 | `get_feature_context` no MCP (MVP) | infra | em-andamento | zzNICK | `feature-spec-24-e03-feature-context` | — | 2026-12-18 |
+| E03 | `get_feature_context` no MCP (MVP) | infra | concluida | zzNICK | `feature-spec-24-e03-feature-context` | [nord-center-infra-agent#283](https://github.com/nord-center-org/nord-center-infra-agent/pull/283) | 2026-12-18 |
 | E04 | Collections por funcionalidade (MVP) | infra | em-andamento | zzNICK | `chore-spec-24-e04-collections` | — | 2026-12-18 |
 | E05 | Documentação obrigatória nos PRs (MVP) | infra, sql, backend, frontend | planejada | — | — | — | — |
 | E06 | Retroativo: Vistoria e entrega (MVP) | infra | planejada | — | — | — | — |
