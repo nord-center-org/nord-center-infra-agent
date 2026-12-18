@@ -27,4 +27,28 @@ Antes de criar ou alterar uma classe, leia o padrão do tipo dela em [`padroes/`
 
 ## Injeção de dependências
 
-- Somente por construtor (`@RequiredArgsConstructor` com campos `final`, ou construtor explícito). Não use `@Autowired` em campo.
+- Somente por construtor (`@RequiredArgsConstructor` com campos `final`, ou construtor explícito). Não use `@Autowired`, `@Inject` nem `@Resource` em campo: o PMD reprova (regra `InjecaoEmCampo`).
+
+## Fronteira HTTP, nomes e comentários
+
+- **DTO obrigatório:** o controller recebe `*Form` e devolve `*Dto`; nunca expõe entidade de `domain/` nem a linha do banco. A conversão segue [`padroes/mapper.md`](padroes/mapper.md), sem MapStruct (ADR-017).
+- **Nomes em pt-br** para classes, métodos, variáveis e mensagens, como o código atual. Ficam em inglês só os sufixos do padrão (`Service`, `ServiceImpl`, `Repository`, `Dto`, `Form`) e os nomes vindos de bibliotecas.
+- **Comentário só quando necessário:** diga o porquê que o código não mostra (regra de negócio, limite externo, armadilha). Não repita o que o nome já diz nem deixe código comentado.
+
+## SOLID na prática
+
+- Uma responsabilidade por classe: `*ServiceImpl` grande demais vira dois serviços ou ganha um `*Calculator`.
+- Dependa de interfaces (`*Service`, `*Provider`), nunca da implementação.
+- Comportamento novo por estratégia nova (outra `*ServiceImpl` da mesma interface), não por `if` de tipo espalhado.
+
+## O que é verificado automaticamente
+
+`config/pmd/regras.xml` do backend, rodado no CI e no `scripts/verificar.sh` (SPEC-01 E10):
+
+| Regra | Efeito |
+|---|---|
+| `InjecaoEmCampo` (`@Autowired`/`@Inject`/`@Resource` em campo) | reprova o build |
+| Ruleset padrão do `maven-pmd-plugin` | reprova o build |
+| `GodClass`, `CyclomaticComplexity`, `CouplingBetweenObjects` | só no relatório `target/pmd.xml`. Em 2026-12-18 eram 28, 142 e 28 apontamentos; não aumente esses números |
+
+DTO obrigatório, nomes e comentários ficam com a revisão do PR (checklist do Revisor, SPEC-02).

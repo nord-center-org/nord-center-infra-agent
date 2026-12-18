@@ -33,7 +33,7 @@ O plano pede que a "Situação atual" seja conferida antes de começar. Resultad
 2. **Steerings por tipo de classe** no backend (controller read/write, form, dto, domain, repository + query `.properties`, service/impl, exception, mapper) e no front (page, componente, service, util), com regras e um exemplo real curto.
 3. **Skills, comandos e scripts:** skills `endpoint`, `migracao-sql`, `revisao-seguranca` e `parte-incremental`; `scripts/verificar.sh` em cada repositório rodando localmente os gates do CI.
 4. **Padrões de código e SOLID verificáveis:** consolidar `coding-standards.md` (DTO obrigatório, injeção por construtor, nomes em pt-br, comentário só quando necessário, SOLID); automatizar o que der com PMD (complexidade, God Class, acoplamento, `@Autowired` em campo); o resto vai para o checklist do Revisor (SPEC-02).
-5. **Decidir MapStruct** e registrar como ADR.
+5. **Decidir MapStruct** e registrar como ADR. Decidido: adiado para a SPEC-09 (P5, ADR-017).
 6. **Critérios para validar código de IA:** `policies/validacao-codigo-ia.md` com checklist preenchido em todo PR de agente.
 7. **Planejamento obrigatório antes do código:** plano no `vN.md` (escopo, arquivos, riscos, divisão em partes), parada para aprovação.
 8. **Mínimo privilégio:** token fine-grained por repositório, sem admin, Settings, secrets nem `Workflows: write`; nenhum acesso ao banco de produção ou shell em servidor; cada subagente só com as ferramentas do seu papel (SPEC-02).
