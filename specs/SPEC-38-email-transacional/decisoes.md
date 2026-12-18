@@ -61,4 +61,4 @@
 - **Contexto:** os modelos HTML precisam de um motor de templates. O backend não tem um. O Thymeleaf é o que o Spring Boot integra e não tem custo.
 - **Recomendação:** Thymeleaf só para os modelos de e-mail, sem uso em telas. A alternativa é montar o HTML com texto no Java, que é frágil e difícil de revisar.
 - **Decidir em:** E02
-- **Resposta:** pendente
+- **Resposta:** Thymeleaf só para os modelos de e-mail, sem uso em telas. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
