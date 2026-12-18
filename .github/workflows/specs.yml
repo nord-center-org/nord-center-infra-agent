@@ -55,3 +55,27 @@ jobs:
           else
             node scripts/specs/specs.mjs validar
           fi
+
+  features:
+    name: features
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Testar validador de features
+        run: node --test scripts/features/validar.test.mjs
+      - name: Validar catálogo e documentação
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            node scripts/features/validar.mjs --base "$BASE_SHA"
+          else
+            node scripts/features/validar.mjs
+          fi
