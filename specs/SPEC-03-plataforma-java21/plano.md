@@ -146,6 +146,15 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 
 **Aceite:** `npm outdated` só com majors que P5 deixou para depois, registrados.
 
+**Nota da execução (2026-12-18):** a etapa entrou em dez partes, uma família por PR ([nord-tool-frontend#404](https://github.com/nord-center-org/nord-tool-frontend/pull/404)). O `npm audit --omit=dev` caiu de 6 achados (1 crítico, 2 altos) para 3 moderados do `uuid`, que chega pelo `@fortune-sheet` sem correção. O `npm outdated` ficou só com estes itens:
+
+- `tailwindcss` 4: depois do MVP (P5).
+- `typescript` 7: o `typescript-eslint` mais novo (8.76) aceita só `typescript <6.1.0`; o frontend foi ao 6.0.3.
+- `@types/node` 26: fica no 24, o mesmo major do runtime (`.node-version`).
+- `onnxruntime-web` 1.31.1: fica na versão dev que o `@huggingface/transformers` 4.3.2 exige, porque o worker de letras importa os arquivos dela.
+
+O pdfjs 6 passou ao build legacy: o moderno chama `Map.prototype.getOrInsertComputed` sem polyfill, o que quebraria o PDF em WebViews antigos.
+
 ## E10 — Gates bloqueantes no frontend
 
 **O que fazer:** `npm audit --omit=dev --audit-level=high` e Trivy sem `continue-on-error`, também no PR, entrando no resumo como bloqueantes. Exceções por arquivo versionado com CVE, justificativa e expiração (P3).
