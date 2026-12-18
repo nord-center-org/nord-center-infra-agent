@@ -52,7 +52,7 @@
 - **Contexto:** a LGPD exige que a política indique o encarregado e um canal de contato.
 - **Recomendação:** o Nicolas como encarregado, com um e-mail de contato dedicado do domínio do NordTool (não o pessoal), criado junto com o e-mail transacional (SPEC-38).
 - **Decidir em:** E01
-- **Resposta:** pendente
+- **Resposta:** o Nicolas é o encarregado, com um e-mail de contato dedicado do domínio do NordTool (não o pessoal), criado junto com o e-mail transacional (SPEC-38); até lá, a política indica o encarregado e diz que o canal será publicado com o domínio. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P3 — O aceite guarda IP e navegador?
 
@@ -81,7 +81,7 @@
 - **Contexto:** termos de assinatura e DPA só valem quando houver cobrança (SPEC-22) e clientes B2B.
 - **Recomendação:** rascunhar na E01, junto com os outros, e publicar quando a SPEC-22 for ao ar. A política de privacidade e os termos de uso vão ao ar antes.
 - **Decidir em:** E01
-- **Resposta:** pendente
+- **Resposta:** rascunhar os termos de assinatura e o DPA na E01, junto com os outros textos, e publicá-los quando a SPEC-22 for ao ar; a política de privacidade e os termos de uso vão ao ar antes. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P7 — Sem banner de cookies enquanto não houver analytics?
 
