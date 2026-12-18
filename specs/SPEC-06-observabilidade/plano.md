@@ -48,6 +48,8 @@
 - a resposta pública não mostra versão, componentes nem detalhes;
 - o deploy no Railway espera o readiness.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou em [nord-tool-backend#220](https://github.com/nord-center-org/nord-tool-backend/pull/220). O Actuator expõe só `/actuator/health`, `/liveness` e `/readiness`, sem componentes nem detalhes; os outros endpoints respondem 401. Rodando local, `/nord-tool/health` e o readiness responderam 200, 503 com o banco parado e 200 de novo. O indicador de e-mail foi desligado, porque um SMTP fora derrubava a raiz do health com o banco no ar. A etapa segue em andamento até o passo 👤 2: no Railway, o health check do backend aponta para `/actuator/health/readiness`.
+
 ## E02 — Escolha da ferramenta (MVP)
 
 **Ferramenta (P1):**
