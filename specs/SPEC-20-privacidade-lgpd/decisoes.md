@@ -59,14 +59,14 @@
 - **Contexto:** guardar IP e navegador reforça a prova do aceite, mas é dado pessoal a mais (minimização).
 - **Recomendação:** guardar só usuário, documento, versão e data e hora. O registro de acesso já existe pela autenticação; o aceite dentro de uma sessão autenticada basta como prova.
 - **Decidir em:** E02
-- **Resposta:** pendente
+- **Resposta:** guardar só usuário, documento, versão e data e hora, sem IP nem navegador. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P4 — Exclusão: qual prazo de arrependimento e o que fica guardado?
 
 - **Contexto:** apagar na hora impede desfazer um engano; um prazo longo atrasa o direito do titular. Algumas coisas a lei obriga a manter (registros de acesso a aplicação por 6 meses, Marco Civil).
 - **Recomendação:** 15 dias para cancelar; depois, apagar os dados pessoais, anonimizar o autor nos registros da empresa e manter só os registros de acesso pelo prazo legal.
 - **Decidir em:** E05
-- **Resposta:** pendente
+- **Resposta:** 15 dias para cancelar; depois, apagar os dados pessoais, anonimizar o autor nos registros da empresa e manter só os registros de acesso pelo prazo legal. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P5 — Exportação e exclusão de uma conta B2B inteira ficam na SPEC-21 E11?
 
