@@ -8,6 +8,9 @@ import { requireContextToken } from "../../server/context-gate.js";
 import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isWorkBranch } from "../../server/branches.js";
 import { GitHubApiError, encodePath, githubJson, githubRequest, repoPath } from "./client.js";
+import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
+import { execucoesVigentes } from "../../server/execucoes.js";
+import { validarDescricaoPr } from "../../server/descricao-pr.js";
 
 const branchSchema = z.string().refine(isWorkBranch, WORK_BRANCH_RULE);
 const inputSchema = {
@@ -17,6 +20,8 @@ const inputSchema = {
   title: z.string().min(1).max(256),
   body: z.string().max(65_000).default(""),
   timeout_seconds: z.number().int().min(30).max(1800).default(900),
+  mecanico: z.boolean().default(false),
+  comando: z.string().max(500).optional(),
 };
 
 interface GitRef { object: { sha: string } }
@@ -29,7 +34,7 @@ interface PullRequest {
 interface PullSummary { number: number; html_url: string; state: string; merged_at: string | null; head: { sha: string }; base: { ref: string } }
 interface WorkflowRuns {
   total_count: number;
-  workflow_runs: Array<{ id: number; name: string; status: string; conclusion: string | null; head_sha: string; html_url: string }>;
+  workflow_runs: Array<{ id: number; name: string; status: string; conclusion: string | null; head_sha: string; html_url: string; workflow_id: number }>;
 }
 interface ContentFile { type: string; content?: string; encoding?: string }
 
@@ -80,7 +85,8 @@ async function requestedFilesMatch(config: ServerConfig, project: ProjectName, b
   return true;
 }
 
-async function createSingleCommit(config: ServerConfig, project: ProjectName, branch: string, message: string, changes: Array<{ path: string; content: string }>): Promise<string> {
+// Conta as linhas do commit novo contra develop antes de criar a branch, para não deixar branch órfã quando o limite recusa.
+async function createSingleCommit(config: ServerConfig, project: ProjectName, branch: string, message: string, changes: Array<{ path: string; content: string }>, comandoMecanico?: string): Promise<string> {
   const base = await githubRequest<GitRef>(config, repoPath(project, "/git/ref/heads/develop"));
   const baseCommit = await githubRequest<GitCommit>(config, repoPath(project, `/git/commits/${base.object.sha}`));
   const tree = await githubJson<{ sha: string }>(config, repoPath(project, "/git/trees"), "POST", {
@@ -90,6 +96,7 @@ async function createSingleCommit(config: ServerConfig, project: ProjectName, br
   const commit = await githubJson<{ sha: string }>(config, repoPath(project, "/git/commits"), "POST", {
     message, tree: tree.sha, parents: [base.object.sha],
   });
+  await verificarLimite(config, project, base.object.sha, commit.sha, comandoMecanico);
 
   try {
     await githubJson(config, repoPath(project, "/git/refs"), "POST", { ref: `refs/heads/${branch}`, sha: commit.sha });
@@ -143,8 +150,9 @@ async function waitAndMerge(config: ServerConfig, project: ProjectName, number: 
     const headSha = pr.head.sha;
     observedSha = headSha;
     const runs = await githubRequest<WorkflowRuns>(config, repoPath(project, `/actions/runs?head_sha=${encodeURIComponent(headSha)}&per_page=100`));
-    const matching = runs.workflow_runs.filter((run) => run.head_sha === headSha);
-    if (runs.total_count > matching.length) throw new Error(`Há mais de 100 execuções Actions para o SHA ${headSha}; não é seguro aprovar uma lista parcial.`);
+    const doCommit = runs.workflow_runs.filter((run) => run.head_sha === headSha);
+    const matching = execucoesVigentes(doCommit);
+    if (runs.total_count > doCommit.length) throw new Error(`Há mais de 100 execuções Actions para o SHA ${headSha}; não é seguro aprovar uma lista parcial.`);
     if (matching.length === 0) {
       noRunsSince ??= Date.now();
       if (Date.now() - noRunsSince >= 45_000) throw new Error(`Nenhuma execução de GitHub Actions foi encontrada para o SHA ${headSha}. Confirme se há workflow de validação para PRs neste projeto. O PR #${number} permanece aberto.`);
@@ -176,12 +184,15 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
   const projectSchema = projectInputSchema(config);
   server.registerTool("apply_changes_and_merge", {
     title: "Aplicar alterações e abrir PR para develop",
-    description: "Cria um único commit multi-arquivo numa branch de trabalho e abre/reutiliza PR para develop. Só aguarda o GitHub Actions e faz squash merge quando o nível de autonomia do projeto permite (config/autonomia.json); no nível 0 devolve o PR com merged=false e aguardando=\"confirmação humana\". Em falha ou timeout, mantém o PR aberto e informa o motivo.",
+    description: "Cria um único commit multi-arquivo numa branch de trabalho e abre/reutiliza PR para develop. Nos repositórios de código, recusa antes de criar a branch quando o commit passa do limite de linhas (config/programacao-incremental.json), salvo mecanico=true com o comando que gerou a mudança (rótulo mecanico e linha 'Comando:' na descrição). Só aguarda o GitHub Actions e faz squash merge quando o nível de autonomia do projeto permite (config/autonomia.json); no nível 0 devolve o PR com merged=false e aguardando=\"confirmação humana\". Em falha ou timeout, mantém o PR aberto e informa o motivo. A descrição (body) precisa do Checklist de IA completo e, em branches refactor-/ci-/chore-/test-, de \"## Decisões\" (policies/validacao-codigo-ia.md); sem isso, recusa antes de criar a branch.",
     inputSchema: { ...inputSchema, project: projectSchema, context_token: z.string().min(32) },
-  }, async ({ project, context_token, branch, changes, message, title, body, timeout_seconds }) => {
+  }, async ({ project, context_token, branch, changes, message, title, body, timeout_seconds, mecanico, comando }) => {
     try {
       requireContextToken(project, context_token);
       validateChanges(changes);
+      if (mecanico && !comando?.trim()) throw new Error("Mudança mecânica exige o comando que a gerou (campo comando).");
+      validarDescricaoPr(branch, body);
+      const comandoMecanico = mecanico ? comando : undefined;
       const existingBranchSha = await readBranch(config, project, branch);
       let commitSha: string;
       if (existingBranchSha) {
@@ -189,11 +200,13 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
           throw new Error(`A branch ${branch} já existe com conteúdo diferente; escolha outro nome para evitar sobrescrever alterações.`);
         }
         commitSha = existingBranchSha;
+        await verificarLimite(config, project, "develop", commitSha, comandoMecanico);
       } else {
-        commitSha = await createSingleCommit(config, project, branch, message, changes);
+        commitSha = await createSingleCommit(config, project, branch, message, changes, comandoMecanico);
       }
 
-      const pull = await ensurePull(config, project, branch, commitSha, title, body);
+      const pull = await ensurePull(config, project, branch, commitSha, title, descricaoDoPr(body, comandoMecanico));
+      if (comandoMecanico && !pull.merged_at) await rotularMecanico(config, project, pull.number);
       if (pull.merged_at) return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", merged: true, alreadyMerged: true });
       const autonomia = podeMesclar(carregarAutonomia(), project, "develop", branch);
       if (!autonomia.permitido) {
