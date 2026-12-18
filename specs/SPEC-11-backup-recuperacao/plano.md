@@ -30,6 +30,8 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 - **Divisão do trabalho** ([plano unificado](../plano-unificado/divisao-do-trabalho.md)): a Helena faz E01 a E04; o Bento revisa e é quem executa o runbook no ensaio da E04, porque o critério pede alguém que não o escreveu.
 - E02 e E03 podem andar juntas depois da E01: mexem em workflows diferentes.
 - Nenhuma etapa passa de 500 linhas; cada uma é um PR direto para `develop`.
+- **Integrar não é concluir.** Nas etapas E01 a E04, o aceite depende de rodar o workflow já em `develop`. O PR de código é integrado com a etapa ainda `em-andamento`; o último passo da `Execução` é um 👤 de aceite depois do merge, e o `concluir` recusa a etapa enquanto ele estiver pendente ([policies/specs.md](../../policies/specs.md), seção 3). A etapa só vira `concluida` num PR da infra depois desse passo confirmado.
+- **Agenda:** o GitHub só roda `schedule` a partir da branch padrão (`develop`). Por isso o aceite da E01 pede um run com evento `schedule` na lista de runs do Actions, além do run manual. Antes do merge, o workflow é validado só pela checagem estática do YAML; o primeiro run real é o manual, já em `develop`.
 
 ## E01 — Dump diário criptografado fora do Railway (MVP)
 
@@ -37,21 +39,20 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 
 1. Script `backup/backup.sh` no `nord-tool-scripts-sql`: `pg_dump -Fc` com o mesmo cliente do Postgres 17 do `dockerfile`, criptografia com `age` usando a chave pública (o arquivo só sai do runner já criptografado), soma SHA-256 e upload para o bucket.
 2. Workflow `.github/workflows/backup.yml`: `schedule` diário (madrugada, horário de Brasília) e `workflow_dispatch`, no environment `backup`, com `permissions: contents: read`, actions fixadas por SHA como no `pipeline.yml` e `concurrency` sem cancelamento.
-3. **Retenção por prefixo:** `diario/` (todo dia), `semanal/` (domingo) e `mensal/` (dia 1). O bucket tem *object lock* em modo de conformidade (7, 28 e 365 dias) e regras de ciclo de vida que apagam cada prefixo depois do prazo. A chave de aplicação do job só grava: não lista o que não precisa e não apaga.
+3. **Retenção por prefixo:** `diario/` (todo dia), `semanal/` (domingo) e `mensal/` (dia 1). O bucket tem *object lock* em modo de conformidade (7, 28 e 365 dias) e regras de ciclo de vida que apagam cada prefixo depois do prazo. A chave de aplicação do job de backup só grava: não lista, não lê e não apaga. Conferir o tamanho fica com o vigia da E03, com outra chave, só de listagem.
 4. O resumo do run mostra tamanho, duração e o nome do objeto, sem dados do banco.
 
-**Riscos:** o tamanho do dump. Os arquivos ficam no banco (`BYTEA` em `arquivo_armazenado`, cartuchos e capas dos games, estúdio, marketing), e 23 cópias guardadas (7 + 4 + 12) precisam caber no plano gratuito. O primeiro passo 👤 mede o tamanho antes de escolher o provedor (P2).
+**Riscos:** o tamanho do dump. Os arquivos ficam no banco (`BYTEA` em `arquivo_armazenado`, cartuchos e capas dos games, estúdio, marketing), e 23 cópias guardadas (7 + 4 + 12) precisam caber no plano gratuito. Por isso a medição é feita antes da aprovação, como parte da resposta à P2, e não dentro da E01.
 
 **Execução:**
 
-1. 👤 **Nicolas (dono):** medir o tamanho do banco no painel do Railway (Postgres → Metrics/Data) ou com `SELECT pg_size_pretty(pg_database_size(current_database()));` e responder no PR da reserva. Conferir no PR. **Confirmado:** pendente
-2. 👤 **Nicolas (dono):** criar a conta gratuita do provedor escolhido em P2, o bucket privado com object lock e uma chave de aplicação só de gravação nesse bucket. Conferir: o bucket aparece com object lock ligado. **Confirmado:** pendente
-3. 👤 **Nicolas (dono):** gerar o par de chaves `age` (`age-keygen`) no próprio computador, guardar a chave privada em dois lugares fora do GitHub e do Railway (P3) e enviar só a chave pública. Conferir: a chave pública começa com `age1`. **Confirmado:** pendente
-4. 👤 **Nicolas (dono):** no GitHub do `nord-tool-scripts-sql`, criar o environment `backup` restrito à branch `develop`, com os secrets `BACKUP_DATABASE_URL` (P4), as credenciais do bucket e a variável `BACKUP_AGE_PUBLIC_KEY`. Conferir: Settings → Environments mostra `backup` com os nomes (os valores não aparecem). **Confirmado:** pendente
-5. 🤖 `backup/backup.sh`, `.github/workflows/backup.yml` e a seção "Backup" no `README.md` do `nord-tool-scripts-sql`.
-6. 👤 **Nicolas (dono):** depois do merge, rodar o workflow `Backup` manualmente uma vez (Actions → Backup → Run workflow). Conferir: o run passa e o objeto aparece em `diario/` no bucket. **Confirmado:** pendente
+1. 👤 **Nicolas (dono):** criar a conta gratuita do provedor escolhido em P2, o bucket privado com object lock e uma chave de aplicação só de gravação nesse bucket. Conferir: o bucket aparece com object lock ligado. **Confirmado:** pendente
+2. 👤 **Nicolas (dono):** gerar o par de chaves `age` (`age-keygen`) no próprio computador, guardar a chave privada em dois lugares fora do GitHub e do Railway (P3) e enviar só a chave pública. Conferir: a chave pública começa com `age1`. **Confirmado:** pendente
+3. 👤 **Nicolas (dono):** no GitHub do `nord-tool-scripts-sql`, criar o environment `backup` restrito à branch `develop`, com os secrets `BACKUP_DATABASE_URL` (P4), as credenciais do bucket e a variável `BACKUP_AGE_PUBLIC_KEY`. Conferir: Settings → Environments mostra `backup` com os nomes (os valores não aparecem). **Confirmado:** pendente
+4. 🤖 `backup/backup.sh`, `.github/workflows/backup.yml` e a seção "Backup" no `README.md` do `nord-tool-scripts-sql`.
+5. 👤 **Nicolas (dono):** depois do merge, rodar `Backup` manualmente uma vez (Actions → Backup → Run workflow) e, no dia seguinte, conferir o primeiro run com evento `schedule`. Conferir: os dois runs passam e os objetos aparecem em `diario/` no bucket, com object lock. **Confirmado:** pendente
 
-**Aceite:** um run agendado e um manual passam; o objeto no bucket está criptografado (`age` sem a chave privada não abre) e com object lock; uma tentativa de apagar com a chave do job é recusada.
+**Aceite:** um run agendado e um manual passam em `develop`; o objeto no bucket está criptografado (`age` sem a chave privada não abre) e com object lock; uma tentativa de apagar ou ler com a chave do job é recusada. A segunda cópia da regra 3-2-1 segue a resposta da P9; se ela registrar uma exceção, o critério 1 fica parcialmente atendido e isso aparece na conclusão.
 
 ## E02 — Teste mensal de restauração (MVP)
 
@@ -65,7 +66,7 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 
 1. 👤 **Nicolas (dono):** criar o environment `restauracao` restrito à branch `develop`, com o secret `BACKUP_AGE_PRIVATE_KEY` e as credenciais de leitura do bucket (P3). Conferir: Settings → Environments mostra `restauracao` com os nomes. **Confirmado:** pendente
 2. 🤖 `.github/workflows/restauracao.yml` e `backup/conferir.sql`.
-3. 👤 **Nicolas (dono):** depois do merge, rodar `Restauração` manualmente uma vez. Conferir: o run passa e o resumo mostra as contagens e o tempo. **Confirmado:** pendente
+3. 👤 **Nicolas (dono):** depois do merge, rodar `Restauração` manualmente uma vez. Conferir: o run passa em `develop` e o resumo mostra as contagens e o tempo. O primeiro run com evento `schedule` é conferido no mês seguinte, como acompanhamento, sem segurar a conclusão. **Confirmado:** pendente
 
 **Aceite:** o teste rodou com sucesso pelo menos uma vez e o tempo está registrado (critério 2).
 
@@ -75,13 +76,14 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 
 1. **Backup falhou:** passo final `if: failure()` no `backup.yml` e no `restauracao.yml` abre ou comenta a issue "Backup com falha" com o link do run.
 2. **Backup não rodou:** workflow `backup-vigia.yml`, diário, algumas horas depois do backup, confere a data do último objeto em `diario/`; mais de 26 horas sem objeto novo abre a issue.
-3. **Tamanho fora do normal:** o `backup.sh` compara com o tamanho do dump anterior e falha se cair mais de 50% ou crescer mais de 100% (limites em P6).
+3. **Tamanho fora do normal:** o mesmo vigia compara o tamanho dos dois objetos mais recentes pelos metadados da listagem, sem baixar nem ler o conteúdo, e abre a issue se cair mais de 50% ou crescer mais de 100% (limites em P6). Ele usa uma chave própria, só de listagem do bucket, no environment `backup-vigia`; o job de backup continua só gravando.
 4. **Simulação:** `workflow_dispatch` com a entrada `simular_falha` que faz o backup falhar de propósito, para provar o critério 4.
 
 **Execução:**
 
-1. 🤖 Passo de falha nos dois workflows, `.github/workflows/backup-vigia.yml`, a comparação de tamanho no `backup.sh` e a entrada `simular_falha`. Permissão `issues: write` só nesses jobs.
-2. 👤 **Nicolas (dono):** depois do merge, rodar `Backup` com `simular_falha` ligado. Conferir: a issue aparece e o e-mail do GitHub chega. **Confirmado:** pendente
+1. 👤 **Nicolas (dono):** criar no provedor uma chave só de listagem do bucket e o environment `backup-vigia` restrito à branch `develop`, com essa chave. Conferir: Settings → Environments mostra `backup-vigia` com os nomes. **Confirmado:** pendente
+2. 🤖 Passo de falha nos dois workflows, `.github/workflows/backup-vigia.yml` (atraso e tamanho) e a entrada `simular_falha`. Permissão `issues: write` só nesses jobs.
+3. 👤 **Nicolas (dono):** depois do merge, rodar `Backup` com `simular_falha` ligado e rodar o vigia manualmente. Conferir: a issue aparece, o e-mail do GitHub chega e o vigia passa com o backup do dia. **Confirmado:** pendente
 
 **Aceite:** a falha simulada gera alerta (critério 4).
 
@@ -138,7 +140,8 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 
 ## Riscos
 
-- **Dump maior que o plano gratuito:** medir antes (E01 passo 1). Se não couber, reduzir a retenção mensal ou tirar os cartuchos dos games do dump (eles podem ser recarregados), sempre com decisão do responsável (P2).
+- **Dump maior que o plano gratuito:** medido antes da aprovação, na resposta à P2. Se não couber, reduzir a retenção mensal ou tirar os cartuchos dos games do dump (eles podem ser recarregados), sempre com decisão do responsável (P2).
+- **3-2-1 incompleta:** se o backup do Railway não estiver disponível sem custo, o MVP tem só duas cópias (o banco e o bucket). A P9 decide um segundo destino ou registra a exceção; o critério não é dado por atendido sem isso.
 - **Perda da chave privada:** sem ela, nenhum backup abre. Duas cópias fora do GitHub e do Railway, com os dois donos (P3).
 - **Credencial do banco com escrita no CI:** usar um usuário só de leitura quando a SPEC-13 criar os papéis (P4).
 - **Minutos do Actions:** dump diário e restauração mensal ficam bem abaixo da cota gratuita do repositório privado; o resumo do run mostra a duração para acompanhar.
@@ -149,11 +152,11 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 As decisões e dúvidas que não cabem a quem planejou estão em [decisoes.md](decisoes.md), seção "Perguntas ao responsável", cada uma com recomendação e prazo de resposta. Resumo:
 
 - P1 — Onde ficam os workflows de backup? (decidir antes da aprovação)
-- P2 — Qual provedor guarda os backups? (decidir antes da aprovação)
+- P2 — Qual provedor guarda os backups, com o tamanho medido? (decidir antes da aprovação)
 - P3 — Quem guarda a chave privada, e ela pode ficar num secret para o teste mensal? (decidir antes da aprovação)
 - P4 — Com que usuário do banco o backup roda até a SPEC-13? (decidir na E01)
 - P5 — As metas RPO 24 h e RTO medido valem para o MVP? (decidir na E04)
 - P6 — Limites do alerta de tamanho (decidir na E03)
 - P7 — Runbook no repositório privado, com visão geral na infra? (decidir na E04)
 - P8 — Quem faz o ensaio do runbook? (decidir na E04)
-- P9 — O backup do próprio Railway está ligado? (decidir na E01)
+- P9 — Qual é a segunda cópia da regra 3-2-1? (decidir antes da aprovação)

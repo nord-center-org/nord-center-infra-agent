@@ -57,12 +57,13 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Decidir em:** antes da aprovação
 - **Resposta:** pendente
 
-### P2 — Qual provedor guarda os backups?
+### P2 — Qual provedor guarda os backups, com o tamanho medido?
 
-- **Contexto:** precisa ser outro provedor, com object lock e plano gratuito. Backblaze B2 dá 10 GB grátis, object lock e regras de ciclo de vida, sem cartão. Cloudflare R2 dá 10 GB grátis e trava de bucket, mas a conta da Cloudflare só entra com o domínio (SPEC-17, na primeira venda). O banco guarda arquivos em `BYTEA`, então 23 cópias podem passar de 10 GB.
-- **Recomendação:** Backblaze B2 agora. Se o tamanho medido na E01 não couber, reduzir a retenção mensal para 6 meses ou tirar os cartuchos dos games do dump, antes de qualquer plano pago.
+- **Contexto:** precisa ser outro provedor, com object lock e plano gratuito. Backblaze B2 dá 10 GB grátis, object lock e regras de ciclo de vida, sem cartão. Cloudflare R2 dá 10 GB grátis e trava de bucket, mas a conta da Cloudflare só entra com o domínio (SPEC-17, na primeira venda). O banco guarda arquivos em `BYTEA`, então as 23 cópias da retenção (7 + 4 + 12) podem passar de 10 GB. Por isso o tamanho é medido antes da escolha, e não dentro da E01.
+- **Como medir (dono, antes de responder):** no painel do Railway (Postgres → Metrics) ou com `SELECT pg_size_pretty(pg_database_size(current_database()));`, mais o tamanho das maiores tabelas (`pg_total_relation_size`). O dump `-Fc` costuma ficar menor que o banco, mas os `BYTEA` já comprimidos (PDF, fotos, áudio, cartuchos) quase não diminuem; a projeção conservadora é 23 × o tamanho do banco, com 30% de margem para o crescimento até a SPEC-07.
+- **Recomendação:** Backblaze B2, se a projeção couber em 10 GB. Se não couber, escolher antes da aprovação entre reduzir a retenção mensal (por exemplo, 6 meses) e tirar os cartuchos dos games do dump (podem ser recarregados), antes de qualquer plano pago.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** pendente (incluir o tamanho medido e a projeção)
 
 ### P3 — Quem guarda a chave privada, e ela pode ficar num secret para o teste mensal?
 
@@ -106,9 +107,9 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Decidir em:** E04
 - **Resposta:** pendente
 
-### P9 — O backup do próprio Railway está ligado?
+### P9 — Qual é a segunda cópia da regra 3-2-1?
 
-- **Contexto:** a regra 3-2-1 conta o backup do provedor como a segunda cópia. Pelo código não dá para saber se ele está ligado no plano atual do Railway.
-- **Recomendação:** conferir em Postgres → Backups no painel do Railway e ligar se o plano permitir sem custo; se não permitir, a segunda cópia passa a ser o prefixo `semanal/` do bucket, e o registro fica nesta decisão.
-- **Decidir em:** E01
+- **Contexto:** a regra pede três cópias, em dois tipos de armazenamento, uma fora do provedor do banco. O bucket é a cópia de fora; a outra seria o backup do próprio Railway, mas pelo código não dá para saber se ele está ligado nem se é gratuito no plano atual. Outro prefixo no mesmo bucket não conta: cai junto com o bucket.
+- **Recomendação:** conferir em Postgres → Backups no painel do Railway e ligar se não custar nada. Se custar, escolher entre (a) um segundo bucket gratuito em outro provedor, com conta e chave próprias, e (b) registrar aqui uma exceção explícita: o MVP fica com duas cópias, o critério 1 é dado como parcialmente atendido e a terceira cópia entra com a SPEC-07 ou com a primeira venda.
+- **Decidir em:** antes da aprovação
 - **Resposta:** pendente
