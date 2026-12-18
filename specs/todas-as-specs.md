@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 11 em aberto · 🔴 26 bloqueadas · ⚪ 1 fora do plano. Etapas: 4 de 64 concluídas, 4 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 4 de 87 concluídas, 4 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -20,7 +20,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-03 | Java 21, Spring Boot 4 e vulnerabilidades bloqueantes | correcao | P0 | item 8 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-03-plataforma-java21](SPEC-03-plataforma-java21/README.md) |
 | SPEC-04 | Segurança da aplicação: OWASP, configurações e containers | correcao | P0 | item 6 (parcial) | 🟡 Em aberto | sem plano | [SPEC-04-seguranca-aplicacao](SPEC-04-seguranca-aplicacao/README.md) |
 | SPEC-05 | Testes e quality gates (front e back) | implementacao | P1 | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-05-testes-quality-gates](SPEC-05-testes-quality-gates/README.md) |
-| SPEC-06 | Observabilidade | implementacao | P1 | item 12 (parcial) | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-06-observabilidade](SPEC-06-observabilidade/README.md) |
+| SPEC-06 | Observabilidade | implementacao | P1 | item 12 (parcial) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/8 | [SPEC-06-observabilidade](SPEC-06-observabilidade/README.md) |
 | SPEC-07 | Kubernetes em VPS, novo deploy e saída do Railway | implementacao | P2 | não | 🔴 Bloqueada (SPEC-03, SPEC-04, SPEC-06, SPEC-11) | sem plano | [SPEC-07-kubernetes-vps](SPEC-07-kubernetes-vps/README.md) |
 | SPEC-08 | Balanceamento de carga, escalabilidade e testes de carga | implementacao | P2 | não | 🔴 Bloqueada (SPEC-06, SPEC-07) | sem plano | [SPEC-08-escalabilidade](SPEC-08-escalabilidade/README.md) |
 | SPEC-09 | Arquitetura: monólito modular com DDD | implementacao | P0 da evolução | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-09-monolito-modular-ddd](SPEC-09-monolito-modular-ddd/README.md) |
@@ -34,7 +34,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-17 | Borda: proxy reverso, CDN, WAF, rate limit e captcha | implementacao | P1 | item 5 (primeira versão) | 🟡 Em aberto | sem plano | [SPEC-17-borda](SPEC-17-borda/README.md) |
 | SPEC-18 | Banco escalável: índices, réplicas, particionamento e CQRS | implementacao | P3 | não | 🔴 Bloqueada (SPEC-06) | sem plano | [SPEC-18-banco-escalavel](SPEC-18-banco-escalavel/README.md) |
 | SPEC-19 | Processamento assíncrono e filas | implementacao | P3 | não | 🔴 Bloqueada (SPEC-06, SPEC-15) | sem plano | [SPEC-19-assincrono-filas](SPEC-19-assincrono-filas/README.md) |
-| SPEC-20 | Privacidade e LGPD | implementacao | P1 | item 13 (parcial) | 🟡 Em aberto | sem plano | [SPEC-20-privacidade-lgpd](SPEC-20-privacidade-lgpd/README.md) |
+| SPEC-20 | Privacidade e LGPD | implementacao | P1 | item 13 (parcial) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/9 | [SPEC-20-privacidade-lgpd](SPEC-20-privacidade-lgpd/README.md) |
 | SPEC-21 | Multi-tenancy: isolamento por empresa cliente | implementacao | MVP | item 9 | 🔴 Bloqueada (SPEC-03, SPEC-11) | ▱▱▱▱▱▱▱▱▱▱ 0/14 | [SPEC-21-multi-tenancy](SPEC-21-multi-tenancy/README.md) |
 | SPEC-22 | Assinaturas: planos, cobrança, cancelamento e segurança | implementacao | MVP | item 14 | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-22-assinaturas](SPEC-22-assinaturas/README.md) |
 | SPEC-23 | Plano gratuito: 15 minutos de uso por dia | implementacao | MVP | item 15 | 🔴 Bloqueada (SPEC-21, SPEC-22) | sem plano | [SPEC-23-plano-gratuito](SPEC-23-plano-gratuito/README.md) |
@@ -52,7 +52,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-35 | Fitness com personal trainer | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-35-fitness-personal](SPEC-35-fitness-personal/README.md) |
 | SPEC-36 | Músicos: bandas, palco e VS | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-36-musicos-bandas](SPEC-36-musicos-bandas/README.md) |
 | SPEC-37 | Games: nomes novos, ECA Digital e moderação | implementacao | P1 | não | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/5 | [SPEC-37-games-nomes-eca](SPEC-37-games-nomes-eca/README.md) |
-| SPEC-38 | E-mail transacional | implementacao | P1 | item 14 (avisos de cobrança) | 🟡 Em aberto | sem plano | [SPEC-38-email-transacional](SPEC-38-email-transacional/README.md) |
+| SPEC-38 | E-mail transacional | implementacao | P1 | item 14 (avisos de cobrança) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/6 | [SPEC-38-email-transacional](SPEC-38-email-transacional/README.md) |
 
 ## Como começar uma spec
 

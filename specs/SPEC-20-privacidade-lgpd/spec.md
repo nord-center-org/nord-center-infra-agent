@@ -1,6 +1,6 @@
 # SPEC-20 — Spec
 
-> Copiado do plano de origem ("NordTool — Plano de specs", 26/11/2026). A situação atual ainda não foi conferida no código: confira antes de escrever o plano de implementação (policies/specs.md, seção 3).
+> Copiado do plano de origem ("NordTool — Plano de specs", 26/11/2026). A situação atual foi conferida no código em 2026-12-18; veja a tabela no fim.
 
 **No MVP:** entra parcial (item 12): termos de uso e de assinatura, privacidade, cookies, aceite, DPA para os clientes B2B e exportação e exclusão por conta. A retenção automática e o registro de tratamento vêm depois.
 
@@ -43,3 +43,14 @@
 **Depende de:** nada para as políticas e o aceite. A exportação se beneficia da SPEC-19, e o cookie da SPEC-12 entra na política de cookies.
 
 **Prazo estimado:** 8 a 10 dias úteis (64 a 80 horas), sem contar a revisão jurídica do texto.
+
+## Situação atual conferida no código (2026-12-18)
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Guarda dados pessoais, financeiros e de terceiros | sim | 66 dos 107 DDL têm `id_usuario`; arquivos em `BYTEA`. |
+| Lugia envia a provedores no exterior | sim | Anthropic (`anthropic-java`), OpenAI, Google, Groq e OpenRouter chamados pelo backend. |
+| Sem rota de política de privacidade; cadastro sem aceite | sim | `App.tsx` não tem `/privacidade`, `/cookies` nem `/termos`; não há tabela de aceite. |
+| Front sem cookies, só `sessionStorage` (token) e `localStorage` (tema) | diferente | Sem cookies, sim. Mas `localStorage` tem cerca de 90 usos (tema, filtros, preferências, progresso dos games) e `sessionStorage` também guarda avisos já vistos. |
+| "Minha conta" para os direitos do titular | parcial | Já existe "Meus dados" (`/conta/dados`, `features/meus-dados`) para corrigir; falta exportar e excluir. |
+| Job para expurgo | parcial | Há jobs `@Scheduled` em vários serviços; nenhum de retenção. |

@@ -5,7 +5,7 @@
 | ID | SPEC-38 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | nada. |
@@ -21,3 +21,9 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Fila de envio e interface trocável | sql, backend | planejada | — | — | — | — |
+| E02 | Modelos com a marca | backend | planejada | — | — | — | — |
+| E03 | Escolha do provedor | infra | planejada | — | — | — | — |
+| E04 | Adaptador do provedor | backend | planejada | — | — | — | — |
+| E05 | Domínio, SPF, DKIM e DMARC | infra, backend | planejada | — | — | — | — |
+| E06 | Descadastro nas mensagens de divulgação | sql, backend, frontend | planejada | — | — | — | — |
