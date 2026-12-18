@@ -26,6 +26,6 @@ As etapas E01 a E04 são o item 2 do MVP. Antes de pegar uma etapa, leia o [plan
 | E05 | Inconsistências e ADR da política de testes | infra, backend | em-andamento | zzNICK | `chore-spec-01-e05-testes` | — | 2026-12-18 |
 | E06 | Porquê, checklist de código de IA e plano obrigatório | infra, sql, backend, frontend | em-andamento | zzNICK | `chore-spec-01-e06-checklist-ia` | — | 2026-12-18 |
 | E07 | Mínimo privilégio dos agentes | GitHub, infra | planejada | — | — | — | — |
-| E08 | Steerings por tipo de classe | infra | em-andamento | zzNICK | `chore-spec-01-e08-steerings` | — | 2026-12-18 |
+| E08 | Steerings por tipo de classe | infra | concluida | zzNICK | `chore-spec-01-e08-steerings` | [nord-center-infra-agent#263](https://github.com/nord-center-org/nord-center-infra-agent/pull/263) | 2026-12-18 |
 | E09 | Skills, comandos e scripts de verificação | infra, sql, backend, frontend | planejada | — | — | — | — |
 | E10 | Padrões de código verificáveis e decisão sobre MapStruct | infra, backend | planejada | — | — | — | — |
