@@ -79,8 +79,8 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** cria a conta da ferramenta escolhida no plano gratuito, cria os projetos "backend" e "frontend" e guarda o endereço de envio do backend em `NORD_ERROS_DSN` nas variáveis do serviço do backend no Railway. O valor não vai para o repositório nem para o chat. Conferir: o nome da variável aparece no painel do Railway. **Confirmado:** pendente
-2. 🤖 SDK no backend, ligado só quando `NORD_ERROS_DSN` existir, com o filtro de dados pessoais e testes. Os testes conferem que o evento não leva e-mail, corpo nem token, e que um 4xx não gera evento. Num PR do backend.
+1. 🤖 SDK no backend, ligado só quando `NORD_ERROS_DSN` existir, com o filtro de dados pessoais e testes. Os testes conferem que o evento não leva e-mail, corpo nem token, e que um 4xx não gera evento. Num PR do backend. Não precisa da conta.
+2. 👤 **Nicolas:** cria a conta da ferramenta escolhida no plano gratuito, cria os projetos "backend" e "frontend" e guarda o endereço de envio do backend em `NORD_ERROS_DSN` nas variáveis do serviço do backend no Railway. O valor não vai para o repositório nem para o chat. Conferir: o nome da variável aparece no painel do Railway. **Confirmado:** pendente
 
 **Aceite:**
 - um erro 500 provocado em `develop` aparece na ferramenta com `idCorrelacao`, rota e versão;
