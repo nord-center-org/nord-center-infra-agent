@@ -12,5 +12,4 @@ Conferido em `origin/develop` em 2026-12-18.
 
 | Etapa | Arquivos |
 |---|---|
-| E01 a E04 | nada (o backup não toca o backend) |
-| E05 | exportação e restauração de uma conta (depois da SPEC-21) |
+| E01 a E04 | nada: o backup não toca o backend (a restauração de uma conta ficou no item 10 da SPEC-21) |

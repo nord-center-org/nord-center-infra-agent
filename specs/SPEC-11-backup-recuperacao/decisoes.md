@@ -34,12 +34,19 @@
 - **Alternativas descartadas:** o job apagar os antigos (exigiria permissão de apagar no CI).
 - **Decidido por:** agente (Claude Code)
 
-### D5 — PITR e versionamento dos arquivos ficam para a SPEC-07
+### D5 — PITR e versionamento dos arquivos ficam na SPEC-07
 
-- **Decisão:** os itens 4 e 7 viram a E06, bloqueada pela SPEC-07.
-- **Por quê:** o Railway não expõe o arquivamento de WAL, e os arquivos ainda estão no banco.
-- **Alternativas descartadas:** montar WAL-G no Railway (sem acesso à configuração do servidor).
-- **Decidido por:** agente (Claude Code), conforme o próprio item 4 da spec ("quando o banco sair do Railway")
+- **Decisão:** os itens 4 e 7 passam para a SPEC-07.
+- **Por quê:** o Railway não expõe o arquivamento de WAL, e os arquivos ainda estão no banco; o próprio item 4 diz "quando o banco sair do Railway".
+- **Alternativas descartadas:** montar WAL-G no Railway (sem acesso à configuração do servidor); deixar uma etapa bloqueada aqui (ver D6).
+- **Decidido por:** agente (Claude Code)
+
+### D6 — Sem etapas que esperam specs bloqueadas pela SPEC-11
+
+- **Decisão:** a conta isolada vai para o item 10 da SPEC-21 e o PITR para a SPEC-07, em vez de etapas bloqueadas nesta spec.
+- **Por quê:** a SPEC-21 e a SPEC-07 têm "Bloqueada por: SPEC-11", e uma spec só conclui com todas as etapas concluídas ou descartadas (`policies/specs.md`, seção 2). Etapas daqui esperando por elas criariam um ciclo que deixaria as duas bloqueadas para sempre. Apontado pela revisão do Codex no PR do plano.
+- **Alternativas descartadas:** trocar o bloqueio das outras specs por dependência parcial das etapas de backup (muda fichas de outras specs sem o responsável).
+- **Decidido por:** agente (Claude Code)
 
 ## Perguntas ao responsável
 

@@ -17,4 +17,3 @@ Conferido em `origin/develop` em 2026-12-18.
 | E02 | `.github/workflows/restauracao.yml`, `backup/conferir.sql` |
 | E03 | `backup.yml` e `restauracao.yml` (passo de falha), `.github/workflows/backup-vigia.yml` (atraso e tamanho) |
 | E04 | `docs/RESTAURACAO.md` |
-| E05 | scripts de exportação e restauração por conta (depois da SPEC-21) |

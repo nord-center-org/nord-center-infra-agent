@@ -4,7 +4,7 @@
 
 ## Visão geral
 
-A spec vira 6 etapas. As quatro primeiras são o item 1 do MVP e entregam os quatro critérios de aceite com o banco ainda no Railway. As duas últimas esperam outras specs: a SPEC-21 (exportar uma conta isolada) e a SPEC-07 (PITR com WAL e versionamento dos arquivos em object storage).
+A spec vira 4 etapas, o item 1 do MVP, que entregam os quatro critérios de aceite com o banco ainda no Railway. Os itens que só existem depois de outras specs foram passados para elas (D6): restaurar uma conta isolada fica no item 10 da SPEC-21; PITR com WAL e versionamento dos arquivos ficam na SPEC-07. Assim a SPEC-11 pode ser concluída e destravar as specs que esperam por ela.
 
 Regra do plano unificado: **custo zero**. Tudo roda no GitHub Actions do repositório privado `nord-tool-scripts-sql` (cota gratuita de minutos) e num bucket de outro provedor no plano gratuito.
 
@@ -14,17 +14,14 @@ Regra do plano unificado: **custo zero**. Tudo roda no GitHub Actions do reposit
 | E02 Teste mensal de restauração (MVP) | 5 | sql, GitHub | 4–6 h | E01 |
 | E03 Alertas mínimos de backup (MVP) | 8, sem a SPEC-06 | sql | 2–3 h | E01 (e E02 para o alerta da restauração) |
 | E04 Metas, runbook e ensaio (MVP) | 6 | sql, infra | 3–4 h | E02 |
-| E05 Exportar e restaurar uma conta isolada | acréscimo do MVP | backend, sql | 6–8 h | SPEC-21 |
-| E06 PITR e versionamento dos arquivos | 4 e 7 | infra do novo banco | 4–6 h | SPEC-07 |
 
-**Total:** 25 a 35 horas. MVP (E01 a E04): 15 a 21 horas, perto dos 2 a 3 dias da spec.
+**Total:** 15 a 21 horas, perto dos 2 a 3 dias da spec.
 
 **Ordem e paralelismo.**
 
 ```text
 E01 ──► E02 ──► E04
   └───► E03
-E05: depois da SPEC-21 · E06: depois da SPEC-07
 ```
 
 - **Divisão do trabalho** ([plano unificado](../plano-unificado/divisao-do-trabalho.md)): a Helena faz E01 a E04; o Bento revisa e é quem executa o runbook no ensaio da E04, porque o critério pede alguém que não o escreveu.
@@ -103,29 +100,12 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 
 **Aceite:** o runbook foi executado por alguém que não o escreveu (critério 3).
 
-## E05 — Exportar e restaurar uma conta isolada
+## Fora desta spec
 
-**Bloqueada pela SPEC-21:** o recorte por conta só existe quando todas as tabelas tiverem a coluna de inquilino.
+Para não criar dependência circular (a SPEC-21 e a SPEC-07 esperam a SPEC-11 inteira), estes itens passam para as specs em que o trabalho acontece:
 
-**O que fazer:** exportação de todos os dados de uma conta (também serve à portabilidade da LGPD, SPEC-20) e a restauração dessa conta num banco existente, sem tocar nas outras. O plano detalhado é revisado quando a SPEC-21 for concluída.
-
-**Execução:**
-
-1. 🤖 Exportação e restauração por conta, com testes, no backend e no `nord-tool-scripts-sql`.
-
-**Aceite:** uma conta de teste é exportada, apagada e restaurada, e as contagens das outras contas não mudam.
-
-## E06 — PITR e versionamento dos arquivos
-
-**Bloqueada pela SPEC-07:** o Railway não dá acesso ao arquivamento de WAL, e os arquivos só vão para object storage no item 9 da SPEC-07.
-
-**O que fazer:** arquivamento contínuo de WAL com WAL-G ou pgBackRest (ou o recurso nativo do Postgres gerenciado escolhido), RPO de 15 minutos, e versionamento com replicação do bucket de arquivos.
-
-**Execução:**
-
-1. 🤖 Configuração do WAL-G ou equivalente e do bucket de arquivos, junto da migração da SPEC-07.
-
-**Aceite:** restauração para um ponto no tempo escolhido, com perda menor que 15 minutos.
+- **Exportar e restaurar uma conta isolada** (acréscimo do MVP): item 10 da SPEC-21, que já prevê "restaurar uma conta sem afetar as outras". Usa o backup desta spec como rede de segurança.
+- **PITR com WAL e versionamento dos arquivos** (itens 4 e 7): SPEC-07, junto do Postgres gerenciado (item 2) e do bucket de arquivos (item 9). O Railway não dá acesso ao arquivamento de WAL, e os arquivos ainda estão no banco.
 
 ## Branches sugeridas
 
@@ -135,8 +115,6 @@ E05: depois da SPEC-21 · E06: depois da SPEC-07
 | E02 | `ci-spec-11-e02-teste-restauracao` |
 | E03 | `ci-spec-11-e03-alertas-backup` |
 | E04 | `docs-spec-11-e04-runbook` |
-| E05 | `feature-spec-11-e05-conta-isolada` |
-| E06 | `ci-spec-11-e06-pitr` |
 
 ## Riscos
 

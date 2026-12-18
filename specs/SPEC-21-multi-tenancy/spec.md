@@ -51,7 +51,7 @@
    O `AdminBootstrapRunner` fica só para a conta interna.
 8. **Módulos e flags por conta:** os módulos do MVP ficam liberados conforme o plano. Gestão pessoal, Lugia, Davi Job e integrações ficam só na conta interna. As flags de rollout ficam no mesmo lugar, para liberar novidades primeiro para alguns clientes.
 9. **Limites por plano (entitlements):** um serviço único responde "esta conta pode fazer X?" para usuários, obras, armazenamento e módulos. O backend aplica a resposta, nunca só o front, e a SPEC-22 alimenta os valores.
-10. **Dados por conta:** exportar e excluir uma conta inteira (SPEC-20) e restaurar uma conta sem afetar as outras (SPEC-11).
+10. **Dados por conta:** exportar e excluir uma conta inteira (SPEC-20) e restaurar uma conta sem afetar as outras. Herdado da SPEC-11, que entrega só o backup do banco inteiro.
 11. **Testes:**
     - Uma guarda nova, `IsolamentoContaGuardTest`, permitida pelo ADR da política de testes: para cada rota, o usuário da conta A recebe 404 ao pedir um recurso da conta B.
     - Um teste com Testcontainers prova que o RLS bloqueia uma query sem filtro.

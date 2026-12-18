@@ -25,5 +25,3 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) espera a 
 | E02 | Teste mensal de restauração (MVP) | sql, GitHub | planejada | — | — | — | — |
 | E03 | Alertas mínimos de backup (MVP) | sql | planejada | — | — | — | — |
 | E04 | Metas, runbook e ensaio (MVP) | sql, infra | planejada | — | — | — | — |
-| E05 | Exportar e restaurar uma conta isolada | backend, sql | bloqueada | — | — | — | — |
-| E06 | PITR e versionamento dos arquivos | infra do novo banco | bloqueada | — | — | — | — |
