@@ -21,7 +21,7 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Estrutura, policy e templates (MVP) | infra | em-andamento | zzNICK | `docs-spec-24-e01-estrutura` | — | 2026-12-18 |
+| E01 | Estrutura, policy e templates (MVP) | infra | concluida | zzNICK | `docs-spec-24-e01-estrutura` | [nord-center-infra-agent#267](https://github.com/nord-center-org/nord-center-infra-agent/pull/267) | 2026-12-18 |
 | E02 | Validador da documentação no CI da infra (MVP) | infra | planejada | — | — | — | — |
 | E03 | `get_feature_context` no MCP (MVP) | infra | planejada | — | — | — | — |
 | E04 | Collections por funcionalidade (MVP) | infra | planejada | — | — | — | — |
