@@ -10,5 +10,5 @@ Conferência inicial em `develop` em 2026-12-18.
 
 | Etapa | Arquivos |
 |---|---|
-| E02 | Catálogo, capas, superfícies que exibem nome e testes de compatibilidade. |
+| E02 | Catálogo, capas, superfícies que exibem nome, `utils/novidades.ts` e testes de compatibilidade. |
 | E03/E04 | Inventário dos pontos de contato e telas aprovadas; arquivos exatos no diagnóstico. |

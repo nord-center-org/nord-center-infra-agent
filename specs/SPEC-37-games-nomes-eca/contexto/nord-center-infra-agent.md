@@ -11,4 +11,4 @@ Conferência inicial em `develop` em 2026-12-18.
 | Etapa | Arquivos |
 |---|---|
 | E01 | Matriz de catálogo, busca oficial e procedência de artes. |
-| E02–E04 | Evidência de validação e portões de entrega; nenhum detalhe restrito no repositório aberto. |
+| E02–E05 | Evidência de validação e portões de entrega; nenhum detalhe restrito no repositório aberto. |

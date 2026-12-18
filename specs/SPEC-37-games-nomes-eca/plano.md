@@ -9,9 +9,10 @@
 | E01 Inventário e busca de nomes/arte | 1 | infra | Bento | 5–8 h | aprovação do plano |
 | E02 Troca visual e compatibilidade | 2 | frontend, infra | Bento | 10–16 h | E01 e P1 |
 | E03 Planejamento de acesso etário e moderação | 3 | infra, backend, frontend | Helena (regras) e Bento (telas) | 5–8 h de diagnóstico | validação de escopo |
-| E04 Revisão e liberação de público e emuladores | 3, 4 | infra, backend, frontend | Helena (regras) e Bento (telas) | reestimar após E03 | E03 e P2 |
+| E04 Preparar e testar as proteções | 3 | infra, backend, frontend | Helena (regras) e Bento (telas) | reestimar após E03 | E03 |
+| E05 Liberação de público e emuladores | 4 | infra | Nicolas (decisão de liberação) | após E04 | E04 e P2 |
 
-**Ordem e paralelismo:** item 5 do MVP = E01 e E02. Não esperar plataforma para revisar nomes e arte. E03 e E04 não são pré-requisito da troca interna, mas são portões para ampliar elegibilidade. Não publicar mudança de regras junto do renomeio. Respeitar lotes de até 500 linhas de código e ordem de integração por repositório; etapas de arranjo e diagnóstico não alteram estado vivo.
+**Ordem e paralelismo:** item 5 do MVP = E01 e E02. Não esperar plataforma para revisar nomes e arte. E03 a E05 não são pré-requisito da troca interna, mas são portões para ampliar elegibilidade. Não publicar mudança de regras junto do renomeio. Respeitar lotes de até 500 linhas de código e ordem de integração por repositório; etapas de arranjo e diagnóstico não alteram estado vivo.
 
 ## E01 — Inventário e busca de nomes/arte
 
@@ -30,9 +31,10 @@ Separar rótulo visível do ID. Revisar vitrine, recentes, busca, ficha de jogo,
 **Execução:**
 
 1. 🤖 Após P1, trocar no frontend apenas nomes e artes do lote liberado em `utils/games/catalogo.ts`, `capasJogos.ts`, ativos em `public/games-player/capas/` e superfícies com textos próprios. Preservar a chave original em saves, histórico e links; se recentes antigos mostram nome armazenado, resolver o nome atual pelo ID na apresentação sem migrar a chave, sem renomear jogos importados do usuário.
-2. 🤖 Incluir testes de catálogo e ativos, compatibilidade de save e sala em fixtures e conferência visual em desktop/celular. Registrar evidência por lote no infra. Sem deploy automático no plano.
+2. 🤖 Incluir testes de catálogo e ativos, compatibilidade de save e sala em fixtures e conferência visual em desktop/celular. Registrar evidência por lote no infra. No mesmo PR do frontend, acrescentar uma entrada em `src/react-app/utils/novidades.ts`, conforme a [policy de novidades](../../policies/novidades.md), explicando onde encontrar os jogos com os nomes novos, sem voltar a exibir ou guardar nomes antigos no catálogo ou na busca.
+3. 👤 **Nicolas:** mesclar o lote para `develop` só depois de P1 registrada, revisão e CI verde. O merge do frontend aciona o Railway Develop e publica o lote nesse ambiente; não é só integração de código e não promove produção. Conferir: resposta de P1, CI e CD do commit integrado. **Confirmado:** pendente
 
-**Aceite:** o nome atual aparece em todos os destinos do lote; save pré-existente reabre, favorito de jogo aponta para a mesma ficha e sala antiga usa a mesma identidade. Nas capas novas, nenhum ativo de origem pendente. Conferir abertura e retorno à tela cheia sem alterar controles ou saída.
+**Aceite:** o nome atual aparece em todos os destinos do lote; save pré-existente reabre, favorito de jogo aponta para a mesma ficha e sala antiga usa a mesma identidade. Nas capas novas, nenhum ativo de origem pendente. A entrada em Novidades aponta para a biblioteca e ajuda a localizar os títulos atuais sem reintroduzir nomes antigos. Conferir abertura e retorno à tela cheia sem alterar controles ou saída.
 
 ## E03 — Planejamento de acesso etário e moderação
 
@@ -44,16 +46,25 @@ Não presumir que um aviso na tela aplica acesso. Inventariar os fluxos de conta
 
 **Aceite:** mapa com o que existe, o que não foi verificado, dono de cada fluxo e forma de provar que a regra vale também por link direto e por sala; nenhuma informação pessoal real nos testes.
 
-## E04 — Revisão e liberação de público e emuladores
+## E04 — Preparar e testar as proteções
 
-A frente de nomes não autoriza lançamento para um público novo. Alterações de proteção dependem do desenho de E03 e de P2. Não presumir que a rede, o catálogo ou botão escondido impõem limites.
+A preparação e os testes não dependem da P2. O ambiente de teste usa perfis fictícios e não amplia a elegibilidade pública.
 
 **Execução:**
 
-1. 🤖 Preparar e testar, por etapas e com perfis fictícios, as regras e estados aprovados: menor/responsável, voz, moderação e emulação restrita; não hospedar jogos comerciais; garantir ausência de compra aleatória paga conforme spec. Nenhuma ativação pública com pendência.
-2. 👤 **Nicolas:** registrar a decisão de liberação após revisão jurídica/do produto e evidências de teste no PR do plano de lançamento. Conferir: decisão registrada com escopo e data. **Confirmado:** pendente
+1. 🤖 Com o desenho da E03, preparar e testar por etapas as proteções de menor/responsável, voz, moderação e emulação restrita. Verificar as restrições no servidor e nas telas, a ausência de hospedagem de jogos comerciais e de compra aleatória paga, conforme a spec. Entregar evidências para a E05 sem ativação pública.
 
-**Aceite:** uso autorizado verificado em ambiente de teste, restrições aplicadas também no servidor e lançamento bloqueado até confirmação humana. Se E03 exigir alteração de escopo, atualizar o plano antes de implementar e não decidir no PR de nomes.
+**Aceite:** evidências anexadas, com resultados e lacunas, inclusive por link direto e por sala. Permanece o público atual.
+
+## E05 — Liberação de público e emuladores
+
+A frente de nomes não autoriza lançamento para público novo. A etapa só pode ser reservada após as evidências da E04 e a resposta da P2.
+
+**Execução:**
+
+1. 👤 **Nicolas:** confirmar o escopo de liberação da P2 depois da revisão jurídica/do produto e dos testes da E04, antes de qualquer ativação pública. Conferir: liberação registrada no PR de lançamento com escopo e data. **Confirmado:** pendente
+
+**Aceite:** o público atual permanece até a confirmação humana; qualquer liberação segue apenas o escopo registrado. Se o desenho mudar, atualizar o plano antes de implementar.
 
 ## Branches sugeridas
 
@@ -63,6 +74,7 @@ A frente de nomes não autoriza lançamento para um público novo. Alterações 
 | E02 | `feature-spec-37-e02-nomes-e-capas` |
 | E03 | `docs-spec-37-e03-acesso-moderacao` |
 | E04 | `feature-spec-37-e04-protecao-games` |
+| E05 | `docs-spec-37-e05-liberacao-games` |
 
 ## Riscos
 
@@ -73,4 +85,4 @@ A frente de nomes não autoriza lançamento para um público novo. Alterações 
 ## Perguntas ao responsável
 
 - P1 — Quais candidatos e artes entram no lote, dadas as evidências da E01? (E02)
-- P2 — Qual escopo de público pode ser liberado depois da revisão? (E04)
+- P2 — Qual escopo de público pode ser liberado depois da revisão? (E05)

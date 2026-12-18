@@ -20,7 +20,7 @@
 
 ### P2 — Qual público a equipe pode liberar no primeiro lote após a validação de proteção?
 
-- **Contexto:** o inventário da E03 ainda não comprovou controles, moderação e elegibilidade dos emuladores em todas as entradas.
+- **Contexto:** a E03 inventaria os controles e a E04 deve produzir os testes de proteção, sem depender desta resposta.
 - **Recomendação:** preservar elegibilidade atual até revisão jurídica/do produto, testes com perfis fictícios e registro de decisão do dono.
-- **Decidir em:** E04
+- **Decidir em:** E05
 - **Resposta:** pendente

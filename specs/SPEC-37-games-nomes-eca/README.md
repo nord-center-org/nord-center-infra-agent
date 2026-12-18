@@ -24,4 +24,5 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) aguarda a
 | E01 | Inventário e busca de nomes/arte (MVP) | infra | planejada | — | — | — | — |
 | E02 | Troca visual e compatibilidade (MVP) | frontend, infra | planejada | — | — | — | — |
 | E03 | Planejamento de acesso etário e moderação | infra, backend, frontend | planejada | — | — | — | — |
-| E04 | Revisão e liberação de público e emuladores | infra, backend, frontend | planejada | — | — | — | — |
+| E04 | Preparar e testar as proteções | infra, backend, frontend | planejada | — | — | — | — |
+| E05 | Liberação de público e emuladores | infra | planejada | — | — | — | — |
