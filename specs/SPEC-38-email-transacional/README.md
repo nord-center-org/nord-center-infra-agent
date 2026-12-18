@@ -5,7 +5,7 @@
 | ID | SPEC-38 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | nada. |

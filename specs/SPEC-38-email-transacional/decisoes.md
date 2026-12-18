@@ -46,7 +46,7 @@
   - Na E04, se o provedor escolhido permitir enviar para qualquer destinatário sem domínio próprio, o Nicolas pode ativá-lo ali, e o Gmail pessoal sai antes. O ADR confere isso, porque nem todo plano gratuito permite. A ativação obrigatória é passo da E05, depois do domínio, então nenhuma das duas etapas fica travada.
   - Se não permitir, o Gmail atual fica até a E05, e o dono sabe disso desde já.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** manter o SMTP atual até a E04 (adaptador), sem criar outra conta Gmail. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P3 — A redefinição pelo administrador fica fora da fila?
 
@@ -54,7 +54,7 @@
 - **Recomendação:** manter esse envio direto, fora da fila. Ele é feito por um administrador logado, não por um visitante, e a tela já sabe tratar a falha mostrando a senha. Os outros quatro envios vão para a fila.
 - **Alternativa:** mandar para a fila e sempre mostrar a senha ao administrador. É mais simples, mas expõe a senha provisória na tela toda vez.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** manter esse envio direto, fora da fila. Ele é feito por um administrador logado, não por um visitante, e a tela já sabe tratar a falha mostrando a senha. Os outros quatro envios vão para a fila. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P4 — Os modelos usam Thymeleaf, uma dependência nova?
 
