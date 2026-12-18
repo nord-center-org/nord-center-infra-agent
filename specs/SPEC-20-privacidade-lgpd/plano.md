@@ -114,7 +114,8 @@
 **Aceite:**
 - um usuário de teste com dados em três módulos baixa o ZIP, e o conteúdo bate com o que ele vê nas telas;
 - nenhum dado de outro usuário aparece;
-- um usuário com arquivos acima do antigo limite de memória baixa o ZIP completo e também cada módulo separado.
+- um usuário com arquivos acima do antigo limite de memória baixa o ZIP completo e também cada módulo separado;
+- um download interrompido no meio do ZIP não aparece como concluído: a tela mostra a falha, e a tentativa não conta para o limite de 24 horas.
 
 ## E05 — Solicitar exclusão (MVP)
 
