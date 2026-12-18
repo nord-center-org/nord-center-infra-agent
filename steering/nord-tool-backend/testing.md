@@ -21,8 +21,8 @@ A política acima tem quatro exceções, e só elas. Cada uma tem nome e pasta f
 |---|---|---|
 | **Guardas de segurança** | `src/test/java/br/com/nord_tool_backend/guard/*GuardTest.java`; podem usar `@WebMvcTest`/`@SpringBootTest`. | Regressões de autenticação e autorização que nenhum `ServiceImpl` observa. Hoje: `RotasProtegidasGuardTest`, `ContratoSegurancaGuardTest` e `DadosPorDonoGuardTest`. |
 | **Domínio** | `domain/**/*Test.java`, espelhando uma classe existente do pacote `domain`. JUnit puro, sem Spring, banco ou rede. | Invariantes de entidades e objetos de valor. |
-| **Integração com Testcontainers** | `*IT.java` no pacote espelhado da classe testada (ex.: `repository/UsuarioRepositoryIT.java`); rodam no `mvn verify` pelo Failsafe, fora do Surefire. | Só repository, RLS e concorrência, onde o banco real é o que se testa. |
-| **Benchmarks JMH** | `src/jmh/java/**/*Benchmark.java`, só no profile Maven `jmh`; fora do `mvn verify` padrão. | Medir desempenho antes e depois de uma mudança, nunca como gate. |
+| **Integração com Testcontainers** | `repository/**/*IT.java`, no pacote espelhado da classe testada (ex.: `repository/UsuarioRepositoryIT.java`); `*IT` fora de `repository/` é recusado. Rodam no `mvn verify` pelo Failsafe, fora do Surefire. | Só repository, RLS e concorrência, onde o banco real é o que se testa. RLS e concorrência são testados pelo repository que os exercita. |
+| **Benchmarks JMH** | `src/jmh/java/**/*Benchmark.java`, no pacote espelhado da classe medida (ex.: `service/impl/CaixinhaServiceImplBenchmark.java`), só no profile Maven `jmh`; fora do `mvn verify` padrão. | Medir desempenho antes e depois de uma mudança, nunca como gate. |
 
 Regras das exceções:
 
