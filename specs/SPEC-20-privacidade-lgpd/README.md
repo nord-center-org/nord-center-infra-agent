@@ -26,7 +26,7 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 | E03 | Telas públicas e aceite (MVP) | frontend | planejada | — | — | — | — |
 | E04 | Exportar meus dados (MVP) | backend | concluida | zzNICK | `feature-spec-20-e04-exportacao` | [nord-tool-scripts-sql#125](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/125), [nord-tool-backend#223](https://github.com/nord-center-org/nord-tool-backend/pull/223), [nord-tool-backend#224](https://github.com/nord-center-org/nord-tool-backend/pull/224), [nord-tool-backend#225](https://github.com/nord-center-org/nord-tool-backend/pull/225), [nord-tool-backend#226](https://github.com/nord-center-org/nord-tool-backend/pull/226) | 2026-12-18 |
 | E05 | Solicitar exclusão (MVP) | sql, backend | concluida | zzNICK | `feature-spec-20-e05-exclusao` | [nord-tool-scripts-sql#126](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/126), [nord-tool-backend#227](https://github.com/nord-center-org/nord-tool-backend/pull/227), [nord-tool-backend#228](https://github.com/nord-center-org/nord-tool-backend/pull/228) | 2026-12-18 |
-| E06 | Telas de direitos do titular (MVP) | frontend | planejada | — | — | — | — |
+| E06 | Telas de direitos do titular (MVP) | frontend | em-andamento | zzNICK | `feature-spec-20-e06-direitos` | — | 2026-12-18 |
 | E07 | Suboperadores e provedores de IA | infra, backend | em-andamento | zzNICK | `chore-spec-20-e07-suboperadores` | — | 2026-12-18 |
 | E08 | Retenção e expurgo automático | sql, backend | planejada | — | — | — | — |
 | E09 | Registro de tratamento e plano de incidente | infra | planejada | — | — | — | — |
