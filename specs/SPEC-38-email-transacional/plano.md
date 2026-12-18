@@ -50,7 +50,10 @@
 **Redefinição pelo administrador:**
 - Hoje a tela usa o retorno `enviado` (`SenhaProvisoriaDto`) para saber se mostra a senha provisória ao administrador.
 - Com a fila, o envio ainda não aconteceu quando a resposta volta.
-- Este envio continua **direto**, fora da fila (D2). Ele é feito por um administrador logado, não por um visitante, então não tem o problema do cadastro esperando.
+- **Proposta, condicionada à P3:** este envio continua direto, fora da fila. Ele é feito por um administrador logado, não por um visitante, então não tem o problema do cadastro esperando.
+- **Qualquer que seja a resposta da P3:**
+  - o campo `enviado` da tela continua fiel ao resultado real do envio;
+  - a senha provisória não passa a aparecer ao administrador em mais casos do que hoje.
 
 **Partes pela branch mãe `feature-spec-38-e01-fila`:**
 1. DDL da `email_envio` e entrada no `filelist.txt` (SQL).
@@ -95,7 +98,14 @@
 
 **Aceite:**
 - os cinco avisos saem em HTML com a marca e em texto, e abrem bem no Gmail e no Outlook pelo navegador e pelo celular (capturas no PR);
-- um modelo com parâmetro faltando falha no teste, e não no envio.
+- um modelo com parâmetro faltando falha no teste, e não no envio;
+- cada e-mail diz por que foi enviado e o que fazer se a pessoa não pediu a ação;
+- o botão funciona e o link alternativo em texto aparece, também com as imagens bloqueadas, no celular e no desktop;
+- de ponta a ponta, nas telas que já existem (sem tela nova):
+  - link de confirmação e de nova senha expirado;
+  - link já usado;
+  - reenvio, que invalida o link anterior;
+- as mensagens na tela de cadastro e de recuperação continuam neutras e não confirmam se a conta existe.
 
 ## E03 — Provedor no plano gratuito (MVP)
 
@@ -156,15 +166,24 @@
 
 Só entra quando existir a primeira mensagem de divulgação. Até lá, não há o que descadastrar.
 
-- **Tabela `email_descadastro`:** e-mail e data, com link de descadastro assinado em toda mensagem de divulgação e o cabeçalho `List-Unsubscribe` de um clique.
-- **Tela pública de confirmação:** do Bento, sem login.
+- **Tabela `email_descadastro`:** e-mail e data.
+- **Dois caminhos, separados:**
+  - **um clique pelo cliente de e-mail:** cabeçalhos `List-Unsubscribe` e `List-Unsubscribe-Post`, com POST direto ao servidor;
+  - **link visível no corpo:** abre a página pública de confirmação (do Bento, sem login). Abrir ou pré-visualizar o link **não** muda a preferência: só o botão da página confirma, porque os filtros de e-mail abrem links sozinhos.
+- **Comportamento:**
+  - repetir o descadastro não dá erro (idempotente);
+  - um link inválido ou adulterado tem retorno claro, sem mostrar o endereço de e-mail.
 - **O transacional não é afetado:** confirmação, senha e cobrança continuam chegando.
 
 **Execução:**
 
 1. 🤖 DDL, filtro na fila (divulgação para descadastrado não sai), link e cabeçalho, com testes (SQL e backend). Tela de confirmação no frontend (Bento).
 
-**Aceite:** quem se descadastra para de receber divulgação e continua recebendo os avisos transacionais.
+**Aceite:**
+- quem se descadastra, por qualquer dos dois caminhos, para de receber divulgação e continua recebendo os avisos transacionais;
+- abrir o link visível sem confirmar não muda nada;
+- repetir o descadastro mostra o mesmo resultado;
+- um link inválido mostra a mensagem de link inválido, sem o endereço.
 
 ## Branches sugeridas
 
