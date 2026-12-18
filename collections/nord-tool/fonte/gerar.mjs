@@ -18,6 +18,8 @@
 // =============================================================================
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { mkdirSync, lstatSync } from "node:fs";
+import { gerarRecortes } from "./recortes.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -277,6 +279,31 @@ if (problemas.length) {
   console.error(`[gerar] ${problemas.length} problema(s):\n  - ` + problemas.join("\n  - "));
   process.exit(1);
 }
+const featuresDir = path.resolve(PASTA, "../..", "features");
+const pastaReal = p => existsSync(p) && lstatSync(p).isDirectory() && !lstatSync(p).isSymbolicLink();
+if (!pastaReal(featuresDir)) throw new Error("Diretório features inválido");
+const recortes = gerarRecortes({
+  dominios, itens, statusReal, libSandbox, schemas, respostas, frontPorOp,
+  existeSlug: slug => pastaReal(path.join(featuresDir, slug)) &&
+    lstatSync(path.join(featuresDir, slug, "README.md")).isFile(),
+});
+for (const [slug, doc] of recortes) {
+  const dir = path.join(featuresDir, slug, "collections");
+  const arquivo = path.join(dir, slug + ".postman_collection.json");
+  const json = JSON.stringify(doc, null, 2) + "\n";
+  if ((existsSync(dir) && !pastaReal(dir)) || (existsSync(arquivo) && !lstatSync(arquivo).isFile())) {
+    throw new Error("Caminho inválido para recorte: " + slug);
+  }
+  if (process.argv.includes("--verificar")) {
+    if (!existsSync(arquivo) || lerTexto(arquivo) !== json) {
+      throw new Error("Recorte desatualizado: " + slug + ". Rode fonte/gerar.mjs.");
+    }
+  } else {
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(arquivo, json);
+  }
+}
+console.log("[gerar] " + recortes.size + " recortes por funcionalidade.");
 if (process.argv.includes("--verificar")) {
   const atual = existsSync(destino) ? lerTexto(destino) : "";
   if (atual !== conteudo) { console.error("[gerar] a collection gravada está desatualizada: rode node collections/nord-tool/fonte/gerar.mjs"); process.exit(1); }
