@@ -19,7 +19,7 @@
 
 As definições ficam versionadas em `config/rulesets/`:
 
-- `develop.json` e `master.json`: regras comuns das duas branches: PR com 1 aprovação, descarte da aprovação a cada push, aprovação do último push obrigatória, merge só por squash, bloqueio de force push e de exclusão, lista de bypass vazia;
+- `develop.json` e `master.json`: regras comuns das duas branches: PR com 1 aprovação, descarte da aprovação a cada push, aprovação do último push obrigatória, bloqueio de force push e de exclusão, lista de bypass vazia. O método de merge é a única diferença: `develop` aceita só squash; `master` aceita só merge commit, porque nela entra só o PR de promoção e o merge commit preserva os commits de `develop` (SPEC-01, P8);
 - `checks.json`: os checks obrigatórios de cada repositório **e de cada branch**, com o nome do job no GitHub Actions. Em `master`, o PR de promoção (`develop` → `master`, `policies/release.md`) tem como head o commit de `develop`, que já carrega os checks do push em `develop`; por isso `master` exige só esses. `Limite de linhas` não roda em PR para `master` nem no push e fica só em `develop`.
 
 O arquivo de importação junta os dois e é gerado, não editado à mão:
@@ -39,7 +39,7 @@ Para `nord-tool-backend` e `nord-tool-frontend`, e para cada branch (`develop` e
 3. Confira na tela: **Enforcement status** "Active", **Bypass list** vazia, **Target branches** só a branch certa e, em **Require status checks to pass**, os nomes de `checks.json`. Se o GitHub não reconhecer um check, abra um PR qualquer, deixe o CI rodar e confira o nome exato do job na aba **Checks**.
 4. Salve com **Create**.
 
-Depois, em **Settings > General > Pull Requests** dos dois repositórios: deixe marcado só **Allow squash merging** e ligue **Automatically delete head branches**.
+Depois, em **Settings > General > Pull Requests** dos dois repositórios: deixe marcados **Allow squash merging** e **Allow merge commits** (cada ruleset restringe o método da sua branch), desmarque **Allow rebase merging** e ligue **Automatically delete head branches**.
 
 ### Conferir
 
@@ -47,6 +47,7 @@ Depois, em **Settings > General > Pull Requests** dos dois repositórios: deixe 
 - Push direto em `develop` é recusado com `GH013`, também com o token do agente.
 - Force push e exclusão de `develop` são recusados.
 - Um PR sem aprovação, ou com push depois da aprovação, não pode ser mesclado.
+- Num PR para `develop`, o botão oferece só squash; no PR de promoção para `master`, só merge commit.
 - Antes de importar o de `master`, abra o PR de promoção (sem mesclar) e confira na aba **Checks** que os nomes de `checks.json` para `master` aparecem como concluídos no commit de head.
 
 Quando um job mudar de nome, atualize `checks.json` no mesmo PR que muda o workflow e reimporte o ruleset; um check obrigatório que não roda mais deixa todos os PRs travados.

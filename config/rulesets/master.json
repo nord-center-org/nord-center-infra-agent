@@ -1,5 +1,5 @@
 {
-  "$comentario": "SPEC-01 E02. Regras de master (produção): as mesmas de develop, sem bypass. A promoção segue policies/release.md.",
+  "$comentario": "SPEC-01 E02. Regras de master (produção): as mesmas de develop, sem bypass, mas com merge commit no lugar do squash: só a promoção develop → master entra aqui, e o merge commit mantém o histórico de develop (SPEC-01, P8). A promoção segue policies/release.md.",
   "name": "master",
   "target": "branch",
   "enforcement": "active",
@@ -21,7 +21,7 @@
         "require_code_owner_review": false,
         "require_last_push_approval": true,
         "required_review_thread_resolution": false,
-        "allowed_merge_methods": ["squash"]
+        "allowed_merge_methods": ["merge"]
       }
     }
   ]

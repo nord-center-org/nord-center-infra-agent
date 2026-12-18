@@ -18,7 +18,7 @@ for (const branch of ["develop", "master"]) {
     assert.equal(pr.required_approving_review_count, 1);
     assert.equal(pr.dismiss_stale_reviews_on_push, true);
     assert.equal(pr.require_last_push_approval, true);
-    assert.deepEqual(pr.allowed_merge_methods, ["squash"]);
+    assert.deepEqual(pr.allowed_merge_methods, branch === "master" ? ["merge"] : ["squash"]);
   });
 
   for (const repositorio of ["nord-tool-backend", "nord-tool-frontend"]) {
