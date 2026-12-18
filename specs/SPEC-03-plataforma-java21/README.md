@@ -13,7 +13,7 @@
 
 Levar backend e frontend para versões com suporte de segurança. Depois disso, o scan de vulnerabilidades deixa de só alertar e passa a bloquear merge e deploy. As duas coisas andam juntas: hoje o scan não bloqueia justamente porque a versão do Spring tem CVEs sem correção.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) espera a aprovação do responsável, com as perguntas em [decisoes.md](decisoes.md). Backend (E01 a E05) com a Helena; frontend (E06 a E10) com o Bento.
 
 ## Etapas
 
@@ -21,3 +21,13 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Java 21 no Spring Boot 2.7 | backend | planejada | — | — | — | — |
+| E02 | jjwt 0.12 | backend | planejada | — | — | — | — |
+| E03 | Spring Boot 3.5 e Jakarta | backend | planejada | — | — | — | — |
+| E04 | Spring Boot 4.x e Jackson 3 | backend | planejada | — | — | — | — |
+| E05 | Gates bloqueantes no backend | backend | planejada | — | — | — | — |
+| E06 | Node 24, npm ci, nginx sem root e Dependabot | frontend | planejada | — | — | — | — |
+| E07 | Fim dos resíduos do Mocha | frontend | planejada | — | — | — | — |
+| E08 | Troca do xlsx | frontend | planejada | — | — | — | — |
+| E09 | Dependências com major atrasado | frontend | planejada | — | — | — | — |
+| E10 | Gates bloqueantes no frontend | frontend | planejada | — | — | — | — |
