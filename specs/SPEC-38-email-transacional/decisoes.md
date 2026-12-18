@@ -46,7 +46,7 @@
   - Na E04, se o provedor escolhido permitir enviar para qualquer destinatário sem domínio próprio, o Nicolas pode ativá-lo ali, e o Gmail pessoal sai antes. O ADR confere isso, porque nem todo plano gratuito permite. A ativação obrigatória é passo da E05, depois do domínio, então nenhuma das duas etapas fica travada.
   - Se não permitir, o Gmail atual fica até a E05, e o dono sabe disso desde já.
 - **Decidir em:** antes da aprovação
-- **Resposta:** manter o SMTP atual até a E04 (adaptador), sem criar outra conta Gmail. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
+- **Resposta:** manter o SMTP atual até a E04 (adaptador), sem criar outra conta Gmail. Na E04, se o provedor escolhido enviar sem domínio próprio, o Nicolas pode ativá-lo ali; se não, o Gmail atual fica até a E05. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P3 — A redefinição pelo administrador fica fora da fila?
 
