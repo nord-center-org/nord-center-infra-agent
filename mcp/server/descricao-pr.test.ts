@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { INFRA_ROOT } from "./projects.js";
-import { exigeDecisoes, secao, validarDescricaoPr } from "./descricao-pr.js";
+import { ITENS_CHECKLIST, exigeDecisoes, nomeDoItem, secao, validarDescricaoPr } from "./descricao-pr.js";
 
 const modelo = readFileSync(path.join(INFRA_ROOT, "templates", "github", "pull_request_template.md"), "utf8");
 const marcado = modelo.replace(/- \[ \]/g, "- [x]");
@@ -15,10 +15,11 @@ test("o modelo de PR e a política trazem o mesmo checklist", () => {
   const daPolitica = itens(secao(politica.split("```markdown")[1].split("```")[0], "Checklist de IA"));
   assert.equal(daPolitica.length, 10);
   assert.deepEqual(itens(secao(modelo, "Checklist de IA")), daPolitica);
+  assert.deepEqual(daPolitica.map(l => nomeDoItem(l)?.nome), [...ITENS_CHECKLIST]);
 });
 
 test("o modelo como está é recusado: os itens começam desmarcados", () => {
-  assert.throws(() => validarDescricaoPr("feature-x", modelo), /10 item\(ns\) do checklist desmarcado/);
+  assert.throws(() => validarDescricaoPr("feature-x", modelo), /item\(ns\) do checklist desmarcado\(s\): Escopo, Código atual conferido/);
 });
 
 test("feature com o checklist todo marcado passa sem Decisões", () => {
@@ -30,7 +31,17 @@ test("sem a seção do checklist é recusado", () => {
 });
 
 test("checklist incompleto é recusado", () => {
-  assert.throws(() => validarDescricaoPr("fix-x", "## Checklist de IA\n\n- [x] Escopo\n- [x] Testes\n"), /tem 2 itens/);
+  assert.throws(() => validarDescricaoPr("fix-x", "## Checklist de IA\n\n- [x] Escopo\n- [x] Testes\n"), /faltam itens do checklist: Código atual conferido, Dependências/);
+});
+
+test("dez cópias do mesmo item não valem pelo checklist", () => {
+  const repetido = "## Checklist de IA\n\n" + "- [x] Escopo\n".repeat(10);
+  assert.throws(() => validarDescricaoPr("feature-x", repetido), /faltam itens do checklist: Código atual conferido/);
+});
+
+test("item marcado com explicação conta; nome parecido não conta", () => {
+  const corpo = marcado.replace(/- \[x\] Tamanho:[^\n]*/, "- [x] Tamanho (mecânico, ver Comando)").replace(/- \[x\] Testes:[^\n]*/, "- [x] Testes2");
+  assert.throws(() => validarDescricaoPr("feature-x", corpo), /faltam itens do checklist: Testes\./);
 });
 
 test("chore-, refactor-, ci- e test- exigem Decisões com um item", () => {
