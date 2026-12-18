@@ -84,7 +84,7 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** hoje o CI usa o `DATABASE_URL` do environment `dev`, com o usuário dono do banco. A SPEC-13 cria papéis separados.
 - **Recomendação:** criar já um usuário só de leitura para o backup (um `GRANT pg_read_all_data`), com a senha só no secret `BACKUP_DATABASE_URL`; se preferir esperar a SPEC-13, usar a mesma URL do `dev` por enquanto.
 - **Decidir em:** E01
-- **Resposta:** pendente
+- **Resposta:** usuário só de leitura (`GRANT pg_read_all_data`), com a URL só no secret `BACKUP_DATABASE_URL` (2026-12-18, zzNICK)
 
 ### P5 — As metas RPO 24 h e RTO medido valem para o MVP?
 

@@ -21,7 +21,7 @@ As etapas E01 a E04 são o item 2 do MVP. Antes de pegar uma etapa, leia o [plan
 |---|---|---|---|---|---|---|---|
 | E01 | Identidade do agente e autonomia nível 0 (MVP) | infra, backend, GitHub | concluida | zzNICK | `chore-spec-01-e01-nivel-zero` | [nord-center-infra-agent#136](https://github.com/nord-center-org/nord-center-infra-agent/pull/136), [nord-tool-backend#145](https://github.com/nord-center-org/nord-tool-backend/pull/145) | 2026-12-02 |
 | E02 | Proteção nativa com rulesets (MVP) | GitHub, infra | planejada | — | — | — | — |
-| E03 | Programação incremental com limite de 500 linhas (MVP) | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E03 | Programação incremental com limite de 500 linhas (MVP) | infra, sql, backend, frontend | em-andamento | zzNICK | `chore-spec-01-e03-limite-linhas` | — | 2026-12-18 |
 | E04 | Hooks que falham fechado (MVP) | infra, sql, backend, frontend | planejada | — | — | — | — |
 | E05 | Inconsistências e ADR da política de testes | infra, backend | planejada | — | — | — | — |
 | E06 | Porquê, checklist de código de IA e plano obrigatório | infra, sql, backend, frontend | planejada | — | — | — | — |
