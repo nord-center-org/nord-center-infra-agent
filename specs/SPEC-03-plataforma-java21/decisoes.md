@@ -62,25 +62,25 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** a 4.0 encerra o suporte open source em 31/12/2026; a 4.1 vai até cerca de julho de 2027.
 - **Recomendação:** esperar a 4.1 se ela sair em até 30 dias do início da E04; senão, ir para a 4.0 e subir para a 4.1 num PR pequeno depois.
 - **Decidir em:** E04
-- **Resposta:** pendente
+- **Resposta:** a 4.1 já saiu (4.1.4) e a 4.2 também (4.2.1 no Maven Central em 2026-12-18), então não há o que esperar: a E04 usa a 4.x mais recente na data, hoje a 4.2.x, longe do fim de suporte da 4.0. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P3 — Prazo máximo de uma exceção de vulnerabilidade
 
 - **Contexto:** a spec exige expiração, mas não diz quanto.
 - **Recomendação:** 30 dias, renováveis uma vez com nova justificativa.
 - **Decidir em:** E05
-- **Resposta:** pendente
+- **Resposta:** 30 dias, renováveis uma vez com nova justificativa. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P4 — SheetJS pelo CDN oficial ou `exceljs`?
 
 - **Contexto:** 16 arquivos usam a API do `xlsx`. O SheetJS corrigido só sai pelo CDN dele (tarball fixado no lockfile); o `exceljs` está no npm, mas tem outra API.
 - **Recomendação:** SheetJS pelo CDN, pela troca menor e de mesma API.
 - **Decidir em:** E08
-- **Resposta:** pendente
+- **Resposta:** SheetJS pelo CDN oficial, com o tarball fixado no lockfile, pela troca menor e de mesma API. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P5 — Tailwind 4 entra nesta spec ou fica para depois do MVP?
 
 - **Contexto:** o Tailwind 4 troca o arquivo de configuração e pode mudar o visual de todas as telas, perto da estreia dos cinco nichos.
 - **Recomendação:** fica para depois do MVP, registrado como pendência; Vite, ESLint e o resto entram na E09.
 - **Decidir em:** E09
-- **Resposta:** pendente
+- **Resposta:** o Tailwind 4 fica para depois do MVP, registrado como pendência; Vite, ESLint e o resto entram na E09. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
