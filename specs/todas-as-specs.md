@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 6 de 87 concluídas, 9 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 5 de 85 concluídas, 9 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -15,7 +15,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 
 | ID | Spec | Tipo | Prioridade | No MVP | Situação | Progresso | Pasta |
 |---|---|---|---|---|---|---|---|
-| SPEC-01 | Regras dos agentes de IA, programação incremental e autonomia progressiva | implementacao | P0 | item 2 (etapas E01–E04) | 🟡 Em aberto | ▰▰▰▰▰▱▱▱▱▱ 5/10 · 5 em andamento | [SPEC-01-regras-agentes](SPEC-01-regras-agentes/README.md) |
+| SPEC-01 | Regras dos agentes de IA, programação incremental e autonomia progressiva | implementacao | P0 | item 2 (etapas E01–E04) | 🟡 Em aberto | ▰▰▰▰▰▱▱▱▱▱ 4/8 · 4 em andamento | [SPEC-01-regras-agentes](SPEC-01-regras-agentes/README.md) |
 | SPEC-02 | Subagentes especializados, orquestração e Lugia via MCP | implementacao | P2 | não | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-02-subagentes](SPEC-02-subagentes/README.md) |
 | SPEC-03 | Java 21, Spring Boot 4 e vulnerabilidades bloqueantes | correcao | P0 | item 8 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-03-plataforma-java21](SPEC-03-plataforma-java21/README.md) |
 | SPEC-04 | Segurança da aplicação: OWASP, configurações e containers | correcao | P0 | item 6 (parcial) | 🟡 Em aberto | sem plano | [SPEC-04-seguranca-aplicacao](SPEC-04-seguranca-aplicacao/README.md) |
@@ -38,7 +38,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-21 | Multi-tenancy: isolamento por empresa cliente | implementacao | MVP | item 9 | 🔴 Bloqueada (SPEC-03, SPEC-11) | ▱▱▱▱▱▱▱▱▱▱ 0/14 | [SPEC-21-multi-tenancy](SPEC-21-multi-tenancy/README.md) |
 | SPEC-22 | Assinaturas: planos, cobrança, cancelamento e segurança | implementacao | MVP | item 14 | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-22-assinaturas](SPEC-22-assinaturas/README.md) |
 | SPEC-23 | Plano gratuito: 15 minutos de uso por dia | implementacao | MVP | item 15 | 🔴 Bloqueada (SPEC-21, SPEC-22) | sem plano | [SPEC-23-plano-gratuito](SPEC-23-plano-gratuito/README.md) |
-| SPEC-24 | Documentação das funcionalidades no padrão SDD | implementacao | MVP / P1 | item 3 (estrutura e módulos do MVP) | 🟡 Em aberto | ▰▱▱▱▱▱▱▱▱▱ 1/11 | [SPEC-24-documentacao-sdd](SPEC-24-documentacao-sdd/README.md) |
+| SPEC-24 | Documentação das funcionalidades no padrão SDD | implementacao | MVP / P1 | item 3 (estrutura e módulos do MVP) | 🟡 Em aberto | ▰▱▱▱▱▱▱▱▱▱ 1/11 · 1 em andamento | [SPEC-24-documentacao-sdd](SPEC-24-documentacao-sdd/README.md) |
 | SPEC-25 | Modo pessoal (B2C) e troca para empresa | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-25-modo-pessoal-b2c](SPEC-25-modo-pessoal-b2c/README.md) |
 | SPEC-26 | Obras: hierarquia cadastrável e Escadinha configurável | implementacao | MVP | item 9 (junto da SPEC-21) | 🔴 Bloqueada (SPEC-03, SPEC-11) | sem plano | [SPEC-26-obras-hierarquia](SPEC-26-obras-hierarquia/README.md) |
 | SPEC-27 | Obras: registro sem internet no canteiro | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-27-obras-offline](SPEC-27-obras-offline/README.md) |
