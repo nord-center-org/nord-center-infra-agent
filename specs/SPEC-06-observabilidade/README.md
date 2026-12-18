@@ -7,13 +7,13 @@
 | Prioridade | P1 |
 | Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
-| Bloqueada por | SPEC-03 |
-| Depende de | SPEC-03 (Spring Boot novo). Se encaixa com a SPEC-07, que fornece onde rodar coletores e probes. |
+| Bloqueada por | — |
+| Depende de | SPEC-03 (Spring Boot novo): só a E06 e a E07, marcadas `bloqueada`. Se encaixa com a SPEC-07, que fornece onde rodar coletores e probes. |
 | Origem | NordTool — Plano de specs (26/11/2026), seção SPEC-06 |
 
 Instrumentar backend e front para gerar métricas, logs estruturados e traces, e mandar tudo para uma ferramenta com dashboards e alertas. A recomendação é instrumentar com OpenTelemetry, que é neutro de fornecedor. Assim a escolha entre Grafana e Datadog vira configuração de destino e pode ser trocada sem mexer no código.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 
@@ -26,6 +26,6 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 | E03 | Captura de erros no backend (MVP) | backend | planejada | — | — | — | — |
 | E04 | Captura de erros no front (MVP) | frontend | planejada | — | — | — | — |
 | E05 | Alertas básicos (MVP) | infra | planejada | — | — | — | — |
-| E06 | Logs em JSON, envio e guia de logs | backend, infra | planejada | — | — | — | — |
-| E07 | Métricas, traces e dashboards | backend, frontend, infra | planejada | — | — | — | — |
+| E06 | Logs em JSON, envio e guia de logs | backend, infra | bloqueada | — | — | — | — |
+| E07 | Métricas, traces e dashboards | backend, frontend, infra | bloqueada | — | — | — | — |
 | E08 | Acesso de leitura para o diagnóstico | infra | planejada | — | — | — | — |
