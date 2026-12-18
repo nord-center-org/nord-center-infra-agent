@@ -24,6 +24,8 @@ Usar os 19 itens da spec. Separar nome pretendido, nome publicado, ID estável e
 
 **Aceite:** 19 linhas com destino, evidência de consulta ou status não verificado e situação da arte. Itens inconclusivos não passam ao lote de troca. A busca é triagem, não autorização de uso.
 
+> **Execução da E01 (2026-12-18):** matriz em [inventario-nomes.md](inventario-nomes.md), com os 19 títulos: ID, superfícies, busca exata no INPI nas classes 9, 41 e 28 (e por radical em ARKA e APEX), situação da arte e destino. Resultado: 15 liberáveis. 4 ficam inconclusivos e fora do lote: Apex Run (APEX LEGENDS em vigor na classe 41), Blockline e Trench (registros em vigor na classe 9) e Arka-Nord (busca limpa, mas o prefixo lembra o jogo de origem). Achados para a E02: as entradas antigas de `novidades.ts` repetem os nomes de origem, os recentes guardam o nome e as capas não têm registro de procedência.
+
 ## E02 — Troca visual e compatibilidade
 
 Separar rótulo visível do ID. Revisar vitrine, recentes, busca, ficha de jogo, sala, ajuda e títulos internos; não reaproveitar logos ou personagens de terceiros. Manter a capa de 1945 onde for a capa original já aceita, salvo evidência de procedência que exija nova decisão; não mexer na mecânica.
