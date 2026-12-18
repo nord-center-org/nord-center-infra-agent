@@ -21,7 +21,7 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Dump diário criptografado fora do Railway (MVP) | sql, provedor do bucket, GitHub | planejada | — | — | — | — |
+| E01 | Dump diário criptografado fora do Railway (MVP) | sql, provedor do bucket, GitHub | em-andamento | zzNICK | `ci-spec-11-e01-dump-diario` | — | 2026-12-18 |
 | E02 | Teste mensal de restauração (MVP) | sql, GitHub | planejada | — | — | — | — |
 | E03 | Alertas mínimos de backup (MVP) | sql | planejada | — | — | — | — |
 | E04 | Metas, runbook e ensaio (MVP) | sql, infra | planejada | — | — | — | — |
