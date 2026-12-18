@@ -35,6 +35,7 @@ Nos repositórios de código (backend, frontend e SQL), cada PR muda **até 500 
 
 - Entrega que passa de 500 linhas usa uma **branch mãe** com o nome da seção acima (`feature-<slug>`, `feature-<slug>-vN`, `fix-…`) e **partes** `<mãe>-001`, `<mãe>-002`… criadas a partir da mãe.
 - Cada parte é um PR para a mãe, revisável sozinho: build, testes, lint, secret scan e limite (gate leve). A mãe vai para `develop` num PR só, com o pipeline completo (gate completo).
+- No PR da mãe para `develop`, os squashes das partes já mescladas não contam de novo: o limite vale só para os commits feitos direto na mãe (merges de `develop` ficam fora).
 - Antes de cada parte, atualize a mãe com `develop` (merge, nunca rebase de branch publicada).
 - Cada parte entra na mãe por squash, como um commit com a seção "Decisões" (o porquê das escolhas daquela parte).
 - Mudança feita por ferramenta (formatação, renomeação em massa, código gerado) leva o rótulo `mecanico` e a linha `Comando: <comando>` na descrição, sem alteração manual junto; com isso passa do limite.

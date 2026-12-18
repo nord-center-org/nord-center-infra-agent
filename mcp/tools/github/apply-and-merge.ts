@@ -9,6 +9,7 @@ import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isWorkBranch } from "../../server/branches.js";
 import { GitHubApiError, encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
+import { execucoesVigentes } from "../../server/execucoes.js";
 
 const branchSchema = z.string().refine(isWorkBranch, WORK_BRANCH_RULE);
 const inputSchema = {
@@ -32,7 +33,7 @@ interface PullRequest {
 interface PullSummary { number: number; html_url: string; state: string; merged_at: string | null; head: { sha: string }; base: { ref: string } }
 interface WorkflowRuns {
   total_count: number;
-  workflow_runs: Array<{ id: number; name: string; status: string; conclusion: string | null; head_sha: string; html_url: string }>;
+  workflow_runs: Array<{ id: number; name: string; status: string; conclusion: string | null; head_sha: string; html_url: string; workflow_id: number }>;
 }
 interface ContentFile { type: string; content?: string; encoding?: string }
 
@@ -148,8 +149,9 @@ async function waitAndMerge(config: ServerConfig, project: ProjectName, number: 
     const headSha = pr.head.sha;
     observedSha = headSha;
     const runs = await githubRequest<WorkflowRuns>(config, repoPath(project, `/actions/runs?head_sha=${encodeURIComponent(headSha)}&per_page=100`));
-    const matching = runs.workflow_runs.filter((run) => run.head_sha === headSha);
-    if (runs.total_count > matching.length) throw new Error(`Há mais de 100 execuções Actions para o SHA ${headSha}; não é seguro aprovar uma lista parcial.`);
+    const doCommit = runs.workflow_runs.filter((run) => run.head_sha === headSha);
+    const matching = execucoesVigentes(doCommit);
+    if (runs.total_count > doCommit.length) throw new Error(`Há mais de 100 execuções Actions para o SHA ${headSha}; não é seguro aprovar uma lista parcial.`);
     if (matching.length === 0) {
       noRunsSince ??= Date.now();
       if (Date.now() - noRunsSince >= 45_000) throw new Error(`Nenhuma execução de GitHub Actions foi encontrada para o SHA ${headSha}. Confirme se há workflow de validação para PRs neste projeto. O PR #${number} permanece aberto.`);

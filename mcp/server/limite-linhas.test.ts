@@ -7,6 +7,7 @@ import path from "node:path";
 import { INFRA_ROOT } from "./projects.js";
 import { ARQUIVO_LIMITE, CONFIG_PADRAO, avaliarLimite, carregarConfigLimite, contarLinhas, descricaoComComando, lerConfigLimite, naoConta, padroesNaoContam } from "./limite-linhas.js";
 import { isAllowedPullBase, isPartBranch } from "./branches.js";
+import { execucoesVigentes } from "./execucoes.js";
 
 const SCRIPT = path.join(INFRA_ROOT, "templates", "limite-linhas", "limite-linhas.sh");
 const config = lerConfigLimite(readFileSync(ARQUIVO_LIMITE, "utf8"));
@@ -122,4 +123,44 @@ test("script: base inexistente ou limite inválido falham fechado (saída 2)", (
   const semBase = spawnSync("bash", [SCRIPT, "nao-existe"], { cwd: path.dirname(SCRIPT), encoding: "utf8" });
   assert.equal(semBase.status, 2);
   assert.equal(r.rodar({ LIMITE_LINHAS: "abc" }).status, 2);
+});
+
+test("descricaoComComando preenche o Comando: vazio em vez de aceitar a seção seguinte", () => {
+  assert.equal(descricaoComComando("Resumo\nComando:\n## Testes", "npm run format"), "Resumo\nComando: npm run format\n## Testes");
+});
+
+test("execucoesVigentes ignora a execução cancelada que outra do mesmo workflow substituiu", () => {
+  const runs = [
+    { id: 1, name: "Limite de linhas", status: "completed", conclusion: "cancelled", workflow_id: 10 },
+    { id: 3, name: "Limite de linhas", status: "completed", conclusion: "success", workflow_id: 10 },
+    { id: 2, name: "Pipeline", status: "completed", conclusion: "success", workflow_id: 20 },
+  ];
+  assert.deepEqual(execucoesVigentes(runs).map((r) => r.id), [3, 2]);
+  const falhaRecente = [{ ...runs[1], id: 1 }, { ...runs[0], id: 3, conclusion: "failure" }];
+  assert.deepEqual(execucoesVigentes(falhaRecente).map((r) => r.conclusion), ["failure"], "a mais recente vale, mesmo reprovada");
+});
+
+test("script: na mãe, os squashes das partes não contam de novo; os commits diretos contam", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "limite-mae-"));
+  const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=teste", "-c", "user.email=teste@example.invalid", ...args], { cwd: dir, encoding: "utf8" }).trim();
+  const escrever = (arquivo: string, n: number) => writeFileSync(path.join(dir, arquivo), linhas(n));
+  git("init", "-q", "-b", "develop");
+  git("commit", "-q", "--allow-empty", "-m", "base");
+  git("checkout", "-q", "-b", "feature-x");
+  const partes: string[] = [];
+  for (const nome of ["a.ts", "b.ts"]) {
+    escrever(nome, 300);
+    git("add", "-A");
+    git("commit", "-q", "-m", `squash de ${nome}`);
+    partes.push(git("rev-parse", "HEAD"));
+  }
+  const rodar = (env: Record<string, string>) => spawnSync("bash", [SCRIPT, "develop"], { cwd: dir, env: { ...process.env, ...env }, encoding: "utf8" });
+  assert.equal(rodar({}).status, 1, "600 linhas sem saber das partes");
+  assert.equal(rodar({ COMMITS_PARTES: partes.join("\n") }).status, 0);
+  escrever("c.ts", 501);
+  git("add", "-A");
+  git("commit", "-q", "-m", "direto na mãe");
+  const direto = rodar({ COMMITS_PARTES: partes.join(" ") });
+  assert.equal(direto.status, 1, "commit direto na mãe acima do limite");
+  assert.match(direto.stdout, /501 contadas/);
 });

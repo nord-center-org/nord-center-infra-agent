@@ -7,6 +7,7 @@ import { requireContextToken } from "../../server/context-gate.js";
 import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isAllowedPullBase, isWorkBranch } from "../../server/branches.js";
 import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
+import { execucoesVigentes } from "../../server/execucoes.js";
 import { encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 
 const protectedBranches = new Set(["main", "master", "develop"]);
@@ -30,7 +31,7 @@ interface WorkflowRuns {
   total_count: number;
   workflow_runs: Array<{
     id: number; name: string; event: string; status: string; conclusion: string | null;
-    head_sha: string; html_url: string; run_number: number; run_attempt: number;
+    head_sha: string; html_url: string; run_number: number; run_attempt: number; workflow_id: number;
   }>;
 }
 
@@ -143,8 +144,9 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
       if (pr.mergeable !== true) throw new Error(`Merge bloqueado: GitHub informa mergeable=${String(pr.mergeable)}; atualize/reavalie o PR e resolva conflitos.`);
 
       const runs = await githubRequest<WorkflowRuns>(config, repoPath(project, `/actions/runs?head_sha=${encodeURIComponent(pr.head.sha)}&per_page=100`));
-      const matchingRuns = runs.workflow_runs.filter((run) => run.head_sha === pr.head.sha);
-      if (runs.total_count > matchingRuns.length) throw new Error("Merge bloqueado: o GitHub retornou execuções paginadas além do limite consultado; não é seguro validar apenas parte do CI.");
+      const todasDoCommit = runs.workflow_runs.filter((run) => run.head_sha === pr.head.sha);
+      if (runs.total_count > todasDoCommit.length) throw new Error("Merge bloqueado: o GitHub retornou execuções paginadas além do limite consultado; não é seguro validar apenas parte do CI.");
+      const matchingRuns = execucoesVigentes(todasDoCommit);
       if (!matchingRuns.length) throw new Error("Merge bloqueado: não há execuções do GitHub Actions associadas ao commit do PR.");
       const failingRuns = matchingRuns.filter((run) => run.status !== "completed" || !["success", "neutral", "skipped"].includes(run.conclusion ?? ""));
       if (!matchingRuns.some((run) => run.status === "completed" && run.conclusion === "success")) {

@@ -103,6 +103,8 @@ export function avaliarLimite(config: ConfigLimite, projeto: string, arquivos: A
 /** Garante a linha `Comando: <comando>` na descrição de um PR mecânico. */
 export function descricaoComComando(descricao: string, comando: string): string {
   const linha = `Comando: ${comando.trim().replace(/\s*\n\s*/g, " ")}`;
-  if (/^\s*Comando:\s*\S/m.test(descricao)) return descricao;
+  // Só espaço e tab na mesma linha: um "Comando:" vazio seguido de outra seção não conta como preenchido.
+  if (/^[ \t]*Comando:[ \t]*\S/m.test(descricao)) return descricao;
+  if (/^[ \t]*Comando:[ \t]*$/m.test(descricao)) return descricao.replace(/^[ \t]*Comando:[ \t]*$/m, linha);
   return descricao.trim() ? `${descricao.trimEnd()}\n\n${linha}\n` : `${linha}\n`;
 }
