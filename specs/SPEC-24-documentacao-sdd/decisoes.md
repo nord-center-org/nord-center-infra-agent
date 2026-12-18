@@ -55,7 +55,7 @@
 - **Contexto:** a collection geral tem requisições como "usuário comum → 403 ACESSO_NEGADO" e "admin se desativar → 422 ULTIMO_ADMIN". Elas mostram qual perfil acessa cada rota, o que a D1 chama de permissão interna.
 - **Recomendação:** os recortes em `features/` levam só os testes do comportamento da funcionalidade. Os testes de permissão continuam na collection geral até o repositório restrito existir (P2) e então mudam para lá. Até lá, nenhum teste de permissão novo entra na collection pública (revisão do Bento no #247). A collection geral não expõe senha nem token, só o código de resposta.
 - **Decidir em:** E04
-- **Resposta:** pendente
+- **Resposta:** Os recortes em `features/` publicam apenas testes de comportamento da funcionalidade. Os testes internos de permissão existentes permanecem na collection geral até a migração para o repositório restrito da SPEC-04. Não serão adicionados novos testes de permissão à collection pública até lá (2026-12-18, zzNICK; recomendação adotada conforme autorização das 10:57, comunicada por Rodolfo).
 
 ### P4 — Controle de Chaves e Treinamentos entram no lote de cadastros do MVP?
 
