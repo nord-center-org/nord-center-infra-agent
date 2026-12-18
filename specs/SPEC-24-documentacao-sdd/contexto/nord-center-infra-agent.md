@@ -29,3 +29,7 @@ Conferido em `origin/develop` em 2026-12-18.
 ## Entregue em Develop: E02
 
 - O job `features` em `.github/workflows/specs.yml` executa os testes de `scripts/features/validar.test.mjs` e valida catálogo, fichas, versões e collections Postman por funcionalidade. Os avisos de conteúdo restrito não incluem os valores encontrados e não substituem revisão humana.
+
+## Entregue em Develop: E03
+
+- A ferramenta MCP get_feature_context retorna a ficha, a versão mais recente, o contexto do projeto solicitado quando houver e os nomes das collections. Slugs e projetos são validados; links simbólicos e caminhos fora do catálogo são recusados.
