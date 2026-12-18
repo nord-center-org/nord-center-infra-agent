@@ -23,8 +23,8 @@ As etapas E01 a E04 são o item 2 do MVP. Antes de pegar uma etapa, leia o [plan
 | E02 | Proteção nativa com rulesets (MVP) | GitHub, infra | em-andamento | zzNICK | `chore-spec-01-e02-rulesets` | — | 2026-12-18 |
 | E03 | Programação incremental com limite de 500 linhas (MVP) | infra, sql, backend, frontend | em-andamento | zzNICK | `chore-spec-01-e03-limite-linhas` | — | 2026-12-18 |
 | E04 | Hooks que falham fechado (MVP) | infra, sql, backend, frontend | em-andamento | zzNICK | `chore-spec-01-e04-hooks` | — | 2026-12-18 |
-| E05 | Inconsistências e ADR da política de testes | infra, backend | planejada | — | — | — | — |
-| E06 | Porquê, checklist de código de IA e plano obrigatório | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E05 | Inconsistências e ADR da política de testes | infra, backend | em-andamento | zzNICK | `chore-spec-01-e05-testes` | — | 2026-12-18 |
+| E06 | Porquê, checklist de código de IA e plano obrigatório | infra, sql, backend, frontend | em-andamento | zzNICK | `chore-spec-01-e06-checklist-ia` | — | 2026-12-18 |
 | E07 | Mínimo privilégio dos agentes | GitHub, infra | planejada | — | — | — | — |
 | E08 | Steerings por tipo de classe | infra | planejada | — | — | — | — |
 | E09 | Skills, comandos e scripts de verificação | infra, sql, backend, frontend | planejada | — | — | — | — |
