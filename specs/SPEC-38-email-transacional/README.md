@@ -21,7 +21,7 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Fila de envio e interface trocável | sql, backend | planejada | — | — | — | — |
+| E01 | Fila de envio e interface trocável | sql, backend | em-andamento | zzNICK | `feature-spec-38-e01-fila` | — | 2026-12-18 |
 | E02 | Modelos com a marca | backend | planejada | — | — | — | — |
 | E03 | Escolha do provedor | infra | planejada | — | — | — | — |
 | E04 | Adaptador do provedor | backend | planejada | — | — | — | — |
