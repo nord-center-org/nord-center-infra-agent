@@ -216,6 +216,8 @@ Os casos de QA com duas empresas dependem da SPEC-21. Até lá vale a regra glob
 
 **Aceite:** cada provedor da lista tem a opção de não treinar ligada ou registrada como indisponível.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou com a [lista de suboperadores](suboperadores.md), na versão 1, e com o backend ([#234](https://github.com/nord-center-org/nord-tool-backend/pull/234)) ligando por pedido o que a API permite: `store: false` na OpenAI e `provider.data_collection: "deny"` no OpenRouter (revertido com `LUGIA_OPENROUTER_COLETA_DADOS=allow`). Anthropic e Groq não treinam por padrão. Gemini e NVIDIA ficaram registrados como indisponíveis no plano gratuito, e a política avisa quem usa esses modelos. A dependência da SPEC-10, que ainda não tem plano, foi contornada: a lista cobre os provedores de hoje, e a SPEC-10 acrescenta os dela. A etapa segue em andamento até o passo 👤 2: no painel, a política de dados e o registro de entradas do OpenRouter, a retenção do Groq e o opt-out de treino da Mistral.
+
 ## E08 — Retenção e expurgo automático (depois do MVP)
 
 - **Job agendado:** apaga ou anonimiza logs, sessões, conversas da Lugia, tokens e arquivos de usuários excluídos, com os prazos do inventário.
