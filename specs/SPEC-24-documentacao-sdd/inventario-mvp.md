@@ -32,3 +32,16 @@ Levantamento para o plano da SPEC-24. Não aprova a spec, não reserva etapas e 
 - A Central e as páginas dos cinco nichos (Obras, Pessoal, Fitness, Músicos e Games) cabem na frente de Bento, mas a SPEC-34 está bloqueada pela SPEC-21. Cadastro de empresa, convites, troca de conta e hierarquia real também não podem prometer isolamento antes das bases das SPEC-21/26.
 - Não criar agora rota paralela, nova autenticação, demonstração com dados reais, cobrança ou cadastro de empresa ficticiamente funcional.
 - A divergência entre pré-autorização dos merges e a autonomia nível 0 é decisão de governança separada; este levantamento não altera `config/autonomia.json`.
+
+## Lote 1 — Roteiro auditável de Vistoria e Entrega
+
+A ficha [Entrega v1](../../features/entrega/v1.md) já descreve a unificação. Não recriar a ficha nem reescrever essa versão. Este roteiro é insumo para completar o contexto depois de aprovada e reservada a etapa da SPEC-24.
+
+| Fluxo | Conferido por leitura do frontend | Prova a executar com dados fictícios |
+|---|---|---|
+| Entrada e navegação | `Entrega.tsx` usa três vistas; URL ausente ou diferente de `agenda`/`tabela` cai no painel. O seletor usa a query sem depender de uma segunda tela de login. | Abrir os quatro atalhos antigos, alternar as vistas, recarregar e testar em desktop e celular. Verificar que a vista corresponde à URL. |
+| Painel e DAT | `PainelEntrega.tsx` carrega os apartamentos e o resumo DAT; os estados de nenhum cadastro e de nenhum resultado por filtro são distintos. Há recarga do painel e do DAT depois de uma mudança no termo. | Criar duas obras fictícias, uma com unidades aprovadas e reprovadas e outra sem unidades. Na primeira, testar card, período e fase e conferir números contra a lista; na segunda, conferir vazio real. |
+| Agenda | `Deliveries.tsx` oferece Semana Vigente, Próxima Semana e Tudo, com “Ver todas as semanas” no vazio da seleção. | Inserir dois agendamentos em semanas diferentes; confirmar que cada um só aparece na semana esperada e ambos aparecem em Tudo. |
+| Tabela e termo | `Apartamentos.tsx` exporta a planilha a partir da lista filtrada; permite abrir termo e fotos. O botão de baixar termos concluídos desabilita quando não há termo concluído selecionado. | Misturar unidades com e sem termo concluído; filtrar, exportar e comparar linhas. Usar duas fotos sintéticas para conferir abrir, ordenar e baixar o termo; não testar com documentos de morador. |
+
+**Estado da validação:** fontes conferidas em `develop` nesta rodada. Nenhum caso da coluna “Prova” foi executado aqui; os resultados históricos em Entrega v1 não substituem nova execução. Sem alteração de rota, dados, permissão ou status no painel de specs.
