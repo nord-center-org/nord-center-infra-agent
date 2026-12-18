@@ -33,3 +33,20 @@ Conferido no código de `develop` do frontend, commit `fb2c3f0`: `src/react-app/
 | Mudança de entrada de Entrega | Abrir todos os aliases acima, alternar as três vistas, recarregar e verificar que o histórico continua funcional. |
 
 Sem alteração no aplicativo, no painel de specs, na cobrança ou nos dados. Base de produto: [plano unificado](README.md), [SPEC-34](../SPEC-34-central-nichos-pessoais/spec.md) e [inventário do MVP](../SPEC-24-documentacao-sdd/inventario-mvp.md).
+
+## Primeiro acesso a Obras — proposta de tela
+
+A tela deve responder em ordem: **qual obra estou vendo, o que posso abrir e qual é o próximo passo?** No desktop, o nome da obra e o seletor ficam no cabeçalho; no celular, vêm antes dos atalhos. A primeira dobra mostra no máximo três ações: **Abrir Entrega**, **Ver Cronograma** e **Abrir Diário**. Só aparecem as ações liberadas; os demais módulos ficam no agrupamento existente.
+
+| Estado | Texto ou ação principal | O que não deve acontecer |
+|---|---|---|
+| Carregando as obras | “Carregando suas obras…”; manter o espaço do seletor reservado, sem ação ativa. | Não piscar um nome antigo nem mostrar uma lista vazia antes da resposta. |
+| Obra atual disponível | Nome da obra em destaque. Ações da obra atual. Se houver mais de uma obra disponível, mostrar **Trocar obra**. | Não duplicar “Trocar obra” no menu e não chamar essa ação de “Trocar empresa”. |
+| Sem seleção válida, mas há obras disponíveis | Reutilizar a escolha inicial existente; se não houver obra válida ao final do carregamento, mostrar **Escolher obra**. | Não abrir um atalho com a referência que deixou de ser válida. |
+| Consulta bem-sucedida, mas sem obras disponíveis | “Nenhuma obra vinculada a esta conta.” Mostrar **Abrir Ajuda**. | Não mostrar botão de cadastro fictício nem prometer acesso individual. |
+| Falha ao carregar | “Não deu para carregar suas obras.” Mostrar **Tentar novamente**. | Não transformar uma falha de rede em “nenhuma obra cadastrada”. |
+| Módulo sem acesso | Ocultar o atalho; link direto usa o estado de acesso já previsto no produto. | Não levar silenciosamente para outra obra nem confundir falta de acesso com tela vazia. |
+
+**Conferência de código:** `useObra.tsx` já oferece obra atual, lista, carregamento, troca e recarga. A consulta vazia e a falha ficam indistinguíveis para quem consome o contexto: a falha também esvazia a lista. Antes de implementar a entrada, a interface precisa receber um estado explícito de falha. Este mapa não altera esse hook nem cria uma nova regra de acesso.
+
+**Aceite proposto em desktop e celular:** simular consulta lenta, retorno vazio e falha seguida de tentativa bem-sucedida; abrir com uma obra, alternar entre duas obras fictícias e testar usuário com Entrega sem acesso ao Diário. Confirmar que cada caso exibe somente a mensagem e a ação da situação real. Os testes ainda não foram executados.
