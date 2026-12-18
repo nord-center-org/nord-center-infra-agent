@@ -9,7 +9,7 @@
 | E01 Fila de envio e interface trocável (MVP) | 3, critério "o cadastro não espera" | sql, backend | Helena | 10–14 h | — |
 | E02 Modelos com a marca (MVP) | 4 | backend | Helena (texto e visual revisados pelo Bento) | 8–10 h | E01 |
 | E03 Provedor no plano gratuito (MVP) | 1, 3 | infra, backend | Helena | 6–8 h | E01, P1, P2 |
-| E04 Domínio, SPF, DKIM e DMARC (MVP) | 2, critério "fora do spam" | infra, backend | Helena | 4–6 h | E03, domínio registrado (primeira venda) |
+| E04 Domínio, SPF, DKIM e DMARC, e ativação do provedor (MVP) | 1, 2, critério "fora do spam" | infra, backend | Helena | 4–6 h | E03 (adaptador pronto, sem ativação), domínio registrado (primeira venda) |
 | E05 Descadastro nas mensagens de divulgação | 4 | sql, backend, frontend | Helena e Bento | 6–8 h | E02, primeira mensagem de divulgação |
 
 **MVP (item 14 da [divisão do trabalho](../plano-unificado/divisao-do-trabalho.md), avisos de cobrança):** E01 a E04. Os avisos de cobrança da SPEC-22 já nascem na fila e nos modelos desta spec. A E05 só faz sentido quando existir a primeira mensagem de divulgação. Hoje não há nenhuma: os cinco envios atuais são todos transacionais.
@@ -119,9 +119,12 @@
 2. 👤 **Nicolas:** aprova o provedor no PR do ADR. Conferir: ADR mesclado. **Confirmado:** pendente
 3. 👤 **Nicolas:** cria a conta no plano gratuito do provedor, gera a chave da API e guarda como `NORD_EMAIL_API_KEY` nas variáveis do backend no Railway. A chave nunca vai para o repositório nem para o chat. Conferir: a variável aparece (só o nome) no painel do Railway. **Confirmado:** pendente
 4. 🤖 `ProvedorEmailApi`, com testes contra um servidor falso. Num PR do backend.
-5. 👤 **Nicolas:** troca `NORD_EMAIL_PROVEDOR` para o provedor e faz um cadastro de teste. Conferir: o e-mail chega e aparece no painel do provedor. **Confirmado:** pendente
 
-**Aceite:** um cadastro de teste recebe a confirmação pelo provedor. Voltar `NORD_EMAIL_PROVEDOR=SMTP` volta para o SMTP sem deploy de código.
+**Aceite:**
+- o adaptador passa nos testes contra o servidor falso: envio, rejeição definitiva e timeout;
+- com `NORD_EMAIL_PROVEDOR=SMTP`, que continua o padrão, nada muda em produção.
+
+**Ativação:** a ativação em produção fica na E04, depois do domínio verificado, porque muitos planos gratuitos só enviam com domínio verificado. Se o ADR mostrar que o provedor escolhido envia sem domínio próprio, o Nicolas pode ativar antes, trocando `NORD_EMAIL_PROVEDOR` (P2). Isso não é passo obrigatório e não segura a E04.
 
 ## E04 — Domínio, SPF, DKIM e DMARC (MVP)
 
@@ -142,7 +145,8 @@
 1. 👤 **Nicolas:** registra o domínio (custo, decisão do dono, junto da primeira venda). Conferir: o domínio responde no DNS. **Confirmado:** pendente
 2. 🤖 Guia passo a passo com os registros SPF, DKIM e DMARC que o provedor pede, em `docs/email-dominio.md`, num PR do infra.
 3. 👤 **Nicolas:** cria os registros no DNS, verifica o domínio no provedor e troca `NORD_MAIL_FROM` para `nao-responda@<domínio>`. Conferir: o provedor mostra o domínio verificado. **Confirmado:** pendente
-4. 🤖 Roda o teste das caixas e registra o resultado no PR, com os cabeçalhos `Authentication-Results` de cada caixa. Depois, um PR do backend que remove a configuração do Gmail (`application.yaml` e comentários) e deixa só o SMTP genérico, para emergência.
+4. 👤 **Nicolas:** troca `NORD_EMAIL_PROVEDOR` para o provedor, se ainda não trocou, e faz um cadastro de teste. Conferir: o e-mail chega e aparece no painel do provedor. Voltar `NORD_EMAIL_PROVEDOR=SMTP` volta para o SMTP sem deploy. **Confirmado:** pendente
+5. 🤖 Roda o teste das caixas e registra o resultado no PR, com os cabeçalhos `Authentication-Results` de cada caixa. Depois, um PR do backend que remove a configuração do Gmail (`application.yaml` e comentários) e deixa só o SMTP genérico, para emergência.
 
 **Aceite:**
 - os quatro tipos de caixa recebem os avisos na entrada, com SPF, DKIM e DMARC `pass`;

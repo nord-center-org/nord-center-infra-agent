@@ -43,7 +43,7 @@
   - A E01 e a E02 não mudam o remetente: o SMTP de hoje continua atrás da interface nova.
   - Uma conta Gmail dedicada ao NordTool tiraria o pessoal antes, mas é conta nova, então a decisão é do dono.
 - **Recomendação:** manter o SMTP atual até a E03, sem criar outra conta Gmail.
-  - Na E03, se o provedor escolhido permitir enviar para qualquer destinatário sem domínio próprio, o Gmail pessoal sai ali. O ADR confere isso, porque nem todo plano gratuito permite.
+  - Na E03, se o provedor escolhido permitir enviar para qualquer destinatário sem domínio próprio, o Nicolas pode ativá-lo ali, e o Gmail pessoal sai antes. O ADR confere isso, porque nem todo plano gratuito permite. A ativação obrigatória é passo da E04, depois do domínio, então nenhuma das duas etapas fica travada.
   - Se não permitir, o Gmail atual fica até a E04, e o dono sabe disso desde já.
 - **Decidir em:** antes da aprovação
 - **Resposta:** pendente
