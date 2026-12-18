@@ -62,3 +62,17 @@ test("item dentro de comentário HTML não conta como decisão nem como checklis
 test("a cópia do modelo de PR na própria infra é idêntica ao modelo", () => {
   assert.equal(readFileSync(path.join(INFRA_ROOT, ".github", "pull_request_template.md"), "utf8"), modelo);
 });
+
+test("as duas ferramentas que abrem PR validam a descrição antes de escrever no GitHub", () => {
+  const casos: Array<[string, string, string]> = [
+    ["index.ts", "registerTool(\"create_pr\"", "githubJson<"],
+    ["apply-and-merge.ts", "registerTool(\"apply_changes_and_merge\"", "readBranch(config"],
+  ];
+  for (const [arquivo, ferramenta, primeiraChamada] of casos) {
+    const fonte = readFileSync(path.join(INFRA_ROOT, "mcp", "tools", "github", arquivo), "utf8");
+    const handler = fonte.slice(fonte.indexOf(ferramenta));
+    const validacao = handler.indexOf("validarDescricaoPr(");
+    assert.ok(validacao > 0, `${arquivo}: ${ferramenta} não chama validarDescricaoPr`);
+    assert.ok(validacao < handler.indexOf(primeiraChamada), `${arquivo}: valida depois de chamar o GitHub`);
+  }
+});

@@ -10,6 +10,7 @@ import { WORK_BRANCH_RULE, isWorkBranch } from "../../server/branches.js";
 import { GitHubApiError, encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
 import { execucoesVigentes } from "../../server/execucoes.js";
+import { validarDescricaoPr } from "../../server/descricao-pr.js";
 
 const branchSchema = z.string().refine(isWorkBranch, WORK_BRANCH_RULE);
 const inputSchema = {
@@ -183,13 +184,14 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
   const projectSchema = projectInputSchema(config);
   server.registerTool("apply_changes_and_merge", {
     title: "Aplicar alterações e abrir PR para develop",
-    description: "Cria um único commit multi-arquivo numa branch de trabalho e abre/reutiliza PR para develop. Nos repositórios de código, recusa antes de criar a branch quando o commit passa do limite de linhas (config/programacao-incremental.json), salvo mecanico=true com o comando que gerou a mudança (rótulo mecanico e linha 'Comando:' na descrição). Só aguarda o GitHub Actions e faz squash merge quando o nível de autonomia do projeto permite (config/autonomia.json); no nível 0 devolve o PR com merged=false e aguardando=\"confirmação humana\". Em falha ou timeout, mantém o PR aberto e informa o motivo.",
+    description: "Cria um único commit multi-arquivo numa branch de trabalho e abre/reutiliza PR para develop. Nos repositórios de código, recusa antes de criar a branch quando o commit passa do limite de linhas (config/programacao-incremental.json), salvo mecanico=true com o comando que gerou a mudança (rótulo mecanico e linha 'Comando:' na descrição). Só aguarda o GitHub Actions e faz squash merge quando o nível de autonomia do projeto permite (config/autonomia.json); no nível 0 devolve o PR com merged=false e aguardando=\"confirmação humana\". Em falha ou timeout, mantém o PR aberto e informa o motivo. A descrição (body) precisa do Checklist de IA completo e, em branches refactor-/ci-/chore-/test-, de \"## Decisões\" (policies/validacao-codigo-ia.md); sem isso, recusa antes de criar a branch.",
     inputSchema: { ...inputSchema, project: projectSchema, context_token: z.string().min(32) },
   }, async ({ project, context_token, branch, changes, message, title, body, timeout_seconds, mecanico, comando }) => {
     try {
       requireContextToken(project, context_token);
       validateChanges(changes);
       if (mecanico && !comando?.trim()) throw new Error("Mudança mecânica exige o comando que a gerou (campo comando).");
+      validarDescricaoPr(branch, body);
       const comandoMecanico = mecanico ? comando : undefined;
       const existingBranchSha = await readBranch(config, project, branch);
       let commitSha: string;
