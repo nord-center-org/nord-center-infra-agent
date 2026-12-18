@@ -9,8 +9,43 @@
 - Assim que o plano estiver completo, o PR estiver mergeable e CI/revisões/proteções exigidas tiverem passado, siga o nível de autonomia do projeto (`policies/autonomia.md`): no nível 0 o agente abre o PR e para, e uma pessoa mescla.
 - Se PR, sincronização, validação ou resolução de conflito falhar, deixar o trabalho na branch e reportar. Se o GitHub exigir aprovação humana, aguardar no PR; nunca contornar a regra nem fazer merge local.
 - Promover de `develop` para `master` é um processo de release separado; o agente não publica nem mescla automaticamente em `master`.
-- As regras nativas de proteção do GitHub devem ser habilitadas para exigir PR em `develop`, bloquear pushes e commits diretos, exigir revisões e verificações. O MCP também deve rejeitar operações diretas em `develop`, `main` e `master`; manter esses bloqueios mesmo quando as regras nativas estiverem ausentes.
-- Sem proteção nativa, o GitHub não impede pushes diretos feitos fora do MCP. A credencial do agente deve ficar privada e o caminho de escrita deve permanecer limitado às ferramentas do servidor.
+- As regras nativas de proteção do GitHub (rulesets) são **obrigatórias** em `develop` e `master` dos repositórios públicos (`nord-tool-backend` e `nord-tool-frontend`): exigem PR com aprovação, checks obrigatórios e bloqueiam push direto, force push e exclusão, sem bypass para ninguém (ADR-014). O MCP também rejeita operações diretas em `develop`, `main` e `master`, com ou sem regras nativas.
+- Nos repositórios privados (`nord-tool-scripts-sql` e esta infra), o plano gratuito do GitHub não oferece ruleset. Neles a proteção é o MCP, os hooks locais e o token do agente com mínimo privilégio; a credencial do agente fica privada e o caminho de escrita permanece limitado às ferramentas do servidor.
 - Não fazer push forçado, excluir branches ou contornar proteções.
 - Se `develop` não existir ou não puder ser atualizada, se o PR não puder ser criado ou, quando o nível de autonomia permitir, mesclado por indisponibilidade de ferramenta, proteção/revisão exigida ou conflito, interromper e informar; não fazer merge local e não usar `main`, `master` ou outro destino.
 - Respeite proteções adicionais definidas no repositório remoto, mesmo que sejam mais restritivas.
+
+## Rulesets nativos (SPEC-01 E02)
+
+As definições ficam versionadas em `config/rulesets/`:
+
+- `develop.json` e `master.json`: regras comuns das duas branches: PR com 1 aprovação, descarte da aprovação a cada push, aprovação do último push obrigatória, merge só por squash, bloqueio de force push e de exclusão, lista de bypass vazia;
+- `checks.json`: os checks obrigatórios de cada repositório, com o nome do job no GitHub Actions.
+
+O arquivo de importação junta os dois e é gerado, não editado à mão:
+
+```bash
+node scripts/rulesets/gerar.mjs nord-tool-backend develop > develop-backend.json
+```
+
+`node --test scripts/rulesets/gerar.test.mjs` confere as regras exigidas, e o workflow `Specs` roda esse teste em todo PR.
+
+### Aplicar (admin do repositório)
+
+Para `nord-tool-backend` e `nord-tool-frontend`, e para cada branch (`develop` e `master`):
+
+1. Gere o arquivo com o comando acima.
+2. No GitHub: **Settings > Rules > Rulesets > New ruleset > Import a ruleset** e escolha o arquivo gerado.
+3. Confira na tela: **Enforcement status** "Active", **Bypass list** vazia, **Target branches** só a branch certa e, em **Require status checks to pass**, os nomes de `checks.json`. Se o GitHub não reconhecer um check, abra um PR qualquer, deixe o CI rodar e confira o nome exato do job na aba **Checks**.
+4. Salve com **Create**.
+
+Depois, em **Settings > General > Pull Requests** dos dois repositórios: deixe marcado só **Allow squash merging** e ligue **Automatically delete head branches**.
+
+### Conferir
+
+- A lista **Settings > Rules > Rulesets** mostra `develop` e `master` como "Active".
+- Push direto em `develop` é recusado com `GH013`, também com o token do agente.
+- Force push e exclusão de `develop` são recusados.
+- Um PR sem aprovação, ou com push depois da aprovação, não pode ser mesclado.
+
+Quando um job mudar de nome, atualize `checks.json` no mesmo PR que muda o workflow e reimporte o ruleset; um check obrigatório que não roda mais deixa todos os PRs travados.
