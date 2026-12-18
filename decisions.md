@@ -1,5 +1,7 @@
 # Registro de decisões
 
+> **Regra:** toda decisão de arquitetura vira um ADR aqui, no mesmo conjunto de PRs que a aplica, com o próximo número livre e uma linha correspondente em `architecture.md`. Decisão que não é de arquitetura fica na seção "Decisões" do PR e no `vN.md` ou `decisoes.md` da entrega (SPEC-01, item 11).
+
 ## ADR-001: MCP independente de agentes
 
 O servidor expõe ferramentas pelo protocolo MCP sem dependência de Codex, Claude Code, Cursor, Gemini ou outro cliente.

@@ -1,0 +1,53 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { INFRA_ROOT } from "./projects.js";
+import { exigeDecisoes, secao, validarDescricaoPr } from "./descricao-pr.js";
+
+const modelo = readFileSync(path.join(INFRA_ROOT, "templates", "github", "pull_request_template.md"), "utf8");
+const marcado = modelo.replace(/- \[ \]/g, "- [x]");
+const comDecisao = marcado.replace("## Decisões\n", "## Decisões\n\n- D1: manter o formato atual porque o CI já depende dele.\n");
+
+test("o modelo de PR e a política trazem o mesmo checklist", () => {
+  const politica = readFileSync(path.join(INFRA_ROOT, "policies", "validacao-codigo-ia.md"), "utf8");
+  const itens = (texto: string | null) => (texto ?? "").split("\n").filter(l => l.startsWith("- ["));
+  const daPolitica = itens(secao(politica.split("```markdown")[1].split("```")[0], "Checklist de IA"));
+  assert.equal(daPolitica.length, 10);
+  assert.deepEqual(itens(secao(modelo, "Checklist de IA")), daPolitica);
+});
+
+test("o modelo como está é recusado: os itens começam desmarcados", () => {
+  assert.throws(() => validarDescricaoPr("feature-x", modelo), /10 item\(ns\) do checklist desmarcado/);
+});
+
+test("feature com o checklist todo marcado passa sem Decisões", () => {
+  assert.doesNotThrow(() => validarDescricaoPr("feature-x", marcado));
+});
+
+test("sem a seção do checklist é recusado", () => {
+  assert.throws(() => validarDescricaoPr("feature-x", "## Resumo\n\nalgo"), /falta a seção "## Checklist de IA"/);
+});
+
+test("checklist incompleto é recusado", () => {
+  assert.throws(() => validarDescricaoPr("fix-x", "## Checklist de IA\n\n- [x] Escopo\n- [x] Testes\n"), /tem 2 itens/);
+});
+
+test("chore-, refactor-, ci- e test- exigem Decisões com um item", () => {
+  for (const head of ["chore-a", "refactor-a", "ci-a", "test-a"]) {
+    assert.ok(exigeDecisoes(head));
+    assert.throws(() => validarDescricaoPr(head, marcado), /exige "## Decisões"/, head);
+    assert.doesNotThrow(() => validarDescricaoPr(head, comDecisao), head);
+  }
+  assert.ok(!exigeDecisoes("feature-chore-x"));
+  assert.ok(!exigeDecisoes("docs-x"));
+});
+
+test("item dentro de comentário HTML não conta como decisão nem como checklist", () => {
+  const soComentario = marcado.replace("## Decisões\n", "## Decisões\n\n<!-- - item escondido -->\n");
+  assert.throws(() => validarDescricaoPr("chore-x", soComentario), /exige "## Decisões"/);
+});
+
+test("a cópia do modelo de PR na própria infra é idêntica ao modelo", () => {
+  assert.equal(readFileSync(path.join(INFRA_ROOT, ".github", "pull_request_template.md"), "utf8"), modelo);
+});
