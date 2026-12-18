@@ -45,7 +45,7 @@
   - Enquanto a revisão jurídica não acontecer, a página mostra que é uma versão provisória ainda não revisada por advogado. O texto provisório nunca aparece como definitivo.
 - **Revisão do Bento (#249):** pediu exatamente essa separação e que a revisão jurídica não dependa da receita. Recomendação ajustada.
 - **Decidir em:** E01
-- **Resposta:** pendente
+- **Resposta:** duas revisões separadas, sem misturar uma com a outra:. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P2 — Quem é o encarregado (DPO) e qual o contato público?
 
@@ -74,7 +74,7 @@
 - **Recomendação:** a SPEC-20 cobre a pessoa (titular, qualquer usuário); a conta B2B inteira fica na SPEC-21 E11, reaproveitando o serviço de exportação da E04 desta spec.
 - **Revisão do Bento (#249):** concorda com o recorte: direitos da pessoa na SPEC-20 e operação da empresa inteira na SPEC-21 E11, com ações e mensagens distintas na tela.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** a SPEC-20 cobre a pessoa (titular, qualquer usuário); a conta B2B inteira fica na SPEC-21 E11, reaproveitando o serviço de exportação da E04 desta spec. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P6 — Termos de assinatura e DPA: escrever agora e publicar com a SPEC-22?
 

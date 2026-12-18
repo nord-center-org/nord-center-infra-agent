@@ -5,7 +5,7 @@
 | ID | SPEC-20 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | nada para as políticas e o aceite. A exportação se beneficia da SPEC-19, e o cookie da SPEC-12 entra na política de cookies. |
