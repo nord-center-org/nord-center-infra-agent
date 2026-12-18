@@ -295,7 +295,7 @@ E05, E08 e E10: independentes
 
 **Execução:**
 
-1. 👤 **Dono:** combinar a janela com quem pegar a SPEC-03 (as duas mexem no `pom.xml`). Conferir: a data fica registrada em `decisoes.md`. **Confirmado:** pendente
+1. 👤 **Dono:** combinar a janela com quem pegar a SPEC-03 (as duas mexem no `pom.xml`). Conferir: a data fica registrada em `decisoes.md`. **Confirmado:** sim (2026-12-18, zzNICK)
 2. 🤖 `coding-standards.md` e o ruleset do PMD no `pom.xml`, com a classe de teste de injeção em campo.
 3. 🤖 ADR do MapStruct, depois da resposta da P5.
 

@@ -42,6 +42,7 @@
 4. **Migração incremental.** Um piloto num contexto pequeno (Vida pessoal ou Caixinha), depois Finanças pessoais, depois os de obra. Cada contexto é uma série de PRs dentro do limite da SPEC-01, sem mudança de rota ou contrato; as guardas de segurança e a cobertura seguem verdes.
 5. **Front e design system visual.** Pastas por contexto (`src/react-app/modulos/<contexto>/`) com páginas, componentes, serviços e utils próprios. Uma camada `ui/` com os componentes base: botão, campo, cartão, modal, tabela com `ColumnFilter` e cabeçalho. As cores e tamanhos do `PADRAO_VISUAL.md` viram tokens no tema do Tailwind, em vez de classes repetidas.
 6. **Banco (opcional):** um schema do Postgres por contexto, só se houver ganho claro; não é pré-requisito.
+7. **Conversão entre camadas:** reavaliar o MapStruct quando os módulos forem redesenhados. A SPEC-01 E10 o adiou para cá (ADR-017); adotar ou não vira um ADR novo.
 
 **O que fazer — itens da lista de prioridades:**
 
