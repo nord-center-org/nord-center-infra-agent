@@ -1,6 +1,6 @@
 # Conversão entre camadas
 
-O projeto não tem classes `*Mapper` nem MapStruct. Adotar ou não o MapStruct é decisão da SPEC-01 E10; até lá, não adicione a dependência nem crie `*Mapper`.
+O projeto não tem classes `*Mapper` nem MapStruct, e continua assim: a SPEC-01 E10 adiou o MapStruct para a SPEC-09 (ADR-017). Não adicione a dependência nem crie `*Mapper`.
 
 ## Regras
 

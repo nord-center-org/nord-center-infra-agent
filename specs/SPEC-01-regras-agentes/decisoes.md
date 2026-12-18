@@ -93,6 +93,13 @@ Decisões já tomadas no plano de origem, decisões do agente ao montar o plano 
 - **Mudou no plano:** o token da Lugia não fica num "vault" que a pessoa configura. Ele fica na variável `LUGIA_GITHUB_TOKEN` do serviço do backend no Railway, e o backend recria sozinho o vault da Anthropic quando o token muda (E01 passo 5 e E07 passo 3).
 - **Decidido por:** zzNICK.
 
+### D14 — Janela da E10: antes da SPEC-03
+
+- **Decisão:** a E10 entra antes de qualquer etapa da SPEC-03 começar. Em 2026-12-18 a SPEC-03 tem plano aprovado e nenhuma etapa reservada. Quem reservar a SPEC-03 E01 parte de um `develop` que já tem o ruleset do PMD.
+- **Por quê:** as duas mexem no `pom.xml`. Fazer a E10 agora evita conflito no meio da migração. O ruleset não depende da versão do Java: a regra XPath e as métricas valem no PMD 7 com Java 11 ou 21.
+- **Mudou no plano:** E10, passo 1. Fica confirmado por esta decisão, e a data é a desta entrada.
+- **Decidido por:** a recomendação do plano ("antes de a SPEC-03 começar"), aplicada por decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK).
+
 ## Entregas
 
 ### E01 — concluída em 2026-12-02
