@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 5 de 87 concluídas, 5 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 5 de 87 concluídas, 7 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -25,7 +25,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-08 | Balanceamento de carga, escalabilidade e testes de carga | implementacao | P2 | não | 🔴 Bloqueada (SPEC-06, SPEC-07) | sem plano | [SPEC-08-escalabilidade](SPEC-08-escalabilidade/README.md) |
 | SPEC-09 | Arquitetura: monólito modular com DDD | implementacao | P0 da evolução | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-09-monolito-modular-ddd](SPEC-09-monolito-modular-ddd/README.md) |
 | SPEC-10 | Provedores de IA chineses | implementacao | P3 | não | 🟡 Em aberto | sem plano | [SPEC-10-provedores-ia-chineses](SPEC-10-provedores-ia-chineses/README.md) |
-| SPEC-11 | Backup e recuperação do banco | implementacao | P0 | item 1 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/4 · 2 em andamento | [SPEC-11-backup-recuperacao](SPEC-11-backup-recuperacao/README.md) |
+| SPEC-11 | Backup e recuperação do banco | implementacao | P0 | item 1 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/4 · 4 em andamento | [SPEC-11-backup-recuperacao](SPEC-11-backup-recuperacao/README.md) |
 | SPEC-12 | Autenticação: senhas, 2FA e sessão JWT | implementacao | P0 | item 10 (itens 1, 2 e 4) | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-12-autenticacao](SPEC-12-autenticacao/README.md) |
 | SPEC-13 | Segurança do banco: acesso por IP, usuário mínimo e RLS | correcao | P0 / P2 | item 4 (itens 1 a 3) | 🔴 Bloqueada (SPEC-11) | sem plano | [SPEC-13-seguranca-banco](SPEC-13-seguranca-banco/README.md) |
 | SPEC-14 | Contratos da API: OpenAPI, payloads e erros | implementacao | P1 | item 11 (base) | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-14-contratos-api](SPEC-14-contratos-api/README.md) |
