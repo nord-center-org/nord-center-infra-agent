@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 11 em aberto · 🔴 26 bloqueadas · ⚪ 1 fora do plano. Etapas: 1 de 48 concluídas, 1 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 11 em aberto · 🔴 26 bloqueadas · ⚪ 1 fora do plano. Etapas: 1 de 55 concluídas, 1 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -20,7 +20,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-03 | Java 21, Spring Boot 4 e vulnerabilidades bloqueantes | correcao | P0 | item 8 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-03-plataforma-java21](SPEC-03-plataforma-java21/README.md) |
 | SPEC-04 | Segurança da aplicação: OWASP, configurações e containers | correcao | P0 | item 6 (parcial) | 🟡 Em aberto | sem plano | [SPEC-04-seguranca-aplicacao](SPEC-04-seguranca-aplicacao/README.md) |
 | SPEC-05 | Testes e quality gates (front e back) | implementacao | P1 | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-05-testes-quality-gates](SPEC-05-testes-quality-gates/README.md) |
-| SPEC-06 | Observabilidade | implementacao | P1 | item 12 (parcial) | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-06-observabilidade](SPEC-06-observabilidade/README.md) |
+| SPEC-06 | Observabilidade | implementacao | P1 | item 12 (parcial) | 🔴 Bloqueada (SPEC-03) | ▱▱▱▱▱▱▱▱▱▱ 0/7 | [SPEC-06-observabilidade](SPEC-06-observabilidade/README.md) |
 | SPEC-07 | Kubernetes em VPS, novo deploy e saída do Railway | implementacao | P2 | não | 🔴 Bloqueada (SPEC-03, SPEC-04, SPEC-06, SPEC-11) | sem plano | [SPEC-07-kubernetes-vps](SPEC-07-kubernetes-vps/README.md) |
 | SPEC-08 | Balanceamento de carga, escalabilidade e testes de carga | implementacao | P2 | não | 🔴 Bloqueada (SPEC-06, SPEC-07) | sem plano | [SPEC-08-escalabilidade](SPEC-08-escalabilidade/README.md) |
 | SPEC-09 | Arquitetura: monólito modular com DDD | implementacao | P0 da evolução | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-09-monolito-modular-ddd](SPEC-09-monolito-modular-ddd/README.md) |

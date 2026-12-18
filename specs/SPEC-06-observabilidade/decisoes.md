@@ -1,0 +1,51 @@
+# SPEC-06 — Decisões
+
+<!-- Uma decisão integrada não é apagada: se mudar, uma nova entrada registra o que mudou e por quê. -->
+
+## Tomadas no plano de origem
+
+### D0 — OpenTelemetry no código, ferramenta trocável
+
+- **Decisão:** instrumentar com OpenTelemetry, neutro de fornecedor, e começar por uma ferramenta no plano gratuito. A spec recomenda o Grafana Cloud.
+- **Por quê:** a escolha da ferramenta vira configuração de destino e pode mudar sem mexer no código.
+- **Alternativas descartadas:** agente proprietário do Datadog (aprisionamento e custo que cresce rápido).
+- **Decidido por:** zzNICK (plano de specs de 26/11/2026)
+
+## Tomadas durante o planejamento e a implementação
+
+### D1 — A rota antiga de health continua, ligada ao readiness
+
+- **Decisão:** `GET /nord-tool/health` continua existindo e passa a devolver o resultado do readiness do Actuator.
+- **Por quê:** a rota já é pública, testada pelos guards de segurança e citada no README. Quem a usa hoje (Railway, monitores) não quebra.
+- **Alternativas descartadas:** apagar a rota (quebra quem usa); manter a resposta fixa (continua dizendo "ok" com o banco fora).
+- **Decidido por:** agente (Claude Code, Helena), sujeito à aprovação do plano
+
+### D2 — Nenhum dado pessoal vai para a ferramenta
+
+- **Decisão:** o evento leva só o id do usuário. Sem e-mail, nome, corpo de requisição, cabeçalho de autenticação, texto digitado ou gravação de sessão. Os testes conferem.
+- **Por quê:** a ferramenta é um suboperador (SPEC-20), e o mínimo necessário para achar o erro é o `idCorrelacao`, a rota e a versão.
+- **Alternativas descartadas:** replay de sessão no front, que ajudaria a reproduzir o erro, mas grava o que a pessoa digita.
+- **Decidido por:** agente (Claude Code, Helena), sujeito à aprovação do plano
+
+## Perguntas ao responsável
+
+### P1 — Qual ferramenta de captura de erros, no plano gratuito?
+
+- **Contexto:** a spec recomenda o Grafana Cloud, por cobrir depois logs, métricas e traces na mesma conta. Para erros, o Sentry é o mais usado e tem SDK para Java e navegador. Os limites gratuitos mudam, então o plano não fixa números: o ADR da E02 confere no dia.
+- **Recomendação:** decidir pelo ADR da E02, com o critério do plano. Se as duas atenderem, preferir o Grafana Cloud, para a E06 não precisar de outra conta. A conta é criada pelo Nicolas (passo 👤), sem custo.
+- **Decidir em:** E02
+- **Resposta:** pendente
+
+### P2 — A parte do MVP (E01 a E04) sai do bloqueio da SPEC-03?
+
+- **Contexto:** a ficha põe a SPEC-06 inteira atrás da SPEC-03 (Spring Boot novo), mas o health check, a captura de erros e os alertas funcionam no Spring Boot 2.7 de hoje. Só os logs em JSON (E05) e as métricas e traces (E06) precisam do Spring Boot novo. Com o bloqueio inteiro, a visibilidade mínima do MVP espera a migração toda da SPEC-03.
+- **Recomendação:** mover a SPEC-03 de "Bloqueada por" para "Depende de" e marcar a E05 e a E06 como `bloqueada` (SPEC-03), conforme `policies/specs.md` ("dependência parcial vira etapa bloqueada"). A E01 a E04 podem começar depois da aprovação.
+- **Decidir em:** antes da aprovação
+- **Resposta:** pendente
+
+### P3 — Para onde vão os alertas?
+
+- **Contexto:** o alerta precisa de um destino que alguém leia. Hoje não há canal de equipe registrado para isso. O e-mail transacional da SPEC-38 ainda não existe.
+- **Recomendação:** o e-mail dos donos (Nicolas Gustavo e Nicolas Correia), direto pela ferramenta, sem custo. Um canal de equipe pode entrar depois, se existir.
+- **Decidir em:** E04
+- **Resposta:** pendente

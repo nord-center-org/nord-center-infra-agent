@@ -21,3 +21,10 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Health check real (MVP) | backend | planejada | — | — | — | — |
+| E02 | Captura de erros no backend (MVP) | infra, backend | planejada | — | — | — | — |
+| E03 | Captura de erros no front (MVP) | frontend | planejada | — | — | — | — |
+| E04 | Alertas básicos (MVP) | infra | planejada | — | — | — | — |
+| E05 | Logs em JSON e guia de logs | backend, infra | planejada | — | — | — | — |
+| E06 | Métricas, traces e dashboards | backend, frontend, infra | planejada | — | — | — | — |
+| E07 | Acesso de leitura para o diagnóstico | infra | planejada | — | — | — | — |

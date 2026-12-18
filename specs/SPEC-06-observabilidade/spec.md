@@ -15,6 +15,17 @@
 - O front não tem captura de erros JavaScript nem Web Vitals.
 - As chamadas de IA da Lugia (latência, erros 429, tokens) não são medidas.
 
+**Conferência no código (2026-12-18, detalhes em [contexto/](contexto/)):**
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Sem Actuator nem Micrometer no `pom.xml` | Confirmado | Spring Boot 2.7.18. |
+| Nenhum health check do Spring | Diferente | Existe `GET /nord-tool/health`, público, mas devolve uma resposta fixa sem olhar o banco. |
+| Logs em texto com `idCorrelacao` do `X-Request-Id` | Confirmado | `CorrelacaoFilter` usa o MDC, e o padrão está no `application.yaml`. |
+| Front sem captura de erros nem Web Vitals | Confirmado | O `ErrorBoundary` só faz `console.error`. Não há `window.onerror` nem `unhandledrejection`. |
+| Chamadas de IA da Lugia não medidas | Não conferido em detalhe | Fica para a E06. |
+| No MVP: item 11 | Diferente | A [divisão do trabalho](../plano-unificado/divisao-do-trabalho.md) põe a SPEC-06 no item 12 ("visibilidade mínima"), e o painel também. O plano segue o item 12. |
+
 **Comparativo para a decisão:**
 
 | Critério | Grafana (Cloud ou LGTM self-hosted) | Datadog |
