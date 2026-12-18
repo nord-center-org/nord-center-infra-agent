@@ -27,7 +27,7 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 | E04 | Spring Boot 4.x e Jackson 3 | backend | em-andamento | zzNICK | `chore-spec-03-e04-boot4` | — | 2026-12-18 |
 | E05 | Gates bloqueantes no backend | backend | em-andamento | zzNICK | `ci-spec-03-e05-gates-backend` | — | 2026-12-18 |
 | E06 | Node 24, npm ci, nginx sem root e Dependabot | frontend | em-andamento | zzNICK | `chore-spec-03-e06-node24-nginx` | — | 2026-12-18 |
-| E07 | Fim dos resíduos do Mocha | frontend | em-andamento | zzNICK | `chore-spec-03-e07-sem-mocha` | — | 2026-12-18 |
-| E08 | Troca do xlsx | frontend | planejada | — | — | — | — |
+| E07 | Fim dos resíduos do Mocha | frontend | concluida | zzNICK | `chore-spec-03-e07-sem-mocha` | [nord-tool-frontend#384](https://github.com/nord-center-org/nord-tool-frontend/pull/384) | 2026-12-18 |
+| E08 | Troca do xlsx | frontend | em-andamento | zzNICK | `chore-spec-03-e08-xlsx` | — | 2026-12-18 |
 | E09 | Dependências com major atrasado | frontend | planejada | — | — | — | — |
 | E10 | Gates bloqueantes no frontend | frontend | planejada | — | — | — | — |
