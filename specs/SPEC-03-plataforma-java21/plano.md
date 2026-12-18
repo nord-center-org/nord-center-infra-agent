@@ -112,6 +112,8 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 
 **Aceite:** build da imagem em Node 24 com `npm ci`; o container roda sem root na mesma porta externa; o teste de fumaça do CI e as checagens no site publicado passam.
 
+**Nota da execução (2026-12-18):** o log do CD mostrou que o Railway monta o site pelo Railpack, servido pelo Caddy com o `Caddyfile` do repositório, e não pelo `dockerfile`. A E06 levou o Node 24 ao site por `.node-version`, que o Railpack, o CI e o `dockerfile` leem. A imagem nginx sem root (porta em `PORT`, 8080 por padrão) é a do CI e a da futura saída do Railway (SPEC-07). Cabeçalhos e rotas mudam nos dois arquivos, `Caddyfile` e `nginx.conf` ([nord-tool-frontend#383](https://github.com/nord-center-org/nord-tool-frontend/pull/383)).
+
 ## E07 — Fim dos resíduos do Mocha
 
 **O que fazer:** retirar `hono`, `@hono/zod-validator`, `@getmocha/users-service`, `@getmocha/vite-plugins`, os scripts `cf-typegen` e `check` com `wrangler`, o nome `mocha-app` (vira `nord-tool-frontend`) e o uso do plugin no `vite.config.ts`. O `index.html` já não aponta para `static.getmocha.com`; conferir a CSP do `nginx.conf` e tirar o domínio se ainda estiver lá.
