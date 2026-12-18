@@ -7,23 +7,25 @@
 | Etapa | Itens da spec | Repositórios | Dono | Estimativa | Depende de |
 |---|---|---|---|---|---|
 | E01 Health check real (MVP) | 1 (Actuator e probes) | backend | Helena | 6–8 h | P2 |
-| E02 Captura de erros no backend (MVP) | error tracking (back) | infra, backend | Helena | 8–10 h | P1, P2 |
-| E03 Captura de erros no front (MVP) | 4 (parte de erros), error tracking (front) | frontend | Bento | 6–8 h | E02 (ferramenta e projeto) |
-| E04 Alertas básicos (MVP) | 6 (parte básica) | infra | Helena | 4–6 h | E01, E02, P3 |
-| E05 Logs em JSON e guia de logs | 2, guia de logs | backend, infra | Helena | 10–14 h | SPEC-03 E04 |
-| E06 Métricas, traces e dashboards | 1, 3, 5 | backend, frontend, infra | Helena (front revisado pelo Bento) | 24–32 h | SPEC-03, E05 |
-| E07 Acesso de leitura para o diagnóstico | 7 | infra | Helena | 4–6 h | E05, SPEC-02 |
+| E02 Escolha da ferramenta (MVP) | decisão da ferramenta | infra | Helena | 3–4 h | — |
+| E03 Captura de erros no backend (MVP) | error tracking (back) | backend | Helena | 8–10 h | E02, P1, P2 |
+| E04 Captura de erros no front (MVP) | 4 (parte de erros), error tracking (front) | frontend | Bento | 6–8 h | E02, E03 (projeto criado) |
+| E05 Alertas básicos (MVP) | 6 (parte básica) | infra | Helena | 4–6 h | E01, E03, P3 |
+| E06 Logs em JSON, envio e guia de logs | 2, guia de logs | backend, infra | Helena | 12–16 h | SPEC-03 E04 |
+| E07 Métricas, traces e dashboards | 1, 3, 5 | backend, frontend, infra | Helena (front revisado pelo Bento) | 24–32 h | SPEC-03, E06 |
+| E08 Acesso de leitura para o diagnóstico | 7 | infra | Helena | 4–6 h | E06, SPEC-02 |
 
-**MVP (item 12 da [divisão do trabalho](../plano-unificado/divisao-do-trabalho.md), "visibilidade mínima"):** E01 a E04. Plataforma com a Helena, e captura de erros no front com o Bento (E03), como na divisão. A E05 a E07 são a evolução.
+**MVP (item 12 da [divisão do trabalho](../plano-unificado/divisao-do-trabalho.md), "visibilidade mínima"):** E01 a E05. Plataforma com a Helena, e captura de erros no front com o Bento (E04), como na divisão. A E06 a E08 são a evolução.
 
 **Ordem e paralelismo:**
 
-- **Bloqueio pela SPEC-03 (P2):** a ficha põe a spec inteira atrás da SPEC-03, mas a E01 a E04 funcionam no Spring Boot 2.7 de hoje.
+- **Bloqueio pela SPEC-03 (P2):** a ficha põe a spec inteira atrás da SPEC-03, mas a E01 a E05 funcionam no Spring Boot 2.7 de hoje.
   - O Actuator existe no 2.7.
   - O SDK de captura de erros escolhido na E02 tem versão para o 2.7, e o ADR confere isso.
-  - Só os logs em JSON nativos (E05) e o Micrometer novo com OTLP (E06) precisam do Spring Boot novo.
-  - A P2 propõe mover a SPEC-03 de "Bloqueada por" para "Depende de", com a E05 e a E06 como etapas `bloqueada`.
-- **E01 e E02 em paralelo;** a E03 depois da E02, que cria o projeto na ferramenta; a E04 depois das duas.
+  - Só os logs em JSON nativos (E06) e o Micrometer novo com OTLP (E07) precisam do Spring Boot novo.
+  - A P2 propõe mover a SPEC-03 de "Bloqueada por" para "Depende de", com a E06 e a E07 como etapas `bloqueada`.
+- **A escolha da ferramenta é etapa própria (E02):** o ADR sai antes da etapa que usa a ferramenta. Assim a P1 é respondida com base no ADR antes de reservar a E03. O `pegar` recusa reservar uma etapa com pergunta pendente.
+- **Ordem:** a E01 e a E02 andam em paralelo. Depois vêm a E03, a E04, que usa o projeto do front criado na E03, e a E05.
 - **Troca do Spring Boot (SPEC-03 E03/E04):** as dependências do Actuator e do SDK acompanham a troca. A SPEC-03 sobe as versões, sem refazer nada aqui.
 - **Cada etapa de backend** sai em partes de até 500 linhas pela branch mãe (SPEC-01 E03).
 
@@ -46,9 +48,7 @@
 - a resposta pública não mostra versão, componentes nem detalhes;
 - o deploy no Railway espera o readiness.
 
-## E02 — Captura de erros no backend (MVP)
-
-**Hoje:** um erro 500 vira `log.error` no `GlobalExceptionHandler` (linha 47) e fica só no log do Railway, sem agrupamento nem aviso.
+## E02 — Escolha da ferramenta (MVP)
 
 **Ferramenta (P1):**
 - O ADR compara Sentry e Grafana Cloud no plano gratuito, sem cartão e sem custo.
@@ -58,7 +58,19 @@
   - SDK para Java e para o navegador;
   - remoção de dados pessoais antes do envio;
   - alerta por e-mail;
-  - servidor e transferência internacional registrados para a SPEC-20 (suboperadores, E07).
+  - servidor e transferência internacional registrados para a SPEC-20 (suboperadores, E07);
+  - envio de logs e consulta deles por API no plano gratuito, para a E06 e a E08 usarem a mesma ferramenta.
+
+**Execução:** (em ordem; 🤖 IA entrega por PR, 👤 só uma pessoa faz; a execução para no primeiro 👤 pendente)
+
+1. 🤖 ADR em `decisions.md` (próximo número livre) com a comparação e a recomendação, num PR do infra.
+2. 👤 **Nicolas:** aprova a ferramenta no PR do ADR e responde a P1 em `decisoes.md`. Conferir: ADR mesclado e P1 respondida. **Confirmado:** pendente
+
+**Aceite:** o ADR está mesclado, com os limites e a data da conferência, e a P1 está respondida.
+
+## E03 — Captura de erros no backend (MVP)
+
+**Hoje:** um erro 500 vira `log.error` no `GlobalExceptionHandler` (linha 47) e fica só no log do Railway, sem agrupamento nem aviso.
 
 **O que fazer:**
 - **Evento por erro 500:** cada 500 e cada exceção não tratada vira um evento com `idCorrelacao`, rota, método, versão da aplicação e o id do usuário (nunca e-mail nem nome).
@@ -67,10 +79,8 @@
 
 **Execução:**
 
-1. 🤖 ADR em `decisions.md` (próximo número livre) com a comparação e a recomendação, num PR do infra.
-2. 👤 **Nicolas:** aprova a ferramenta no PR do ADR. Conferir: ADR mesclado. **Confirmado:** pendente
-3. 👤 **Nicolas:** cria a conta no plano gratuito, cria os projetos "backend" e "frontend" e guarda o endereço de envio do backend em `NORD_ERROS_DSN` nas variáveis do Railway. O valor não vai para o repositório nem para o chat. Conferir: o nome da variável aparece no painel do Railway. **Confirmado:** pendente
-4. 🤖 SDK no backend, ligado só quando `NORD_ERROS_DSN` existir, com o filtro de dados pessoais e testes. Os testes conferem que o evento não leva e-mail, corpo nem token, e que um 4xx não gera evento. Num PR do backend.
+1. 👤 **Nicolas:** cria a conta da ferramenta escolhida no plano gratuito, cria os projetos "backend" e "frontend" e guarda o endereço de envio do backend em `NORD_ERROS_DSN` nas variáveis do serviço do backend no Railway. O valor não vai para o repositório nem para o chat. Conferir: o nome da variável aparece no painel do Railway. **Confirmado:** pendente
+2. 🤖 SDK no backend, ligado só quando `NORD_ERROS_DSN` existir, com o filtro de dados pessoais e testes. Os testes conferem que o evento não leva e-mail, corpo nem token, e que um 4xx não gera evento. Num PR do backend.
 
 **Aceite:**
 - um erro 500 provocado em `develop` aparece na ferramenta com `idCorrelacao`, rota e versão;
@@ -78,26 +88,30 @@
 - o evento não tem e-mail, nome, corpo nem token;
 - sem `NORD_ERROS_DSN`, a aplicação sobe normalmente e nada é enviado.
 
-## E03 — Captura de erros no front (MVP, Bento)
+## E04 — Captura de erros no front (MVP, Bento)
 
 **Hoje:** o `ErrorBoundary` (`components/ErrorBoundary.tsx`) só faz `console.error`. Erros fora da renderização, como uma promessa rejeitada sem tratamento, não são capturados.
 
 **O que fazer:**
-- **O que vai para a ferramenta da E02:** o SDK do navegador (projeto "frontend") recebe os erros do `ErrorBoundary`, `window.onerror` e `unhandledrejection`.
+- **O que vai para a ferramenta da E02 (projeto "frontend" criado na E03):** o SDK do navegador (projeto "frontend") recebe os erros do `ErrorBoundary`, `window.onerror` e `unhandledrejection`.
 - **Contexto do evento:** a rota, a versão do build e o `X-Request-Id` da última chamada à API, para ligar o erro do front ao do back.
 - **Sem dados pessoais:** só o id do usuário. Sem texto digitado, sem gravação de sessão e sem replay.
-- **Desligado sem chave:** sem a chave pública do projeto no build, nada é enviado.
+- **Desligado sem chave:** a chave pública do projeto entra no build como `VITE_ERROS_DSN`. Sem ela, nada é enviado.
+  - O build no Railway usa as variáveis do serviço como argumentos do `dockerfile`, como o `VITE_API_BASE_URL`, então o `dockerfile` ganha o `ARG` correspondente.
+  - É uma chave pública de envio, feita para ir no navegador, e não um segredo. Mesmo assim, não é versionada.
 
 **Execução:**
 
-1. 🤖 SDK, ligação com o `ErrorBoundary` e os eventos globais, filtro de dados pessoais e testes, num PR do frontend.
+1. 🤖 SDK, ligação com o `ErrorBoundary` e os eventos globais, `ARG VITE_ERROS_DSN` no `dockerfile`, filtro de dados pessoais e testes, num PR do frontend.
+2. 👤 **Nicolas:** guarda a chave pública do projeto "frontend" como `VITE_ERROS_DSN` nas variáveis do serviço do frontend no Railway e dispara um novo deploy. Conferir: o build novo terminou, e o nome da variável aparece no painel. **Confirmado:** pendente
+3. 🤖 Provoca um erro numa tela de teste em `develop` e registra no PR o evento recebido, com a rota e a versão.
 
 **Aceite:**
 - um erro provocado numa tela de teste em `develop` aparece na ferramenta com a rota e a versão;
 - um erro de API mostra o mesmo código de correlação no front e no back;
 - o evento não tem texto digitado nem dados pessoais.
 
-## E04 — Alertas básicos (MVP)
+## E05 — Alertas básicos (MVP)
 
 **O que fazer:**
 - **Alertas, todos na ferramenta da E02, sem servidor novo:**
@@ -114,24 +128,29 @@
 
 **Aceite:** o alerta de teste chega ao destino da P3, e as regras estão descritas no repositório (critério da spec).
 
-## E05 — Logs em JSON e guia de logs (depois do MVP)
+## E06 — Logs em JSON, envio e guia de logs (depois do MVP)
 
 **Depende da SPEC-03 E04:** o logging estruturado nativo é do Spring Boot novo.
 
 **O que fazer:**
 - **Logs em JSON** com `traceId`, `idCorrelacao`, id do usuário e módulo, e nada de dado pessoal.
+- **Envio dos logs para a ferramenta da E02:** hoje não há envio nenhum, e os logs ficam só no Railway. Pelo exportador OTLP de logs ou pelo meio que o ADR indicar, sem servidor novo.
 - **Guia de logs** em `steering/nord-tool-backend/logs.md`, com os níveis e o que nunca vai para o log.
 - **Revisão dos logs atuais** contra o guia, um módulo por parte.
 
 **Execução:**
 
-1. 🤖 Configuração, guia e revisão dos logs, em partes pela branch mãe.
+1. 🤖 Configuração do formato e do envio, guia e revisão dos logs, em partes pela branch mãe.
+2. 👤 **Nicolas:** guarda a credencial de envio de logs nas variáveis do backend no Railway, com o nome que o PR indicar. Conferir: o nome aparece no painel. **Confirmado:** pendente
+3. 🤖 Confere que um log comum de `develop` (não só erro) aparece na ferramenta e pode ser buscado por `idCorrelacao`, e registra no PR.
 
-**Aceite:** uma amostra de 200 linhas de log de `develop` sai em JSON, sem e-mail, nome, token nem corpo de requisição.
+**Aceite:**
+- uma amostra de 200 linhas de log de `develop` sai em JSON, sem e-mail, nome, token nem corpo de requisição;
+- um log comum é consultado na ferramenta pelo `idCorrelacao`.
 
-## E06 — Métricas, traces e dashboards (depois do MVP)
+## E07 — Métricas, traces e dashboards (depois do MVP)
 
-**Depende da SPEC-03 e da E05.**
+**Depende da SPEC-03 e da E06.**
 
 **O que fazer:**
 - **Backend:** Micrometer com exportação OTLP (HTTP por rota, JVM, Hikari, Caffeine) e traces OpenTelemetry, com o `X-Request-Id` como atributo.
@@ -145,9 +164,9 @@
 
 **Aceite:** uma requisição do front é seguida até a query no banco num único trace (critério da spec).
 
-## E07 — Acesso de leitura para o diagnóstico (depois do MVP)
+## E08 — Acesso de leitura para o diagnóstico (depois do MVP)
 
-**Depende da E05 e da SPEC-02.**
+**Depende da E06 (logs já enviados e consultáveis na ferramenta) e da SPEC-02.**
 
 **O que fazer:** uma credencial só de leitura da ferramenta para o subagente de diagnóstico, guardada como secret e nunca no repositório.
 
@@ -163,24 +182,25 @@
 | Etapa | Branch |
 |---|---|
 | E01 | `feature-spec-06-e01-health` |
-| E02 | `feature-spec-06-e02-erros-back` |
-| E03 | `feature-spec-06-e03-erros-front` |
-| E04 | `docs-spec-06-e04-alertas` |
-| E05 | `feature-spec-06-e05-logs-json` |
-| E06 | `feature-spec-06-e06-metricas` |
-| E07 | `chore-spec-06-e07-diagnostico` |
+| E02 | `docs-spec-06-e02-ferramenta` |
+| E03 | `feature-spec-06-e03-erros-back` |
+| E04 | `feature-spec-06-e04-erros-front` |
+| E05 | `docs-spec-06-e05-alertas` |
+| E06 | `feature-spec-06-e06-logs` |
+| E07 | `feature-spec-06-e07-metricas` |
+| E08 | `chore-spec-06-e08-diagnostico` |
 
 ## Riscos
 
-- **Dado pessoal na ferramenta:** um erro pode carregar e-mail ou corpo de requisição. Por isso o envio de dados pessoais fica desligado, há filtro antes do envio e os testes da E02 e da E03 conferem. A ferramenta entra na lista de suboperadores da SPEC-20.
+- **Dado pessoal na ferramenta:** um erro pode carregar e-mail ou corpo de requisição. Por isso o envio de dados pessoais fica desligado, há filtro antes do envio e os testes da E03 e da E04 conferem. A ferramenta entra na lista de suboperadores da SPEC-20.
 - **Cota gratuita estourada:** um erro em laço gera milhares de eventos. Usar a amostragem e o limite de taxa do SDK, e o alerta de "erro em alta" avisa antes.
 - **Health que derruba o deploy:** um readiness muito sensível reinicia a aplicação quando o banco oscila. O readiness só tira de tráfego, e o liveness não olha o banco.
-- **Troca do Spring Boot:** o Actuator e o SDK mudam de versão na SPEC-03 E03/E04. As versões ficam fixadas no `pom.xml`, e a SPEC-03 as sobe junto, com os testes da E01 e da E02 como rede.
+- **Troca do Spring Boot:** o Actuator e o SDK mudam de versão na SPEC-03 E03/E04. As versões ficam fixadas no `pom.xml`, e a SPEC-03 as sobe junto, com os testes da E01 e da E03 como rede.
 
 ## Perguntas ao responsável
 
 As decisões e dúvidas que não cabem a quem planejou estão em [decisoes.md](decisoes.md), seção "Perguntas ao responsável", cada uma com recomendação e prazo de resposta. Resumo:
 
-- P1 — Qual ferramenta de captura de erros, no plano gratuito? (decidir na E02)
-- P2 — A parte do MVP (E01 a E04) sai do bloqueio da SPEC-03? (decidir antes da aprovação)
-- P3 — Para onde vão os alertas? (decidir na E04)
+- P1 — Qual ferramenta de captura de erros, no plano gratuito? (decidir na E03, com base no ADR da E02)
+- P2 — A parte do MVP (E01 a E05) sai do bloqueio da SPEC-03? (decidir antes da aprovação)
+- P3 — Para onde vão os alertas? (decidir na E05)

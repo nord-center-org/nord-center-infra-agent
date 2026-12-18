@@ -32,14 +32,14 @@
 ### P1 — Qual ferramenta de captura de erros, no plano gratuito?
 
 - **Contexto:** a spec recomenda o Grafana Cloud, por cobrir depois logs, métricas e traces na mesma conta. Para erros, o Sentry é o mais usado e tem SDK para Java e navegador. Os limites gratuitos mudam, então o plano não fixa números: o ADR da E02 confere no dia.
-- **Recomendação:** decidir pelo ADR da E02, com o critério do plano. Se as duas atenderem, preferir o Grafana Cloud, para a E06 não precisar de outra conta. A conta é criada pelo Nicolas (passo 👤), sem custo.
-- **Decidir em:** E02
+- **Recomendação:** decidir pelo ADR da E02, que é uma etapa própria e sai antes, com o critério do plano. Se as duas atenderem, preferir o Grafana Cloud, para os logs (E06) e as métricas (E07) não precisarem de outra conta. A conta é criada pelo Nicolas (passo 👤 da E03), sem custo.
+- **Decidir em:** E03
 - **Resposta:** pendente
 
-### P2 — A parte do MVP (E01 a E04) sai do bloqueio da SPEC-03?
+### P2 — A parte do MVP (E01 a E05) sai do bloqueio da SPEC-03?
 
-- **Contexto:** a ficha põe a SPEC-06 inteira atrás da SPEC-03 (Spring Boot novo), mas o health check, a captura de erros e os alertas funcionam no Spring Boot 2.7 de hoje. Só os logs em JSON (E05) e as métricas e traces (E06) precisam do Spring Boot novo. Com o bloqueio inteiro, a visibilidade mínima do MVP espera a migração toda da SPEC-03.
-- **Recomendação:** mover a SPEC-03 de "Bloqueada por" para "Depende de" e marcar a E05 e a E06 como `bloqueada` (SPEC-03), conforme `policies/specs.md` ("dependência parcial vira etapa bloqueada"). A E01 a E04 podem começar depois da aprovação.
+- **Contexto:** a ficha põe a SPEC-06 inteira atrás da SPEC-03 (Spring Boot novo), mas o health check, a captura de erros e os alertas funcionam no Spring Boot 2.7 de hoje. Só os logs em JSON (E06) e as métricas e traces (E07) precisam do Spring Boot novo. Com o bloqueio inteiro, a visibilidade mínima do MVP espera a migração toda da SPEC-03.
+- **Recomendação:** mover a SPEC-03 de "Bloqueada por" para "Depende de" e marcar a E06 e a E07 como `bloqueada` (SPEC-03), conforme `policies/specs.md` ("dependência parcial vira etapa bloqueada"). A E01 a E05 podem começar depois da aprovação.
 - **Decidir em:** antes da aprovação
 - **Resposta:** pendente
 
@@ -47,5 +47,5 @@
 
 - **Contexto:** o alerta precisa de um destino que alguém leia. Hoje não há canal de equipe registrado para isso. O e-mail transacional da SPEC-38 ainda não existe.
 - **Recomendação:** o e-mail dos donos (Nicolas Gustavo e Nicolas Correia), direto pela ferramenta, sem custo. Um canal de equipe pode entrar depois, se existir.
-- **Decidir em:** E04
+- **Decidir em:** E05
 - **Resposta:** pendente

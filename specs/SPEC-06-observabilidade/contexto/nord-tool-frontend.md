@@ -12,5 +12,5 @@ Conferido em `origin/develop` em 2026-12-18.
 
 | Etapa | Arquivos |
 |---|---|
-| E03 | SDK no `package.json`, inicialização no ponto de entrada, `ErrorBoundary.tsx` e testes (Bento) |
-| E06 | Web Vitals |
+| E04 | SDK no `package.json`, `ARG VITE_ERROS_DSN` no `dockerfile`, inicialização no ponto de entrada, `ErrorBoundary.tsx` e testes (Bento) |
+| E07 | Web Vitals |

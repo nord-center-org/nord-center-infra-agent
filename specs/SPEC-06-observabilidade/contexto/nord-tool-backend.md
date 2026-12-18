@@ -16,6 +16,6 @@ Conferido em `origin/develop` em 2026-12-18.
 | Etapa | Arquivos |
 |---|---|
 | E01 | `pom.xml` (Actuator), `application.yaml`, `HealthReadController.java` e testes |
-| E02 | `pom.xml` (SDK), `config/ErrosConfig.java`, `GlobalExceptionHandler.java` e testes |
-| E05 | `application.yaml` (logging estruturado) e revisão dos `log.*` por módulo |
-| E06 | `pom.xml` (Micrometer e OpenTelemetry), métricas de negócio |
+| E03 | `pom.xml` (SDK), `config/ErrosConfig.java`, `GlobalExceptionHandler.java` e testes |
+| E06 | `application.yaml` (logging estruturado e envio) e revisão dos `log.*` por módulo |
+| E07 | `pom.xml` (Micrometer e OpenTelemetry), métricas de negócio |

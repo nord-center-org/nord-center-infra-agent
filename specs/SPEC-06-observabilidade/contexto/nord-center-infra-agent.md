@@ -16,6 +16,6 @@ Conferido em `origin/develop` em 2026-12-18.
 | Etapa | Arquivos |
 |---|---|
 | E02 | `decisions.md`: ADR da ferramenta |
-| E04 | `docs/observabilidade/alertas.md` |
-| E05 | `steering/nord-tool-backend/logs.md`: guia de logs |
-| E06 | `docs/observabilidade/dashboards/*.json` |
+| E05 | `docs/observabilidade/alertas.md` |
+| E06 | `steering/nord-tool-backend/logs.md`: guia de logs |
+| E07 | `docs/observabilidade/dashboards/*.json` |
