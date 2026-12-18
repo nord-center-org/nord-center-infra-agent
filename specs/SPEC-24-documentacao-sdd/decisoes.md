@@ -70,3 +70,7 @@
 - **Recomendação:** o Rodolfo revisa cada lote no ambiente de teste, conferindo as fichas com o app, e o Nicolas decide os casos em que o código e o uso real divergem.
 - **Decidir em:** E06
 - **Resposta:** pendente
+
+## Registro da E02
+
+- O PR [#279](https://github.com/nord-center-org/nord-center-infra-agent/pull/279) integrou a validação de fichas e collections em Develop. Corrigir uma versão histórica não exige criar contexto; uma ficha ou versão nova exige o contexto dos repositórios envolvidos. A leitura dinâmica em JavaScript do Postman não é tratada como valor literal.
