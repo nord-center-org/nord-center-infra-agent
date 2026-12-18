@@ -16,9 +16,8 @@
 // USO: node collections/nord-tool/fonte/gerar.mjs [--verificar]
 //   --verificar  só confere a cobertura e se a collection gravada está atualizada
 // =============================================================================
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { mkdirSync, lstatSync } from "node:fs";
 import { gerarRecortes } from "./recortes.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
@@ -285,6 +284,7 @@ if (!pastaReal(featuresDir)) throw new Error("Diretório features inválido");
 const recortes = gerarRecortes({
   dominios, itens, statusReal, libSandbox, schemas, respostas, frontPorOp,
   existeSlug: slug => pastaReal(path.join(featuresDir, slug)) &&
+    existsSync(path.join(featuresDir, slug, "README.md")) &&
     lstatSync(path.join(featuresDir, slug, "README.md")).isFile(),
 });
 for (const [slug, doc] of recortes) {

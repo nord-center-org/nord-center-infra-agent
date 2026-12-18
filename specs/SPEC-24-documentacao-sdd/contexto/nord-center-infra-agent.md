@@ -25,3 +25,7 @@ Conferido em `origin/develop` em 2026-12-18.
 | E05 | `mcp/tools/github/`, `mcp/server/`, `templates/` (job modelo) |
 | E06–E10 | `features/<slug>/README.md`, `v1.md`, `contexto/*.md`, `features/README.md` |
 | E11 | `README.md`, `docs/mapa-do-sistema.md` |
+
+## Entregue em Develop: E02
+
+- O job `features` em `.github/workflows/specs.yml` executa os testes de `scripts/features/validar.test.mjs` e valida catálogo, fichas, versões e collections Postman por funcionalidade. Os avisos de conteúdo restrito não incluem os valores encontrados e não substituem revisão humana.
