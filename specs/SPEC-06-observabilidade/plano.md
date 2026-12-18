@@ -146,6 +146,8 @@
 
 **Aceite:** o alerta de teste chega ao destino da P3, e as regras estão descritas no repositório (critério da spec).
 
+**Nota da execução (2026-12-18):** o passo 1 entrou com [docs/observabilidade/alertas.md](../../docs/observabilidade/alertas.md). O Sentry gratuito tem 1 monitor de disponibilidade (checagem por minuto, aviso depois de 3 falhas seguidas), usado no readiness do backend. O filtro de frequência não tem janela de 10 minutos, então o erro em alta ficou em mais de 10 eventos em 15 minutos. A etapa segue em andamento até o passo 👤 2 (o Nicolas cria as regras).
+
 ## E06 — Logs em JSON, envio e guia de logs (depois do MVP)
 
 **Depende da SPEC-03 E04:** o logging estruturado nativo é do Spring Boot novo.
