@@ -9,23 +9,28 @@
 
 ## Categorias proibidas para novos testes
 
-- Não crie testes automatizados para controllers/endpoints, DTOs, forms, entidades, repositories, handlers, configuração, filtros/cadeia de segurança, utilitários, mapeadores ou testes de integração.
-- Não use `@WebMvcTest`, `@SpringBootTest`, banco de teste ou ferramenta de teste HTTP para contornar essa regra.
+- Não crie testes automatizados para controllers/endpoints, DTOs, forms, handlers, configuração, filtros/cadeia de segurança, utilitários ou mapeadores. Entidades, repositories e integração só nas exceções abaixo.
+- Não use `@WebMvcTest`, `@SpringBootTest`, banco de teste ou ferramenta de teste HTTP para contornar essa regra, fora das exceções abaixo.
 - Se a mudança ocorrer fora de um `ServiceImpl` e não puder ser observada por um caso de uso de serviço, não crie uma nova categoria de teste. Registre a lacuna e descreva uma verificação manual reproduzível, especialmente para configuração HTTP e infraestrutura de segurança.
 
-## Exceção fechada: guardas de segurança
+## Exceções fechadas (ADR-015)
 
-A política acima tem uma única exceção, para impedir regressões de autenticação e autorização que nenhum `ServiceImpl` consegue observar. São permitidas **exatamente** estas duas classes, em `src/test/java/br/com/nord_tool_backend/guard/`:
+A política acima tem quatro exceções, e só elas. Cada uma tem nome e pasta fixos (resposta P6 da SPEC-01), e `scripts/verificar-politica-testes.sh` recusa qualquer outra coisa:
 
-- `RotasProtegidasGuardTest`: varre todos os `@RestController` e garante que toda rota exige autenticação, exceto a allowlist pública (`POST /api/v1/nord-tool/auth/login` e os endpoints de health).
-- `ContratoSegurancaGuardTest`: garante `401` sem token e com token inválido ou expirado, `403` sem permissão e corpo de erro sem detalhes internos (stack trace, SQL, nome de classe).
+| Categoria | Onde e como | Para quê |
+|---|---|---|
+| **Guardas de segurança** | `src/test/java/br/com/nord_tool_backend/guard/*GuardTest.java`; podem usar `@WebMvcTest`/`@SpringBootTest`. | Regressões de autenticação e autorização que nenhum `ServiceImpl` observa. Hoje: `RotasProtegidasGuardTest`, `ContratoSegurancaGuardTest` e `DadosPorDonoGuardTest`. |
+| **Domínio** | `domain/**/*Test.java`, espelhando uma classe existente do pacote `domain`. JUnit puro, sem Spring, banco ou rede. | Invariantes de entidades e objetos de valor. |
+| **Integração com Testcontainers** | `repository/**/*IT.java`, no pacote espelhado da classe testada (ex.: `repository/UsuarioRepositoryIT.java`); `*IT` fora de `repository/` é recusado. Rodam no `mvn verify` pelo Failsafe, fora do Surefire. | Só repository, RLS e concorrência, onde o banco real é o que se testa. RLS e concorrência são testados pelo repository que os exercita. |
+| **Benchmarks JMH** | `src/jmh/java/**/*Benchmark.java`, no pacote espelhado da classe medida (ex.: `service/impl/CaixinhaServiceImplBenchmark.java`), só no profile Maven `jmh`; fora do `mvn verify` padrão. | Medir desempenho antes e depois de uma mudança, nunca como gate. |
 
-Regras da exceção:
+Regras das exceções:
 
-- Somente essas duas classes podem usar `@WebMvcTest`. Nenhuma outra classe pode ser criada em `guard/` sem alterar esta política.
-- Elas verificam o contrato de segurança, não regras de negócio. Não acrescente nelas casos de controller, DTO ou fluxo funcional.
+- As guardas verificam o contrato de segurança, não regras de negócio. Não acrescente nelas casos de controller, DTO ou fluxo funcional. Ao criar ou alterar rota pública, atualize a allowlist de `RotasProtegidasGuardTest` no mesmo PR e justifique a rota na descrição.
+- O primeiro `*IT` traz no mesmo PR o Failsafe e o Testcontainers no `pom.xml`; o primeiro benchmark traz o profile `jmh`. Até lá o `mvn verify` não roda nenhuma das duas categorias.
+- Teste de domínio, `*IT` e benchmark precisam de uma classe correspondente em `src/main`; o script recusa os órfãos.
 - Classes de apoio sem `@Test` (fixtures, builders, dados de exemplo) ficam em `src/test/java/br/com/nord_tool_backend/support/` e são permitidas.
-- Ao criar ou alterar rota pública, atualize a allowlist de `RotasProtegidasGuardTest` no mesmo PR e justifique a rota na descrição.
+- `scripts/verificar-politica-testes.test.sh` testa o script com um exemplo aceito de cada categoria e as categorias proibidas recusadas; roda no CI.
 
 ## Cobertura mínima e gates do pipeline
 
