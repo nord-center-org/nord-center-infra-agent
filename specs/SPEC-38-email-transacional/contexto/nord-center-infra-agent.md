@@ -14,4 +14,4 @@ Conferido em `origin/develop` em 2026-12-18.
 | Etapa | Arquivos |
 |---|---|
 | E03 | `decisions.md`: ADR do provedor |
-| E04 | `docs/email-dominio.md`: guia dos registros SPF, DKIM e DMARC |
+| E05 | `docs/email-dominio.md`: guia dos registros SPF, DKIM e DMARC |

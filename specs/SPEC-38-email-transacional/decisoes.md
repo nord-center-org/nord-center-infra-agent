@@ -32,19 +32,19 @@
 ### P1 — Qual provedor, no plano gratuito?
 
 - **Contexto:** a spec pede um provedor no plano gratuito. Os limites gratuitos mudam com frequência, então o plano não fixa números: o ADR da E03 confere as páginas de preço no dia e mede o volume real dos últimos 90 dias.
-- **Recomendação:** decidir pelo ADR da E03, entre Brevo, Resend e Mailjet, pelo critério: cota com folga sobre o volume, sem cartão, API HTTP, DKIM no domínio próprio e registro de rejeições. A conta é criada pelo Nicolas (passo 👤), sem custo.
-- **Decidir em:** E03
+- **Recomendação:** decidir pelo ADR da E03, etapa própria que sai antes, entre Brevo, Resend e Mailjet, pelo critério: cota com folga sobre o volume, sem cartão, API HTTP, DKIM no domínio próprio e registro de rejeições. A conta é criada pelo Nicolas (passo 👤 da E04), sem custo.
+- **Decidir em:** E04
 - **Resposta:** pendente
 
 ### P2 — Até o domínio existir, o envio continua pelo Gmail pessoal?
 
 - **Contexto:**
-  - O critério "nenhum envio pelo Gmail pessoal" só fecha na E04, que depende do domínio (primeira venda).
+  - O critério "nenhum envio pelo Gmail pessoal" só fecha na E05, que depende do domínio (primeira venda).
   - A E01 e a E02 não mudam o remetente: o SMTP de hoje continua atrás da interface nova.
   - Uma conta Gmail dedicada ao NordTool tiraria o pessoal antes, mas é conta nova, então a decisão é do dono.
-- **Recomendação:** manter o SMTP atual até a E03, sem criar outra conta Gmail.
-  - Na E03, se o provedor escolhido permitir enviar para qualquer destinatário sem domínio próprio, o Nicolas pode ativá-lo ali, e o Gmail pessoal sai antes. O ADR confere isso, porque nem todo plano gratuito permite. A ativação obrigatória é passo da E04, depois do domínio, então nenhuma das duas etapas fica travada.
-  - Se não permitir, o Gmail atual fica até a E04, e o dono sabe disso desde já.
+- **Recomendação:** manter o SMTP atual até a E04 (adaptador), sem criar outra conta Gmail.
+  - Na E04, se o provedor escolhido permitir enviar para qualquer destinatário sem domínio próprio, o Nicolas pode ativá-lo ali, e o Gmail pessoal sai antes. O ADR confere isso, porque nem todo plano gratuito permite. A ativação obrigatória é passo da E05, depois do domínio, então nenhuma das duas etapas fica travada.
+  - Se não permitir, o Gmail atual fica até a E05, e o dono sabe disso desde já.
 - **Decidir em:** antes da aprovação
 - **Resposta:** pendente
 

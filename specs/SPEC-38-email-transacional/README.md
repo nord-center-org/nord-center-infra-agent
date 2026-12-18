@@ -23,6 +23,7 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 |---|---|---|---|---|---|---|---|
 | E01 | Fila de envio e interface trocável | sql, backend | planejada | — | — | — | — |
 | E02 | Modelos com a marca | backend | planejada | — | — | — | — |
-| E03 | Provedor no plano gratuito | infra, backend | planejada | — | — | — | — |
-| E04 | Domínio, SPF, DKIM e DMARC | infra, backend | planejada | — | — | — | — |
-| E05 | Descadastro nas mensagens de divulgação | sql, backend, frontend | planejada | — | — | — | — |
+| E03 | Escolha do provedor | infra | planejada | — | — | — | — |
+| E04 | Adaptador do provedor | backend | planejada | — | — | — | — |
+| E05 | Domínio, SPF, DKIM e DMARC | infra, backend | planejada | — | — | — | — |
+| E06 | Descadastro nas mensagens de divulgação | sql, backend, frontend | planejada | — | — | — | — |

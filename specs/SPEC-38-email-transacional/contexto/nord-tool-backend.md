@@ -28,6 +28,6 @@ Conferido em `origin/develop` em 2026-12-18.
 |---|---|
 | E01 | `service/EmailService.java`, `service/email/ProvedorEmail.java`, `ProvedorEmailSmtp.java`, `EmailFilaServiceImpl.java`, o job, `CadastroServiceImpl.java`, `AcessoServiceImpl.java` (cadastro aprovado), `query/email.properties` e testes |
 | E02 | `pom.xml` (Thymeleaf, P4), `src/main/resources/templates/email/*`, `EmailServiceImpl` e testes |
-| E03 | `service/email/ProvedorEmailApi.java`, `application.yaml` (`NORD_EMAIL_PROVEDOR`, `NORD_EMAIL_API_KEY`) e testes |
-| E04 | `application.yaml`: remove o padrão do Gmail |
-| E05 | filtro de descadastro na fila, link assinado e cabeçalho `List-Unsubscribe` |
+| E04 | `service/email/ProvedorEmailApi.java`, `application.yaml` (`NORD_EMAIL_PROVEDOR`, `NORD_EMAIL_API_KEY`) e testes |
+| E05 | `application.yaml`: remove o padrão do Gmail |
+| E06 | filtro de descadastro na fila, link assinado e cabeçalho `List-Unsubscribe` |

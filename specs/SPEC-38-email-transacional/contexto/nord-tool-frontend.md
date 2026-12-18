@@ -11,4 +11,4 @@ Conferido em `origin/develop` em 2026-12-18.
 
 | Etapa | Arquivos |
 |---|---|
-| E05 | rota pública de confirmação do descadastro (Bento) |
+| E06 | rota pública de confirmação do descadastro (Bento) |

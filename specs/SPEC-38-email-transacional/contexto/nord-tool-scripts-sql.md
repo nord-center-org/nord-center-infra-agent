@@ -15,4 +15,4 @@ Conferido em `origin/develop` em 2026-12-18.
 | Etapa | Arquivos |
 |---|---|
 | E01 | `DDL/NNN.email_envio_ddl.sql` e `filelist.txt` |
-| E05 | `DDL/NNN.email_descadastro_ddl.sql` e `filelist.txt` |
+| E06 | `DDL/NNN.email_descadastro_ddl.sql` e `filelist.txt` |
