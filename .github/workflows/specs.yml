@@ -39,6 +39,9 @@ jobs:
       - name: Testes do registro de specs
         run: node --test scripts/specs/lib.test.mjs
 
+      - name: Testes dos rulesets (SPEC-01 E02)
+        run: node --test scripts/rulesets/gerar.test.mjs
+
       - name: Validar registro de specs
         env:
           EVENTO: ${{ github.event_name }}

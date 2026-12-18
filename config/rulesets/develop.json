@@ -1,0 +1,28 @@
+{
+  "$comentario": "SPEC-01 E02. Regras comuns de develop nos repositórios públicos (backend e frontend). Os checks obrigatórios de cada repositório estão em checks.json; scripts/rulesets/gerar.mjs monta o arquivo de importação. Sem bypass para ninguém (P3).",
+  "name": "develop",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {
+    "ref_name": {
+      "include": ["refs/heads/develop"],
+      "exclude": []
+    }
+  },
+  "bypass_actors": [],
+  "rules": [
+    { "type": "deletion" },
+    { "type": "non_fast_forward" },
+    {
+      "type": "pull_request",
+      "parameters": {
+        "required_approving_review_count": 1,
+        "dismiss_stale_reviews_on_push": true,
+        "require_code_owner_review": false,
+        "require_last_push_approval": true,
+        "required_review_thread_resolution": false,
+        "allowed_merge_methods": ["squash"]
+      }
+    }
+  ]
+}
