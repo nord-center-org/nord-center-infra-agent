@@ -38,7 +38,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-21 | Multi-tenancy: isolamento por empresa cliente | implementacao | MVP | item 9 | 🔴 Bloqueada (SPEC-03, SPEC-11) | ▱▱▱▱▱▱▱▱▱▱ 0/14 | [SPEC-21-multi-tenancy](SPEC-21-multi-tenancy/README.md) |
 | SPEC-22 | Assinaturas: planos, cobrança, cancelamento e segurança | implementacao | MVP | item 14 | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-22-assinaturas](SPEC-22-assinaturas/README.md) |
 | SPEC-23 | Plano gratuito: 15 minutos de uso por dia | implementacao | MVP | item 15 | 🔴 Bloqueada (SPEC-21, SPEC-22) | sem plano | [SPEC-23-plano-gratuito](SPEC-23-plano-gratuito/README.md) |
-| SPEC-24 | Documentação das funcionalidades no padrão SDD | implementacao | MVP / P1 | item 3 (estrutura e módulos do MVP) | 🟡 Em aberto | ▰▱▱▱▱▱▱▱▱▱ 1/11 · 2 em andamento | [SPEC-24-documentacao-sdd](SPEC-24-documentacao-sdd/README.md) |
+| SPEC-24 | Documentação das funcionalidades no padrão SDD | implementacao | MVP / P1 | item 3 (estrutura e módulos do MVP) | 🟡 Em aberto | ▰▱▱▱▱▱▱▱▱▱ 1/11 · 3 em andamento | [SPEC-24-documentacao-sdd](SPEC-24-documentacao-sdd/README.md) |
 | SPEC-25 | Modo pessoal (B2C) e troca para empresa | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-25-modo-pessoal-b2c](SPEC-25-modo-pessoal-b2c/README.md) |
 | SPEC-26 | Obras: hierarquia cadastrável e Escadinha configurável | implementacao | MVP | item 9 (junto da SPEC-21) | 🔴 Bloqueada (SPEC-03, SPEC-11) | sem plano | [SPEC-26-obras-hierarquia](SPEC-26-obras-hierarquia/README.md) |
 | SPEC-27 | Obras: registro sem internet no canteiro | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-27-obras-offline](SPEC-27-obras-offline/README.md) |
