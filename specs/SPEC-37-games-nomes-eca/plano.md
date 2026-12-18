@@ -46,6 +46,8 @@ Não presumir que um aviso na tela aplica acesso. Inventariar os fluxos de conta
 
 **Aceite:** mapa com o que existe, o que não foi verificado, dono de cada fluxo e forma de provar que a regra vale também por link direto e por sala; nenhuma informação pessoal real nos testes.
 
+**Nota da execução (2026-12-18):** o mapa está em [acesso-etario.md](acesso-etario.md). Os Games não têm loja, compra aleatória paga, chat nem voz nas salas; a voz existe só na Sala de Voz do DrumCam, sem regra de idade nem denúncia; a conta não guarda idade nem responsável; o catálogo compartilhado de emulação depende só da declaração de autorização de quem publica. As cinco lacunas e a matriz de perfis fictícios orientam a E04.
+
 ## E04 — Preparar e testar as proteções
 
 A preparação e os testes não dependem da P2. O ambiente de teste usa perfis fictícios e não amplia a elegibilidade pública.
