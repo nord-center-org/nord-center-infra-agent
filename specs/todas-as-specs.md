@@ -1,9 +1,9 @@
 # Todas as specs do NordTool
 
-Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
+Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 9 em aberto · 🔴 14 bloqueadas · ⚪ 1 fora do plano. Etapas: 1 de 20 concluídas, 0 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 11 em aberto · 🔴 26 bloqueadas · ⚪ 1 fora do plano. Etapas: 1 de 20 concluídas, 0 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -39,6 +39,20 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-22 | Assinaturas: planos, cobrança, cancelamento e segurança | implementacao | MVP | item 14 | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-22-assinaturas](SPEC-22-assinaturas/README.md) |
 | SPEC-23 | Plano gratuito: 15 minutos de uso por dia | implementacao | MVP | item 15 | 🔴 Bloqueada (SPEC-21, SPEC-22) | sem plano | [SPEC-23-plano-gratuito](SPEC-23-plano-gratuito/README.md) |
 | SPEC-24 | Documentação das funcionalidades no padrão SDD | implementacao | MVP / P1 | item 3 (estrutura e módulos do MVP) | 🟡 Em aberto | sem plano | [SPEC-24-documentacao-sdd](SPEC-24-documentacao-sdd/README.md) |
+| SPEC-25 | Modo pessoal (B2C) e troca para empresa | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-25-modo-pessoal-b2c](SPEC-25-modo-pessoal-b2c/README.md) |
+| SPEC-26 | Obras: hierarquia cadastrável e Escadinha configurável | implementacao | MVP | item 9 (junto da SPEC-21) | 🔴 Bloqueada (SPEC-03, SPEC-11) | sem plano | [SPEC-26-obras-hierarquia](SPEC-26-obras-hierarquia/README.md) |
+| SPEC-27 | Obras: registro sem internet no canteiro | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-27-obras-offline](SPEC-27-obras-offline/README.md) |
+| SPEC-28 | Obras: qualidade (FVS, RTE, diário com aceite e aceite do morador) | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-28-obras-qualidade](SPEC-28-obras-qualidade/README.md) |
+| SPEC-29 | Obras: suprimentos e contratações | implementacao | P2 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-29-obras-suprimentos](SPEC-29-obras-suprimentos/README.md) |
+| SPEC-30 | Obras: pré-obra, viabilidade, orçamento e projetos com fila de liberação | implementacao | P2 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-30-obras-pre-obra](SPEC-30-obras-pre-obra/README.md) |
+| SPEC-31 | Pós-obra e obras do condomínio | implementacao | P2 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-31-pos-obra](SPEC-31-pos-obra/README.md) |
+| SPEC-32 | Marketplace de parceiros com split | implementacao | P2 | não | 🔴 Bloqueada (SPEC-22) | sem plano | [SPEC-32-marketplace](SPEC-32-marketplace/README.md) |
+| SPEC-33 | Cupons, indicação e campanhas | implementacao | P1 | não | 🔴 Bloqueada (SPEC-22) | sem plano | [SPEC-33-cupons-indicacao](SPEC-33-cupons-indicacao/README.md) |
+| SPEC-34 | Central e nichos pessoais na estrutura nova | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-34-central-nichos-pessoais](SPEC-34-central-nichos-pessoais/README.md) |
+| SPEC-35 | Fitness com personal trainer | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-35-fitness-personal](SPEC-35-fitness-personal/README.md) |
+| SPEC-36 | Músicos: bandas, palco e VS | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-36-musicos-bandas](SPEC-36-musicos-bandas/README.md) |
+| SPEC-37 | Games: nomes novos, ECA Digital e moderação | implementacao | P1 | não | 🟡 Em aberto | sem plano | [SPEC-37-games-nomes-eca](SPEC-37-games-nomes-eca/README.md) |
+| SPEC-38 | E-mail transacional | implementacao | P1 | item 14 (avisos de cobrança) | 🟡 Em aberto | sem plano | [SPEC-38-email-transacional](SPEC-38-email-transacional/README.md) |
 
 ## Como começar uma spec
 

@@ -1,0 +1,23 @@
+# SPEC-38 — E-mail transacional
+
+| Campo | Valor |
+|---|---|
+| ID | SPEC-38 |
+| Tipo | implementacao |
+| Prioridade | P1 |
+| Plano | pendente |
+| Responsável pela spec | zzNICK |
+| Bloqueada por | — |
+| Depende de | nada. |
+| Origem | Plano unificado do NordTool (dezembro de 2026), Pergunta de Nicolas depois da rodada 6 |
+
+Sair do envio por SMTP com senha de app do Gmail para um provedor de e-mail transacional no plano gratuito, com remetente no domínio do NordTool (SPF, DKIM e DMARC), modelos com a marca para cada aviso (cadastro, redefinição, convite, cobrança, atraso, renovação, cancelamento, aparelho novo, nota fiscal), envio pela fila e descadastro nas mensagens de divulgação..
+
+Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+
+## Etapas
+
+<!-- Etapas definidas no plano de implementação. Status: planejada, bloqueada, em-andamento, concluida ou descartada. Reserve com scripts/specs/specs.mjs pegar. -->
+
+| Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
+|---|---|---|---|---|---|---|---|
