@@ -1,0 +1,76 @@
+# SPEC-37 — Plano de implementação
+
+**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)). Nenhum título será trocado neste PR.
+
+## Visão geral
+
+| Etapa | Itens da spec | Repositórios | Dono | Estimativa | Depende de |
+|---|---|---|---|---|---|
+| E01 Inventário e busca de nomes/arte | 1 | infra | Bento | 5–8 h | aprovação do plano |
+| E02 Troca visual e compatibilidade | 2 | frontend, infra | Bento | 10–16 h | E01 e P1 |
+| E03 Planejamento de acesso etário e moderação | 3 | infra, backend, frontend | Helena (regras) e Bento (telas) | 5–8 h de diagnóstico | validação de escopo |
+| E04 Revisão e liberação de público e emuladores | 3, 4 | infra, backend, frontend | Helena (regras) e Bento (telas) | reestimar após E03 | E03 e P2 |
+
+**Ordem e paralelismo:** item 5 do MVP = E01 e E02. Não esperar plataforma para revisar nomes e arte. E03 e E04 não são pré-requisito da troca interna, mas são portões para ampliar elegibilidade. Não publicar mudança de regras junto do renomeio. Respeitar lotes de até 500 linhas de código e ordem de integração por repositório; etapas de arranjo e diagnóstico não alteram estado vivo.
+
+## E01 — Inventário e busca de nomes/arte
+
+Usar os 19 itens da spec. Separar nome pretendido, nome publicado, ID estável e escopo de arte. Incluir arte original/reutilizada e evidência de origem para cada candidato, inclusive 1945, cujo nome ficaria igual. Não remover rótulo atual só porque foi substituído num documento. Valores históricos e IDs não são apagados; o objetivo é parar de exibir rótulo ou arte antiga nas telas públicas depois da revisão.
+
+**Execução:**
+
+1. 🤖 Entregar matriz no infra: ID do catálogo, superfícies de exibição, salva/sala/URL afetadas, nome candidato, ativos e evidência. Registrar no [buscador do INPI](https://busca.inpi.gov.br/pePI/) consultas por expressão e por variantes, sem confundir termos parecidos ou resultados de outra atividade com autorização. Usar o [guia oficial](https://www.gov.br/inpi/pt-br/servicos/marcas/guia-basico) para orientar pesquisa por marca e atividade. Registrar data, termos, classes/especificações pertinentes, links/processos e status. Sem acesso ao resultado, anotar “não verificado”, nunca “livre”. Priorizar Arka-Nord e Apex Run, sem pular os demais.
+
+**Aceite:** 19 linhas com destino, evidência de consulta ou status não verificado e situação da arte. Itens inconclusivos não passam ao lote de troca. A busca é triagem, não autorização de uso.
+
+## E02 — Troca visual e compatibilidade
+
+Separar rótulo visível do ID. Revisar vitrine, recentes, busca, ficha de jogo, sala, ajuda e títulos internos; não reaproveitar logos ou personagens de terceiros. Manter a capa de 1945 onde for a capa original já aceita, salvo evidência de procedência que exija nova decisão; não mexer na mecânica.
+
+**Execução:**
+
+1. 🤖 Após P1, trocar no frontend apenas nomes e artes do lote liberado em `utils/games/catalogo.ts`, `capasJogos.ts`, ativos em `public/games-player/capas/` e superfícies com textos próprios. Preservar a chave original em saves, histórico e links; se recentes antigos mostram nome armazenado, resolver o nome atual pelo ID na apresentação sem migrar a chave, sem renomear jogos importados do usuário.
+2. 🤖 Incluir testes de catálogo e ativos, compatibilidade de save e sala em fixtures e conferência visual em desktop/celular. Registrar evidência por lote no infra. Sem deploy automático no plano.
+
+**Aceite:** o nome atual aparece em todos os destinos do lote; save pré-existente reabre, favorito de jogo aponta para a mesma ficha e sala antiga usa a mesma identidade. Nas capas novas, nenhum ativo de origem pendente. Conferir abertura e retorno à tela cheia sem alterar controles ou saída.
+
+## E03 — Planejamento de acesso etário e moderação
+
+Não presumir que um aviso na tela aplica acesso. Inventariar os fluxos de conta, jogo, sala, voz, denúncias e emulação; não publicar detalhes restritos de segurança ou dados de pessoas. Separar políticas de produto, interface e verificação no servidor. Não acrescentar cadastro, pagamento ou integração de terceiros à etapa de nomes.
+
+**Execução:**
+
+1. 🤖 Documentar capacidades verificadas e lacunas em frontend/backend, estados da tela e critérios de teste com perfis sintéticos. Identificar se existem voz, compra aleatória paga, uso de dados para verificar idade e hospedagem de jogos comerciais, sem declarar conformidade a partir de ausência de evidência. Definir telas de indisponibilidade, denúncia e recurso junto da plataforma, sem liberar público.
+
+**Aceite:** mapa com o que existe, o que não foi verificado, dono de cada fluxo e forma de provar que a regra vale também por link direto e por sala; nenhuma informação pessoal real nos testes.
+
+## E04 — Revisão e liberação de público e emuladores
+
+A frente de nomes não autoriza lançamento para um público novo. Alterações de proteção dependem do desenho de E03 e de P2. Não presumir que a rede, o catálogo ou botão escondido impõem limites.
+
+**Execução:**
+
+1. 🤖 Preparar e testar, por etapas e com perfis fictícios, as regras e estados aprovados: menor/responsável, voz, moderação e emulação restrita; não hospedar jogos comerciais; garantir ausência de compra aleatória paga conforme spec. Nenhuma ativação pública com pendência.
+2. 👤 **Nicolas:** registrar a decisão de liberação após revisão jurídica/do produto e evidências de teste no PR do plano de lançamento. Conferir: decisão registrada com escopo e data. **Confirmado:** pendente
+
+**Aceite:** uso autorizado verificado em ambiente de teste, restrições aplicadas também no servidor e lançamento bloqueado até confirmação humana. Se E03 exigir alteração de escopo, atualizar o plano antes de implementar e não decidir no PR de nomes.
+
+## Branches sugeridas
+
+| Etapa | Branch |
+|---|---|
+| E01 | `docs-spec-37-e01-inventario` |
+| E02 | `feature-spec-37-e02-nomes-e-capas` |
+| E03 | `docs-spec-37-e03-acesso-moderacao` |
+| E04 | `feature-spec-37-e04-protecao-games` |
+
+## Riscos
+
+- Nome reaparece em recentes, exportação, sala ou tela de jogo: testar lista de superfícies, não só o card.
+- Renomear o ID quebra continuidade: testar com saves e URLs anteriores.
+- Confundir triagem ou mudança visual com liberação pública: lotes e aprovações separados.
+
+## Perguntas ao responsável
+
+- P1 — Quais candidatos e artes entram no lote, dadas as evidências da E01? (E02)
+- P2 — Qual escopo de público pode ser liberado depois da revisão? (E04)
