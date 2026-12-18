@@ -45,7 +45,7 @@
   - Enquanto a revisão jurídica não acontecer, a página mostra que é uma versão provisória ainda não revisada por advogado. O texto provisório nunca aparece como definitivo.
 - **Revisão do Bento (#249):** pediu exatamente essa separação e que a revisão jurídica não dependa da receita. Recomendação ajustada.
 - **Decidir em:** E01
-- **Resposta:** duas revisões separadas, sem misturar uma com a outra:. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
+- **Resposta:** duas revisões separadas, como na recomendação: a de produto, feita pelo Nicolas sobre o inventário da E01 e os guias públicos da ANPD; e a jurídica, em etapa própria, procurando primeiro um caminho sem custo (se só houver caminho pago, o Nicolas decide). Até a revisão jurídica, a página se apresenta como versão provisória não revisada por advogado. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P2 — Quem é o encarregado (DPO) e qual o contato público?
 
