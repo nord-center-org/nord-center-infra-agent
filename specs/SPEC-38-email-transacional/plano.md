@@ -195,6 +195,8 @@ Conferido de ponta a ponta, com um SMTP falso local:
 - os quatro tipos de caixa recebem os avisos na entrada, com SPF, DKIM e DMARC `pass`;
 - nada no backend aponta para o Gmail (critério "nenhum envio pelo Gmail pessoal").
 
+> **Execução da E05 (2026-12-18):** passo 2 🤖 feito: o guia [docs/email-dominio.md](../../docs/email-dominio.md) tem os registros que o Resend gera (copiados do painel, nunca digitados), o DMARC em `p=none` com relatório, as variáveis de ativação, o caminho de volta para o SMTP e como a fila reage a cada erro. **Passos 1, 3 e 4 👤 pendentes** (domínio, DNS e ativação, do Nicolas). Eles ficam registrados e contornados. O passo 5 🤖 depende deles.
+
 ## E06 — Descadastro nas mensagens de divulgação (depois do MVP)
 
 Só entra quando existir a primeira mensagem de divulgação. Até lá, não há o que descadastrar.
