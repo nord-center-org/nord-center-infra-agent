@@ -166,6 +166,8 @@ O pdfjs 6 passou ao build legacy: o moderno chama `Map.prototype.getOrInsertComp
 
 **Aceite:** critério 4 da spec no frontend; com a E05, a spec inteira. O bloqueio no merge (check obrigatório) só fecha depois da SPEC-01 E02, que cria os rulesets; até lá, a etapa entrega o scanner falhando no CI e fica `em-andamento` no passo 2.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou em [nord-tool-frontend#405](https://github.com/nord-center-org/nord-tool-frontend/pull/405). O `npm audit --omit=dev` (aviso high ou critical) e o Trivy bloqueiam o PR para `develop` e o deploy; as exceções ficam em `vulnerabilidades-excecoes.json` e `.trivyignore`, conferidas por `scripts/vulnerabilidades.mjs` no CI e no `scripts/verificar.sh`. A base `nginx-unprivileged:alpine` mais nova é de outubro e trazia 33 falhas altas ou críticas já corrigidas no Alpine; a imagem passou a rodar `apk upgrade` e voltar ao usuário 101, e o Trivy ficou em zero. A etapa segue em andamento até o passo 👤 2.
+
 ## Branches sugeridas
 
 | Etapa | Branch |
