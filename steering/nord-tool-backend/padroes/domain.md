@@ -6,7 +6,7 @@
 - Os nomes dos campos são os aliases da query (`l.tx_insumo AS txInsumo`), porque o `BeanPropertyRowMapper` preenche por nome. Campo que vem de join ou subconsulta leva comentário (`/** Vem do join com caixinha_responsavel. */`).
 - Tipos: `LocalDate` e `LocalDateTime` para data e hora, `BigDecimal` para dinheiro, `Boolean`/`Integer` (objetos) onde o banco aceita nulo.
 - Objetos de filtro e de valor também moram em `domain/`, imutáveis: `@Getter @NoArgsConstructor @AllArgsConstructor`, sem setter (ex.: `CaixinhaFiltro`). Documente os valores aceitos.
-- Teste de domínio só para invariante real, em `domain/**/*Test.java`, JUnit puro (ADR-015).
+- Teste: siga `steering/nord-tool-backend/testing.md`, que diz se domínio pode ter teste próprio e em que formato. Não crie teste fora do que ele permite.
 
 ## Exemplo
 

@@ -9,7 +9,7 @@
 - Parâmetros sempre nomeados (`:id`, `:idDono`). Colunas em `snake_case` com alias `camelCase` igual ao campo do domínio. Linhas longas continuam com `\` no fim.
 - Dado de um dono filtra pelo dono **na própria query** (`id_usuario_dono = :idDono`), com o comentário `##` no topo explicando a regra.
 - Contratos que o service usa: `Optional` para busca de um, `List` vazia em vez de `null`, `int` de linhas afetadas para update/delete com versão (0 = versão divergente ou inexistente, e o service lança 409).
-- Teste com banco real só como `*IT` com Testcontainers, para repository, RLS ou concorrência (ADR-015).
+- Teste: siga `steering/nord-tool-backend/testing.md`, que diz se repository pode ter teste com banco real e em que formato. Não crie teste fora do que ele permite.
 
 ## Exemplo
 
