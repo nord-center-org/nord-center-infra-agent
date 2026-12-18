@@ -49,7 +49,7 @@ Os logs de acesso incluem método, rota sem query string, status, duração, req
 | Git | `git_status`, `git_diff` | leitura local |
 | Git | `git_commit` | escrita explícita com `context_token` |
 | CI | `get_workflow`, `get_logs` | leitura |
-| Contexto | `get_project_context`, `get_project_document` e recursos `nord-center-infra://projects/<projeto>/context` | leitura |
+| Contexto | `get_project_context`, `get_project_document`, `get_feature_context` e recursos `nord-center-infra://projects/<projeto>/context` | leitura |
 
 ## Fluxo obrigatório de desenvolvimento
 
@@ -58,6 +58,8 @@ Toda tarefa começa com uma branch criada a partir de `develop` atualizado, ante
 ## Contexto específico por projeto
 
 O MCP publica um recurso de contexto separado para cada projeto allowlistado e a ferramenta `get_project_context` recebe o argumento `project`. A resposta contém as policies globais em `policies/`, o catálogo `features/README.md`, o perfil `projects/<projeto>.md`, as steerings de `steering/<projeto>/` e as skills de `skills/<projeto>/`. A ferramenta também emite um `context_token` aleatório, vinculado ao projeto e válido por até duas horas. Toda ferramenta MCP que altera repositório exige esse token; sem carregar o contexto, a chamada é recusada. O cliente deve selecionar o projeto da tarefa e solicitar somente o contexto correspondente. O conteúdo é limitado a 100.000 caracteres por projeto e a arquivos Markdown nas pastas allowlistadas. As pastas `padroes/` das steerings e `references/` das skills e das policies não entram inteiras: vêm no índice `sobDemanda` (caminho, título e tamanho) e são lidas com `get_project_document`, que recusa qualquer caminho fora desse índice (ADR-016).
+
+Para uma tarefa em uma funcionalidade, chame **get_feature_context** com o slug mostrado no catálogo (por exemplo, controle-chaves) e o projeto solicitado (por exemplo, nord-tool-frontend). A ferramenta retorna somente a ficha e a última versão publicada da feature, o Markdown de contexto daquele projeto quando existe (caso contrário, nulo) e os nomes das collections Postman. Não devolve o conteúdo das collections ou outros arquivos, não emite nem exige token e não altera repositórios. Slugs e projetos fora do catálogo e da allowlist são recusados. Continue usando get_project_context se precisar das policies ou do contexto de escrita.
 
 Essa barreira vale para alterações feitas pelas ferramentas MCP via `stdio` e Streamable HTTP, para todos os clientes conectados. Ela não controla edição direta pelo filesystem, terminal ou outras ferramentas do cliente; para cobrir esses caminhos, configure o agente em ambiente sem escrita direta nos repositórios e exponha somente as ferramentas controladas.
 

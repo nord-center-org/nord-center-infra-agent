@@ -15,6 +15,20 @@ try {
   const toolNames = new Set(tools.tools.map((tool) => tool.name));
   if (!toolNames.has("get_project_context")) throw new Error("Missing MCP tool get_project_context.");
 
+
+  if (!toolNames.has("get_feature_context")) throw new Error("Missing MCP tool get_feature_context.");
+  const feature = await client.callTool({
+    name: "get_feature_context", arguments: { slug: "controle-chaves", project: "nord-tool-frontend" },
+  });
+  const featureText = feature.content.find((item) => item.type === "text");
+  if (feature.isError || !featureText) throw new Error("Could not load feature context.");
+  const featureContext = JSON.parse(featureText.text);
+  if (featureContext.slug !== "controle-chaves" || featureContext.project !== "nord-tool-frontend" ||
+      !featureContext.ficha || !featureContext.versao || "context_token" in featureContext ||
+      (featureContext.contexto && !featureContext.contexto.path.endsWith("/nord-tool-frontend.md"))) {
+    throw new Error("Invalid feature context.");
+  }
+
   const results = [];
   for (const project of projects) {
     const uri = `nord-center-infra://projects/${project}/context`;
