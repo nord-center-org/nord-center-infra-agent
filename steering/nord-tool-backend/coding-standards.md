@@ -2,7 +2,7 @@
 
 Antes de criar ou alterar uma classe, leia o padrão do tipo dela em [`padroes/`](padroes/README.md) (controller, form, DTO, domínio, repository, service, exceção e conversão). Pelo MCP, os arquivos vêm no índice `sobDemanda` e são lidos com `get_project_document`.
 
-- Mantenha compatibilidade com Java 11 e dependências existentes.
+- Use o Java e as dependências do `pom.xml` (Java 21 desde a SPEC-03 E01). Recursos novos da linguagem (records, `switch` com seta, text blocks) só quando o código vizinho já usa, para a migração do framework (SPEC-03 E03 e E04) não misturar estilo com versão.
 - Siga convenções de nomes, organização de pacotes e tratamento de erros já presentes.
 - Valide entrada HTTP com mecanismos Spring existentes e use logs sem segredos ou dados sensíveis.
 - Evite dependências e refatorações não relacionadas ao pedido.
