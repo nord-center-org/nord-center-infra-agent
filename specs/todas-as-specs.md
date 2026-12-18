@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 12 de 87 concluídas, 16 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 12 de 87 concluídas, 17 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -51,7 +51,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-34 | Central e nichos pessoais na estrutura nova | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-34-central-nichos-pessoais](SPEC-34-central-nichos-pessoais/README.md) |
 | SPEC-35 | Fitness com personal trainer | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-35-fitness-personal](SPEC-35-fitness-personal/README.md) |
 | SPEC-36 | Músicos: bandas, palco e VS | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-36-musicos-bandas](SPEC-36-musicos-bandas/README.md) |
-| SPEC-37 | Games: nomes novos, ECA Digital e moderação | implementacao | P1 | não | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/5 | [SPEC-37-games-nomes-eca](SPEC-37-games-nomes-eca/README.md) |
+| SPEC-37 | Games: nomes novos, ECA Digital e moderação | implementacao | P1 | não | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/5 · 1 em andamento | [SPEC-37-games-nomes-eca](SPEC-37-games-nomes-eca/README.md) |
 | SPEC-38 | E-mail transacional | implementacao | P1 | item 14 (avisos de cobrança) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/6 | [SPEC-38-email-transacional](SPEC-38-email-transacional/README.md) |
 
 ## Como começar uma spec
