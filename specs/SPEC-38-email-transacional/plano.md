@@ -167,6 +167,8 @@ Conferido de ponta a ponta, com um SMTP falso local:
 
 **Ativação:** a ativação em produção fica na E05, depois do domínio verificado, porque muitos planos gratuitos só enviam com domínio verificado. Se o ADR mostrar que o provedor escolhido envia sem domínio próprio, o Nicolas pode ativar antes, trocando `NORD_EMAIL_PROVEDOR` (P2). Isso não é passo obrigatório e não segura a E05.
 
+> **Execução da E04 (2026-12-18):** passo 1 🤖 feito em nord-tool-backend#233: `ProvedorEmailResendServiceImpl` (Resend, ADR-019), escolhido por `NORD_EMAIL_PROVEDOR=RESEND`. Envia pela API HTTP do JDK com timeout de 10 s. 400/422 dão falha definitiva (`FALHOU`, sem nova tentativa). 429, 5xx, 401/403, rede e timeout dão falha temporária, e a fila tenta de novo. O 403 de "domínio não verificado" entra aqui: a fila retoma sozinha depois do ajuste. Sem chave ou remetente, o envio fica como "não configurado", sem chamar a API. Os testes rodam contra um servidor falso e cobrem envio, rejeição definitiva e timeout. Houve também uma subida local de ponta a ponta com um Resend falso. O padrão continua `SMTP`, então nada muda em produção. **Passo 2 👤 pendente:** o Nicolas cria a conta gratuita no Resend e põe `NORD_EMAIL_API_KEY` no Railway. O passo foi registrado e contornado; a E04 fica em andamento até ele.
+
 ## E05 — Domínio, SPF, DKIM e DMARC (MVP)
 
 **Pré-requisito:** o domínio do NordTool existir. A spec liga o registro à primeira venda, e registrar domínio tem custo, então quem decide é o dono.

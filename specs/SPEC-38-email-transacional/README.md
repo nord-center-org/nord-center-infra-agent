@@ -25,5 +25,5 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 | E02 | Modelos com a marca | backend | concluida | zzNICK | `feature-spec-38-e02-modelos` | [nord-tool-backend#231](https://github.com/nord-center-org/nord-tool-backend/pull/231), [nord-tool-backend#232](https://github.com/nord-center-org/nord-tool-backend/pull/232) | 2026-12-18 |
 | E03 | Escolha do provedor | infra | em-andamento | zzNICK | `docs-spec-38-e03-provedor` | — | 2026-12-18 |
 | E04 | Adaptador do provedor | backend | em-andamento | zzNICK | `feature-spec-38-e04-adaptador` | — | 2026-12-18 |
-| E05 | Domínio, SPF, DKIM e DMARC | infra, backend | planejada | — | — | — | — |
+| E05 | Domínio, SPF, DKIM e DMARC | infra, backend | em-andamento | zzNICK | `chore-spec-38-e05-dominio` | — | 2026-12-18 |
 | E06 | Descadastro nas mensagens de divulgação | sql, backend, frontend | planejada | — | — | — | — |
