@@ -22,9 +22,9 @@
 
 ### D2 — Nenhum dado pessoal vai para a ferramenta
 
-- **Decisão:** o evento leva só o id do usuário. Sem e-mail, nome, corpo de requisição, cabeçalho de autenticação, texto digitado ou gravação de sessão. Os testes conferem.
-- **Por quê:** a ferramenta é um suboperador (SPEC-20), e o mínimo necessário para achar o erro é o `idCorrelacao`, a rota e a versão.
-- **Alternativas descartadas:** replay de sessão no front, que ajudaria a reproduzir o erro, mas grava o que a pessoa digita.
+- **Decisão:** o evento é montado por allowlist: `idCorrelacao`, rota como padrão (sem valores), versão e categoria/classe do erro. No MVP não vai nem o id do usuário: id ligado a uma conta não é anônimo. Sem e-mail, nome, URL real, mensagem ou stack brutas, breadcrumbs, storage, corpo, cabeçalhos, texto digitado ou gravação de sessão; o que não puder ser limpo é descartado. Testes com dados canário conferem o payload final.
+- **Por quê:** a ferramenta é um suboperador (SPEC-20), e o mínimo necessário para achar o erro é o `idCorrelacao`, a rota e a versão. Com o `idCorrelacao`, o log do backend (que fica no Railway) liga o erro à requisição sem mandar o usuário para fora. Revisão do Bento no #252.
+- **Alternativas descartadas:** replay de sessão no front, que ajudaria a reproduzir o erro, mas grava o que a pessoa digita; enviar o id do usuário, que só voltaria com uma finalidade registrada (SPEC-20).
 - **Decidido por:** agente (Claude Code, Helena), sujeito à aprovação do plano
 
 ## Perguntas ao responsável

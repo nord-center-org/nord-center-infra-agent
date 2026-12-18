@@ -73,7 +73,7 @@
 **Hoje:** um erro 500 vira `log.error` no `GlobalExceptionHandler` (linha 47) e fica só no log do Railway, sem agrupamento nem aviso.
 
 **O que fazer:**
-- **Evento por erro 500:** cada 500 e cada exceção não tratada vira um evento com `idCorrelacao`, rota, método, versão da aplicação e o id do usuário (nunca e-mail nem nome).
+- **Evento por erro 500:** cada 500 e cada exceção não tratada vira um evento com `idCorrelacao`, rota como padrão (`/obras/{id}`, sem os valores), método, versão da aplicação e a classe do erro. Sem id do usuário no MVP (D2).
 - **Sem dados pessoais:** o envio de dados pessoais do SDK fica desligado. Corpo da requisição, cabeçalhos de autenticação e parâmetros não vão no evento.
 - **4xx previsível não vira evento:** validação, permissão e não encontrado continuam só no log.
 
@@ -94,22 +94,34 @@
 
 **O que fazer:**
 - **O que vai para a ferramenta da E02 (projeto "frontend" criado na E03):** o SDK do navegador (projeto "frontend") recebe os erros do `ErrorBoundary`, `window.onerror` e `unhandledrejection`.
-- **Contexto do evento:** a rota, a versão do build e o `X-Request-Id` da última chamada à API, para ligar o erro do front ao do back.
-- **Sem dados pessoais:** só o id do usuário. Sem texto digitado, sem gravação de sessão e sem replay.
+- **Evento mínimo por allowlist (D2):** só sai do navegador o que está na lista:
+  - a rota como padrão (`/obras/:id`), sem URL real, query nem hash;
+  - a versão do build;
+  - a categoria do erro (renderização, erro global, rejeição, API);
+  - o código de correlação (`X-Request-Id`) quando o erro veio de uma chamada à API.
+  Não vão: id do usuário, mensagem e stack brutas, breadcrumbs, storage, cabeçalhos, corpo ou resposta. Se forem precisos frames, só arquivo do build e linha, sem parâmetros nem valores.
+  O filtro vale para os três caminhos (boundary, `window.onerror`, `unhandledrejection`) e para o contexto automático do SDK (`beforeSend` com integrações padrão desligadas). Evento que não puder ser limpo é descartado.
+- **A captura não atrapalha a recuperação:**
+  - o mesmo erro visto por mais de um caminho vira um evento só;
+  - falha do coletor não trava a página nem gera outro evento em cascata;
+  - em falha de API, a tela mostra só a mensagem segura e o código de correlação existente, nunca stack nem erro bruto. Erro só do navegador não inventa código de backend;
+  - cancelamentos (`AbortError`) e falhas esperadas (401, validação) não são capturados como exceção inesperada.
 - **Desligado sem chave:** a chave pública do projeto entra no build como `VITE_ERROS_DSN`. Sem ela, nada é enviado.
   - O build no Railway usa as variáveis do serviço como argumentos do `dockerfile`, como o `VITE_API_BASE_URL`, então o `dockerfile` ganha o `ARG` correspondente.
   - É uma chave pública de envio, feita para ir no navegador, e não um segredo. Mesmo assim, não é versionada.
 
 **Execução:**
 
-1. 🤖 SDK, ligação com o `ErrorBoundary` e os eventos globais, `ARG VITE_ERROS_DSN` no `dockerfile`, filtro de dados pessoais e testes, num PR do frontend.
+1. 🤖 SDK, ligação com o `ErrorBoundary` e os eventos globais, `ARG VITE_ERROS_DSN` no `dockerfile`, allowlist do evento com deduplicação e testes com dados canário, num PR do frontend.
 2. 👤 **Nicolas:** guarda a chave pública do projeto "frontend" como `VITE_ERROS_DSN` nas variáveis do serviço do frontend no Railway e dispara um novo deploy. Conferir: o build novo terminou, e o nome da variável aparece no painel. **Confirmado:** pendente
 3. 🤖 Provoca um erro numa tela de teste em `develop` e registra no PR o evento recebido, com a rota e a versão.
 
 **Aceite:**
 - um erro provocado numa tela de teste em `develop` aparece na ferramenta com a rota e a versão;
 - um erro de API mostra o mesmo código de correlação no front e no back;
-- o evento não tem texto digitado nem dados pessoais.
+- o evento não tem texto digitado nem dados pessoais. Teste com dados canário fictícios em URL, query, mensagem, stack e contexto: o payload final, capturado localmente, não leva nenhum, inclusive antes do login;
+- sem `VITE_ERROS_DSN`, o SDK não faz nenhuma requisição;
+- o mesmo erro por dois caminhos gera um evento; falha do coletor não trava a página; `AbortError` e 401 não viram evento.
 
 ## E05 — Alertas básicos (MVP)
 
@@ -133,7 +145,7 @@
 **Depende da SPEC-03 E04:** o logging estruturado nativo é do Spring Boot novo.
 
 **O que fazer:**
-- **Logs em JSON** com `traceId`, `idCorrelacao`, id do usuário e módulo, e nada de dado pessoal.
+- **Logs em JSON** com `traceId`, `idCorrelacao` e módulo, e nada de dado pessoal (sem id do usuário, D2).
 - **Envio dos logs para a ferramenta da E02:** hoje não há envio nenhum, e os logs ficam só no Railway. Pelo exportador OTLP de logs ou pelo meio que o ADR indicar, sem servidor novo.
 - **Guia de logs** em `steering/nord-tool-backend/logs.md`, com os níveis e o que nunca vai para o log.
 - **Revisão dos logs atuais** contra o guia, um módulo por parte.
