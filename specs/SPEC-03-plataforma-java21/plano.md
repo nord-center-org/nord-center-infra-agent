@@ -107,8 +107,8 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 
 **Execução:**
 
-1. 👤 **Nicolas (dono):** antes do merge, conferir no Railway qual porta o serviço do frontend usa e, junto do merge, trocar para 8080 (variável `PORT` ou Networking do serviço). Conferir: o site abre depois do deploy. **Confirmado:** pendente
-2. 🤖 `dockerfile`, `nginx.conf`, `.github/workflows/pipeline.yml` e `.github/dependabot.yml`.
+1. 🤖 `dockerfile`, `nginx.conf`, `.github/workflows/pipeline.yml` e `.github/dependabot.yml`. O PR diz no topo que o merge precisa da troca de porta do passo 2 e não é mesclado sem ela.
+2. 👤 **Nicolas (dono):** no mesmo momento do merge, trocar a porta do serviço do frontend no Railway para 8080 (variável `PORT` ou Networking do serviço). Conferir: o site abre depois do deploy. **Confirmado:** pendente
 
 **Aceite:** build da imagem em Node 24 com `npm ci`; o container roda sem root; o site publicado abre.
 
