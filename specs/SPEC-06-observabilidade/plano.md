@@ -68,6 +68,8 @@
 
 **Aceite:** o ADR está mesclado, com os limites e a data da conferência, e a P1 está respondida.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou com o [ADR-018](../../decisions.md#adr-018-sentry-no-plano-gratuito-para-a-captura-de-erros-spec-06): Sentry Developer (5.000 erros por mês, 1 usuário, região UE). A página de preço do Grafana Cloud respondeu 502 no dia, e os limites gratuitos dele ficaram sem conferência; ele volta na E06 e na E07. A P1 e a P3 foram respondidas pela recomendação, com a autorização do Nicolas repassada pelo Rodolfo. A etapa segue em andamento até o passo 👤 2 (o Nicolas aprova a ferramenta no PR).
+
 ## E03 — Captura de erros no backend (MVP)
 
 **Hoje:** um erro 500 vira `log.error` no `GlobalExceptionHandler` (linha 47) e fica só no log do Railway, sem agrupamento nem aviso.

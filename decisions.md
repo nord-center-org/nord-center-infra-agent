@@ -70,3 +70,32 @@ O backend testa só `*ServiceImpl`, mais quatro exceções aprovadas na SPEC-01 
 
 O backend continua convertendo entre camadas à mão: fábrica `de(...)` no DTO, `converter(...)` no `*ServiceImpl` e `BeanPropertyRowMapper` nas queries ([`padroes/mapper.md`](steering/nord-tool-backend/padroes/mapper.md)). O MapStruct não entra agora (SPEC-01, P5, resposta do dono de 2026-12-01). Motivo: o pacote `builder` tem uma classe só, a conversão manual é explícita e testada pelos `*ServiceImplTest`, e a SPEC-09 vai redesenhar os módulos e com eles os pontos de conversão. Adotar antes seria refazer os mapeadores na reorganização. Mexer no `pom.xml` agora também competiria com a migração para Java 21 da SPEC-03. A SPEC-09 reavalia e registra a adoção num ADR novo, se for o caso. Até lá, a dependência e as classes `*Mapper` ficam fora, e o MapStruct sai dos requisitos da SPEC-01.
 
+
+## ADR-018: Sentry no plano gratuito para a captura de erros (SPEC-06)
+
+**Decisão:** a captura de erros do backend (SPEC-06 E03) e do front (E04) usa o Sentry no plano gratuito Developer, com os dados na região da UE (Frankfurt). O Grafana Cloud fica como candidato para logs, métricas e traces (E06 e E07), reavaliado quando essas etapas saírem do bloqueio da SPEC-03.
+
+**Limites conferidos em 2026-12-18**, nas páginas oficiais:
+
+| Critério do plano (E02) | Sentry Developer | Grafana Cloud Free |
+|---|---|---|
+| Custo e cartão | US$ 0, sem prazo; o teste do plano Business não pede cartão e, ao acabar, a conta cai no Developer ([signup](https://sentry.io/signup/), [docs de preço](https://docs.sentry.io/pricing/)) | US$ 0, "no credit card required" ([free tier](https://grafana.com/products/cloud/free-tier/)) |
+| Cota de erros | 5.000 erros por mês, 30 dias de retenção, 1 usuário ([preço](https://sentry.io/pricing/)) | Sem produto próprio de captura de erros confirmado; os erros iriam por logs ou traces. Cotas em GB e séries não confirmadas: a página de preço respondeu 502 nas tentativas do dia. Retenção de 14 dias ([produto](https://grafana.com/products/cloud/)) |
+| Acima da cota | Os eventos são descartados, sem cobrança: o Developer não tem orçamento pay-as-you-go ([docs de preço](https://docs.sentry.io/pricing/)) | Não confirmado; a página do produto só fala em "pay as you go above the free tier" |
+| SDK Java e navegador | `sentry-spring-boot-4` (Spring Boot 4) e `@sentry/browser` ([Spring Boot](https://docs.sentry.io/platforms/java/guides/spring-boot/), [JavaScript](https://docs.sentry.io/platforms/javascript/)) | OpenTelemetry no Java e Faro no navegador; não conferidos na documentação no dia |
+| Remoção de dados pessoais antes do envio | `beforeSend` no Java e no navegador, que pode reescrever ou descartar o evento; a coleta automática de usuário e IP pode ser desligada ([opções](https://docs.sentry.io/platforms/javascript/configuration/options/)) | Por um OpenTelemetry Collector próprio ([Faro](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-applications/frontend-observability/configure/process-faro-telemetry/)), que exigiria hospedar mais um serviço |
+| Alerta por e-mail | Sim; integrações (Slack etc.) não ([preço](https://sentry.io/pricing/)) | Grafana Alerting existe; o plano não foi confirmado |
+| Servidor (SPEC-20, E07) | Escolha entre EUA (Iowa) e UE (Frankfurt) na criação da conta; não muda depois ([região](https://docs.sentry.io/organization/data-storage-location/)) | Não confirmado; a página de suboperadores respondeu 404 |
+| Logs e consulta por API (E06, E08) | Logs: 5 GB por mês. API: a página de preço se contradiz ("API access" em todos os planos, mas "API: No" na tabela do Developer) | Não confirmado |
+
+**Por quê:**
+- O Sentry atende, com fonte, os critérios do MVP: cota com descarte sem cobrança, SDK para Spring Boot 4 e navegador, `beforeSend` para a allowlist do evento (decisão D2 da SPEC-06) e alerta por e-mail.
+- No Grafana Cloud, os limites do plano gratuito não puderam ser conferidos no dia e não há captura de erros dedicada. A recomendação da P1 era preferir o Grafana "se as duas atenderem", o que não ficou demonstrado.
+- A região da UE (Frankfurt) é a opção mais próxima das regras da LGPD entre as duas oferecidas. Em qualquer região há transferência internacional, registrada com o Sentry como suboperador na SPEC-20 (E07).
+
+**Limites aceitos e como lidar:**
+- **1 usuário:** a conta é do Nicolas (passo 👤 da E03). A Helena e o Bento leem os erros por ele, ou pelo MCP do Sentry se ele liberar. O alerta por e-mail vai para esse usuário (P3).
+- **5.000 erros por mês:** o volume de `log.error` dos últimos 30 dias não foi medido, porque os logs do Railway não estão acessíveis aos agentes. A E03 confere o consumo na primeira semana; acima de 50% da cota, a amostragem de eventos repetidos entra antes de qualquer plano pago.
+- **API de logs incerta:** a E06 reavalia Sentry Logs contra Grafana Cloud quando sair do bloqueio, e registra a escolha num ADR novo se mudar a ferramenta.
+
+**Alternativas descartadas:** GlitchTip ou Sentry hospedado por nós (exigiria mais um serviço no Railway, com custo); só logs no Railway (sem alerta nem agrupamento de erros).
