@@ -120,6 +120,15 @@ Conferido de ponta a ponta, com um SMTP falso local:
   - reenvio, que invalida o link anterior;
 - as mensagens na tela de cadastro e de recuperação continuam neutras e não confirmam se a conta existe.
 
+**Nota da execução (2026-12-18):** entrou em dois PRs do backend. O [#231](https://github.com/nord-center-org/nord-tool-backend/pull/231) traz os modelos e o renderizador; o [#232](https://github.com/nord-center-org/nord-tool-backend/pull/232) liga a fila e o SMTP a eles.
+- **Thymeleaf (P4):** entrou só a biblioteca, `org.thymeleaf:thymeleaf`, com um motor próprio. O starter ligaria o resolvedor de telas.
+- **Modelos:** oito, os cinco do plano mais os três avisos de exclusão da SPEC-20 E05. O logo é o selo do app sobre o azul da marca, embutido como `cid:logo`.
+- **Renderização:** acontece na hora do envio. Na fila ficam só os parâmetros, cifrados.
+- **Conferido no teste:** parâmetro faltando, sobrando ou vazio falha no teste, e cada modelo usa exatamente os parâmetros do catálogo.
+- **Ponta a ponta com um SMTP falso:** a mensagem saiu `multipart/alternative` (texto e HTML) com o logo inline, e as capturas no desktop, no celular e com as imagens bloqueadas foram passadas no chat.
+- **Telas:** as de link expirado, já usado e reenvio não mudaram (só o conteúdo do e-mail mudou).
+- **O que fica para a E05:** a parte do aceite que pede caixas reais (Gmail e Outlook, no navegador e no celular). Ela depende do domínio e do provedor ativos, que são passos do Nicolas, e criar contas de e-mail de teste não é com os agentes.
+
 ## E03 — Escolha do provedor (MVP)
 
 **ADR:**
