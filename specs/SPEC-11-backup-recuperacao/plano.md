@@ -1,0 +1,159 @@
+# SPEC-11 — Plano de implementação
+
+**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)).
+
+## Visão geral
+
+A spec vira 6 etapas. As quatro primeiras são o item 1 do MVP e entregam os quatro critérios de aceite com o banco ainda no Railway. As duas últimas esperam outras specs: a SPEC-21 (exportar uma conta isolada) e a SPEC-07 (PITR com WAL e versionamento dos arquivos em object storage).
+
+Regra do plano unificado: **custo zero**. Tudo roda no GitHub Actions do repositório privado `nord-tool-scripts-sql` (cota gratuita de minutos) e num bucket de outro provedor no plano gratuito.
+
+| Etapa | Itens da spec | Repositórios | Estimativa | Depende de |
+|---|---|---|---|---|
+| E01 Dump diário criptografado fora do Railway (MVP) | 1, 2 e 3 | sql, provedor do bucket, GitHub | 6–8 h | — |
+| E02 Teste mensal de restauração (MVP) | 5 | sql, GitHub | 4–6 h | E01 |
+| E03 Alertas mínimos de backup (MVP) | 8, sem a SPEC-06 | sql | 2–3 h | E01 (e E02 para o alerta da restauração) |
+| E04 Metas, runbook e ensaio (MVP) | 6 | sql, infra | 3–4 h | E02 |
+| E05 Exportar e restaurar uma conta isolada | acréscimo do MVP | backend, sql | 6–8 h | SPEC-21 |
+| E06 PITR e versionamento dos arquivos | 4 e 7 | infra do novo banco | 4–6 h | SPEC-07 |
+
+**Total:** 25 a 35 horas. MVP (E01 a E04): 15 a 21 horas, perto dos 2 a 3 dias da spec.
+
+**Ordem e paralelismo.**
+
+```text
+E01 ──► E02 ──► E04
+  └───► E03
+E05: depois da SPEC-21 · E06: depois da SPEC-07
+```
+
+- **Divisão do trabalho** ([plano unificado](../plano-unificado/divisao-do-trabalho.md)): a Helena faz E01 a E04; o Bento revisa e é quem executa o runbook no ensaio da E04, porque o critério pede alguém que não o escreveu.
+- E02 e E03 podem andar juntas depois da E01: mexem em workflows diferentes.
+- Nenhuma etapa passa de 500 linhas; cada uma é um PR direto para `develop`.
+
+## E01 — Dump diário criptografado fora do Railway (MVP)
+
+**O que fazer:**
+
+1. Script `backup/backup.sh` no `nord-tool-scripts-sql`: `pg_dump -Fc` com o mesmo cliente do Postgres 17 do `dockerfile`, criptografia com `age` usando a chave pública (o arquivo só sai do runner já criptografado), soma SHA-256 e upload para o bucket.
+2. Workflow `.github/workflows/backup.yml`: `schedule` diário (madrugada, horário de Brasília) e `workflow_dispatch`, no environment `backup`, com `permissions: contents: read`, actions fixadas por SHA como no `pipeline.yml` e `concurrency` sem cancelamento.
+3. **Retenção por prefixo:** `diario/` (todo dia), `semanal/` (domingo) e `mensal/` (dia 1). O bucket tem *object lock* em modo de conformidade (7, 28 e 365 dias) e regras de ciclo de vida que apagam cada prefixo depois do prazo. A chave de aplicação do job só grava: não lista o que não precisa e não apaga.
+4. O resumo do run mostra tamanho, duração e o nome do objeto, sem dados do banco.
+
+**Riscos:** o tamanho do dump. Os arquivos ficam no banco (`BYTEA` em `arquivo_armazenado`, cartuchos e capas dos games, estúdio, marketing), e 23 cópias guardadas (7 + 4 + 12) precisam caber no plano gratuito. O primeiro passo 👤 mede o tamanho antes de escolher o provedor (P2).
+
+**Execução:**
+
+1. 👤 **Nicolas (dono):** medir o tamanho do banco no painel do Railway (Postgres → Metrics/Data) ou com `SELECT pg_size_pretty(pg_database_size(current_database()));` e responder no PR da reserva. Conferir no PR. **Confirmado:** pendente
+2. 👤 **Nicolas (dono):** criar a conta gratuita do provedor escolhido em P2, o bucket privado com object lock e uma chave de aplicação só de gravação nesse bucket. Conferir: o bucket aparece com object lock ligado. **Confirmado:** pendente
+3. 👤 **Nicolas (dono):** gerar o par de chaves `age` (`age-keygen`) no próprio computador, guardar a chave privada em dois lugares fora do GitHub e do Railway (P3) e enviar só a chave pública. Conferir: a chave pública começa com `age1`. **Confirmado:** pendente
+4. 👤 **Nicolas (dono):** no GitHub do `nord-tool-scripts-sql`, criar o environment `backup` restrito à branch `develop`, com os secrets `BACKUP_DATABASE_URL` (P4), as credenciais do bucket e a variável `BACKUP_AGE_PUBLIC_KEY`. Conferir: Settings → Environments mostra `backup` com os nomes (os valores não aparecem). **Confirmado:** pendente
+5. 🤖 `backup/backup.sh`, `.github/workflows/backup.yml` e a seção "Backup" no `README.md` do `nord-tool-scripts-sql`.
+6. 👤 **Nicolas (dono):** depois do merge, rodar o workflow `Backup` manualmente uma vez (Actions → Backup → Run workflow). Conferir: o run passa e o objeto aparece em `diario/` no bucket. **Confirmado:** pendente
+
+**Aceite:** um run agendado e um manual passam; o objeto no bucket está criptografado (`age` sem a chave privada não abre) e com object lock; uma tentativa de apagar com a chave do job é recusada.
+
+## E02 — Teste mensal de restauração (MVP)
+
+**O que fazer:**
+
+1. Workflow `.github/workflows/restauracao.yml`: `schedule` mensal e `workflow_dispatch`, no environment `restauracao`. Sobe um Postgres 17 descartável como *service container* do próprio runner (nada é criado no Railway), baixa o dump mais recente, confere o SHA-256, descriptografa, roda `pg_restore` e destrói tudo no fim do job.
+2. Script `backup/conferir.sql`: contagens das tabelas principais (usuários, obras, arquivos) e consultas de conferência (o maior `id` e a data mais recente de algumas tabelas, para provar que o dump é do dia). O resumo mostra só números e o tempo de cada fase.
+3. O tempo total da restauração é o RTO medido, registrado no resumo do run e copiado para o runbook na E04.
+
+**Execução:**
+
+1. 👤 **Nicolas (dono):** criar o environment `restauracao` restrito à branch `develop`, com o secret `BACKUP_AGE_PRIVATE_KEY` e as credenciais de leitura do bucket (P3). Conferir: Settings → Environments mostra `restauracao` com os nomes. **Confirmado:** pendente
+2. 🤖 `.github/workflows/restauracao.yml` e `backup/conferir.sql`.
+3. 👤 **Nicolas (dono):** depois do merge, rodar `Restauração` manualmente uma vez. Conferir: o run passa e o resumo mostra as contagens e o tempo. **Confirmado:** pendente
+
+**Aceite:** o teste rodou com sucesso pelo menos uma vez e o tempo está registrado (critério 2).
+
+## E03 — Alertas mínimos de backup (MVP)
+
+**O que fazer:** até a SPEC-06 existir, o alerta é o próprio GitHub, que já avisa por e-mail quem disparou ou agendou o workflow, mais uma issue aberta automaticamente no `nord-tool-scripts-sql` (custo zero):
+
+1. **Backup falhou:** passo final `if: failure()` no `backup.yml` e no `restauracao.yml` abre ou comenta a issue "Backup com falha" com o link do run.
+2. **Backup não rodou:** workflow `backup-vigia.yml`, diário, algumas horas depois do backup, confere a data do último objeto em `diario/`; mais de 26 horas sem objeto novo abre a issue.
+3. **Tamanho fora do normal:** o `backup.sh` compara com o tamanho do dump anterior e falha se cair mais de 50% ou crescer mais de 100% (limites em P6).
+4. **Simulação:** `workflow_dispatch` com a entrada `simular_falha` que faz o backup falhar de propósito, para provar o critério 4.
+
+**Execução:**
+
+1. 🤖 Passo de falha nos dois workflows, `.github/workflows/backup-vigia.yml`, a comparação de tamanho no `backup.sh` e a entrada `simular_falha`. Permissão `issues: write` só nesses jobs.
+2. 👤 **Nicolas (dono):** depois do merge, rodar `Backup` com `simular_falha` ligado. Conferir: a issue aparece e o e-mail do GitHub chega. **Confirmado:** pendente
+
+**Aceite:** a falha simulada gera alerta (critério 4).
+
+## E04 — Metas, runbook e ensaio (MVP)
+
+**O que fazer:**
+
+1. **Metas:** RPO de 24 h (dump diário) e RTO medido na E02, escritos no runbook (P5).
+2. **Runbook** de restauração passo a passo: onde está o dump, como baixar, como descriptografar, como restaurar num banco novo do Railway ou local, como apontar o backend e como conferir. Os passos com nomes de bucket, hosts e comandos ficam no repositório privado (`nord-tool-scripts-sql/docs/RESTAURACAO.md`); a infra, que é pública, guarda só a visão geral e o link (P7).
+3. **Ensaio:** alguém que não escreveu o runbook o executa do zero num banco local e registra no PR o tempo e o que faltou; o que faltar é corrigido no mesmo PR.
+
+**Execução:**
+
+1. 🤖 `docs/RESTAURACAO.md` no `nord-tool-scripts-sql` e a visão geral em `specs/SPEC-11-backup-recuperacao/runbook.md` na infra.
+2. 👤 **Bento ou Rodolfo (P8):** executar o runbook num banco local, com a chave privada entregue por um dono só para o ensaio, e registrar no PR o tempo e as dúvidas. Conferir: comentário no PR com o tempo e o resultado das consultas de conferência. **Confirmado:** pendente
+3. 🤖 Correções do runbook a partir do ensaio.
+
+**Aceite:** o runbook foi executado por alguém que não o escreveu (critério 3).
+
+## E05 — Exportar e restaurar uma conta isolada
+
+**Bloqueada pela SPEC-21:** o recorte por conta só existe quando todas as tabelas tiverem a coluna de inquilino.
+
+**O que fazer:** exportação de todos os dados de uma conta (também serve à portabilidade da LGPD, SPEC-20) e a restauração dessa conta num banco existente, sem tocar nas outras. O plano detalhado é revisado quando a SPEC-21 for concluída.
+
+**Execução:**
+
+1. 🤖 Exportação e restauração por conta, com testes, no backend e no `nord-tool-scripts-sql`.
+
+**Aceite:** uma conta de teste é exportada, apagada e restaurada, e as contagens das outras contas não mudam.
+
+## E06 — PITR e versionamento dos arquivos
+
+**Bloqueada pela SPEC-07:** o Railway não dá acesso ao arquivamento de WAL, e os arquivos só vão para object storage no item 9 da SPEC-07.
+
+**O que fazer:** arquivamento contínuo de WAL com WAL-G ou pgBackRest (ou o recurso nativo do Postgres gerenciado escolhido), RPO de 15 minutos, e versionamento com replicação do bucket de arquivos.
+
+**Execução:**
+
+1. 🤖 Configuração do WAL-G ou equivalente e do bucket de arquivos, junto da migração da SPEC-07.
+
+**Aceite:** restauração para um ponto no tempo escolhido, com perda menor que 15 minutos.
+
+## Branches sugeridas
+
+| Etapa | Branch |
+|---|---|
+| E01 | `ci-spec-11-e01-dump-diario` |
+| E02 | `ci-spec-11-e02-teste-restauracao` |
+| E03 | `ci-spec-11-e03-alertas-backup` |
+| E04 | `docs-spec-11-e04-runbook` |
+| E05 | `feature-spec-11-e05-conta-isolada` |
+| E06 | `ci-spec-11-e06-pitr` |
+
+## Riscos
+
+- **Dump maior que o plano gratuito:** medir antes (E01 passo 1). Se não couber, reduzir a retenção mensal ou tirar os cartuchos dos games do dump (eles podem ser recarregados), sempre com decisão do responsável (P2).
+- **Perda da chave privada:** sem ela, nenhum backup abre. Duas cópias fora do GitHub e do Railway, com os dois donos (P3).
+- **Credencial do banco com escrita no CI:** usar um usuário só de leitura quando a SPEC-13 criar os papéis (P4).
+- **Minutos do Actions:** dump diário e restauração mensal ficam bem abaixo da cota gratuita do repositório privado; o resumo do run mostra a duração para acompanhar.
+- **Dados pessoais no runner:** o dump só existe no runner efêmero e sai já criptografado; o resumo do run nunca mostra linhas do banco.
+
+## Perguntas ao responsável
+
+As decisões e dúvidas que não cabem a quem planejou estão em [decisoes.md](decisoes.md), seção "Perguntas ao responsável", cada uma com recomendação e prazo de resposta. Resumo:
+
+- P1 — Onde ficam os workflows de backup? (decidir antes da aprovação)
+- P2 — Qual provedor guarda os backups? (decidir antes da aprovação)
+- P3 — Quem guarda a chave privada, e ela pode ficar num secret para o teste mensal? (decidir antes da aprovação)
+- P4 — Com que usuário do banco o backup roda até a SPEC-13? (decidir na E01)
+- P5 — As metas RPO 24 h e RTO medido valem para o MVP? (decidir na E04)
+- P6 — Limites do alerta de tamanho (decidir na E03)
+- P7 — Runbook no repositório privado, com visão geral na infra? (decidir na E04)
+- P8 — Quem faz o ensaio do runbook? (decidir na E04)
+- P9 — O backup do próprio Railway está ligado? (decidir na E01)
