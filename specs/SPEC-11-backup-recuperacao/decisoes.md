@@ -62,7 +62,7 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** o `nord-tool-scripts-sql` é privado, já usa o padrão de environment com `DATABASE_URL` no `pipeline.yml` e é o dono do banco. A infra é pública, e o backend tem outro ciclo de deploy.
 - **Recomendação:** no `nord-tool-scripts-sql`, com environments próprios (`backup` e `restauracao`), separados do `dev` que aplica os scripts.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim, workflows no `nord-tool-scripts-sql`, com environments próprios. Decisão do Nicolas, repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P2 — Qual provedor guarda os backups, com o tamanho medido?
 
@@ -70,14 +70,14 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Como medir (dono, antes de responder):** no painel do Railway (Postgres → Metrics) ou com `SELECT pg_size_pretty(pg_database_size(current_database()));`, mais o tamanho das maiores tabelas (`pg_total_relation_size`). O dump `-Fc` costuma ficar menor que o banco, mas os `BYTEA` já comprimidos (PDF, fotos, áudio, cartuchos) quase não diminuem; a projeção conservadora é 23 × o tamanho do banco, com 30% de margem para o crescimento até a SPEC-07.
 - **Recomendação:** Backblaze B2, se a projeção couber em 10 GB. Se não couber, escolher antes da aprovação entre reduzir a retenção mensal (por exemplo, 6 meses) e tirar os cartuchos dos games do dump (podem ser recarregados), antes de qualquer plano pago.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente (incluir o tamanho medido e a projeção)
+- **Resposta:** pendente. Provedor escolhido: Backblaze B2 (Nicolas, repassado pelo Rodolfo no chat, 2026-12-18). Falta o tamanho medido do banco e a projeção, para confirmar que a retenção cabe nos 10 GB grátis ou escolher o corte
 
 ### P3 — Quem guarda a chave privada, e ela pode ficar num secret para o teste mensal?
 
 - **Contexto:** sem a chave privada, nenhum backup abre. O teste automático da E02 precisa dela num secret do GitHub, no environment `restauracao`; quem tem acesso de admin ao repositório pode usá-la num workflow.
 - **Recomendação:** os dois donos guardam uma cópia cada, fora do GitHub e do Railway (gerenciador de senhas e papel), e a mesma chave fica no secret do environment `restauracao`, restrito à branch `develop`. A alternativa, um segundo par só para o teste, não prova que a chave real funciona.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim: os dois donos guardam uma cópia cada, e a mesma chave fica no secret do environment `restauracao`. Decisão do Nicolas, repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P4 — Com que usuário do banco o backup roda até a SPEC-13?
 
