@@ -101,15 +101,20 @@
 
 - **Endpoint:** devolve um ZIP com um JSON por módulo e os arquivos do usuário (fotos e anexos que ele enviou), seguindo o inventário da E01.
 - **Escopo:** só os dados em que ele é o titular. Dados de outras pessoas que ele cadastrou, como convidados do casamento, entram como dados do módulo dele, sem nada além do que ele mesmo digitou.
-- **Execução síncrona** com limite de tamanho. Acima do limite, a mensagem pede para tentar mais tarde; a fila da SPEC-19 entra quando existir.
+- **Execução síncrona, em streaming:** o ZIP é escrito direto na resposta, módulo a módulo, sem montar o arquivo inteiro na memória nem no disco. Por isso o tamanho dos dados não impede a exportação.
+- **Por módulo:** a tela também oferece baixar um módulo por vez (mesmo endpoint, com o módulo como parâmetro). É o caminho quando o download completo cai no meio, por conexão lenta ou celular.
+- Nenhuma resposta pede para "tentar mais tarde" por causa do tamanho, porque o tamanho não muda com o tempo. A fila da SPEC-19 entra quando existir, só para tirar a geração da requisição.
 - **Uso:** uma exportação por usuário a cada 24 horas.
-- **Erros distintos:** a falha da exportação e o limite (24 horas ou tamanho) voltam com códigos diferentes, para a tela mostrar cada um do seu jeito.
+- **Erros distintos:** a falha da exportação e o limite de 24 horas voltam com códigos diferentes, para a tela mostrar cada um do seu jeito. O limite de 24 horas vale para o ZIP completo; baixar por módulo não conta para ele.
 
 **Execução:**
 
 1. 🤖 Serviço de exportação por módulo, endpoint e testes, em partes pela branch mãe (um grupo de módulos por parte).
 
-**Aceite:** um usuário de teste com dados em três módulos baixa o ZIP, e o conteúdo bate com o que ele vê nas telas. Nenhum dado de outro usuário aparece.
+**Aceite:**
+- um usuário de teste com dados em três módulos baixa o ZIP, e o conteúdo bate com o que ele vê nas telas;
+- nenhum dado de outro usuário aparece;
+- um usuário com arquivos acima do antigo limite de memória baixa o ZIP completo e também cada módulo separado.
 
 ## E05 — Solicitar exclusão (MVP)
 
