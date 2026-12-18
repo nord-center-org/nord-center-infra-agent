@@ -13,7 +13,7 @@
 
 A memória do sistema, num lugar só.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md), decisões e perguntas em [decisoes.md](decisoes.md), contexto por repositório em [contexto/](contexto/) e o levantamento inicial em [inventario-mvp.md](inventario-mvp.md). As etapas E01 a E09 são o item 3 do MVP: E01 a E05 com a Helena, E06 a E09 com o Bento.
 
 ## Etapas
 
@@ -21,3 +21,14 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Estrutura, policy e templates (MVP) | infra | planejada | — | — | — | — |
+| E02 | Validador da documentação no CI da infra (MVP) | infra | planejada | — | — | — | — |
+| E03 | `get_feature_context` no MCP (MVP) | infra | planejada | — | — | — | — |
+| E04 | Collections por funcionalidade (MVP) | infra | planejada | — | — | — | — |
+| E05 | Documentação obrigatória nos PRs (MVP) | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E06 | Retroativo: Vistoria e entrega (MVP) | infra | planejada | — | — | — | — |
+| E07 | Retroativo: Planejamento (MVP) | infra | planejada | — | — | — | — |
+| E08 | Retroativo: Registro de campo (MVP) | infra | planejada | — | — | — | — |
+| E09 | Retroativo: cadastros do MVP (MVP) | infra | planejada | — | — | — | — |
+| E10 | Retroativo: demais funcionalidades | infra | planejada | — | — | — | — |
+| E11 | READMEs dos quatro repositórios e mapa do sistema | infra, sql, backend, frontend | planejada | — | — | — | — |
