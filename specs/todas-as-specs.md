@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 11 em aberto · 🔴 26 bloqueadas · ⚪ 1 fora do plano. Etapas: 1 de 54 concluídas, 4 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 11 em aberto · 🔴 26 bloqueadas · ⚪ 1 fora do plano. Etapas: 4 de 54 concluídas, 4 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -15,7 +15,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 
 | ID | Spec | Tipo | Prioridade | No MVP | Situação | Progresso | Pasta |
 |---|---|---|---|---|---|---|---|
-| SPEC-01 | Regras dos agentes de IA, programação incremental e autonomia progressiva | implementacao | P0 | item 2 (etapas E01–E04) | 🟡 Em aberto | ▰▱▱▱▱▱▱▱▱▱ 1/10 · 3 em andamento | [SPEC-01-regras-agentes](SPEC-01-regras-agentes/README.md) |
+| SPEC-01 | Regras dos agentes de IA, programação incremental e autonomia progressiva | implementacao | P0 | item 2 (etapas E01–E04) | 🟡 Em aberto | ▰▰▰▰▱▱▱▱▱▱ 4/10 · 3 em andamento | [SPEC-01-regras-agentes](SPEC-01-regras-agentes/README.md) |
 | SPEC-02 | Subagentes especializados, orquestração e Lugia via MCP | implementacao | P2 | não | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-02-subagentes](SPEC-02-subagentes/README.md) |
 | SPEC-03 | Java 21, Spring Boot 4 e vulnerabilidades bloqueantes | correcao | P0 | item 8 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-03-plataforma-java21](SPEC-03-plataforma-java21/README.md) |
 | SPEC-04 | Segurança da aplicação: OWASP, configurações e containers | correcao | P0 | item 6 (parcial) | 🟡 Em aberto | sem plano | [SPEC-04-seguranca-aplicacao](SPEC-04-seguranca-aplicacao/README.md) |

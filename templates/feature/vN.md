@@ -10,6 +10,7 @@
 | Pedido por | <pessoa ou canal> |
 | Agente | <ferramenta e modelo, ex.: Claude Code com Claude Opus 5.5> |
 | Versão anterior | [vN-1](vN-1.md) <!-- remova na v1 --> |
+| Plano aprovado por / em | <pessoa> em AAAA-MM-DD <!-- antes do código; sem aprovação, o agente para aqui --> |
 
 ## Pedido
 
@@ -19,6 +20,15 @@
 
 - **Entra:** <…>
 - **Fica de fora:** <…> e por quê.
+
+## Plano
+
+<Escrito antes do código e aprovado por uma pessoa (SPEC-01, item 7). Depois da aprovação, mudança de rumo volta para cá antes de virar código.>
+
+- **Escopo:** <o que esta versão entrega, em itens verificáveis>
+- **Arquivos:** <por repositório, os arquivos que devem mudar>
+- **Riscos:** <dados, compatibilidade, segurança, desempenho>
+- **Divisão em partes:** <se passar de 500 linhas contadas, as partes `<mãe>-NNN` e o que cada uma entrega; senão, "uma parte">
 
 ## O que muda em relação à versão anterior
 
