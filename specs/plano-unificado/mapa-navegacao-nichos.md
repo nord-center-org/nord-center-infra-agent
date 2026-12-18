@@ -32,8 +32,6 @@ Conferido no código de `develop` do frontend, commit `fb2c3f0`: `src/react-app/
 | Visitante durante transição | Sem demonstração efetiva, não exibir “Experimentar”. Depois da liberação, verificar expiração, dados fictícios separados e ausência de cobrança automática, conforme o plano aprovado. |
 | Mudança de entrada de Entrega | Abrir todos os aliases acima, alternar as três vistas, recarregar e verificar que o histórico continua funcional. |
 
-Sem alteração no aplicativo, no painel de specs, na cobrança ou nos dados. Base de produto: [plano unificado](README.md), [SPEC-34](../SPEC-34-central-nichos-pessoais/spec.md) e [inventário do MVP](../SPEC-24-documentacao-sdd/inventario-mvp.md).
-
 ## Primeiro acesso a Obras — proposta de tela
 
 A tela deve responder em ordem: **qual obra estou vendo, o que posso abrir e qual é o próximo passo?** No desktop, o nome da obra e o seletor ficam no cabeçalho; no celular, vêm antes dos atalhos. A primeira dobra mostra no máximo três ações: **Abrir Entrega**, **Ver Cronograma** e **Abrir Diário**. Só aparecem as ações liberadas; os demais módulos ficam no agrupamento existente.
@@ -47,6 +45,22 @@ A tela deve responder em ordem: **qual obra estou vendo, o que posso abrir e qua
 | Falha ao carregar | “Não deu para carregar suas obras.” Mostrar **Tentar novamente**. | Não transformar uma falha de rede em “nenhuma obra cadastrada”. |
 | Módulo sem acesso | Ocultar o atalho; link direto usa o estado de acesso já previsto no produto. | Não levar silenciosamente para outra obra nem confundir falta de acesso com tela vazia. |
 
-**Conferência de código:** `useObra.tsx` já oferece obra atual, lista, carregamento, troca e recarga. A consulta vazia e a falha ficam indistinguíveis para quem consome o contexto: a falha também esvazia a lista. Antes de implementar a entrada, a interface precisa receber um estado explícito de falha. Este mapa não altera esse hook nem cria uma nova regra de acesso.
+**Conferência de código:** `useObra.tsx` já oferece obra atual, lista, carregamento, troca e recarga. A consulta vazia e a falha ficam indistinguíveis para quem consome o contexto: a falha também esvazia a lista. Segundo a revisão no PR #248, a barra lateral já tem seletor; reaproveitar ou reposicionar o mesmo controle, sem manter dois. Tanto a barra lateral quanto a entrada de Obras devem usar a mesma distinção entre carregamento, consulta vazia e falha. Antes de implementar a entrada, a interface precisa receber um estado explícito de falha. Este mapa não altera esse hook nem cria uma nova regra de acesso.
 
 **Aceite proposto em desktop e celular:** simular consulta lenta, retorno vazio e falha seguida de tentativa bem-sucedida; abrir com uma obra, alternar entre duas obras fictícias e testar usuário com Entrega sem acesso ao Diário. Confirmar que cada caso exibe somente a mensagem e a ação da situação real. Os testes ainda não foram executados.
+
+## Primeiro acesso a Pessoal — proposta de tela
+
+Pessoal é o espaço das tarefas da pessoa. No desktop e no celular, a primeira dobra prioriza **Bloco de notas**, **Gestão financeira** e **Acadêmico**, respeitando o que estiver disponível. **Caixinha** continua como atalho próprio no grupo financeiro enquanto for uma tela separada; não trocar seu destino pelo da Gestão financeira. **Casamento** mantém o nome e a rota atuais até a evolução para Eventos. Treinos e Games podem ter atalhos cruzados durante a migração, mas o destino é a tela já existente do nicho, não uma segunda cópia.
+
+| Situação | O que a pessoa vê | O que preservar |
+|---|---|---|
+| Primeira visita, sem registros pessoais | Atalhos liberados com ação direta, como **Abrir Bloco de notas**. | Não exigir escolher uma obra nem criar empresa para entender a página. Não inventar saldo, contadores ou amostras. |
+| Pessoa com dados pessoais e vínculo com obra | Pessoal continua identificado como **Meu espaço**; Obras é outro destino da Central. | Não usar a troca de obra como substituto de troca de conta nem incluir dados de obra nos cartões pessoais. Confirmar o contrato real com as SPEC-21/25 antes de implementar. |
+| Atalho legado ou favorito | Abrir o módulo original. Na migração, busca reconhece os termos antigos (como “Casamento”), sem repetir o cartão com dois nomes. | Manter caminho e parâmetros úteis; não trocar nome, rota e comportamento no mesmo passo sem compatibilidade. |
+| Módulo pessoal não liberado | Não oferecer ação de abertura. Se a pessoa chegar por favorito, dar retorno claro sobre indisponibilidade e caminho para voltar. | Não redirecionar para Obras, cobrança ou página vazia. |
+| Voltar de Treinos ou Games por um atalho cruzado | O destino é a tela existente; voltar retorna ao contexto que abriu o atalho. | No Android, um painel aberto deve fechar antes de mudar de página; favoritos podem abrir diretamente sem passar pela Central. |
+
+**Aceite proposto:** comparar desktop e celular, com um perfil fictício só pessoal e outro também vinculado a uma obra; abrir cada atalho permitido; conferir Financeiro e Caixinha separadamente; recarregar favorito de Casamento e verificar que entra no mesmo módulo. Nenhum teste em navegador ou celular foi executado nesta rodada.
+
+Sem alteração no aplicativo, no painel de specs, na cobrança ou nos dados. Base de produto: [plano unificado](README.md), [SPEC-34](../SPEC-34-central-nichos-pessoais/spec.md) e [inventário do MVP](../SPEC-24-documentacao-sdd/inventario-mvp.md).
