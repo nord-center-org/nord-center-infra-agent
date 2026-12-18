@@ -41,7 +41,7 @@ function collectionChecks(doc) {
   let tokenRequired = false;
   let tokenUsed = false;
 
-  function inspect(v) {
+  function inspect(v, inScript = false) {
     if (typeof v === 'string') {
       if (secretInText(v)) errors.add('possível credencial ou e-mail não fictício');
       if (v.includes('{{token}}')) tokenUsed = true;
@@ -51,10 +51,14 @@ function collectionChecks(doc) {
         if (parsed !== undefined) inspect(parsed);
       }
       for (const m of v.matchAll(/["']?(password|passwd|senha|token|access[_-]?token|refresh[_-]?token|api[_-]?key|client[_-]?secret)["']?\s*[:=]\s*(?:"([^"]*)"|'([^']*)'|(\{\{[\w.-]+\}\}|[^\s,;}\]]+))/gi)) {
+        // JavaScript é só inspecionado, nunca executado. O RHS de uma
+        // leitura dinâmica não é um literal armazenado na collection.
+        if (inScript && m[2] === undefined && m[3] === undefined && m[4] &&
+            /^[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*(?:\(|\.[A-Za-z_$][\w$]*$)/.test(m[4])) continue;
         if (literalCredential(m[2] ?? m[3] ?? m[4])) errors.add('possível valor de credencial em texto');
       }
     } else if (Array.isArray(v)) {
-      v.forEach(inspect);
+      v.forEach(value => inspect(value, inScript));
     } else if (object(v)) {
       const key = normalized(v.key);
       if (key === 'authorization' && v.disabled !== true) tokenRequired = true;
@@ -75,7 +79,7 @@ function collectionChecks(doc) {
         if (sensitiveKey.test(normalized(k)) && ['string', 'number'].includes(typeof value) && literalCredential(value)) {
           errors.add('possível valor de credencial');
         }
-        inspect(value);
+        inspect(value, v.type === 'text/javascript' && k === 'exec');
       }
     }
   }
@@ -139,7 +143,7 @@ function catalogRows(source, error) {
   return out;
 }
 
-export function validateFeatures(root, { changed = [], baseFeatures = null } = {}) {
+export function validateFeatures(root, { changed = [], baseFeatures = null, baseFiles = new Set() } = {}) {
   const errors = [], warnings = [];
   const label = path => 'features/' + path.replace(/[^a-z0-9_.\/-]/gi, '?');
   const error = (path, reason, line) => errors.push(label(path) + (line ? ':' + line : '') + ': ' + reason);
@@ -204,7 +208,7 @@ export function validateFeatures(root, { changed = [], baseFeatures = null } = {
     else {
       if (!versions.some(x => x.name === row.version)) error(slug, 'versão atual indicada no catálogo não existe');
       const requireContext = baseFeatures !== null && (
-        !baseFeatures.has(slug) || versions.some(x => files.has('features/' + slug + '/' + x.name))
+        !baseFeatures.has(slug) || versions.some(x => !baseFiles.has('features/' + slug + '/' + x.name))
       );
       if (requireContext) {
         for (const repo of row.repos) {
@@ -227,7 +231,9 @@ export function changedSince(repo, base) {
   const paths = git('ls-tree', '-z', '--name-only', ancestor + ':features').split('\0').filter(Boolean);
   const changed = new Set(git('diff', '--name-only', '-z', '--no-renames', ancestor, '--', 'features/').split('\0'));
   for (const p of git('ls-files', '--others', '--exclude-standard', '-z', '--', 'features/').split('\0')) changed.add(p);
-  return { root, baseFeatures: new Set(paths), changed: [...changed].filter(Boolean) };
+  const baseFiles = new Set(git('ls-tree', '-r', '-z', '--name-only', ancestor, '--', 'features/')
+    .split('\0').filter(Boolean));
+  return { root, baseFeatures: new Set(paths), baseFiles, changed: [...changed].filter(Boolean) };
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

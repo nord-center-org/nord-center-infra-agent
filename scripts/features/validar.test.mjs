@@ -46,7 +46,7 @@ test('catálogo atual no repositório passa', () => {
 
 test('ficha legada não exige contexto quando só o README mudou', t => {
   const { check } = fixture(t);
-  assert.deepEqual(check({ baseFeatures: new Set([slug]), changed: ['features/exemplo/README.md'] }).errors, []);
+  assert.deepEqual(check({ baseFeatures: new Set([slug]), baseFiles: new Set(['features/' + v1]), changed: ['features/exemplo/README.md'] }).errors, []);
 });
 
 test('sem vN e com versão inexistente falha', t => {
@@ -70,7 +70,7 @@ test('ficha nova e nova versão exigem apenas o contexto dos repositórios lista
   assert.match(check({ baseFeatures: new Set() }).errors.join('\n'), /contexto obrigatório.*frontend/);
   write('README.md', catalog('v2', 'sql, frontend'));
   write(slug + '/v2.md', '# V2');
-  const opts = { baseFeatures: new Set([slug]), changed: ['features/exemplo/v2.md'] };
+  const opts = { baseFeatures: new Set([slug]), baseFiles: new Set(['features/' + v1]), changed: ['features/exemplo/v2.md'] };
   assert.equal(check(opts).errors.length, 2);
   write(slug + '/contexto/nord-tool-scripts-sql.md', '# SQL');
   write(slug + '/contexto/nord-tool-frontend.md', '# Frontend');
@@ -140,7 +140,33 @@ test('comparação Git inclui versão em commit, alterações locais e arquivos 
   write(slug + '/contexto/nord-tool-frontend.md', '# novo');
   const state = changedSince(work, base);
   assert.ok(state.baseFeatures.has(slug));
+  assert.ok(state.baseFiles.has('features/' + v1));
+  assert.ok(!state.baseFiles.has('features/exemplo/v2.md'));
   assert.deepEqual(state.changed.sort(), [
     'features/exemplo/README.md', 'features/exemplo/contexto/nord-tool-frontend.md', 'features/exemplo/v2.md',
   ]);
+});
+
+test('corrigir v1 de feature legada não exige contexto', t => {
+  const { check, write } = fixture(t);
+  write(v1, '# Correção da descrição histórica');
+  assert.deepEqual(check({
+    baseFeatures: new Set([slug]), baseFiles: new Set(['features/' + v1]), changed: ['features/' + v1],
+  }).errors, []);
+});
+
+test('script que lê o token dinamicamente passa; literal ou variável da collection com valor não passa', t => {
+  const { check, write } = fixture(t);
+  const doc = collection();
+  const script = { type: 'text/javascript', exec: ['var token = nord.variavel(nome);'] };
+  doc.event = [{ listen: 'prerequest', script }];
+  write(collectionPath, doc);
+  assert.deepEqual(check().errors, []);
+  script.exec.push('var token = "fixture-proibida";');
+  write(collectionPath, doc);
+  assert.match(check().errors.join('\n'), /possível valor de credencial em texto/);
+  script.exec.pop();
+  doc.variable = [{ key: 'token', value: 'fixture.proibida' }];
+  write(collectionPath, doc);
+  assert.match(check().errors.join('\n'), /possível valor de credencial/);
 });
