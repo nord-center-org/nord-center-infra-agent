@@ -23,6 +23,6 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) aguarda a
 |---|---|---|---|---|---|---|---|
 | E01 | Inventário e busca de nomes/arte (MVP) | infra | planejada | — | — | — | — |
 | E02 | Troca visual e compatibilidade (MVP) | frontend, infra | planejada | — | — | — | — |
-| E03 | Planejamento de acesso etário e moderação | infra, backend, frontend | planejada | — | — | — | — |
+| E03 | Planejamento de acesso etário e moderação | infra, backend, frontend | em-andamento | zzNICK | `docs-spec-37-e03-acesso-etario` | — | 2026-12-18 |
 | E04 | Preparar e testar as proteções | infra, backend, frontend | planejada | — | — | — | — |
 | E05 | Liberação de público e emuladores | infra | planejada | — | — | — | — |
