@@ -15,3 +15,10 @@ O fluxo global de branches e integração está definido em `git-workflow.md`.
 - O MCP não deve aceitar comandos shell arbitrários como ferramenta genérica.
 - Tokens devem ter menor privilégio e vir do ambiente ou de secret manager.
 - No transporte remoto, cada credencial bearer do cliente deve autorizar somente os projetos necessários; ela nunca substitui nem recebe o `GITHUB_TOKEN` do serviço.
+
+## Credenciais (SPEC-01 E07)
+
+- O token da conta de máquina usado pelo MCP e pelos agentes tem só Contents e Pull requests de escrita e Actions e Metadata de leitura. Não tem Administration, Secrets nem Workflows, e vale no máximo 90 dias. O `LUGIA_GITHUB_TOKEN` tem o mesmo escopo.
+- Sem a permissão Workflows, o token do agente não altera `.github/workflows/`: mudança de pipeline segue pelo caminho descrito na matriz.
+- O agente não acessa o banco de produção, não tem shell em servidor nem token do Railway e não mexe em secrets, rulesets ou environments.
+- Quem usa cada credencial, escopo, onde fica, validade, rotação e o que fazer num vazamento: [matriz de credenciais](references/credenciais.md).

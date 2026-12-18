@@ -84,7 +84,8 @@ export async function loadProjectContext(project: ProjectName) {
 
 /** Conteúdo de um documento do índice sobDemanda do projeto; qualquer outro caminho é recusado. */
 export async function lerDocumentoSobDemanda(project: ProjectName, caminho: string): Promise<{ path: string; content: string }> {
-  const permitidos = (await arquivosDoProjeto(project)).filter(arquivo => ehSobDemanda(relativo(arquivo)));
+  const candidatos = [...await markdownFiles(path.join(INFRA_ROOT, "policies")), ...await arquivosDoProjeto(project)];
+  const permitidos = candidatos.filter(arquivo => ehSobDemanda(relativo(arquivo)));
   const arquivo = permitidos.find(item => relativo(item) === caminho);
   if (!arquivo) {
     throw new Error(`Documento fora do índice sobDemanda de ${project}: ${caminho}. Use um caminho devolvido por get_project_context.`);

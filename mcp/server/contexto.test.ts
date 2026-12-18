@@ -48,3 +48,14 @@ test("get_project_document lê um item do índice e recusa o que está fora dele
     await assert.rejects(lerDocumentoSobDemanda("nord-tool-backend", caminho), /fora do índice sobDemanda/, caminho);
   }
 });
+
+test("todo item do índice sobDemanda pode ser lido, inclusive as referências das policies", async () => {
+  for (const projeto of ["nord-tool-backend", "nord-tool-frontend", "nord-tool-scripts-sql"] as const) {
+    const { sobDemanda } = await loadProjectContext(projeto);
+    assert.ok(sobDemanda.some(item => item.path === "policies/references/credenciais.md"), `${projeto}: matriz de credenciais no índice`);
+    for (const item of sobDemanda) {
+      const documento = await lerDocumentoSobDemanda(projeto, item.path);
+      assert.equal(documento.content.length, item.caracteres, `${projeto}: ${item.path}`);
+    }
+  }
+});
