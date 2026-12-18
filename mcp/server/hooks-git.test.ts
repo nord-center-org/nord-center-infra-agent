@@ -101,6 +101,9 @@ test("bloquear-git bloqueia com código 2 o que pula hooks ou força push", () =
     "git push origin +chore-x",
     "git config core.hooksPath /dev/null",
     "git -c core.hooksPath=/tmp commit -m x",
+    "git push origin chore-x && git push --force origin chore-x",
+    "git status; git push origin develop",
+    "git push origin chore-x | cat\ngit push -f origin chore-x",
   ]) {
     const r = comandoBloqueado(comando);
     assert.equal(r.status, 2, `${comando}: ${r.stderr}`);
@@ -119,6 +122,17 @@ test("bloquear-git bloqueia push estando em develop", () => {
   execFileSync("git", ["commit", "-q", "-m", "a"], { cwd: raiz });
   execFileSync("git", ["checkout", "-q", "-b", "develop"], { cwd: raiz });
   assert.equal(comandoBloqueado("git push", raiz).status, 2);
+});
+
+test("bloquear-git confere a branch do repositório escolhido por git -C", () => {
+  const emDevelop = repoTemporario();
+  execFileSync("git", ["commit", "-q", "-m", "a"], { cwd: emDevelop });
+  execFileSync("git", ["checkout", "-q", "-b", "develop"], { cwd: emDevelop });
+  const emTrabalho = repoTemporario();
+  execFileSync("git", ["commit", "-q", "-m", "a"], { cwd: emTrabalho });
+  assert.equal(comandoBloqueado(`git -C ${emTrabalho} push -u origin chore-teste`, emDevelop).status, 0);
+  assert.equal(comandoBloqueado(`git -C "${emDevelop}" push`, emTrabalho).status, 2);
+  assert.equal(comandoBloqueado(`git -c user.name=x -C ${emDevelop} push`, emTrabalho).status, 2);
 });
 
 test("bloquear-git falha fechado com entrada inválida", () => {
