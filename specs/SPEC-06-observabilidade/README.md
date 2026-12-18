@@ -21,8 +21,8 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Health check real (MVP) | backend | planejada | — | — | — | — |
-| E02 | Escolha da ferramenta (MVP) | infra | planejada | — | — | — | — |
+| E01 | Health check real (MVP) | backend | em-andamento | zzNICK | `feature-spec-06-e01-health` | — | 2026-12-18 |
+| E02 | Escolha da ferramenta (MVP) | infra | em-andamento | zzNICK | `docs-spec-06-e02-ferramenta` | — | 2026-12-18 |
 | E03 | Captura de erros no backend (MVP) | backend | planejada | — | — | — | — |
 | E04 | Captura de erros no front (MVP) | frontend | planejada | — | — | — | — |
 | E05 | Alertas básicos (MVP) | infra | planejada | — | — | — | — |
