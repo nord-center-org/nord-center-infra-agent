@@ -21,7 +21,7 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Inventário de dados e rascunho dos textos (MVP) | infra | planejada | — | — | — | — |
+| E01 | Inventário de dados e rascunho dos textos (MVP) | infra | em-andamento | zzNICK | `docs-spec-20-e01-textos` | — | 2026-12-18 |
 | E02 | Aceite registrado (MVP) | sql, backend | planejada | — | — | — | — |
 | E03 | Telas públicas e aceite (MVP) | frontend | planejada | — | — | — | — |
 | E04 | Exportar meus dados (MVP) | backend | planejada | — | — | — | — |
