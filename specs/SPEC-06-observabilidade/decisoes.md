@@ -41,7 +41,7 @@
 - **Contexto:** a ficha põe a SPEC-06 inteira atrás da SPEC-03 (Spring Boot novo), mas o health check, a captura de erros e os alertas funcionam no Spring Boot 2.7 de hoje. Só os logs em JSON (E06) e as métricas e traces (E07) precisam do Spring Boot novo. Com o bloqueio inteiro, a visibilidade mínima do MVP espera a migração toda da SPEC-03.
 - **Recomendação:** mover a SPEC-03 de "Bloqueada por" para "Depende de" e marcar a E06 e a E07 como `bloqueada` (SPEC-03), conforme `policies/specs.md` ("dependência parcial vira etapa bloqueada"). A E01 a E05 podem começar depois da aprovação.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** mover a SPEC-03 de "Bloqueada por" para "Depende de" e marcar a E06 e a E07 como `bloqueada` (SPEC-03), conforme `policies/specs.md` ("dependência parcial vira etapa bloqueada"). A E01 a E05 podem começar depois da aprovação. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P3 — Para onde vão os alertas?
 

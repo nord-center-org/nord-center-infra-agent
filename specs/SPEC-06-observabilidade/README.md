@@ -5,7 +5,7 @@
 | ID | SPEC-06 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-03 |
 | Depende de | SPEC-03 (Spring Boot novo). Se encaixa com a SPEC-07, que fornece onde rodar coletores e probes. |
