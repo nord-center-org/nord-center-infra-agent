@@ -38,6 +38,18 @@ Separar rótulo visível do ID. Revisar vitrine, recentes, busca, ficha de jogo,
 
 **Aceite:** o nome atual aparece em todos os destinos do lote; save pré-existente reabre, favorito de jogo aponta para a mesma ficha e sala antiga usa a mesma identidade. Nas capas novas, nenhum ativo de origem pendente. A entrada em Novidades aponta para a biblioteca e ajuda a localizar os títulos atuais sem reintroduzir nomes antigos. Conferir abertura e retorno à tela cheia sem alterar controles ou saída.
 
+> **Execução da E02 (2026-12-18):** passos 1 e 2 🤖 em nord-tool-frontend#407.
+> - **Nomes:** os 15 liberáveis trocados no catálogo, na ficha, nos títulos, nos `aria-label`s e nos textos dos jogos. IDs, saves e salas não mudam.
+> - **Recentes:** mostram o nome atual pelo ID, sem migrar a chave.
+> - **Four Colors:** verso, face e menu ficaram com arte própria: círculo reto e sigla 4C, sem o oval inclinado e sem a marca do jogo de origem. O aviso virou "ÚLTIMA!".
+> - **Novidades:** as entradas antigas foram reescritas com os nomes atuais, e há uma entrada nova.
+> - **Testes:** um teste impede que os nomes antigos do lote voltem ao catálogo, à busca e às novidades. Houve conferência visual local no desktop e no celular.
+>
+> **Pendente:**
+> - **Passo 3 👤:** o Nicolas mescla o #407, o que publica no Railway Develop. Fica registrado e contornado.
+> - **Revisão de arte jogo a jogo:** os personagens, veículos e tabuleiro de Stray Bullet, New Business, Dinamite Rush e Bombardeio. Os jogos são desenhados por código, mas a conferência individual que a matriz pede ainda falta.
+> - **Fora do lote:** os 4 inconclusivos (Apex Run, Blockline, Trench e Arka-Nord) continuam com o nome atual até decisão humana.
+
 ## E03 — Planejamento de acesso etário e moderação
 
 Não presumir que um aviso na tela aplica acesso. Inventariar os fluxos de conta, jogo, sala, voz, denúncias e emulação; não publicar detalhes restritos de segurança ou dados de pessoas. Separar políticas de produto, interface e verificação no servidor. Não acrescentar cadastro, pagamento ou integração de terceiros à etapa de nomes.
