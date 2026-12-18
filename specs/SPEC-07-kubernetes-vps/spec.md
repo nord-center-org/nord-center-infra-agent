@@ -51,6 +51,8 @@
 - **Armazenamento:** volumes persistentes (Longhorn ou o block storage do provedor) só para o que precisar; arquivos vão para object storage.
 - **Desligamento do Railway:** só depois de duas semanas estáveis no novo ambiente e de um teste de restauração (SPEC-11). Remover os jobs `railway up`, os secrets `RAILWAY_TOKEN` e o profile `railway` do backend.
 
+**Herdado da SPEC-11** (itens 4 e 7, que dependem do banco fora do Railway): PITR com arquivamento contínuo de WAL (WAL-G, pgBackRest ou o recurso nativo do Postgres gerenciado), com RPO de 15 minutos, e versionamento com replicação do bucket de arquivos do item 9.
+
 **Critérios de aceite:**
 
 - [ ] `terraform apply` recria o ambiente do zero; nada configurado à mão.

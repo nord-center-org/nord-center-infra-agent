@@ -5,7 +5,7 @@
 | ID | SPEC-11 |
 | Tipo | implementacao |
 | Prioridade | P0 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | nada. Fazer antes da SPEC-03 e obrigatoriamente antes da SPEC-07. |
@@ -13,7 +13,7 @@
 
 Cópias automáticas, criptografadas e guardadas em outro provedor, mais um teste periódico que prova que a restauração funciona. Backup que nunca foi restaurado não conta. É a primeira spec porque todas as outras mexem em dados, e a migração da SPEC-07 move o banco inteiro.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). As etapas E01 a E04 são o item 1 do MVP.
 
 ## Etapas
 
@@ -21,3 +21,7 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Dump diário criptografado fora do Railway (MVP) | sql, provedor do bucket, GitHub | planejada | — | — | — | — |
+| E02 | Teste mensal de restauração (MVP) | sql, GitHub | planejada | — | — | — | — |
+| E03 | Alertas mínimos de backup (MVP) | sql | planejada | — | — | — | — |
+| E04 | Metas, runbook e ensaio (MVP) | sql, infra | planejada | — | — | — | — |
