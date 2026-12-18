@@ -91,28 +91,28 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** a spec sugere RPO de 24 h com dump e 15 min com WAL, depois da SPEC-07. O RTO depende do tamanho do banco.
 - **Recomendação:** RPO de 24 h e RTO de até 2 h no MVP, ajustado ao tempo medido na E02.
 - **Decidir em:** E04
-- **Resposta:** pendente
+- **Resposta:** RPO de 24 h e RTO de até 2 h no MVP, ajustado ao tempo medido na E02. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P6 — Limites do alerta de tamanho
 
 - **Contexto:** um dump bem menor que o anterior indica tabela apagada ou dump incompleto; bem maior indica carga anormal.
 - **Recomendação:** alertar se cair mais de 50% ou crescer mais de 100% em relação ao dump anterior.
 - **Decidir em:** E03
-- **Resposta:** pendente
+- **Resposta:** alertar se cair mais de 50% ou crescer mais de 100% em relação ao dump anterior. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P7 — Runbook no repositório privado, com visão geral na infra?
 
 - **Contexto:** a spec pede o runbook na infra, mas a infra é pública e as regras do repositório mantêm detalhes de segurança fora dos documentos abertos.
 - **Recomendação:** passos completos em `nord-tool-scripts-sql/docs/RESTAURACAO.md` (privado) e visão geral com o link em `specs/SPEC-11-backup-recuperacao/runbook.md`.
 - **Decidir em:** E04
-- **Resposta:** pendente
+- **Resposta:** passos completos em `nord-tool-scripts-sql/docs/RESTAURACAO.md` (privado) e visão geral com o link em `specs/SPEC-11-backup-recuperacao/runbook.md`. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P8 — Quem faz o ensaio do runbook?
 
 - **Contexto:** o critério 3 pede alguém que não escreveu o runbook. O ensaio precisa da chave privada por um tempo.
 - **Recomendação:** o Bento (agente revisor) com um dono acompanhando, ou o Rodolfo, que acompanha o plano. A chave é entregue só durante o ensaio.
 - **Decidir em:** E04
-- **Resposta:** pendente
+- **Resposta:** o Bento (agente revisor) com um dono acompanhando, ou o Rodolfo, que acompanha o plano. A chave é entregue só durante o ensaio. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-18, zzNICK)
 
 ### P9 — Qual é a segunda cópia da regra 3-2-1?
 
