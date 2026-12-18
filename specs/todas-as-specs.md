@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 7 de 87 concluídas, 10 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 7 de 87 concluídas, 11 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -17,7 +17,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 |---|---|---|---|---|---|---|---|
 | SPEC-01 | Regras dos agentes de IA, programação incremental e autonomia progressiva | implementacao | P0 | item 2 (etapas E01–E04) | 🟡 Em aberto | ▰▰▰▰▰▰▱▱▱▱ 6/10 · 4 em andamento | [SPEC-01-regras-agentes](SPEC-01-regras-agentes/README.md) |
 | SPEC-02 | Subagentes especializados, orquestração e Lugia via MCP | implementacao | P2 | não | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-02-subagentes](SPEC-02-subagentes/README.md) |
-| SPEC-03 | Java 21, Spring Boot 4 e vulnerabilidades bloqueantes | correcao | P0 | item 8 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 · 1 em andamento | [SPEC-03-plataforma-java21](SPEC-03-plataforma-java21/README.md) |
+| SPEC-03 | Java 21, Spring Boot 4 e vulnerabilidades bloqueantes | correcao | P0 | item 8 (completa) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/10 · 2 em andamento | [SPEC-03-plataforma-java21](SPEC-03-plataforma-java21/README.md) |
 | SPEC-04 | Segurança da aplicação: OWASP, configurações e containers | correcao | P0 | item 6 (parcial) | 🟡 Em aberto | sem plano | [SPEC-04-seguranca-aplicacao](SPEC-04-seguranca-aplicacao/README.md) |
 | SPEC-05 | Testes e quality gates (front e back) | implementacao | P1 | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-05-testes-quality-gates](SPEC-05-testes-quality-gates/README.md) |
 | SPEC-06 | Observabilidade | implementacao | P1 | item 12 (parcial) | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/8 | [SPEC-06-observabilidade](SPEC-06-observabilidade/README.md) |
