@@ -8,6 +8,7 @@ import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isAllowedPullBase, isWorkBranch } from "../../server/branches.js";
 import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
 import { execucoesVigentes } from "../../server/execucoes.js";
+import { validarDescricaoPr } from "../../server/descricao-pr.js";
 import { encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 
 const protectedBranches = new Set(["main", "master", "develop"]);
@@ -97,7 +98,7 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
   });
 
   server.registerTool("create_pr", {
-    description: "Abre um Pull Request para develop, ou de uma parte (<mãe>-NNN) para a sua branch mãe; outros destinos são rejeitados. Nos repositórios de código conta as linhas pela comparação do GitHub e recusa acima do limite (config/programacao-incremental.json), salvo mudança mecânica: mecanico=true com o comando que a gerou, que entra na descrição como 'Comando:' junto com o rótulo mecanico.",
+    description: "Abre um Pull Request para develop, ou de uma parte (<mãe>-NNN) para a sua branch mãe; outros destinos são rejeitados. Nos repositórios de código conta as linhas pela comparação do GitHub e recusa acima do limite (config/programacao-incremental.json), salvo mudança mecânica: mecanico=true com o comando que a gerou, que entra na descrição como 'Comando:' junto com o rótulo mecanico. A descrição precisa do '## Checklist de IA' todo marcado e, em refactor-/ci-/chore-/test-, de '## Decisões' com ao menos um item (policies/validacao-codigo-ia.md).",
     inputSchema: {
       project: projectSchema, context_token: z.string().min(32), head: z.string().min(1), base: z.string().min(1).default("develop"),
       title: z.string().min(1).max(256), body: z.string().default(""), draft: z.boolean().default(false),
@@ -109,6 +110,7 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
       if (isProtectedBranch(head)) throw new Error("A origem do Pull Request deve ser uma branch de trabalho.");
       if (!isAllowedPullBase(head, base)) throw new Error(`Destino '${base}' recusado: use develop, ou a branch mãe quando a origem é uma parte <mãe>-NNN (policies/features.md).`);
       if (mecanico && !comando?.trim()) throw new Error("Mudança mecânica exige o comando que a gerou (campo comando).");
+      validarDescricaoPr(head, body);
       const comandoMecanico = mecanico ? comando : undefined;
       const limite = await verificarLimite(config, project, base, head, comandoMecanico);
       const result = await githubJson<{ number: number; html_url: string; base: { ref: string } }>(config, repoPath(project, "/pulls"), "POST", { title, body: descricaoDoPr(body, comandoMecanico), head, base, draft });
