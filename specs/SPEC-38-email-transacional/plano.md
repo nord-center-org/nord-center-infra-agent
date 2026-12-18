@@ -72,6 +72,18 @@
 - depois do envio, os parâmetros da linha estão vazios;
 - dois jobs ao mesmo tempo não mandam o mesmo e-mail duas vezes.
 
+**Nota da execução (2026-12-18):** entrou em dois PRs do backend. O [#229](https://github.com/nord-center-org/nord-tool-backend/pull/229) traz a porta `ProvedorEmailService` e o adaptador `ProvedorEmailSmtpServiceImpl`. O [#230](https://github.com/nord-center-org/nord-tool-backend/pull/230) traz a fila, o job `EmailFilaServiceImpl` e a cifra `CifraParametrosServiceImpl`. A parte SQL é o [nord-tool-scripts-sql#127](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/127).
+- **Nomes:** seguem o padrão `*Service`/`*ServiceImpl` do projeto, para entrar na cobertura de 90%, em vez dos nomes `ProvedorEmail`/`ProvedorEmailSmtp` do plano.
+- **Cifra:** usa uma chave derivada das chaves JWT, com rótulo próprio, sem segredo novo.
+- **Modelo:** até a E02, o "modelo" é só o nome do aviso, e o conteúdo é o texto de hoje.
+- **O que passa pela fila:** cadastro repetido, confirmação, nova senha, cadastro aprovado, pedido e cancelamento de exclusão.
+- **O que continua direto:** a senha provisória (P3) e o aviso de conta excluída. A fila guardaria o endereço recém-apagado, e por isso a exclusão também apaga as linhas da fila da pessoa.
+
+Conferido de ponta a ponta, com um SMTP falso local:
+- a resposta saiu em 0,13 s, com o conteúdo cifrado;
+- a primeira recusa (451) foi reagendada para 1 minuto depois, e a segunda tentativa entregou, com o conteúdo apagado;
+- duas reservas simultâneas no Postgres pegaram linhas diferentes.
+
 ## E02 — Modelos com a marca (MVP)
 
 **Formato:**
