@@ -5,7 +5,7 @@
 | ID | SPEC-24 |
 | Tipo | implementacao |
 | Prioridade | MVP / P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | SPEC-01 (regras dos agentes e do PR). Não depende de nenhuma outra, por isso entra cedo no MVP (item 3). |

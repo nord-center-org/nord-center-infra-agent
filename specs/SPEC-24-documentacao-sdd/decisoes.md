@@ -41,14 +41,14 @@
 - **Contexto:** a spec fala em "collection Bruno". A infra já usa Postman v2.1 com Newman: a collection geral gerada (339 operações), o modelo `templates/collections/` e o `scripts/api/newman-run.ps1`, que já aceita `-Feature <slug>`. O Bruno guarda cada requisição num arquivo `.bru`, bom para revisar em diff, mas exigiria converter tudo e trocar o executor.
 - **Recomendação:** manter Postman v2.1 com Newman e gerar o recorte por funcionalidade (D3). Não tem custo nem ferramenta nova, e continua uma fonte só. O Bruno importa collections Postman, então quem preferir pode abrir nele.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** manter Postman v2.1 com Newman e gerar o recorte por funcionalidade (D3). Não tem custo nem ferramenta nova, e continua uma fonte só. O Bruno importa collections Postman, então quem preferir pode abrir nele. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P2 — Onde fica o detalhe de segurança: repositório privado agora, ou quando a primeira spec restrita começar?
 
 - **Contexto:** a spec propõe um repositório privado só para segurança, com acesso só dos responsáveis, fora da allowlist do MCP. As specs restritas (SPEC-04, 12, 13 e 17) vão precisar dele. Repositório privado é gratuito no plano atual.
 - **Recomendação:** a SPEC-24 só define a regra e o que fica fora (E01). O repositório é criado pelo dono quando a primeira spec restrita começar (SPEC-04, item 6 do MVP), como passo 👤 daquela spec. Assim nada fica num repositório vazio esperando.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** a SPEC-24 só define a regra e o que fica fora (E01). O repositório é criado pelo dono quando a primeira spec restrita começar (SPEC-04, item 6 do MVP), como passo 👤 daquela spec. Assim nada fica num repositório vazio esperando. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P3 — Os testes de permissão da collection geral podem ficar na infra pública?
 
