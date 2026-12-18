@@ -20,7 +20,7 @@
 As definições ficam versionadas em `config/rulesets/`:
 
 - `develop.json` e `master.json`: regras comuns das duas branches: PR com 1 aprovação, descarte da aprovação a cada push, aprovação do último push obrigatória, merge só por squash, bloqueio de force push e de exclusão, lista de bypass vazia;
-- `checks.json`: os checks obrigatórios de cada repositório, com o nome do job no GitHub Actions.
+- `checks.json`: os checks obrigatórios de cada repositório **e de cada branch**, com o nome do job no GitHub Actions. Em `master`, o PR de promoção (`develop` → `master`, `policies/release.md`) tem como head o commit de `develop`, que já carrega os checks do push em `develop`; por isso `master` exige só esses. `Limite de linhas` não roda em PR para `master` nem no push e fica só em `develop`.
 
 O arquivo de importação junta os dois e é gerado, não editado à mão:
 
@@ -47,5 +47,6 @@ Depois, em **Settings > General > Pull Requests** dos dois repositórios: deixe 
 - Push direto em `develop` é recusado com `GH013`, também com o token do agente.
 - Force push e exclusão de `develop` são recusados.
 - Um PR sem aprovação, ou com push depois da aprovação, não pode ser mesclado.
+- Antes de importar o de `master`, abra o PR de promoção (sem mesclar) e confira na aba **Checks** que os nomes de `checks.json` para `master` aparecem como concluídos no commit de head.
 
 Quando um job mudar de nome, atualize `checks.json` no mesmo PR que muda o workflow e reimporte o ruleset; um check obrigatório que não roda mais deixa todos os PRs travados.

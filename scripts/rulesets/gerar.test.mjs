@@ -26,11 +26,19 @@ for (const branch of ["develop", "master"]) {
       const ruleset = montarRuleset(base, checks, repositorio);
       assert.equal(ruleset.$comentario, undefined, "o comentário não vai para a importação");
       const status = ruleset.rules.find(r => r.type === "required_status_checks").parameters.required_status_checks;
-      assert.deepEqual(status.map(s => s.context), checks[repositorio]);
-      assert.ok(status.some(s => s.context === "Limite de linhas"), "inclui o check da SPEC-01 E03");
+      assert.deepEqual(status.map(s => s.context), checks[repositorio][branch]);
+      if (branch === "develop") assert.ok(status.some(s => s.context === "Limite de linhas"), "develop exige o check da SPEC-01 E03");
+      else assert.ok(!status.some(s => s.context === "Limite de linhas"), "master não exige: o workflow ignora PR para master e não roda no push");
     });
   }
 }
+
+test("master só exige checks que o commit de develop já carrega (push em develop)", () => {
+  for (const repositorio of ["nord-tool-backend", "nord-tool-frontend"]) {
+    const develop = new Set(checks[repositorio].develop);
+    for (const nome of checks[repositorio].master) assert.ok(develop.has(nome), `${repositorio}: ${nome}`);
+  }
+});
 
 test("repositório sem checks é recusado", () => {
   assert.throws(() => montarRuleset(lerJson("config/rulesets/develop.json"), checks, "nord-tool-scripts-sql"), /sem checks/);

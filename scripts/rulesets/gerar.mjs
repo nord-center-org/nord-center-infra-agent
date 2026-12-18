@@ -13,11 +13,19 @@ export function lerJson(caminho) {
   return JSON.parse(readFileSync(join(RAIZ, caminho), "utf8"));
 }
 
-/** Junta as regras comuns e os checks do repositório num ruleset pronto para importar. */
+/** A branch do ruleset, tirada de conditions.ref_name.include (refs/heads/<branch>). */
+export function branchDoRuleset(base) {
+  const refs = base?.conditions?.ref_name?.include ?? [];
+  if (refs.length !== 1 || !refs[0].startsWith("refs/heads/")) throw new Error("o ruleset precisa mirar exatamente uma branch");
+  return refs[0].slice("refs/heads/".length);
+}
+
+/** Junta as regras comuns e os checks do repositório para a branch do ruleset num arquivo pronto para importar. */
 export function montarRuleset(base, checks, repositorio) {
-  const lista = checks[repositorio];
+  const branch = branchDoRuleset(base);
+  const lista = checks[repositorio]?.[branch];
   if (!Array.isArray(lista) || lista.length === 0) {
-    throw new Error(`sem checks obrigatórios para ${repositorio} em config/rulesets/checks.json`);
+    throw new Error(`sem checks obrigatórios para ${repositorio}/${branch} em config/rulesets/checks.json`);
   }
   if (Array.isArray(base.bypass_actors) && base.bypass_actors.length > 0) {
     throw new Error("a lista de bypass precisa ficar vazia (SPEC-01 P3)");

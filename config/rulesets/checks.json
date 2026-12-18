@@ -1,5 +1,11 @@
 {
-  "$comentario": "SPEC-01 E02. Checks obrigatórios por repositório, com o nome do job no GitHub Actions (conferido em develop em 2026-12-18). Só os repositórios públicos têm ruleset no plano gratuito (P2). SQL e infra entram se a organização passar para um plano pago.",
-  "nord-tool-backend": ["Build & Testes", "Qualidade de Código", "Secret Scanning", "Resumo de Alertas", "Limite de linhas"],
-  "nord-tool-frontend": ["Lint, Build & Testes", "Secret Scanning", "Resumo de Alertas", "Limite de linhas"]
+  "$comentario": "SPEC-01 E02. Checks obrigatórios por repositório e por branch, com o nome do job no GitHub Actions. develop: os checks do PR (pipeline e Limite de linhas). master: o PR de promoção (develop -> master, policies/release.md) tem como head o commit de develop, que já carrega os checks do push em develop; Limite de linhas não roda em PR para master (branches-ignore) nem no push, então não é exigido ali. Conferido em 2026-12-18 nos commits de develop (backend ad5f939, frontend b6d5b90). Só os repositórios públicos têm ruleset no plano gratuito (P2).",
+  "nord-tool-backend": {
+    "develop": ["Build & Testes", "Qualidade de Código", "Secret Scanning", "Resumo de Alertas", "Limite de linhas"],
+    "master": ["Build & Testes", "Qualidade de Código", "Secret Scanning", "Resumo de Alertas"]
+  },
+  "nord-tool-frontend": {
+    "develop": ["Lint, Build & Testes", "Secret Scanning", "Resumo de Alertas", "Limite de linhas"],
+    "master": ["Lint, Build & Testes", "Secret Scanning", "Resumo de Alertas"]
+  }
 }
