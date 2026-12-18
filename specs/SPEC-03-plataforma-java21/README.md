@@ -22,9 +22,9 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
 | E01 | Java 21 no Spring Boot 2.7 | backend | em-andamento | zzNICK | `chore-spec-03-e01-java21` | — | 2026-12-18 |
-| E02 | jjwt 0.12 | backend | em-andamento | zzNICK | `chore-spec-03-e02-jjwt-012` | — | 2026-12-18 |
-| E03 | Spring Boot 3.5 e Jakarta | backend | planejada | — | — | — | — |
-| E04 | Spring Boot 4.x e Jackson 3 | backend | planejada | — | — | — | — |
+| E02 | jjwt 0.12 | backend | concluida | zzNICK | `chore-spec-03-e02-jjwt-012` | [nord-tool-backend#210](https://github.com/nord-center-org/nord-tool-backend/pull/210) | 2026-12-18 |
+| E03 | Spring Boot 3.5 e Jakarta | backend | em-andamento | zzNICK | `chore-spec-03-e03-boot35` | — | 2026-12-18 |
+| E04 | Spring Boot 4.x e Jackson 3 | backend | em-andamento | zzNICK | `chore-spec-03-e04-boot4` | — | 2026-12-18 |
 | E05 | Gates bloqueantes no backend | backend | planejada | — | — | — | — |
 | E06 | Node 24, npm ci, nginx sem root e Dependabot | frontend | planejada | — | — | — | — |
 | E07 | Fim dos resíduos do Mocha | frontend | planejada | — | — | — | — |
