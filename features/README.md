@@ -11,7 +11,6 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Aparência | [`aparencia`](aparencia/README.md) | [v2](aparencia/v2.md) | frontend | ativa |
 | Avatar | [`avatar`](avatar/README.md) | [v3](avatar/v3.md) | backend, frontend | ativa |
 | Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v9](bloco-notas/v9.md) | scripts-sql, backend, frontend | ativa |
-| Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v8](bloco-notas/v8.md) | scripts-sql, backend, frontend | ativa |
 | Caixinha | [`caixinha`](caixinha/README.md) | [v2](caixinha/v2.md) | scripts-sql, backend, frontend | ativa |
 | Casamento — Artes | [`casamento-artes`](casamento-artes/README.md) | [v1](casamento-artes/v1.md) | scripts-sql, backend, frontend | ativa |
 | Central da Equipe | [`central-equipe`](central-equipe/README.md) | [v2](central-equipe/v2.md) | scripts-sql, backend, frontend | ativa |
@@ -54,15 +53,11 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 
 ## Funcionalidades ainda sem registro
 
-Estas telas já existiam no app quando o registro começou (rotas do frontend em 2026-10-30) e ainda não têm pasta. Um pedido que mexa em uma delas é tratado como legado: registre o estado atual em `v1.md` retroativo e entregue o pedido como v2, conforme a policy.
+Estas telas já existiam no app quando o registro começou (rotas do frontend em 2026-10-30, conferidas de novo em 2026-12-18) e ainda não têm pasta. Um pedido que mexa em uma delas é tratado como legado: registre o estado atual em `v1.md` retroativo ([modelo](../templates/feature/v1-retroativo.md)) e entregue o pedido como v2, conforme a policy.
 
-- Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/configuracoes` (registrado em `configuracoes` desde 2026-12-03)
-- Início e painel: `/`, `/dashboard`
-- `/apartamentos`, `/entregas`
-- Gestão: `/gestao/academico`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
-- Gestão: `/gestao/caixinha`, `/gestao/casamento`, `/gestao/financeiro`, `/gestao/treinos`
-- Mapeamentos: `/mapeamentos/conferencias`, `/mapeamentos/pendencias`
-- Organizacional: `/organizacional/fluxograma`, `/organizacional/medicoes`, `/organizacional/rte`
-- Organizacional: `/organizacional/diario-obras`, `/organizacional/medicoes`, `/organizacional/rte`
+- Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/conta/senha` (área de segurança: a ficha terá só o que o usuário vê, conforme a policy)
+- Gestão: `/gestao/casamento` (só a aba Artes está registrada, em `casamento-artes`), `/gestao/davi-job`, `/gestao/financeiro`
+- Mapeamentos: `/mapeamentos/conferencias`
+- Organizacional: `/organizacional/medicoes`, `/organizacional/rte`
 
 Ao registrar uma delas, retire-a desta lista no mesmo PR.

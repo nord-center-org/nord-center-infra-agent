@@ -66,9 +66,17 @@ features/
     README.md      ficha: o que a feature faz hoje, regras vigentes, onde está no código, versões e correções
     v1.md          especificação técnica e decisões da v1
     v2.md          especificação técnica e decisões da v2
+    contexto/
+      nord-tool-scripts-sql.md   tabelas, colunas, índices, scripts e ordem no filelist.txt
+      nord-tool-backend.md       pacote, endpoints, services, queries e permissão exigida
+      nord-tool-frontend.md      rotas, telas, componentes, services e estados da tela
+    collections/
+      <slug>.postman_collection.json   requisições da feature (Postman v2.1, roda com Newman)
 ```
 
-- Parta dos modelos em [`templates/feature/`](../templates/feature/): `README.md` para a ficha e `vN.md` para cada versão.
+- Parta dos modelos em [`templates/feature/`](../templates/feature/): `README.md` para a ficha, `vN.md` para cada versão, `v1-retroativo.md` para registrar uma funcionalidade que já existia e `contexto/<repositório>.md` para o contexto de cada repositório.
+- `contexto/` tem um arquivo só para cada repositório que a feature toca. É o retrato **atual** daquela parte do código, como a ficha, e é reescrito a cada versão que muda o repositório. O agente que trabalha num repositório carrega a ficha e o contexto dele, sem os dos outros.
+- `collections/` guarda o recorte da collection geral com as requisições da feature, em Postman v2.1 (SPEC-24, P1). Usa só as variáveis `{{baseUrl}}` e `{{token}}`, sem valor de token, senha ou e-mail real. Endpoint novo ou alterado atualiza a collection no mesmo conjunto de PRs.
 - Escreva o `vN.md` **no início** do trabalho, com o pedido, o escopo e o plano técnico, e finalize-o **antes de abrir os PRs** com o que foi de fato entregue: decisões, arquivos, validação e pendências. Acrescente os links dos PRs depois de abri-los.
 - O `vN.md` registra **o porquê de cada decisão**, principalmente das tomadas pelo agente: o que foi decidido, por quê, as alternativas descartadas e quem decidiu (a pessoa ou o agente). Registre também as decisões pequenas que mudam o comportamento, como nome de endpoint, regra de validação, valor padrão ou permissão exigida.
 - O `README.md` da feature é sempre o retrato **atual**. A cada versão, reescreva "O que faz" e "Regras de negócio vigentes" para refletir o comportamento depois da entrega, indicando em cada regra a versão que a criou ou alterou. Quem lê o `README.md` não precisa ler todas as versões para saber como a feature funciona hoje.
@@ -76,6 +84,35 @@ features/
 - Antes de planejar uma nova versão, leia o `README.md` e todos os `vN.md` da feature. Uma decisão anterior só é desfeita de forma consciente, com o motivo registrado na nova versão.
 - Atualize o catálogo [`features/README.md`](../features/README.md), uma linha por feature em ordem alfabética do slug, ao criar uma feature ou mudar sua versão atual.
 - Escreva em pt-br, para quem não participou da conversa com o agente. Nunca copie segredos, dados pessoais ou valores de ambiente.
+
+### Fluxo SDD
+
+Toda feature nova e toda spec do plano seguem o mesmo fluxo, com a documentação escrita antes e corrigida depois da entrega (SPEC-24, D2):
+
+1. **Spec:** o pedido e o escopo, no `vN.md` (feature) ou no `spec.md` (spec do plano).
+2. **Plano por repositório:** o que muda em cada repositório, no `vN.md` ou no `plano.md`.
+3. **Partes de até 500 linhas** contadas, conforme a seção 2 (branch mãe e partes).
+4. **Aprovação** do plano por uma pessoa, antes do código.
+5. **Implementação.**
+6. **Atualização** da ficha, do `contexto/` dos repositórios tocados e da collection, no mesmo conjunto de PRs.
+
+As specs do plano de evolução ficam em `specs/` desde que começam, com plano, decisões e contexto por repositório. As regras delas estão em [specs.md](specs.md).
+
+### v1 retroativo
+
+Uma funcionalidade que já existia sem registro ganha um `v1.md` retroativo, a partir de [`templates/feature/v1-retroativo.md`](../templates/feature/v1-retroativo.md). Ele descreve o código de hoje, sem inventar histórico: as decisões antigas aparecem como "não registrada", e as regras levam a data em que foram encontradas no código. O pedido que levou ao registro vira a v2.
+
+### Segurança fora da documentação aberta
+
+Esta infra é pública, e detalhe de controle de segurança ajuda quem ataca (SPEC-24, D1). Não entram em `features/`, em `contexto/` nem nas collections:
+
+- autenticação e sessão (como o token é gerado, validado, renovado e revogado);
+- 2FA e recuperação de conta;
+- permissões internas: a regra que decide quem pode o quê (o **nome** da permissão exigida por um endpoint pode entrar);
+- limites de tentativa, bloqueios e regras de WAF e rate limit;
+- chaves, segredos, algoritmos de assinatura e a rotação deles.
+
+A ficha dessas áreas tem só o que o usuário vê: as telas, as mensagens e o que acontece para ele. O detalhe fica num repositório privado, fora do MCP e do `get_project_context`, criado pelo dono quando a primeira spec restrita começar (SPEC-24, P2). Até lá, o detalhe não é escrito em lugar nenhum da infra; na dúvida, deixe de fora e pergunte ao dono.
 
 ## 5. Commit e PR
 
