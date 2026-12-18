@@ -158,6 +158,32 @@ O corte no meio do download está coberto em teste de unidade (não grava a conc
   - administradora única em uma delas, que recebe `ULTIMO_ADMIN` com o próximo passo de transferência;
   - pessoa sem empresa.
 
+**Nota da execução (2026-12-18):** entrou em dois PRs do backend. O [#227](https://github.com/nord-center-org/nord-tool-backend/pull/227) faz o pedido e o cancelamento, e o [#228](https://github.com/nord-center-org/nord-tool-backend/pull/228) faz a execução diária. A parte SQL é o [nord-tool-scripts-sql#126](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/126) (`solicitacao_exclusao`, com no máximo um pedido aberto por pessoa).
+- **Endpoints:**
+  - `GET /conta/exclusao` mostra a situação, com as datas já formatadas pelo servidor.
+  - `POST /conta/exclusao` (`{"senha"}`) pede a exclusão. Erros possíveis:
+    - senha errada → 400;
+    - já pedida → 409 `EXCLUSAO_JA_PEDIDA`;
+    - última pessoa administradora → 422 `ULTIMO_ADMIN`, com o próximo passo (transferir em Acessos).
+  - `DELETE /conta/exclusao` cancela o pedido.
+
+  Os três mandam e-mail de aviso.
+- **Job:** roda todo dia às 03:17, em São Paulo, numa transação por pessoa:
+  1. marca o pedido, o que trava contra um cancelamento simultâneo;
+  2. apaga os dados e os arquivos dos módulos pessoais;
+  3. anonimiza `usuario` e o cadastro legado;
+  4. invalida as sessões.
+
+  Os registros da empresa continuam apontando para o usuário anonimizado. A `atividade` fica e sai pela retenção que já existe.
+
+Conferido de ponta a ponta no Postgres local:
+- pedir, repetir (409), cancelar, cancelar de novo (404) e pedir outra vez;
+- com o pedido vencido, o job apagou 6 arquivos e as partes de gravação e anonimizou a pessoa;
+- o outro usuário ficou intacto;
+- o login com o e-mail antigo e com o novo dá 401.
+
+Os casos de QA com duas empresas dependem da SPEC-21. Até lá vale a regra global de último administrador, como previsto acima.
+
 ## E06 — Telas de direitos do titular (MVP, Bento)
 
 - **"Minha conta":**
