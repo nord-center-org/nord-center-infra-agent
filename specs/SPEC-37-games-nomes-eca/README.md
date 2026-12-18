@@ -5,15 +5,15 @@
 | ID | SPEC-37 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | nada. |
 | Origem | Plano unificado do NordTool (dezembro de 2026), Cap. 10, rodadas 1, 4 e 5 |
 
-Troca dos 19 nomes e artes com risco de marca (tabela no cap.
+A frente de nomes e artes é o item 5 da ordem de trabalho do MVP. As mudanças de elegibilidade, moderação e emulação têm liberação separada.
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) aguarda aprovação; consulte as [perguntas](decisoes.md). Sem implementação antes da aprovação e da reserva de etapa ([policies/specs.md](../../policies/specs.md), seção 3).
 
 ## Etapas
 
@@ -21,3 +21,8 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Inventário e busca de nomes/arte (MVP) | infra | planejada | — | — | — | — |
+| E02 | Troca visual e compatibilidade (MVP) | frontend, infra | planejada | — | — | — | — |
+| E03 | Planejamento de acesso etário e moderação | infra, backend, frontend | planejada | — | — | — | — |
+| E04 | Preparar e testar as proteções | infra, backend, frontend | planejada | — | — | — | — |
+| E05 | Liberação de público e emuladores | infra | planejada | — | — | — | — |

@@ -2,7 +2,7 @@
 
 > Proposta do plano unificado do NordTool (dezembro de 2026). A situação atual ainda não foi conferida no código: confira antes de escrever o plano de implementação (policies/specs.md, seção 3).
 
-**No MVP:** não.
+**No MVP:** nomes e artes (item 5 da [ordem de trabalho](../plano-unificado/divisao-do-trabalho.md)); controles etários, moderação e emuladores têm portão separado.
 
 **Origem:** Cap. 10, rodadas 1, 4 e 5.
 
@@ -34,7 +34,7 @@
 
 Os demais títulos (Naval war, Dungeon Knight, Usurper, Space Run, Tower Defense, Deep fishing, Tank war, Truco, Dominó, Hot Potato, Parkour, Duelo ao Meio-Dia e Relíquias do Vórtice) usam nomes genéricos ou próprios e ficam como estão.
 
-**Situação atual:** a conferir no código ao planejar.
+**Situação atual:** inventário inicial abaixo; “OK” na tabela acima é a anotação da rodada, não parecer de marca.
 
 **O que fazer:**
 
@@ -49,3 +49,12 @@ Os demais títulos (Naval war, Dungeon Knight, Usurper, Space Run, Tower Defense
 - Nenhuma compra aleatória paga existe no Games.
 
 **Depende de:** nada.
+
+## Conferência inicial
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Catálogo e IDs | Sim, frontend `b6d5b90` | `utils/games/catalogo.ts` ainda exibe vários nomes de origem, como UNO (`cartas`), Tetris (`encaixe`) e Arkanoid (`arkanoid`). O ID é campo separado. |
+| Capas | Sim no código | `catalogo.test.ts` cobra ativo local em `/games-player/capas/` para cada ID; procedência visual, personagens e tabuleiro ainda precisam de conferência individual. |
+| Saves, histórico e salas | Parcial | `jogosRecentes.ts` guarda chave e nome; `Games.tsx` usa o ID da vitrine nos links e nas salas. O inventário deve confirmar as chaves de save de cada jogo e o nome exibido para registros antigos. |
+| Controles etários, voz e moderação | Não verificado ponta a ponta | Não inferir ausência nem conformidade pela tela. E03 inventaria capacidades e caminhos reais; E04 não libera público antes de validação do responsável. |
