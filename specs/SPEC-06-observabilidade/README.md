@@ -25,7 +25,7 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 | E02 | Escolha da ferramenta (MVP) | infra | em-andamento | zzNICK | `docs-spec-06-e02-ferramenta` | — | 2026-12-18 |
 | E03 | Captura de erros no backend (MVP) | backend | em-andamento | zzNICK | `feature-spec-06-e03-erros-backend` | — | 2026-12-18 |
 | E04 | Captura de erros no front (MVP) | frontend | planejada | — | — | — | — |
-| E05 | Alertas básicos (MVP) | infra | planejada | — | — | — | — |
+| E05 | Alertas básicos (MVP) | infra | em-andamento | zzNICK | `docs-spec-06-e05-alertas` | — | 2026-12-18 |
 | E06 | Logs em JSON, envio e guia de logs | backend, infra | bloqueada | — | — | — | — |
 | E07 | Métricas, traces e dashboards | backend, frontend, infra | bloqueada | — | — | — | — |
 | E08 | Acesso de leitura para o diagnóstico | infra | planejada | — | — | — | — |

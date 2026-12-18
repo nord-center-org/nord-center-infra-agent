@@ -92,6 +92,8 @@
 - o evento não tem e-mail, nome, corpo nem token;
 - sem `NORD_ERROS_DSN`, a aplicação sobe normalmente e nada é enviado.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou em [nord-tool-backend#221](https://github.com/nord-center-org/nord-tool-backend/pull/221), com o SDK base do Sentry (sem o starter do Spring) e o evento montado no `ErroMonitoradoServiceImpl`. Num coletor HTTP falso local, o evento real teve 1,5 KB: exceções e frames sem mensagem, `rota`, `metodo`, `idCorrelacao`, versão (`RAILWAY_GIT_COMMIT_SHA`) e ambiente, e nenhum dos canários das mensagens. Sem `NORD_ERROS_DSN`, a aplicação sobe e registra "Captura de erros desligada". A etapa segue em andamento até o passo 👤 2. Na criação da conta, vale ligar em *Security & Privacy* a opção de não guardar endereço IP.
+
 ## E04 — Captura de erros no front (MVP, Bento)
 
 **Hoje:** o `ErrorBoundary` (`components/ErrorBoundary.tsx`) só faz `console.error`. Erros fora da renderização, como uma promessa rejeitada sem tratamento, não são capturados.
