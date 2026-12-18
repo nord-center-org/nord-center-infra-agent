@@ -1,0 +1,197 @@
+# SPEC-20 — Plano de implementação
+
+**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)).
+
+## Visão geral
+
+| Etapa | Itens da spec | Repositórios | Dono | Estimativa | Depende de |
+|---|---|---|---|---|---|
+| E01 Inventário de dados e rascunho dos textos (MVP) | 1, 2, 7 (início) | infra | Helena | 10–14 h | — |
+| E02 Aceite registrado (MVP) | 3 | sql, backend | Helena | 8–10 h | E01 (versões dos textos) |
+| E03 Telas públicas e aceite (MVP) | 1, 2, 3 | frontend | Bento | 10–14 h | E01, E02 |
+| E04 Exportar meus dados (MVP) | 4 | backend | Helena | 12–16 h | E01 (inventário) |
+| E05 Solicitar exclusão (MVP) | 4 | sql, backend | Helena | 12–16 h | E01, P4 |
+| E06 Telas de direitos do titular (MVP) | 4 | frontend | Bento | 6–8 h | E04, E05 |
+| E07 Suboperadores e provedores de IA | 6 | infra, backend | Helena | 6–8 h | E01, SPEC-10 |
+| E08 Retenção e expurgo automático | 5 | sql, backend | Helena | 10–14 h | E05, SPEC-06 |
+| E09 Registro de tratamento e plano de incidente | 7, 8 | infra | Helena | 4–6 h | E01, SPEC-06 |
+
+**MVP (item 13 da [divisão do trabalho](../plano-unificado/divisao-do-trabalho.md)):** E01 a E06 — textos, aceite, telas, exportação e exclusão. A spec põe retenção automática e registro de tratamento depois do MVP (E07 a E09).
+
+**Ordem e paralelismo:**
+
+- **Primeiro:** a E01. O inventário diz o que a política descreve e o que a exportação e a exclusão alcançam.
+- **Em paralelo, depois da E01:** a E02 e a E04.
+- **Telas:** a E03 depende da E02 e a E06 depende da E04 e da E05.
+- **Cada etapa de backend** sai em partes de até 500 linhas pela branch mãe (SPEC-01 E03).
+- **Conta de empresa:** exportação e exclusão de uma conta B2B inteira ficam na SPEC-21 E11 (P5). Esta spec cobre os direitos da pessoa (titular).
+
+## E01 — Inventário de dados e rascunho dos textos (MVP)
+
+1. **Inventário** em `specs/SPEC-20-privacidade-lgpd/inventario-dados.md`, gerado a partir do código e revisado. Hoje 66 dos 107 DDL têm `id_usuario`. Para cada grupo de dados:
+   - **identificação:** tabelas;
+   - **uso:** finalidade e base legal proposta;
+   - **acesso:** quem acessa e com quem é compartilhado (hospedagem, e-mail, provedores de IA);
+   - **ciclo de vida:** retenção proposta e se entra na exportação e na exclusão.
+   - Sem dado real: só nomes de tabela e coluna.
+2. **Rascunhos dos textos** em `specs/SPEC-20-privacidade-lgpd/textos/`, cada um com versão e data:
+   - política de privacidade;
+   - política de cookies e armazenamento local;
+   - termos de uso;
+   - termos de assinatura e DPA para clientes B2B (P6).
+3. **Política de cookies:** descreve o que existe hoje:
+   - token da sessão em `sessionStorage`, por aba;
+   - avisos já vistos em `sessionStorage`;
+   - cerca de 90 usos de `localStorage` para tema, filtros, preferências e progresso dos games;
+   - nenhum cookie próprio (o cookie de sessão vem com a SPEC-12);
+   - nada de analytics, então sem banner (P7).
+4. **Suboperadores** na política: os provedores de IA que o backend chama hoje (Anthropic, OpenAI, Google, Groq e OpenRouter), a hospedagem (Railway) e o e-mail.
+
+**Execução:**
+
+1. 🤖 Inventário e rascunhos, num PR da infra.
+2. 👤 **Nicolas (ou quem ele indicar, P1):** revisar e aprovar os textos, com o encarregado e o contato definidos (P2). Conferir: comentário "textos aprovados, versão 1" no PR dos textos. **Confirmado:** pendente
+
+**Aceite:** os textos têm versão e data, citam todos os grupos de dados do inventário e foram aprovados por uma pessoa.
+
+## E02 — Aceite registrado (MVP)
+
+- **SQL:** tabela nova `aceite_documento` com usuário, documento (`privacidade`, `termos_uso`, `termos_assinatura`), versão e data e hora. Sem IP nem navegador (P3).
+- **Versões:** a versão vigente de cada documento fica numa tabela de configuração. Publicar uma versão nova não exige deploy.
+- **Backend:**
+  - endpoint público que devolve a versão vigente;
+  - o cadastro grava o aceite junto com o usuário, na mesma transação;
+  - endpoint autenticado para aceitar uma versão nova;
+  - a sessão informa quais documentos estão pendentes.
+- **Testes** no padrão dos `*ServiceImplTest` (cobertura de 90%).
+
+**Execução:**
+
+1. 🤖 DDL e entrada no `filelist.txt` (SQL), serviço, endpoints e testes (backend), em partes pela branch mãe.
+
+**Aceite:** um cadastro de teste grava o aceite com a versão vigente. Depois de publicar uma versão nova, o mesmo usuário aparece com o aceite pendente.
+
+## E03 — Telas públicas e aceite (MVP, Bento)
+
+- Páginas públicas `/privacidade`, `/cookies` e `/termos`, com versão e data, a partir dos textos aprovados.
+- Caixa de aceite obrigatória no `/cadastro`, com links para os textos.
+- Aviso de nova versão para quem já usa: aceitar para continuar.
+- Links no rodapé do login e em Configurações.
+- Novidade na tela inicial (`policies/novidades.md`). O app Android é a WebView do site, então não precisa de APK novo.
+
+**Execução:**
+
+1. 🤖 Rotas, páginas, aceite no cadastro e aviso de versão, com testes, num PR do frontend.
+
+**Aceite:** as telas abrem sem login; o cadastro não envia sem o aceite; um usuário com versão pendente vê o aviso.
+
+## E04 — Exportar meus dados (MVP)
+
+- **Endpoint:** devolve um ZIP com um JSON por módulo e os arquivos do usuário (fotos e anexos que ele enviou), seguindo o inventário da E01.
+- **Escopo:** só os dados em que ele é o titular. Dados de outras pessoas que ele cadastrou, como convidados do casamento, entram como dados do módulo dele, sem nada além do que ele mesmo digitou.
+- **Execução síncrona** com limite de tamanho. Acima do limite, a mensagem pede para tentar mais tarde; a fila da SPEC-19 entra quando existir.
+- **Uso:** uma exportação por usuário a cada 24 horas.
+
+**Execução:**
+
+1. 🤖 Serviço de exportação por módulo, endpoint e testes, em partes pela branch mãe (um grupo de módulos por parte).
+
+**Aceite:** um usuário de teste com dados em três módulos baixa o ZIP, e o conteúdo bate com o que ele vê nas telas. Nenhum dado de outro usuário aparece.
+
+## E05 — Solicitar exclusão (MVP)
+
+- **Pedido:** fica registrado (tabela `solicitacao_exclusao`), com prazo de arrependimento (P4). Nesse prazo a pessoa pode cancelar.
+- **Depois do prazo, um job:**
+  - apaga os dados pessoais dos módulos pessoais;
+  - anonimiza o usuário onde o registro precisa ficar, como a autoria de uma vistoria da empresa;
+  - apaga os arquivos dele.
+- **O que fica:** o que a lei obriga a manter, como os registros de acesso por 6 meses (Marco Civil), conforme o inventário.
+- **Último administrador:** o último administrador de uma conta não pode se excluir sem transferir a administração (regra já existente em Acessos: `ULTIMO_ADMIN`).
+
+**Execução:**
+
+1. 🤖 DDL, serviço, job e testes, em partes pela branch mãe.
+
+**Aceite:** um usuário de teste pede a exclusão e cancela; pede de novo e, depois do prazo (simulado no teste), some dos módulos pessoais e aparece anonimizado nos registros da empresa.
+
+## E06 — Telas de direitos do titular (MVP, Bento)
+
+- **"Minha conta":**
+  - "Baixar meus dados";
+  - "Corrigir dados", que já existe em `features/meus-dados`;
+  - "Excluir minha conta", com confirmação pelo nome, prazo de arrependimento e cancelamento.
+- **Novidade na tela inicial.**
+
+**Execução:**
+
+1. 🤖 Telas e testes num PR do frontend.
+
+**Aceite:** um usuário de teste exporta os próprios dados e solicita a exclusão pela tela (critério da spec).
+
+## E07 — Suboperadores e provedores de IA (depois do MVP)
+
+- Lista versionada dos suboperadores: provedores de IA, Railway, e-mail e Cloudflare (SPEC-17), com o que cada um recebe.
+- Ligar as opções de não treinar com os dados e de retenção mínima quando o provedor oferecer, integrado à política de dados da SPEC-10.
+
+**Execução:**
+
+1. 🤖 Lista e configuração por código, onde a API permite.
+2. 👤 **Dono (admin das contas dos provedores):** ligar as opções que só existem no painel de cada provedor, como a política de dados do OpenRouter. Conferir: print ou link de cada configuração no PR. **Confirmado:** pendente
+
+**Aceite:** cada provedor da lista tem a opção de não treinar ligada ou registrada como indisponível.
+
+## E08 — Retenção e expurgo automático (depois do MVP)
+
+- **Job agendado:** apaga ou anonimiza logs, sessões, conversas da Lugia, tokens e arquivos de usuários excluídos, com os prazos do inventário.
+- **Resumo da execução:** cada execução registra um resumo, que entra nos alertas da SPEC-06.
+
+**Execução:**
+
+1. 🤖 Job, prazos em configuração e testes.
+
+**Aceite:** em `develop`, o job apaga o que passou do prazo e deixa o resto.
+
+## E09 — Registro de tratamento e plano de incidente (depois do MVP)
+
+- **Registro de tratamento:** o inventário da E01 vira o registro oficial, versionado na infra.
+- **Plano de incidente:** quem decide, como avaliar e como comunicar à ANPD e aos titulares, ligado aos alertas da SPEC-06.
+
+**Execução:**
+
+1. 🤖 Registro e plano, num PR da infra.
+2. 👤 **Nicolas:** aprovar o plano de incidente e quem decide. Conferir: comentário no PR. **Confirmado:** pendente
+
+**Aceite:** o registro cobre todos os grupos do inventário e o plano tem um responsável nomeado.
+
+## Branches sugeridas
+
+| Etapa | Branch |
+|---|---|
+| E01 | `docs-spec-20-e01-textos` |
+| E02 | `feature-spec-20-e02-aceite` |
+| E03 | `feature-spec-20-e03-telas` |
+| E04 | `feature-spec-20-e04-exportacao` |
+| E05 | `feature-spec-20-e05-exclusao` |
+| E06 | `feature-spec-20-e06-telas-titular` |
+| E07 | `chore-spec-20-e07-suboperadores` |
+| E08 | `feature-spec-20-e08-retencao` |
+| E09 | `docs-spec-20-e09-registro` |
+
+## Riscos
+
+- **Texto sem revisão jurídica:** a spec pede jurídico, e a regra é não ter custo adicional (P1). Publicar sem revisão é risco legal; o plano não publica antes do passo 👤 da E01.
+- **Exclusão que apaga demais:** um registro da empresa, como uma vistoria, perde o autor. Por isso há anonimização em vez de apagar e testes por módulo.
+- **Exportação que vaza dado de outra pessoa:** testes com dois usuários em cada módulo.
+- **Conflito com a SPEC-21:** a SPEC-21 mexe nas mesmas tabelas. Esta spec trata o titular; a conta B2B fica na SPEC-21 E11 (P5).
+
+## Perguntas ao responsável
+
+As decisões e dúvidas que não cabem a quem planejou estão em [decisoes.md](decisoes.md), seção "Perguntas ao responsável", cada uma com recomendação e prazo de resposta. Resumo:
+
+- P1 — Quem revisa os textos, já que o jurídico pago seria custo adicional? (decidir na E01)
+- P2 — Quem é o encarregado (DPO) e qual o contato público? (decidir na E01)
+- P3 — O aceite guarda IP e navegador? (decidir na E02)
+- P4 — Exclusão: qual prazo de arrependimento e o que fica guardado? (decidir na E05)
+- P5 — Exportação e exclusão de uma conta B2B inteira ficam na SPEC-21 E11? (decidir antes da aprovação)
+- P6 — Termos de assinatura e DPA: escrever agora e publicar com a SPEC-22? (decidir na E01)
+- P7 — Sem banner de cookies enquanto não houver analytics? (decidir na E03)
