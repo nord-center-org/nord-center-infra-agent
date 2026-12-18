@@ -55,7 +55,7 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** cerca de 200 arquivos de `src/` importam `javax.validation`. A troca é gerada pelo OpenRewrite, sem decisão humana em cada linha, mas soma bem mais de 500 linhas. Partir por pacote gera PRs que não compilam sozinhos.
 - **Recomendação:** aceitar a exceção só para essa parte, com o PR contendo exclusivamente a troca gerada e o comando para reproduzi-la; qualquer ajuste manual vai na parte 2.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** aceitar a exceção só para essa parte, com o PR contendo exclusivamente a troca gerada e o comando para reproduzi-la; qualquer ajuste manual vai na parte 2. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P2 — Se a E04 começar antes da 4.1 sair, usar a 4.0 ou esperar?
 

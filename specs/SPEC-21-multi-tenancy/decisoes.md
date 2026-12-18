@@ -55,14 +55,14 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** os módulos pessoais já têm dono por usuário (`id_usuario_dono` nos lotes 110 e 111 e nas tabelas de treino, acadêmico, mapa mental, cronograma pessoal e caixinha individual), com rollout próprio (`docs/dados-por-dono-rollout.md`). O plano unificado vende planos pessoais a qualquer pessoa (SPEC-25), sem empresa.
 - **Recomendação:** sim. A conta vale só para os módulos de empresa; os pessoais seguem por usuário, e a SPEC-25 define como uma pessoa usa o modo pessoal e o de empresa.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim. A conta vale só para os módulos de empresa; os pessoais seguem por usuário, e a SPEC-25 define como uma pessoa usa o modo pessoal e o de empresa. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P2 — Quais módulos cada conta enxerga: só Obras (spec) ou os nichos do plano unificado?
 
 - **Contexto:** o item 8 da spec deixa gestão pessoal, Lugia, Davi Job e integrações só na conta interna. O plano unificado (rodadas 1 e 6) estreia os cinco nichos com demonstração e deixa a IA só para ADMs. É uma das divergências listadas no plano unificado, que esperam o autor do plano de specs.
 - **Recomendação:** contas de empresa veem Obras e os módulos do plano contratado; os nichos pessoais seguem a SPEC-25, por usuário; Lugia continua só para ADMs. A E10 lê isso de uma tabela, então a decisão pode mudar sem código novo.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** contas de empresa veem Obras e os módulos do plano contratado; os nichos pessoais seguem a SPEC-25, por usuário; Lugia continua só para ADMs. A E10 lê isso de uma tabela, então a decisão pode mudar sem código novo. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P3 — Usuário da aplicação sem ser dono das tabelas: junto com a SPEC-13?
 
@@ -90,4 +90,4 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** `marketing_fila_privada` já tem `id_conta`, que aponta para `marketing_conta` (a conta da rede social). Usar o mesmo nome para o cliente do serviço gera ambiguidade em joins e revisões.
 - **Recomendação:** renomear a coluna do marketing para `id_marketing_conta` na E02 (expandir e contrair, como o resto) e usar `id_conta` para o cliente, como a spec descreve.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** renomear a coluna do marketing para `id_marketing_conta` na E02 (expandir e contrair, como o resto) e usar `id_conta` para o cliente, como a spec descreve. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
