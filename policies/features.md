@@ -22,16 +22,27 @@ Leia o [catálogo de features](../features/README.md), confira o código afetado
 
 - O slug identifica a feature para sempre: é o nome da pasta, o sufixo da branch e o escopo do commit. Depois de criado, não muda.
 - Formato do slug: pt-br, minúsculas, sem acento, só `a-z`, `0-9` e hífens entre as palavras, descrevendo a funcionalidade e sem artigos ou preposições. Exemplos: `cronograma-semanal`, `controle-chaves`, `relatorio-fotografico`.
-- O nome da branch tem **no máximo 50 caracteres** no total. Mantenha o slug com até 38 caracteres para que `feature-<slug>-vNN` caiba no limite.
+- O nome da branch tem **no máximo 50 caracteres** no total. Mantenha o slug com até 34 caracteres para que a parte `feature-<slug>-vNN-001` caiba no limite.
 - A v1 não leva sufixo: `feature-cronograma-semanal`. A partir da v2: `feature-cronograma-semanal-v2`.
 - O número da nova versão é o seguinte à maior versão já existente, considerando os arquivos em `features/<slug>/` e as branches remotas `feature-<slug>-v*` ainda abertas em qualquer repositório.
 - Correções usam `fix-<slug>-<resumo>`, também com até 50 caracteres; abrevie o resumo, nunca o slug, e, se não couber, use `fix-<slug>`.
 - Prefixos permitidos: `feature-`, `fix-`, `refactor-`, `test-`, `ci-`, `chore-` e `docs-`. O MCP só cria branches que seguem `^(feature|fix|refactor|test|ci|chore|docs)-[a-z0-9]+(-[a-z0-9]+)*$` com até 50 caracteres.
 - Branches antigas no formato `tipo/nome` seguem até serem integradas; toda branch nova usa este padrão.
 
+### Branch mãe e partes (programação incremental)
+
+Nos repositórios de código (backend, frontend e SQL), cada PR muda **até 500 linhas** contadas (`config/programacao-incremental.json`, SPEC-01 E03). Inseridas e removidas somam; lockfiles, arquivos gerados, testes, cargas SQL (`DML/`) e Markdown não contam. A infra fica fora do limite.
+
+- Entrega que passa de 500 linhas usa uma **branch mãe** com o nome da seção acima (`feature-<slug>`, `feature-<slug>-vN`, `fix-…`) e **partes** `<mãe>-001`, `<mãe>-002`… criadas a partir da mãe.
+- Cada parte é um PR para a mãe, revisável sozinho: build, testes, lint, secret scan e limite (gate leve). A mãe vai para `develop` num PR só, com o pipeline completo (gate completo).
+- Antes de cada parte, atualize a mãe com `develop` (merge, nunca rebase de branch publicada).
+- Cada parte entra na mãe por squash, como um commit com a seção "Decisões" (o porquê das escolhas daquela parte).
+- Mudança feita por ferramenta (formatação, renomeação em massa, código gerado) leva o rótulo `mecanico` e a linha `Comando: <comando>` na descrição, sem alteração manual junto; com isso passa do limite.
+- O job `Limite de linhas` do CI e as ferramentas `create_pr` e `apply_changes_and_merge` do MCP aplicam a mesma conta (`scripts/limite-linhas.sh` em cada repositório).
+
 ## 3. A mesma branch em todos os repositórios da entrega
 
-Uma feature costuma atravessar mais de um repositório. Use **o mesmo nome de branch** em cada repositório alterado (SQL, backend, frontend) e também neste repositório de infra, onde fica a documentação. Cada repositório tem seu próprio PR para `develop`, conforme o [fluxo Git global](git-workflow.md), e cada PR cita os demais e o caminho da documentação.
+Uma feature costuma atravessar mais de um repositório. Use **o mesmo nome de branch** em cada repositório alterado (SQL, backend, frontend) e também neste repositório de infra, onde fica a documentação. Cada repositório tem seu próprio PR para `develop`, conforme o [fluxo Git global](git-workflow.md), e cada PR cita os demais e o caminho da documentação. Quando um repositório usa branch mãe, o nome comum da entrega é o da mãe; as partes `-001`, `-002`… existem só nele.
 
 ### Ordem de merge (obrigatória)
 
@@ -73,6 +84,7 @@ O que fica em `develop` é o squash do PR, então o título e a descrição do P
 - O resumo, em pt-br, diz o que a funcionalidade passa a fazer. Exemplo: `feat(cronograma-semanal-v2): filtro de demandas por equipe`.
 - A descrição tem de duas a cinco linhas com o que foi entregue, o caminho da documentação (`Doc: features/<slug>/vN.md`) e os links dos PRs irmãos.
 - Na branch, faça poucos commits, com mensagens no mesmo formato.
+- Na branch mãe, o PR de cada parte usa o mesmo formato de título com o número da parte no fim (`feat(<slug>): <resumo> (parte 2)`) e traz a seção "Decisões"; o PR da mãe para `develop` lista as partes.
 
 ## 6. Antes de abrir os PRs
 

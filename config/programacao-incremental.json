@@ -1,0 +1,13 @@
+{
+  "$comentario": "Programação incremental (SPEC-01 E03, decisão D1 e resposta P4): cada parte muda até `limite` linhas (inseridas + removidas) de código. Só os repositórios listados contam; a infra fica fora. Os padrões de `naoContam` seguem a regra do .gitignore simplificada: sem barra comparam o nome do arquivo, com barra comparam o caminho desde a raiz; `*` vale qualquer sequência. Mudou um padrão? Mude também templates/limite-linhas/limite-linhas.sh e a cópia de cada repositório (o teste do MCP confere o modelo).",
+  "limite": 500,
+  "repositorios": ["nord-tool-backend", "nord-tool-frontend", "nord-tool-scripts-sql"],
+  "rotuloMecanico": "mecanico",
+  "naoContam": {
+    "lockfiles": ["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml"],
+    "gerados": ["dist/*", "build/*", "target/*", "*.min.js", "*.min.css"],
+    "testes": ["src/test/*", "*.test.ts", "*.test.tsx", "*.test.js", "*.test.mjs", "*.spec.ts", "*.spec.tsx"],
+    "cargasSql": ["DML/*", "*.csv"],
+    "documentacao": ["*.md"]
+  }
+}

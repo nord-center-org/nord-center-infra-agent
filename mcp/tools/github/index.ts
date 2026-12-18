@@ -5,7 +5,8 @@ import { getProject } from "../../server/projects.js";
 import { projectInputSchema } from "../../server/config.js";
 import { requireContextToken } from "../../server/context-gate.js";
 import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
-import { WORK_BRANCH_RULE, isWorkBranch } from "../../server/branches.js";
+import { WORK_BRANCH_RULE, isAllowedPullBase, isWorkBranch } from "../../server/branches.js";
+import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
 import { encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 
 const protectedBranches = new Set(["main", "master", "develop"]);
@@ -95,14 +96,23 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
   });
 
   server.registerTool("create_pr", {
-    description: "Abre um Pull Request para develop; outros destinos são rejeitados.",
-    inputSchema: { project: projectSchema, context_token: z.string().min(32), head: z.string().min(1), title: z.string().min(1).max(256), body: z.string().default(""), draft: z.boolean().default(false) },
-  }, async ({ project, context_token, head, title, body, draft }) => {
+    description: "Abre um Pull Request para develop, ou de uma parte (<mãe>-NNN) para a sua branch mãe; outros destinos são rejeitados. Nos repositórios de código conta as linhas pela comparação do GitHub e recusa acima do limite (config/programacao-incremental.json), salvo mudança mecânica: mecanico=true com o comando que a gerou, que entra na descrição como 'Comando:' junto com o rótulo mecanico.",
+    inputSchema: {
+      project: projectSchema, context_token: z.string().min(32), head: z.string().min(1), base: z.string().min(1).default("develop"),
+      title: z.string().min(1).max(256), body: z.string().default(""), draft: z.boolean().default(false),
+      mecanico: z.boolean().default(false), comando: z.string().max(500).optional(),
+    },
+  }, async ({ project, context_token, head, base, title, body, draft, mecanico, comando }) => {
     try {
       requireContextToken(project, context_token);
       if (isProtectedBranch(head)) throw new Error("A origem do Pull Request deve ser uma branch de trabalho.");
-      const result = await githubJson<{ number: number; html_url: string; base: { ref: string } }>(config, repoPath(project, "/pulls"), "POST", { title, body, head, base: "develop", draft });
-      return text({ project, number: result.number, url: result.html_url, base: result.base.ref });
+      if (!isAllowedPullBase(head, base)) throw new Error(`Destino '${base}' recusado: use develop, ou a branch mãe quando a origem é uma parte <mãe>-NNN (policies/features.md).`);
+      if (mecanico && !comando?.trim()) throw new Error("Mudança mecânica exige o comando que a gerou (campo comando).");
+      const comandoMecanico = mecanico ? comando : undefined;
+      const limite = await verificarLimite(config, project, base, head, comandoMecanico);
+      const result = await githubJson<{ number: number; html_url: string; base: { ref: string } }>(config, repoPath(project, "/pulls"), "POST", { title, body: descricaoDoPr(body, comandoMecanico), head, base, draft });
+      const rotulo = comandoMecanico ? await rotularMecanico(config, project, result.number) : undefined;
+      return text({ project, number: result.number, url: result.html_url, base: result.base.ref, linhas: limite.aplica ? limite.total : undefined, limite: limite.limite, ...(rotulo ? { rotulo } : {}) });
     } catch (error) { return failure(error); }
   });
 
@@ -117,7 +127,7 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
   });
 
   server.registerTool("merge_pull_request", {
-    description: "Mescla um PR para develop só quando o nível de autonomia do projeto permite (config/autonomia.json, policies/autonomia.md) e depois de confirmar que o GitHub reporta o PR mergeable e as execuções do GitHub Actions passaram. No nível 0 nunca mescla: devolve merged=false e aguardando=\"confirmação humana\".",
+    description: "Mescla um PR para develop (ou uma parte <mãe>-NNN na sua branch mãe) só quando o nível de autonomia do projeto permite (config/autonomia.json, policies/autonomia.md) e depois de confirmar que o GitHub reporta o PR mergeable e as execuções do GitHub Actions passaram. No nível 0 nunca mescla: devolve merged=false e aguardando=\"confirmação humana\".",
     inputSchema: { project: projectSchema, context_token: z.string().min(32), number: z.number().int().positive(), method: z.enum(["squash", "merge", "rebase"]).default("squash") },
   }, async ({ project, context_token, number, method }) => {
     try {
@@ -127,7 +137,7 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
       if (!autonomia.permitido) {
         return text({ project, number, url: pr.html_url, base: pr.base.ref, head: pr.head.ref, merged: false, nivel: autonomia.nivel, aguardando: autonomia.aguardando, motivo: autonomia.motivo });
       }
-      if (pr.base.ref !== "develop") throw new Error(`Merge bloqueado: o PR aponta para '${pr.base.ref}', mas somente develop é permitido.`);
+      if (!isAllowedPullBase(pr.head.ref, pr.base.ref)) throw new Error(`Merge bloqueado: o PR aponta para '${pr.base.ref}'; só develop, ou a branch mãe de uma parte, é permitido.`);
       if (pr.state !== "open" || pr.merged) throw new Error("Merge bloqueado: o Pull Request não está aberto.");
       if (pr.draft) throw new Error("Merge bloqueado: o Pull Request está em rascunho.");
       if (pr.mergeable !== true) throw new Error(`Merge bloqueado: GitHub informa mergeable=${String(pr.mergeable)}; atualize/reavalie o PR e resolva conflitos.`);
@@ -147,7 +157,7 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
 
       const merged = await githubJson<{ sha: string; merged: boolean; message: string }>(config, repoPath(project, `/pulls/${number}/merge`), "PUT", { merge_method: method });
       if (!merged.merged) throw new Error(`GitHub não confirmou o merge: ${merged.message}`);
-      return text({ project, number, base: "develop", merged: true, sha: merged.sha, method });
+      return text({ project, number, base: pr.base.ref, merged: true, sha: merged.sha, method });
     } catch (error) { return failure(error); }
   });
 
