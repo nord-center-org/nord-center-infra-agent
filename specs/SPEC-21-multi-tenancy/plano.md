@@ -59,9 +59,11 @@ E01 + E08 ──► E12
 
 **Execução:**
 
-1. 🤖 Inventário e a parte 1 (cadastros: obra, empresas, colaboradores, cargos, apartamentos).
-2. 🤖 Partes seguintes (vistorias e pendências; FVS, medição e diário; SAC, chaves, placas e o restante).
-3. 👤 **Nicolas (dono):** confirmar que o backup diário da SPEC-11 rodou na véspera de cada parte aplicada no Railway. Conferir: run verde do workflow `Backup` no dia. **Confirmado:** pendente
+1. 🤖 Inventário das tabelas de empresa, só documentação (`contexto/nord-tool-scripts-sql.md`), sem SQL aplicado.
+2. 👤 **Nicolas (dono):** antes do merge da parte 1, confirmar que o backup diário da SPEC-11 rodou no dia. O merge no `nord-tool-scripts-sql` aplica o `filelist.txt` no Railway na hora. Conferir: run verde do workflow `Backup` no dia. **Confirmado:** pendente
+3. 🤖 Parte 1 (cadastros: obra, empresas, colaboradores, cargos, apartamentos).
+4. 👤 **Nicolas (dono):** antes do merge de cada parte seguinte, confirmar de novo o backup do dia (uma confirmação por dia de merge). Conferir: run verde do `Backup` no dia de cada merge. **Confirmado:** pendente
+5. 🤖 Partes seguintes (vistorias e pendências; FVS, medição e diário; SAC, chaves, placas e o restante).
 
 **Aceite:** toda linha das tabelas do inventário tem a conta interna; o backend publicado continua lendo e gravando sem mudança.
 
