@@ -1,0 +1,191 @@
+# SPEC-38 — Plano de implementação
+
+**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)).
+
+## Visão geral
+
+| Etapa | Itens da spec | Repositórios | Dono | Estimativa | Depende de |
+|---|---|---|---|---|---|
+| E01 Fila de envio e interface trocável (MVP) | 3, critério "o cadastro não espera" | sql, backend | Helena | 10–14 h | — |
+| E02 Modelos com a marca (MVP) | 4 | backend | Helena (texto e visual revisados pelo Bento) | 8–10 h | E01 |
+| E03 Provedor no plano gratuito (MVP) | 1, 3 | infra, backend | Helena | 6–8 h | E01, P1, P2 |
+| E04 Domínio, SPF, DKIM e DMARC (MVP) | 2, critério "fora do spam" | infra, backend | Helena | 4–6 h | E03, domínio registrado (primeira venda) |
+| E05 Descadastro nas mensagens de divulgação | 4 | sql, backend, frontend | Helena e Bento | 6–8 h | E02, primeira mensagem de divulgação |
+
+**MVP (item 14 da [divisão do trabalho](../plano-unificado/divisao-do-trabalho.md), avisos de cobrança):** E01 a E04. Os avisos de cobrança da SPEC-22 já nascem na fila e nos modelos desta spec. A E05 só faz sentido quando existir a primeira mensagem de divulgação. Hoje não há nenhuma: os cinco envios atuais são todos transacionais.
+
+**Ordem e paralelismo:**
+
+- **Sem depender do dono nem do domínio:** a E01 e a E02. Elas melhoram o envio que já existe (o cadastro deixa de esperar o Gmail) e preparam a troca de provedor.
+- **Com o dono:** a E03 precisa da escolha do provedor (P1) e da conta criada por uma pessoa. A E04 precisa do domínio, que a spec liga à primeira venda.
+- **Até a E04:** o envio continua pelo SMTP de hoje, atrás da interface nova. A P2 decide se continua pelo Gmail pessoal ou por uma conta dedicada.
+- **Cada etapa de backend** sai em partes de até 500 linhas pela branch mãe (SPEC-01 E03).
+- **SPEC-19 (filas):** a spec dela diz para "começar pelo e-mail". A fila desta E01 é esse começo, simples, no Postgres. A SPEC-19 generaliza depois, sem refazer (D1).
+
+## E01 — Fila de envio e interface trocável (MVP)
+
+**Hoje** (conferido em `nord-tool-backend` `develop`, detalhes em [contexto/nord-tool-backend.md](contexto/nord-tool-backend.md)):
+- `EmailService.enviar(para, assunto, texto)` manda texto simples por `JavaMailSender`, com timeouts de 10 s.
+- Os cinco envios acontecem dentro da requisição, três deles dentro da transação do cadastro.
+
+**Interface:**
+- `EmailService` passa a receber uma mensagem (destinatário, modelo, parâmetros) e só **enfileira**.
+- Quem envia de fato é uma porta `ProvedorEmail`, como o `ArmazenamentoService` faz com os arquivos.
+- A primeira implementação é o SMTP de hoje (`ProvedorEmailSmtp`). A do provedor escolhido vem na E03.
+- A escolha é pela variável `NORD_EMAIL_PROVEDOR` (`SMTP` por padrão).
+
+**Fila no Postgres (tabela `email_envio`):**
+- Guarda destinatário, modelo, parâmetros, situação (`PENDENTE`, `ENVIADO`, `FALHOU`), tentativas, próximo horário e o último erro (só a classe, sem dado pessoal).
+- Gravada **na mesma transação** do cadastro: se o cadastro desfaz, o e-mail não sai.
+- Um job `@Scheduled` (o projeto já usa, em `AgendamentoConfig`) pega os pendentes com `FOR UPDATE SKIP LOCKED`, envia e reagenda as falhas com espera crescente, até 5 tentativas.
+- Depois do envio ou da última falha, **os parâmetros são apagados**. Fica só o registro de que houve o envio (destinatário, modelo, data e situação).
+- Esse registro também é expurgado pela política de retenção da SPEC-20 E08.
+
+**Segredos no e-mail:**
+- O link de nova senha e o de confirmação levam um token, e a redefinição pelo administrador leva a senha provisória.
+- Com a fila, esse conteúdo ficaria no banco até o envio. Por isso:
+  - os parâmetros sensíveis são gravados cifrados com a chave da aplicação, e não em texto;
+  - são apagados assim que o envio termina.
+
+**Redefinição pelo administrador:**
+- Hoje a tela usa o retorno `enviado` (`SenhaProvisoriaDto`) para saber se mostra a senha provisória ao administrador.
+- Com a fila, o envio ainda não aconteceu quando a resposta volta.
+- Este envio continua **direto**, fora da fila (D2). Ele é feito por um administrador logado, não por um visitante, então não tem o problema do cadastro esperando.
+
+**Partes pela branch mãe `feature-spec-38-e01-fila`:**
+1. DDL da `email_envio` e entrada no `filelist.txt` (SQL).
+2. A porta `ProvedorEmail` e o adaptador SMTP, com os testes.
+3. A fila, o job e a troca dos quatro envios do cadastro e do aceite, com os testes.
+
+**Execução:** (em ordem; 🤖 IA entrega por PR, 👤 só uma pessoa faz; a execução para no primeiro 👤 pendente)
+
+1. 🤖 DDL `DDL/NNN.email_envio_ddl.sql` e `filelist.txt` (SQL). No backend: `ProvedorEmail`, `ProvedorEmailSmtp`, `EmailFilaServiceImpl`, o job, a cifra dos parâmetros e os testes no padrão `*ServiceImplTest` (cobertura de 90%), em partes pela branch mãe.
+
+**Aceite:**
+- um teste mostra que o cadastro responde sem chamar o provedor, e o e-mail sai depois pelo job;
+- um cadastro desfeito por erro não deixa e-mail na fila;
+- um provedor que falha três vezes e depois aceita entrega na quarta tentativa;
+- depois do envio, os parâmetros da linha estão vazios;
+- dois jobs ao mesmo tempo não mandam o mesmo e-mail duas vezes.
+
+## E02 — Modelos com a marca (MVP)
+
+**Formato:**
+- Cada aviso é um modelo com assunto, versão HTML e versão em texto, nos recursos do backend (`templates/email/`).
+- Os modelos são preenchidos pelo Thymeleaf, que o Spring Boot já integra. É uma dependência nova, conferida na E01 contra o `pom.xml`.
+- Base comum: cabeçalho com a marca, rodapé com o endereço do NordTool e o motivo do e-mail, e nenhuma imagem remota. O logo vai embutido, porque muitas caixas bloqueiam imagens externas.
+
+**Modelos agora:** os cinco avisos que existem:
+- confirmação de e-mail;
+- tentativa de cadastro com e-mail já usado;
+- criar nova senha;
+- senha redefinida pelo administrador;
+- cadastro aprovado.
+
+**Modelos preparados para outras specs:**
+- Cobrança, atraso, renovação, cancelamento e nota fiscal vêm da SPEC-22.
+- Aparelho novo vem da SPEC-12. Convite vem da SPEC-21.
+- Os textos nascem nessas specs, e o modelo usa a mesma base.
+
+**Revisão:** o Bento revisa o texto e o visual no PR, no celular e no desktop. O texto segue o tom do NordTool e diz o que fazer, sem jargão.
+
+**Execução:**
+
+1. 🤖 Base do modelo, os cinco modelos, a troca do texto simples pelos modelos e os testes, que conferem que todo parâmetro foi preenchido e que a versão em texto existe. Num PR do backend, revisado pelo Bento.
+
+**Aceite:**
+- os cinco avisos saem em HTML com a marca e em texto, e abrem bem no Gmail e no Outlook pelo navegador e pelo celular (capturas no PR);
+- um modelo com parâmetro faltando falha no teste, e não no envio.
+
+## E03 — Provedor no plano gratuito (MVP)
+
+**ADR:**
+- Compara os candidatos no plano gratuito, sem cartão e sem custo (P1). Candidatos: Brevo, Resend e Mailjet.
+- Os limites atuais de cada plano gratuito são conferidos nas páginas de preço no dia do ADR e copiados nele com a data.
+- **Critérios:**
+  - cota diária e mensal acima do volume estimado, com folga, sendo o volume calculado pelos cadastros e avisos dos últimos 90 dias;
+  - API HTTP;
+  - DKIM no domínio próprio;
+  - registro de rejeições (bounce) e reclamações;
+  - servidor no Brasil ou cláusula de transferência internacional, para a SPEC-20.
+
+**Adaptador:**
+- `ProvedorEmailApi` para o provedor escolhido, pela API HTTP e com timeout curto.
+- Rejeição definitiva (endereço inexistente) marca a linha como `FALHOU`, sem novas tentativas.
+
+**Execução:**
+
+1. 🤖 ADR em `decisions.md` (próximo número livre) com a comparação e a recomendação, num PR do infra.
+2. 👤 **Nicolas:** aprova o provedor no PR do ADR. Conferir: ADR mesclado. **Confirmado:** pendente
+3. 👤 **Nicolas:** cria a conta no plano gratuito do provedor, gera a chave da API e guarda como `NORD_EMAIL_API_KEY` nas variáveis do backend no Railway. A chave nunca vai para o repositório nem para o chat. Conferir: a variável aparece (só o nome) no painel do Railway. **Confirmado:** pendente
+4. 🤖 `ProvedorEmailApi`, com testes contra um servidor falso. Num PR do backend.
+5. 👤 **Nicolas:** troca `NORD_EMAIL_PROVEDOR` para o provedor e faz um cadastro de teste. Conferir: o e-mail chega e aparece no painel do provedor. **Confirmado:** pendente
+
+**Aceite:** um cadastro de teste recebe a confirmação pelo provedor. Voltar `NORD_EMAIL_PROVEDOR=SMTP` volta para o SMTP sem deploy de código.
+
+## E04 — Domínio, SPF, DKIM e DMARC (MVP)
+
+**Pré-requisito:** o domínio do NordTool existir. A spec liga o registro à primeira venda, e registrar domínio tem custo, então quem decide é o dono.
+
+**Remetente:**
+- Transacional: `nao-responda@<domínio>`. O endereço de contato vem da SPEC-20 P2.
+- Divulgação, se um dia houver: um subdomínio separado, para uma reclamação de divulgação não prejudicar a entrega do transacional.
+
+**DMARC:** começa em `p=none` com relatório, para observar. Passa a `p=quarantine` depois de duas semanas sem falha de alinhamento.
+
+**Teste das caixas:**
+- Contas de teste no Gmail, Outlook, Yahoo e numa caixa corporativa.
+- Os avisos de cobrança (da E02, com os textos da SPEC-22) precisam cair na caixa de entrada, e não no spam.
+
+**Execução:**
+
+1. 👤 **Nicolas:** registra o domínio (custo, decisão do dono, junto da primeira venda). Conferir: o domínio responde no DNS. **Confirmado:** pendente
+2. 🤖 Guia passo a passo com os registros SPF, DKIM e DMARC que o provedor pede, em `docs/email-dominio.md`, num PR do infra.
+3. 👤 **Nicolas:** cria os registros no DNS, verifica o domínio no provedor e troca `NORD_MAIL_FROM` para `nao-responda@<domínio>`. Conferir: o provedor mostra o domínio verificado. **Confirmado:** pendente
+4. 🤖 Roda o teste das caixas e registra o resultado no PR, com os cabeçalhos `Authentication-Results` de cada caixa. Depois, um PR do backend que remove a configuração do Gmail (`application.yaml` e comentários) e deixa só o SMTP genérico, para emergência.
+
+**Aceite:**
+- os quatro tipos de caixa recebem os avisos na entrada, com SPF, DKIM e DMARC `pass`;
+- nada no backend aponta para o Gmail (critério "nenhum envio pelo Gmail pessoal").
+
+## E05 — Descadastro nas mensagens de divulgação (depois do MVP)
+
+Só entra quando existir a primeira mensagem de divulgação. Até lá, não há o que descadastrar.
+
+- **Tabela `email_descadastro`:** e-mail e data, com link de descadastro assinado em toda mensagem de divulgação e o cabeçalho `List-Unsubscribe` de um clique.
+- **Tela pública de confirmação:** do Bento, sem login.
+- **O transacional não é afetado:** confirmação, senha e cobrança continuam chegando.
+
+**Execução:**
+
+1. 🤖 DDL, filtro na fila (divulgação para descadastrado não sai), link e cabeçalho, com testes (SQL e backend). Tela de confirmação no frontend (Bento).
+
+**Aceite:** quem se descadastra para de receber divulgação e continua recebendo os avisos transacionais.
+
+## Branches sugeridas
+
+| Etapa | Branch |
+|---|---|
+| E01 | `feature-spec-38-e01-fila` |
+| E02 | `feature-spec-38-e02-modelos` |
+| E03 | `feature-spec-38-e03-provedor` |
+| E04 | `chore-spec-38-e04-dominio` |
+| E05 | `feature-spec-38-e05-descadastro` |
+
+## Riscos
+
+- **Segredo parado no banco:** o token e a senha provisória ficariam na fila até o envio. São gravados cifrados e apagados depois do envio, e a redefinição pelo administrador fica fora da fila (D2).
+- **E-mail duplicado:** dois jobs pegando a mesma linha. É evitado com `FOR UPDATE SKIP LOCKED` e com um teste de concorrência.
+- **Fila parada sem ninguém ver:** se o job morre, os e-mails ficam pendentes. A SPEC-06 (observabilidade) alerta pelas linhas pendentes há mais de 15 minutos. Até lá, o log do job registra a contagem a cada execução.
+- **Cota do plano gratuito estourada:** um pico de cadastros esgota a cota diária. O ADR mede o volume. A fila segura o excedente para o dia seguinte, em vez de perder, e o log avisa quando 80% da cota foi usada.
+- **Domínio atrasado:** sem domínio não há DKIM próprio e a entrega piora. Até a E04, o envio continua pelo SMTP de hoje, que funciona.
+- **Gmail pessoal até a E04:** o critério da spec só fecha na E04. A P2 decide o que fazer até lá.
+
+## Perguntas ao responsável
+
+As decisões e dúvidas que não cabem a quem planejou estão em [decisoes.md](decisoes.md), seção "Perguntas ao responsável", cada uma com recomendação e prazo de resposta. Resumo:
+
+- P1 — Qual provedor, no plano gratuito? (decidir na E03)
+- P2 — Até o domínio existir, o envio continua pelo Gmail pessoal? (decidir antes da aprovação)
+- P3 — A redefinição pelo administrador fica fora da fila? (decidir antes da aprovação)
+- P4 — Os modelos usam Thymeleaf, uma dependência nova? (decidir na E02)
