@@ -139,6 +139,8 @@ Conferido de ponta a ponta, com um SMTP falso local:
 
 **Aceite:** o ADR está mesclado, com os limites e a data da conferência, e a P1 está respondida.
 
+**Nota da execução (2026-12-18):** o ADR é o [ADR-019](../../decisions.md). Ele recomenda o Resend Free e deixa o Mailjet Free como segunda opção. O passo 2 (👤 aprovação do Nicolas e resposta da P1) fica pendente.
+
 ## E04 — Adaptador do provedor (MVP)
 
 **Adaptador:**
