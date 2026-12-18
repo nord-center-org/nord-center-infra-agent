@@ -45,3 +45,18 @@ A ficha [Entrega v1](../../features/entrega/v1.md) já descreve a unificação. 
 | Tabela e termo | `Apartamentos.tsx` exporta a planilha a partir da lista filtrada; permite abrir termo e fotos. O botão de baixar termos concluídos desabilita quando não há termo concluído selecionado. | Misturar unidades com e sem termo concluído; filtrar, exportar e comparar linhas. Usar duas fotos sintéticas para conferir abrir, ordenar e baixar o termo; não testar com documentos de morador. |
 
 **Estado da validação:** fontes conferidas em `develop` nesta rodada. Nenhum caso da coluna “Prova” foi executado aqui; os resultados históricos em Entrega v1 não substituem nova execução. Sem alteração de rota, dados, permissão ou status no painel de specs.
+
+## Lotes 2 a 4 — Roteiros preparados para a documentação retroativa
+
+Os comportamentos abaixo foram conferidos nos componentes do frontend. Os casos da última coluna são propostas de teste, não resultados. Usar obras e registros fictícios, sem copiar documentos de clientes.
+
+| Área e fonte atual | Comportamento a registrar | Caso de validação |
+|---|---|---|
+| Planejamento — `Cronograma_semanal.tsx` | Visão e filtros lembrados por aparelho; busca, categoria, pessoas, colunas e ordenação fazem parte das preferências. | Alterar visão, filtrar por uma pessoa, recarregar e depois limpar. Conferir se tela e exportação mantêm o recorte escolhido conforme o modo. |
+| Planejamento — `Projetos.tsx` e `Treinamentos.tsx` | Projetos usa nomes ativos do TRC para liberar folhas, com orientação para importar em Treinamentos; busca e filtro de reentregas. | Começar sem TRC, importar planilha fictícia e conferir a pessoa disponível em Projetos; registrar uma entrega e uma reentrega. |
+| Planejamento — `Medicoes.tsx` | Busca e filtro por status; vazio de cadastro e vazio de filtro são mensagens distintas. | Cadastrar duas medições em situações diferentes, filtrar e limpar; usar o resultado para decidir se Medições precisa de ficha legada própria. |
+| Registro de campo — `DiarioObra.tsx` | Busca em resumo e legendas, filtro de dias abertos e ação de fechar indisponível sem foto. | Fazer um dia fictício sem foto, anexar uma imagem sintética, fechar e conferir os filtros de texto e de dias abertos. Não confundir fechamento atual com aceite do morador. |
+| Registro de campo — `Fvs.tsx` e `Escadinha.tsx` | FVs seleciona torre, pavimento e ciclo; mostra contagens de pendências/reprovações e aviso de edição não salva. Escadinha tem consulta própria de FVs. | Alterar uma célula fictícia, validar o indicador após salvar e recarregar ambas as telas. Não afirmar que a atualização cruzada já foi comprovada. |
+| Cadastros de apoio — `Treinamentos.tsx` | Há modelos de importação; sem modelos a orientação muda entre quem pode editar e quem só consulta. | Rodar com dois perfis fictícios e uma planilha de exemplo; conferir orientação, prévia de mapeamento e tratamento de cabeçalho incompleto. |
+
+**Fora desta entrega:** RTE continua em levantamento; não foi validado fluxo completo. A configuração multiempresa, a nova hierarquia e as demonstrações públicas não entram como comportamento atual: dependem das specs próprias.
