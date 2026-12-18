@@ -18,7 +18,7 @@ A spec vira 14 etapas, no padrão expandir e depois contrair: primeiro o modelo 
 | E06 RLS por conta | 4 e 11 (Testcontainers) | sql, backend | 16–20 h | E05 |
 | E07 Arquivos, cache e logs por conta | 5 | backend | 12–16 h | E04 |
 | E08 Papéis e backoffice com acesso de suporte | 6 | sql, backend | 16–20 h | E04 |
-| E09 Cadastro da empresa e convites | 7 | sql, backend | 20–28 h | E08, SPEC-38, aceite dos termos (SPEC-20) |
+| E09 Cadastro da empresa e convites | 7 | sql, backend | 20–28 h | E08, e-mail conforme P5, aceite dos termos (SPEC-20) |
 | E10 Módulos, flags e limites por conta | 8 e 9 | sql, backend | 12–16 h | E04 |
 | E11 Exportar, excluir e restaurar uma conta | 10 | backend, sql | 12–16 h | E06 |
 | E12 Telas: troca de conta, administrador da conta e acesso de suporte | 1 e 6 (front) | frontend | 12–16 h | E01 e E08 |
@@ -132,7 +132,7 @@ E01 + E08 ──► E12
 
 ## E09 — Cadastro da empresa e convites
 
-**O que fazer:** cadastro self-service (dados da empresa, administrador, e-mail confirmado, aceite dos termos da SPEC-20), convites por e-mail com token que expira, remover usuário e transferir a administração. O `AdminBootstrapRunner` fica só para a conta interna. Os e-mails usam o serviço da SPEC-38 (P5).
+**O que fazer:** cadastro self-service (dados da empresa, administrador, e-mail confirmado, aceite dos termos da SPEC-20), convites por e-mail com token que expira, remover usuário e transferir a administração. A API devolve o estado do convite e do cadastro como campo próprio (`pendente`, `aceito`, `vencido`, `revogado`; confirmação de e-mail `pendente` ou `confirmada`), para a tela não deduzir o estado pela mensagem de erro. O `AdminBootstrapRunner` fica só para a conta interna. Os e-mails usam o serviço da SPEC-38 (P5).
 
 **Execução:**
 
@@ -166,13 +166,15 @@ E01 + E08 ──► E12
 
 1. 🤖 Seletor de conta no topo (só para quem tem mais de uma), telas de usuários e perfis do administrador e a tela de autorizar acesso de suporte, no `nord-tool-frontend`, com novidades conforme `policies/novidades.md`.
 
-**Aceite:** os fluxos das E01 e E08 funcionam pela interface.
+**Contrato da troca de conta (A → B):** a troca limpa a obra selecionada e todo dado em memória da conta A; respostas de A que chegarem depois da troca são descartadas; a tela só mostra B depois de carregar o contexto de B. Se a troca falhar, a tela continua em A, com mensagem, sem misturar dados.
+
+**Aceite:** os fluxos das E01 e E08 funcionam pela interface; com duas contas fictícias de itens distintos, uma consulta de A atrasada de propósito não aparece em B, e uma troca que falha volta para A sem misturar dados; conferido no computador e no celular.
 
 ## E13 — Telas: cadastro da empresa, convites e assistente da primeira obra
 
 **Execução:**
 
-1. 🤖 Cadastro, confirmação de e-mail, aceite dos termos, convites e o assistente da primeira obra.
+1. 🤖 Cadastro, confirmação de e-mail, aceite dos termos, convites e o assistente da primeira obra, com telas próprias para convite vencido, convite já aceito e confirmação de e-mail pendente, lidas do estado que a API da E09 devolve.
 
 **Aceite:** critério 3 da spec: a empresa se cadastra, confirma o e-mail, convida um usuário e usa o sistema sem intervenção manual.
 
@@ -182,7 +184,7 @@ E01 + E08 ──► E12
 
 1. 🤖 Menu e telas respeitando os módulos da conta e os avisos de limite.
 
-**Aceite:** critério 4 da spec pela interface.
+**Aceite:** critério 4 da spec pela interface; o endereço direto de um módulo não liberado mostra a tela de módulo indisponível (além de a entrada sumir do menu); um limite atingido aparece sem apagar o formulário já preenchido.
 
 ## Branches sugeridas
 
@@ -209,7 +211,7 @@ E01 + E08 ──► E12
 - **Query esquecida:** a guarda da E03 e o RLS da E06 são duas redes independentes.
 - **Nome da coluna:** o módulo de marketing já usa `id_conta` para a conta da rede social (`marketing_conta`, `MarketingFilaPrivadaRepository`). Usar o mesmo nome para a conta do cliente confunde as duas (P6).
 - **Tamanho dos PRs mecânicos:** E02 e E04 tocam dezenas de tabelas e queries; partir por grupo de módulos mantém cada PR perto de 500 linhas.
-- **Dependências externas:** E09 precisa do e-mail (SPEC-38) e do aceite dos termos (SPEC-20); E08 usa o 2FA da SPEC-12 no backoffice (P4).
+- **Dependências externas:** E09 precisa de envio de e-mail (pela SPEC-38 ou pelo SMTP atual, conforme P5: a E09 é liberada assim que a P5 tiver resposta e o envio escolhido funcionar) e do aceite dos termos (SPEC-20); E08 usa o 2FA da SPEC-12 no backoffice (P4).
 
 ## Perguntas ao responsável
 
