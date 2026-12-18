@@ -70,7 +70,7 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Como medir (dono, antes de responder):** no painel do Railway (Postgres → Metrics) ou com `SELECT pg_size_pretty(pg_database_size(current_database()));`, mais o tamanho das maiores tabelas (`pg_total_relation_size`). O dump `-Fc` costuma ficar menor que o banco, mas os `BYTEA` já comprimidos (PDF, fotos, áudio, cartuchos) quase não diminuem; a projeção conservadora é 23 × o tamanho do banco, com 30% de margem para o crescimento até a SPEC-07.
 - **Recomendação:** Backblaze B2, se a projeção couber em 10 GB. Se não couber, escolher antes da aprovação entre reduzir a retenção mensal (por exemplo, 6 meses) e tirar os cartuchos dos games do dump (podem ser recarregados), antes de qualquer plano pago.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente. Provedor escolhido: Backblaze B2 (Nicolas, repassado pelo Rodolfo no chat, 2026-12-18). Falta o tamanho medido do banco e a projeção, para confirmar que a retenção cabe nos 10 GB grátis ou escolher o corte
+- **Resposta:** Backblaze B2 (2026-12-18, zzNICK). A medição do banco passa a ser o primeiro passo da E01, antes de criar o bucket; se a projeção não couber em 10 GB, o corte (retenção mensal menor ou cartuchos fora do dump) é decidido nesse passo, antes de qualquer plano pago
 
 ### P3 — Quem guarda a chave privada, e ela pode ficar num secret para o teste mensal?
 
@@ -119,4 +119,4 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Contexto:** a regra pede três cópias, em dois tipos de armazenamento, uma fora do provedor do banco. O bucket é a cópia de fora; a outra seria o backup do próprio Railway, mas pelo código não dá para saber se ele está ligado nem se é gratuito no plano atual. Outro prefixo no mesmo bucket não conta: cai junto com o bucket.
 - **Recomendação:** conferir em Postgres → Backups no painel do Railway e ligar se não custar nada. Se custar, escolher entre (a) um segundo bucket gratuito em outro provedor, com conta e chave próprias, e (b) registrar aqui uma exceção explícita: o MVP fica com duas cópias, o critério 1 é dado como parcialmente atendido e a terceira cópia entra com a SPEC-07 ou com a primeira venda.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** a segunda cópia fica no computador dos donos: cópia periódica do dump criptografado baixada do bucket para a máquina de cada dono (2026-12-18, zzNICK)

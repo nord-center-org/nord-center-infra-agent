@@ -1,6 +1,6 @@
 # SPEC-11 — Plano de implementação
 
-**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)).
+**Situação do plano:** aprovado em 2026-12-18 por zzNICK (campo `Plano` da [ficha](README.md)).
 
 ## Visão geral
 
@@ -39,17 +39,19 @@ E01 ──► E02 ──► E04
 3. **Retenção por prefixo:** `diario/` (todo dia), `semanal/` (domingo) e `mensal/` (dia 1). O bucket tem *object lock* em modo de conformidade (7, 28 e 365 dias) e regras de ciclo de vida que apagam cada prefixo depois do prazo. A chave de aplicação do job de backup só grava: não lista, não lê e não apaga. Conferir o tamanho fica com o vigia da E03, com outra chave, só de listagem.
 4. O resumo do run mostra tamanho, duração e o nome do objeto, sem dados do banco.
 
-**Riscos:** o tamanho do dump. Os arquivos ficam no banco (`BYTEA` em `arquivo_armazenado`, cartuchos e capas dos games, estúdio, marketing), e 23 cópias guardadas (7 + 4 + 12) precisam caber no plano gratuito. Por isso a medição é feita antes da aprovação, como parte da resposta à P2, e não dentro da E01.
+**Riscos:** o tamanho do dump. Os arquivos ficam no banco (`BYTEA` em `arquivo_armazenado`, cartuchos e capas dos games, estúdio, marketing), e 23 cópias guardadas (7 + 4 + 12) precisam caber no plano gratuito. Por isso a medição é o primeiro passo, antes de criar o bucket (resposta à P2).
 
 **Execução:**
 
-1. 👤 **Nicolas (dono):** criar a conta gratuita do provedor escolhido em P2, o bucket privado com object lock e uma chave de aplicação só de gravação nesse bucket. Conferir: o bucket aparece com object lock ligado. **Confirmado:** pendente
-2. 👤 **Nicolas (dono):** gerar o par de chaves `age` (`age-keygen`) no próprio computador, guardar a chave privada em dois lugares fora do GitHub e do Railway (P3) e enviar só a chave pública. Conferir: a chave pública começa com `age1`. **Confirmado:** pendente
-3. 👤 **Nicolas (dono):** no GitHub do `nord-tool-scripts-sql`, criar o environment `backup` restrito à branch `develop`, com os secrets `BACKUP_DATABASE_URL` (P4), as credenciais do bucket e a variável `BACKUP_AGE_PUBLIC_KEY`. Conferir: Settings → Environments mostra `backup` com os nomes (os valores não aparecem). **Confirmado:** pendente
-4. 🤖 `backup/backup.sh`, `.github/workflows/backup.yml` e a seção "Backup" no `README.md` do `nord-tool-scripts-sql`.
-5. 👤 **Nicolas (dono):** depois do merge, rodar `Backup` manualmente uma vez (Actions → Backup → Run workflow) e, no dia seguinte, conferir o primeiro run com evento `schedule`. Conferir: os dois runs passam e os objetos aparecem em `diario/` no bucket, com object lock. **Confirmado:** pendente
+1. 👤 **Nicolas (dono):** medir o tamanho do banco no painel do Railway (Postgres → Metrics) ou com `SELECT pg_size_pretty(pg_database_size(current_database()));` e o das maiores tabelas (`pg_total_relation_size`), e informar no chat ou no PR da etapa. Se 23 × o tamanho, mais 30% de margem, passar de 10 GB, decidir o corte (retenção mensal menor ou cartuchos fora do dump) e registrar em `decisoes.md`. Conferir: o número e a projeção estão no PR. **Confirmado:** pendente
+2. 👤 **Nicolas (dono):** criar a conta gratuita do provedor escolhido em P2, o bucket privado com object lock e uma chave de aplicação só de gravação nesse bucket. Conferir: o bucket aparece com object lock ligado. **Confirmado:** pendente
+3. 👤 **Nicolas (dono):** gerar o par de chaves `age` (`age-keygen`) no próprio computador, guardar a chave privada em dois lugares fora do GitHub e do Railway (P3) e enviar só a chave pública. Conferir: a chave pública começa com `age1`. **Confirmado:** pendente
+4. 👤 **Nicolas (dono):** no GitHub do `nord-tool-scripts-sql`, criar o environment `backup` restrito à branch `develop`, com os secrets `BACKUP_DATABASE_URL` (P4), as credenciais do bucket e a variável `BACKUP_AGE_PUBLIC_KEY`. Conferir: Settings → Environments mostra `backup` com os nomes (os valores não aparecem). **Confirmado:** pendente
+5. 🤖 `backup/backup.sh`, `.github/workflows/backup.yml` e a seção "Backup" no `README.md` do `nord-tool-scripts-sql`.
+6. 👤 **Nicolas (dono):** depois do merge, rodar `Backup` manualmente uma vez (Actions → Backup → Run workflow) e, no dia seguinte, conferir o primeiro run com evento `schedule`. Conferir: os dois runs passam e os objetos aparecem em `diario/` no bucket, com object lock. **Confirmado:** pendente
+7. 👤 **Os dois donos:** baixar o último dump de `semanal/` (já criptografado) para o próprio computador, fora de pastas sincronizadas com o mesmo provedor do bucket. É a segunda cópia da regra 3-2-1 (P9); a rotina periódica fica no runbook da E04. Conferir: cada dono confirma no PR da etapa que tem o arquivo e que a soma SHA-256 bate com a do run. **Confirmado:** pendente
 
-**Aceite:** um run agendado e um manual passam em `develop`; o objeto no bucket está criptografado (`age` sem a chave privada não abre) e com object lock; uma tentativa de apagar ou ler com a chave do job é recusada. A segunda cópia da regra 3-2-1 segue a resposta da P9; se ela registrar uma exceção, o critério 1 fica parcialmente atendido e isso aparece na conclusão.
+**Aceite:** um run agendado e um manual passam em `develop`; o objeto no bucket está criptografado (`age` sem a chave privada não abre) e com object lock; uma tentativa de apagar ou ler com a chave do job é recusada. A regra 3-2-1 fica: o banco no Railway, o bucket no B2 e a cópia no computador dos donos (P9).
 
 ## E02 — Teste mensal de restauração (MVP)
 
@@ -89,8 +91,9 @@ E01 ──► E02 ──► E04
 **O que fazer:**
 
 1. **Metas:** RPO de 24 h (dump diário) e RTO medido na E02, escritos no runbook (P5).
-2. **Runbook** de restauração passo a passo: onde está o dump, como baixar, como descriptografar, como restaurar num banco novo do Railway ou local, como apontar o backend e como conferir. Os passos com nomes de bucket, hosts e comandos ficam no repositório privado (`nord-tool-scripts-sql/docs/RESTAURACAO.md`); a infra, que é pública, guarda só a visão geral e o link (P7).
-3. **Ensaio:** alguém que não escreveu o runbook o executa do zero num banco local e registra no PR o tempo e o que faltou; o que faltar é corrigido no mesmo PR.
+2. **Cópia dos donos:** rotina periódica para os dois donos baixarem o dump semanal criptografado para o próprio computador, guardando os últimos (P9), com a conferência da soma SHA-256.
+3. **Runbook** de restauração passo a passo: onde está o dump, como baixar, como descriptografar, como restaurar num banco novo do Railway ou local, como apontar o backend e como conferir. Os passos com nomes de bucket, hosts e comandos ficam no repositório privado (`nord-tool-scripts-sql/docs/RESTAURACAO.md`); a infra, que é pública, guarda só a visão geral e o link (P7).
+4. **Ensaio:** alguém que não escreveu o runbook o executa do zero num banco local e registra no PR o tempo e o que faltou; o que faltar é corrigido no mesmo PR.
 
 **Execução:**
 
@@ -119,7 +122,7 @@ Para não criar dependência circular (a SPEC-21 e a SPEC-07 esperam a SPEC-11 i
 ## Riscos
 
 - **Dump maior que o plano gratuito:** medido antes da aprovação, na resposta à P2. Se não couber, reduzir a retenção mensal ou tirar os cartuchos dos games do dump (eles podem ser recarregados), sempre com decisão do responsável (P2).
-- **3-2-1 incompleta:** se o backup do Railway não estiver disponível sem custo, o MVP tem só duas cópias (o banco e o bucket). A P9 decide um segundo destino ou registra a exceção; o critério não é dado por atendido sem isso.
+- **Cópia dos donos esquecida:** a segunda cópia depende de uma rotina manual (P9). O runbook da E04 fixa a frequência, e o vigia da E03 pode lembrar quando for a hora.
 - **Perda da chave privada:** sem ela, nenhum backup abre. Duas cópias fora do GitHub e do Railway, com os dois donos (P3).
 - **Credencial do banco com escrita no CI:** usar um usuário só de leitura quando a SPEC-13 criar os papéis (P4).
 - **Minutos do Actions:** dump diário e restauração mensal ficam bem abaixo da cota gratuita do repositório privado; o resumo do run mostra a duração para acompanhar.
@@ -129,12 +132,12 @@ Para não criar dependência circular (a SPEC-21 e a SPEC-07 esperam a SPEC-11 i
 
 As decisões e dúvidas que não cabem a quem planejou estão em [decisoes.md](decisoes.md), seção "Perguntas ao responsável", cada uma com recomendação e prazo de resposta. Resumo:
 
-- P1 — Onde ficam os workflows de backup? (decidir antes da aprovação)
-- P2 — Qual provedor guarda os backups, com o tamanho medido? (decidir antes da aprovação)
-- P3 — Quem guarda a chave privada, e ela pode ficar num secret para o teste mensal? (decidir antes da aprovação)
+- P1 — Onde ficam os workflows de backup? Respondida: `nord-tool-scripts-sql`
+- P2 — Qual provedor guarda os backups? Respondida: Backblaze B2, com a medição no primeiro passo da E01
+- P3 — Quem guarda a chave privada? Respondida: os dois donos, com cópia no secret do environment `restauracao`
 - P4 — Com que usuário do banco o backup roda até a SPEC-13? (decidir na E01)
 - P5 — As metas RPO 24 h e RTO medido valem para o MVP? (decidir na E04)
 - P6 — Limites do alerta de tamanho (decidir na E03)
 - P7 — Runbook no repositório privado, com visão geral na infra? (decidir na E04)
 - P8 — Quem faz o ensaio do runbook? (decidir na E04)
-- P9 — Qual é a segunda cópia da regra 3-2-1? (decidir antes da aprovação)
+- P9 — Qual é a segunda cópia da regra 3-2-1? Respondida: o computador dos donos
