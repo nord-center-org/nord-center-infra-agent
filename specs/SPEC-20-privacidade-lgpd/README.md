@@ -22,10 +22,10 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
 | E01 | Inventário de dados e rascunho dos textos (MVP) | infra | em-andamento | zzNICK | `docs-spec-20-e01-textos` | — | 2026-12-18 |
-| E02 | Aceite registrado (MVP) | sql, backend | em-andamento | zzNICK | `feature-spec-20-e02-aceite` | — | 2026-12-18 |
+| E02 | Aceite registrado (MVP) | sql, backend | concluida | zzNICK | `feature-spec-20-e02-aceite` | [nord-tool-scripts-sql#124](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/124), [nord-tool-backend#222](https://github.com/nord-center-org/nord-tool-backend/pull/222) | 2026-12-18 |
 | E03 | Telas públicas e aceite (MVP) | frontend | planejada | — | — | — | — |
-| E04 | Exportar meus dados (MVP) | backend | em-andamento | zzNICK | `feature-spec-20-e04-exportacao` | — | 2026-12-18 |
-| E05 | Solicitar exclusão (MVP) | sql, backend | planejada | — | — | — | — |
+| E04 | Exportar meus dados (MVP) | backend | concluida | zzNICK | `feature-spec-20-e04-exportacao` | [nord-tool-scripts-sql#125](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/125), [nord-tool-backend#223](https://github.com/nord-center-org/nord-tool-backend/pull/223), [nord-tool-backend#224](https://github.com/nord-center-org/nord-tool-backend/pull/224), [nord-tool-backend#225](https://github.com/nord-center-org/nord-tool-backend/pull/225), [nord-tool-backend#226](https://github.com/nord-center-org/nord-tool-backend/pull/226) | 2026-12-18 |
+| E05 | Solicitar exclusão (MVP) | sql, backend | em-andamento | zzNICK | `feature-spec-20-e05-exclusao` | — | 2026-12-18 |
 | E06 | Telas de direitos do titular (MVP) | frontend | planejada | — | — | — | — |
 | E07 | Suboperadores e provedores de IA | infra, backend | planejada | — | — | — | — |
 | E08 | Retenção e expurgo automático | sql, backend | planejada | — | — | — | — |
