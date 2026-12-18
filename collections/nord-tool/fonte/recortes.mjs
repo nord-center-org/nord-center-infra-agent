@@ -1,7 +1,11 @@
 // Lista explícita: só entram casos revisados, não pastas inteiras da suíte geral.
 export const recortesPorDominio = {
+  "03-cadastros.mjs": {
+    "cronograma-semanal": [["GET /statusCronogramaSemanal", 200]],
+  },
   "04-vistoria.mjs": {
     entrega: [
+      ["GET /apartamentoVistoria/lista-filtrada", 400],
       ["GET /apartamentoVistoria/InfoGeralApartamentoVistoria", 200],
       ["GET /apartamentoVistoria/termos-reprova/resumo", 200],
     ],
@@ -9,21 +13,41 @@ export const recortesPorDominio = {
   "05-controle-chaves.mjs": {
     "controle-chaves": [
       ["GET /controleChaves/obras", 200],
+      ["GET /controleChaves/dashboard", 200, "indicadores e recentes"],
       ["GET /controleChaves/ferramentas", 200],
     ],
   },
+  "07-medicoes-mapeamentos.mjs": {
+    cubicagem: [["GET /cubicagens", 200, "minhas cubicagens"]],
+  },
   "08-escadinha-placas.mjs": {
-    escadinha: [["GET /escadinha", 400]],
+    escadinha: [["GET /escadinha", 400], ["GET /escadinha", 200, "torres e modelo"]],
+    placas: [["GET /placas", 200, "placas da obra"]],
   },
   "09-relatorio-fotografico.mjs": {
-    "relatorio-fotografico": [["GET /relatorios-fotograficos/equipes", 200]],
+    "relatorio-fotografico": [["GET /relatorios-fotograficos/equipes", 200], ["GET /relatorios-fotograficos", 200, "lista (sem itens)"]],
   },
   "10-caixinha.mjs": {
-    caixinha: [["GET /caixinha/lancamentos", 400]],
+    caixinha: [["GET /caixinha/lancamentos", 400], ["GET /caixinha/responsaveis", 200, "procura o"]],
+  },
+  "13-treinos-bloco-notas.mjs": {
+    treinos: [["GET /treinos/sessoes", 200, "(limite)"]],
+    "bloco-notas": [["GET /blocos-notas", 200, "cadernos"]],
   },
   "14-repertorio-games.mjs": {
-    repertorio: [["GET /repertorio/uso", 200]],
-    games: [["GET /games/resumo", 400]],
+    repertorio: [["GET /repertorio/uso", 200], ["GET /repertorio/musicas", 200, "(sem os dados)"]],
+    games: [["GET /games/resumo", 400], ["GET /games/favoritos", 200, "favoritos"]],
+  },
+  "15-sac-notificacoes-conta.mjs": {
+    avatar: [["GET /avatares/porta-voz", 200]],
+    notificacoes: [["GET /notificacoes/caixa", 200, "na caixa"]],
+    "meus-dados": [["GET /conta/dados", 200, "dados"]],
+    "menu-favoritos": [["GET /menu-favoritos", 200, "do admin"]],
+    sac: [["GET /sac/chamados", 200, "meus chamados"]],
+  },
+  "16-lugia-marketing-sistema.mjs": {
+    lugia: [["GET /lugia/conversas", 200]],
+    marketing: [["GET /marketing/publicacoes", 200]],
   },
 };
 
@@ -42,17 +66,33 @@ export function gerarRecortes({ dominios, itens, statusReal, libSandbox, schemas
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !existeSlug(slug) || resultado.has(slug) || !casos.length) {
         throw new Error("Slug do recorte inválido, ausente ou duplicado: " + slug);
       }
-      const selecionados = casos.map(([op, status]) => {
+      const selecionados = casos.map(([op, status, casoDeContrato]) => {
         const encontrados = folhas(dominios[idx], itens[idx]).filter(([r]) =>
           r.op === op && (r.status ?? statusReal[op] ?? 200) === status &&
           /^GET \/[A-Za-z0-9/_-]+$/.test(op) && [200, 400, 404].includes(status) &&
-          !["auth","pre","se","testes","guardar","url","headers","corpo","form","arquivo"].some(k => r[k] !== undefined) &&
+          !["url","headers","corpo","form","arquivo","se","pre","binario","texto"].some(k => r[k] !== undefined) &&
           !/[{}]/.test(Object.values(r.query ?? {}).join(" ")) &&
-          !/permiss|usuário comum|acesso negado|admin|tokenUsuario|nord\.variavel/i.test(
-            JSON.stringify([r.nome,r.obs,r.regras,r.erro]))
+          (casoDeContrato
+            ? r.nome.includes(casoDeContrato) && [undefined, "usuario"].includes(r.auth) &&
+              !/permiss|acesso negado|403|tokenUsuario/i.test(JSON.stringify([r.nome, r.erro]))
+            : !["auth","testes","guardar"].some(k => r[k] !== undefined) &&
+              !/permiss|usuário comum|acesso negado|admin|tokenUsuario|nord\.variavel/i.test(
+                JSON.stringify([r.nome,r.obs,r.regras,r.erro]))
+          )
         );
         if (encontrados.length !== 1) throw new Error("Recorte " + slug + ": caso ausente, dependente, restrito ou ambíguo: " + op);
-        return encontrados[0][1];
+        const [original, item] = encontrados[0];
+        if (!casoDeContrato) return item;
+        // Nunca copia funções de preparação, guardas, observações ou testes da
+        // sequência global. Mesmo o caso de "usuario" usa a conta local do runner.
+        const { description: _descricao, auth: _auth, ...request } = item.request;
+        return { name: op + " (contrato)", request, event: [
+          script("prerequest", ["eval(pm.collectionVariables.get('nordLib'));"]),
+          script("test", [
+            "eval(pm.collectionVariables.get('nordLib'));",
+            "nord.verificar(" + JSON.stringify({op,status,...(original.schema === false ? {schema:false} : {})}) + ");",
+          ]),
+        ] };
       });
       const ops = new Set(casos.map(([op]) => op));
       if (new Set(selecionados.map(r => r.name)).size !== selecionados.length) throw new Error("Caso repetido: " + slug);

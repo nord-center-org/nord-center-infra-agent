@@ -42,7 +42,7 @@
     },
     {
       "key": "nordContratos",
-      "value": "{\"schemas\":{\"ApiResponseBodyListInfoGeralApartamentoVistoriaDto\":{\"properties\":{\"body\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/InfoGeralApartamentoVistoriaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"InfoGeralApartamentoVistoriaDto\":{\"properties\":{\"nmStatusVistoria\":{\"type\":[\"string\",\"null\"]},\"nrTotalRegistros\":{\"type\":[\"integer\",\"null\"]},\"pcApartamentoStatusVistoria\":{\"type\":[\"number\",\"null\"]},\"qtApartamentoStatusVistoria\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"},\"ApiResponseBodyTermoReprovaResumoGeralDto\":{\"properties\":{\"body\":{\"anyOf\":[{\"$ref\":\"#/definitions/TermoReprovaResumoGeralDto\"},{\"type\":\"null\"}]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"TermoReprovaResumoGeralDto\":{\"properties\":{\"comTermo\":{\"type\":[\"integer\",\"null\"]},\"concluidos\":{\"type\":[\"integer\",\"null\"]},\"emAndamento\":{\"type\":[\"integer\",\"null\"]},\"pendentes\":{\"type\":[\"integer\",\"null\"]},\"percentualConcluido\":{\"type\":[\"number\",\"null\"]},\"semTermo\":{\"type\":[\"integer\",\"null\"]},\"totalApartamentosComReprova\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"}},\"respostas\":{\"GET /apartamentoVistoria/InfoGeralApartamentoVistoria\":\"ApiResponseBodyListInfoGeralApartamentoVistoriaDto\",\"GET /apartamentoVistoria/termos-reprova/resumo\":\"ApiResponseBodyTermoReprovaResumoGeralDto\"},\"front\":{\"GET /apartamentoVistoria/termos-reprova/resumo\":[{\"tipo\":\"ResumoTermos\",\"forma\":{\"k\":\"object\",\"nome\":\"ResumoTermos\",\"campos\":{\"totalApartamentosComReprova\":{\"k\":\"number\"},\"comTermo\":{\"k\":\"number\"},\"semTermo\":{\"k\":\"number\"},\"concluidos\":{\"k\":\"number\"},\"emAndamento\":{\"k\":\"number\"},\"pendentes\":{\"k\":\"number\"},\"percentualConcluido\":{\"k\":\"number\"}}}}]}}"
+      "value": "{\"schemas\":{\"ApiResponseBodyListInfoGeralApartamentoVistoriaDto\":{\"properties\":{\"body\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/InfoGeralApartamentoVistoriaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"InfoGeralApartamentoVistoriaDto\":{\"properties\":{\"nmStatusVistoria\":{\"type\":[\"string\",\"null\"]},\"nrTotalRegistros\":{\"type\":[\"integer\",\"null\"]},\"pcApartamentoStatusVistoria\":{\"type\":[\"number\",\"null\"]},\"qtApartamentoStatusVistoria\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"},\"ApiResponseBodyListApartamentoVistoriaDto\":{\"properties\":{\"body\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/ApartamentoVistoriaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"ApartamentoVistoriaDto\":{\"properties\":{\"dtApartamentoVigente\":{\"type\":[\"string\",\"null\"]},\"dtRevistoriaVigente\":{\"type\":[\"string\",\"null\"]},\"idApartamentoVistoria\":{\"type\":[\"integer\",\"null\"]},\"idDiaSemana\":{\"type\":[\"integer\",\"null\"]},\"idFase\":{\"type\":[\"integer\",\"null\"]},\"idStatusVistoria\":{\"type\":[\"integer\",\"null\"]},\"inMarcarRevistoria\":{\"type\":[\"boolean\",\"null\"]},\"inTermoAnexado\":{\"type\":[\"boolean\",\"null\"]},\"nmApartamentoVistoria\":{\"type\":[\"string\",\"null\"]},\"nmDiaSemana\":{\"type\":[\"string\",\"null\"]},\"nmHorarioVistoria\":{\"type\":[\"string\",\"null\"]},\"nmSituacaoTermo\":{\"type\":[\"string\",\"null\"]},\"nmStatusVistoria\":{\"type\":[\"string\",\"null\"]},\"nrPaginasComFoto\":{\"type\":[\"integer\",\"null\"]},\"nrPaginasTermo\":{\"type\":[\"integer\",\"null\"]},\"nrUltimoTermo\":{\"type\":[\"integer\",\"null\"]},\"qtFotosTermo\":{\"type\":[\"integer\",\"null\"]},\"qtTermos\":{\"type\":[\"integer\",\"null\"]},\"txObservacaoRevistoria\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\"},\"ApiResponseBodyTermoReprovaResumoGeralDto\":{\"properties\":{\"body\":{\"anyOf\":[{\"$ref\":\"#/definitions/TermoReprovaResumoGeralDto\"},{\"type\":\"null\"}]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"TermoReprovaResumoGeralDto\":{\"properties\":{\"comTermo\":{\"type\":[\"integer\",\"null\"]},\"concluidos\":{\"type\":[\"integer\",\"null\"]},\"emAndamento\":{\"type\":[\"integer\",\"null\"]},\"pendentes\":{\"type\":[\"integer\",\"null\"]},\"percentualConcluido\":{\"type\":[\"number\",\"null\"]},\"semTermo\":{\"type\":[\"integer\",\"null\"]},\"totalApartamentosComReprova\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"}},\"respostas\":{\"GET /apartamentoVistoria/InfoGeralApartamentoVistoria\":\"ApiResponseBodyListInfoGeralApartamentoVistoriaDto\",\"GET /apartamentoVistoria/lista-filtrada\":\"ApiResponseBodyListApartamentoVistoriaDto\",\"GET /apartamentoVistoria/termos-reprova/resumo\":\"ApiResponseBodyTermoReprovaResumoGeralDto\"},\"front\":{\"GET /apartamentoVistoria/termos-reprova/resumo\":[{\"tipo\":\"ResumoTermos\",\"forma\":{\"k\":\"object\",\"nome\":\"ResumoTermos\",\"campos\":{\"totalApartamentosComReprova\":{\"k\":\"number\"},\"comTermo\":{\"k\":\"number\"},\"semTermo\":{\"k\":\"number\"},\"concluidos\":{\"k\":\"number\"},\"emAndamento\":{\"k\":\"number\"},\"pendentes\":{\"k\":\"number\"},\"percentualConcluido\":{\"k\":\"number\"}}}}]}}"
     }
   ],
   "item": [
@@ -74,6 +74,51 @@
           }
         }
       ]
+    },
+    {
+      "name": "GET /apartamentoVistoria/lista-filtrada · 101 por página → 400",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.collectionVariables.get('nordContextoPronto') !== '1') { pm.execution.skipRequest(); }",
+              "eval(pm.collectionVariables.get('nordLib'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('nordLib'));",
+              "nord.verificar({\"op\":\"GET /apartamentoVistoria/lista-filtrada\",\"status\":400,\"erro\":\"ENTRADA_INVALIDA\"});",
+              "var j = nord.json(); var b = nord.body();"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, */*"
+          },
+          {
+            "key": "X-Obra",
+            "value": "{{idObra}}"
+          },
+          {
+            "key": "X-Fase",
+            "value": "{{idFase}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/nord-tool/apartamentoVistoria/lista-filtrada?nrPagina=0&nrQuantidadePorPagina=101",
+        "description": "**GET /api/v1/nord-tool/apartamentoVistoria/lista-filtrada** — Busca uma lista filtrada de todos os apartamento em vistoria\n\nEspera: 400 (ENTRADA_INVALIDA)."
+      }
     },
     {
       "name": "GET /apartamentoVistoria/InfoGeralApartamentoVistoria · totais por status",

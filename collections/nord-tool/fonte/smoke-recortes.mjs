@@ -20,9 +20,9 @@ for (const tipo of ["token", "login", "ambíguo"]) test("Newman controle-chaves:
       if (req.headers.authorization !== "Bearer somente-token-de-fixture") erros.push("autenticação da fixture não enviada");
       if (chamada === "contexto/obras") {
         body = [{id:10, fases:tipo === "ambíguo" ? [{id:20},{id:21}] : [{id:20}]}];
-      } else if (["controleChaves/obras","controleChaves/ferramentas"].includes(chamada)) {
+      } else if (["controleChaves/obras","controleChaves/dashboard","controleChaves/ferramentas"].includes(chamada)) {
         if (req.headers["x-obra"] !== "10" || req.headers["x-fase"] !== "20") erros.push("contexto não propagado");
-        body = [];
+        body = chamada.endsWith("/dashboard") ? {qtChavesEmCampo:0,retiradasRecentes:[]} : [];
       } else { erros.push("rota inesperada"); }
     }
     res.writeHead(200, { "Content-Type":"application/json" });
@@ -43,6 +43,6 @@ for (const tipo of ["token", "login", "ambíguo"]) test("Newman controle-chaves:
     const [code] = await once(subprocess, "close");
     assert.equal(code, tipo === "ambíguo" ? 1 : 0, out);
     assert.deepEqual(erros, []);
-    assert.deepEqual(trilha, [...(tipo === "login" ? ["auth/login"] : []), "contexto/obras", ...(tipo === "ambíguo" ? [] : ["controleChaves/obras","controleChaves/ferramentas"])], out);
+    assert.deepEqual(trilha, [...(tipo === "login" ? ["auth/login"] : []), "contexto/obras", ...(tipo === "ambíguo" ? [] : ["controleChaves/obras","controleChaves/dashboard","controleChaves/ferramentas"])], out);
   } finally { server.close(); }
 });

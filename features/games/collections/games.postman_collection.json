@@ -42,7 +42,7 @@
     },
     {
       "key": "nordContratos",
-      "value": "{\"schemas\":{\"ApiResponseBodyGameResumoDto\":{\"properties\":{\"body\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameResumoDto\"},{\"type\":\"null\"}]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"GameResumoDto\":{\"properties\":{\"conquistas\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameConquistaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"historico\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/GamePartidaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"meus\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameTotaisDto\"},{\"type\":\"null\"}]},\"ranking\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameRankingDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]}},\"type\":\"object\"},\"GameConquistaDto\":{\"properties\":{\"cdConquista\":{\"type\":[\"string\",\"null\"]},\"dhCriacao\":{\"type\":[\"string\",\"null\"]},\"nmConquista\":{\"type\":[\"string\",\"null\"]},\"txDescricao\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\"},\"GamePartidaDto\":{\"properties\":{\"cdDificuldade\":{\"type\":[\"string\",\"null\"]},\"cdJogo\":{\"type\":[\"string\",\"null\"]},\"cdModo\":{\"type\":[\"string\",\"null\"]},\"dhCriacao\":{\"type\":[\"string\",\"null\"]},\"id\":{\"type\":[\"integer\",\"null\"]},\"idCopa\":{\"type\":[\"integer\",\"null\"]},\"inVitoria\":{\"type\":[\"boolean\",\"null\"]},\"nrBots\":{\"type\":[\"integer\",\"null\"]},\"nrColocacao\":{\"type\":[\"integer\",\"null\"]},\"nrDuracaoS\":{\"type\":[\"integer\",\"null\"]},\"nrJogadores\":{\"type\":[\"integer\",\"null\"]},\"nrPontos\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"},\"GameTotaisDto\":{\"properties\":{\"nrJogos\":{\"type\":[\"integer\",\"null\"]},\"nrPartidas\":{\"type\":[\"integer\",\"null\"]},\"nrRecorde\":{\"type\":[\"integer\",\"null\"]},\"nrVitorias\":{\"type\":[\"integer\",\"null\"]},\"nrVitoriasDificil\":{\"type\":[\"integer\",\"null\"]},\"nrVitoriasOito\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"},\"GameRankingDto\":{\"properties\":{\"dsAvatar\":{\"type\":[\"string\",\"null\"]},\"idUsuario\":{\"type\":[\"integer\",\"null\"]},\"nmNome\":{\"type\":[\"string\",\"null\"]},\"nrPartidas\":{\"type\":[\"integer\",\"null\"]},\"nrRecorde\":{\"type\":[\"integer\",\"null\"]},\"nrVitorias\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"}},\"respostas\":{\"GET /games/resumo\":\"ApiResponseBodyGameResumoDto\"},\"front\":{\"GET /games/resumo\":[{\"tipo\":\"GameResumo\",\"forma\":{\"k\":\"object\",\"nome\":\"GameResumo\",\"campos\":{\"meus\":{\"k\":\"object\",\"nome\":\"GameTotais\",\"campos\":{\"nrPartidas\":{\"k\":\"number\"},\"nrVitorias\":{\"k\":\"number\"},\"nrRecorde\":{\"k\":\"number\"},\"nrJogos\":{\"k\":\"number\"},\"nrVitoriasDificil\":{\"k\":\"number\"},\"nrVitoriasOito\":{\"k\":\"number\"}}},\"ranking\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"GameRanking\",\"campos\":{\"idUsuario\":{\"k\":\"number\"},\"nmNome\":{\"k\":\"string\"},\"dsAvatar\":{\"k\":\"string\",\"nulo\":true},\"nrPartidas\":{\"k\":\"number\"},\"nrVitorias\":{\"k\":\"number\"},\"nrRecorde\":{\"k\":\"number\"}}}},\"conquistas\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"GameConquista\",\"campos\":{\"cdConquista\":{\"k\":\"string\"},\"nmConquista\":{\"k\":\"string\"},\"txDescricao\":{\"k\":\"string\"},\"dhCriacao\":{\"k\":\"string\",\"nulo\":true}}}},\"historico\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"GamePartida\",\"campos\":{\"id\":{\"k\":\"number\"},\"cdJogo\":{\"k\":\"string\"},\"cdModo\":{\"k\":\"string\"},\"nrPontos\":{\"k\":\"number\"},\"inVitoria\":{\"k\":\"boolean\"},\"nrColocacao\":{\"k\":\"number\"},\"nrJogadores\":{\"k\":\"number\"},\"nrBots\":{\"k\":\"number\"},\"cdDificuldade\":{\"k\":\"string\",\"nulo\":true},\"nrDuracaoS\":{\"k\":\"number\"},\"idCopa\":{\"k\":\"number\",\"nulo\":true},\"dhCriacao\":{\"k\":\"string\"}}}}}}}]}}"
+      "value": "{\"schemas\":{\"ApiResponseBodyListString\":{\"properties\":{\"body\":{\"items\":{\"type\":[\"string\",\"null\"]},\"type\":[\"array\",\"null\"]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"ApiResponseBodyGameResumoDto\":{\"properties\":{\"body\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameResumoDto\"},{\"type\":\"null\"}]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"GameResumoDto\":{\"properties\":{\"conquistas\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameConquistaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"historico\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/GamePartidaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"meus\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameTotaisDto\"},{\"type\":\"null\"}]},\"ranking\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/GameRankingDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]}},\"type\":\"object\"},\"GameConquistaDto\":{\"properties\":{\"cdConquista\":{\"type\":[\"string\",\"null\"]},\"dhCriacao\":{\"type\":[\"string\",\"null\"]},\"nmConquista\":{\"type\":[\"string\",\"null\"]},\"txDescricao\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\"},\"GamePartidaDto\":{\"properties\":{\"cdDificuldade\":{\"type\":[\"string\",\"null\"]},\"cdJogo\":{\"type\":[\"string\",\"null\"]},\"cdModo\":{\"type\":[\"string\",\"null\"]},\"dhCriacao\":{\"type\":[\"string\",\"null\"]},\"id\":{\"type\":[\"integer\",\"null\"]},\"idCopa\":{\"type\":[\"integer\",\"null\"]},\"inVitoria\":{\"type\":[\"boolean\",\"null\"]},\"nrBots\":{\"type\":[\"integer\",\"null\"]},\"nrColocacao\":{\"type\":[\"integer\",\"null\"]},\"nrDuracaoS\":{\"type\":[\"integer\",\"null\"]},\"nrJogadores\":{\"type\":[\"integer\",\"null\"]},\"nrPontos\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"},\"GameTotaisDto\":{\"properties\":{\"nrJogos\":{\"type\":[\"integer\",\"null\"]},\"nrPartidas\":{\"type\":[\"integer\",\"null\"]},\"nrRecorde\":{\"type\":[\"integer\",\"null\"]},\"nrVitorias\":{\"type\":[\"integer\",\"null\"]},\"nrVitoriasDificil\":{\"type\":[\"integer\",\"null\"]},\"nrVitoriasOito\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"},\"GameRankingDto\":{\"properties\":{\"dsAvatar\":{\"type\":[\"string\",\"null\"]},\"idUsuario\":{\"type\":[\"integer\",\"null\"]},\"nmNome\":{\"type\":[\"string\",\"null\"]},\"nrPartidas\":{\"type\":[\"integer\",\"null\"]},\"nrRecorde\":{\"type\":[\"integer\",\"null\"]},\"nrVitorias\":{\"type\":[\"integer\",\"null\"]}},\"type\":\"object\"}},\"respostas\":{\"GET /games/favoritos\":\"ApiResponseBodyListString\",\"GET /games/resumo\":\"ApiResponseBodyGameResumoDto\"},\"front\":{\"GET /games/favoritos\":[{\"tipo\":\"string[]\",\"forma\":{\"k\":\"array\",\"item\":{\"k\":\"string\"}}}],\"GET /games/resumo\":[{\"tipo\":\"GameResumo\",\"forma\":{\"k\":\"object\",\"nome\":\"GameResumo\",\"campos\":{\"meus\":{\"k\":\"object\",\"nome\":\"GameTotais\",\"campos\":{\"nrPartidas\":{\"k\":\"number\"},\"nrVitorias\":{\"k\":\"number\"},\"nrRecorde\":{\"k\":\"number\"},\"nrJogos\":{\"k\":\"number\"},\"nrVitoriasDificil\":{\"k\":\"number\"},\"nrVitoriasOito\":{\"k\":\"number\"}}},\"ranking\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"GameRanking\",\"campos\":{\"idUsuario\":{\"k\":\"number\"},\"nmNome\":{\"k\":\"string\"},\"dsAvatar\":{\"k\":\"string\",\"nulo\":true},\"nrPartidas\":{\"k\":\"number\"},\"nrVitorias\":{\"k\":\"number\"},\"nrRecorde\":{\"k\":\"number\"}}}},\"conquistas\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"GameConquista\",\"campos\":{\"cdConquista\":{\"k\":\"string\"},\"nmConquista\":{\"k\":\"string\"},\"txDescricao\":{\"k\":\"string\"},\"dhCriacao\":{\"k\":\"string\",\"nulo\":true}}}},\"historico\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"GamePartida\",\"campos\":{\"id\":{\"k\":\"number\"},\"cdJogo\":{\"k\":\"string\"},\"cdModo\":{\"k\":\"string\"},\"nrPontos\":{\"k\":\"number\"},\"inVitoria\":{\"k\":\"boolean\"},\"nrColocacao\":{\"k\":\"number\"},\"nrJogadores\":{\"k\":\"number\"},\"nrBots\":{\"k\":\"number\"},\"cdDificuldade\":{\"k\":\"string\",\"nulo\":true},\"nrDuracaoS\":{\"k\":\"number\"},\"idCopa\":{\"k\":\"number\",\"nulo\":true},\"dhCriacao\":{\"k\":\"string\"}}}}}}}]}}"
     }
   ],
   "item": [
@@ -119,6 +119,49 @@
         "url": "{{baseUrl}}/api/v1/nord-tool/games/resumo?jogo=Jogo!",
         "description": "**GET /api/v1/nord-tool/games/resumo** — Meus números, o ranking, as conquistas e o histórico de um jogo\n\nEspera: 400 (ENTRADA_INVALIDA)."
       }
+    },
+    {
+      "name": "GET /games/favoritos (contrato)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, */*"
+          },
+          {
+            "key": "X-Obra",
+            "value": "{{idObra}}"
+          },
+          {
+            "key": "X-Fase",
+            "value": "{{idFase}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/nord-tool/games/favoritos"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.collectionVariables.get('nordContextoPronto') !== '1') { pm.execution.skipRequest(); }",
+              "eval(pm.collectionVariables.get('nordLib'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('nordLib'));",
+              "nord.verificar({\"op\":\"GET /games/favoritos\",\"status\":200});"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

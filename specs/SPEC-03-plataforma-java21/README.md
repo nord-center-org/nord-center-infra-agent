@@ -29,5 +29,5 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 | E06 | Node 24, npm ci, nginx sem root e Dependabot | frontend | em-andamento | zzNICK | `chore-spec-03-e06-node24-nginx` | — | 2026-12-18 |
 | E07 | Fim dos resíduos do Mocha | frontend | concluida | zzNICK | `chore-spec-03-e07-sem-mocha` | [nord-tool-frontend#384](https://github.com/nord-center-org/nord-tool-frontend/pull/384) | 2026-12-18 |
 | E08 | Troca do xlsx | frontend | em-andamento | zzNICK | `chore-spec-03-e08-xlsx` | — | 2026-12-18 |
-| E09 | Dependências com major atrasado | frontend | planejada | — | — | — | — |
+| E09 | Dependências com major atrasado | frontend | em-andamento | zzNICK | `chore-spec-03-e09-dependencias` | — | 2026-12-18 |
 | E10 | Gates bloqueantes no frontend | frontend | planejada | — | — | — | — |

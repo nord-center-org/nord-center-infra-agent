@@ -47,6 +47,35 @@
   ],
   "item": [
     {
+      "name": "Preparação: selecionar fase da conta de teste",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/v1/nord-tool/contexto/obras"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Contexto de teste disponível', function () {",
+              "  pm.expect(pm.response.code).to.eql(200);",
+              "  var obras = pm.response.json().body;",
+              "  var pares = [];",
+              "  (Array.isArray(obras) ? obras : []).forEach(function (o) { (o.fases || []).forEach(function (f) { if (o.id != null && f.id != null) pares.push([String(o.id), String(f.id)]); }); });",
+              "  var obra = pm.variables.get('idObra'); var fase = pm.variables.get('idFase');",
+              "  var opcoes = pares.filter(function (p) { return (!obra || p[0] === String(obra)) && (!fase || p[1] === String(fase)); });",
+              "  pm.expect(opcoes.length, 'Use conta com uma fase ou selecione idObra/idFase pelo runner').to.eql(1);",
+              "  pm.collectionVariables.set('idObra', opcoes[0][0]);",
+              "  pm.collectionVariables.set('idFase', opcoes[0][1]);",
+              "  pm.collectionVariables.set('nordContextoPronto', '1');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
       "name": "GET /escadinha · sem obra escolhida → 400",
       "event": [
         {
@@ -81,6 +110,49 @@
         "url": "{{baseUrl}}/api/v1/nord-tool/escadinha",
         "description": "**GET /api/v1/nord-tool/escadinha** — Torres e modelo de ciclos da obra escolhida (cabeçalho X-Obra)\n\nEspera: 400 (ENTRADA_INVALIDA)."
       }
+    },
+    {
+      "name": "GET /escadinha (contrato)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, */*"
+          },
+          {
+            "key": "X-Obra",
+            "value": "{{idObra}}"
+          },
+          {
+            "key": "X-Fase",
+            "value": "{{idFase}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/nord-tool/escadinha"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.collectionVariables.get('nordContextoPronto') !== '1') { pm.execution.skipRequest(); }",
+              "eval(pm.collectionVariables.get('nordLib'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('nordLib'));",
+              "nord.verificar({\"op\":\"GET /escadinha\",\"status\":200});"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

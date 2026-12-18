@@ -21,7 +21,21 @@ test("recortes versionados batem com o gerador e a collection geral", () => {
       const items = doc.item.filter(i => !i.name.startsWith("Preparação:"));
       assert.ok(items.length > 0);
       for (const i of items) {
-        assert.deepEqual(i.request, folhas(geral.item).find(original => original.name === i.name)?.request);
+        if (i.name.endsWith(" (contrato)")) {
+          const caso = slugs[slug].find(([op,,seletor]) => seletor && i.name === op + " (contrato)");
+          assert.ok(caso, "somente casos explicitamente selecionados");
+          const [op, status, seletor] = caso;
+          const orig = folhas(geral.item).filter(a => a.name.startsWith(op) && a.name.includes(seletor));
+          assert.equal(orig.length, 1);
+          const {description: _descricao, auth: _auth, ...publicavel} = orig[0].request;
+          assert.deepEqual(i.request, publicavel);
+          assert.deepEqual(i.event.find(e => e.listen === "test").script.exec, [
+            "eval(pm.collectionVariables.get('nordLib'));",
+            "nord.verificar(" + JSON.stringify({op,status}) + ");",
+          ]);
+        } else {
+          assert.deepEqual(i.request, folhas(geral.item).find(original => original.name === i.name)?.request);
+        }
         assert.equal(i.request.method, "GET");
         assert.ok(!i.request.auth);
       }

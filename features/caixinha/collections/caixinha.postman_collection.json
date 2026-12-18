@@ -42,7 +42,7 @@
     },
     {
       "key": "nordContratos",
-      "value": "{\"schemas\":{\"ApiResponseBodyCaixinhaListaDto\":{\"properties\":{\"body\":{\"anyOf\":[{\"$ref\":\"#/definitions/CaixinhaListaDto\"},{\"type\":\"null\"}]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"CaixinhaListaDto\":{\"properties\":{\"lancamentos\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/CaixinhaLancamentoDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"responsaveis\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/CaixinhaResponsavelDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]}},\"type\":\"object\"},\"CaixinhaLancamentoDto\":{\"properties\":{\"dtLancamento\":{\"type\":[\"string\",\"null\"]},\"idLancamento\":{\"type\":[\"integer\",\"null\"]},\"idResponsavel\":{\"type\":[\"integer\",\"null\"]},\"inLancado\":{\"type\":[\"boolean\",\"null\"]},\"inPago\":{\"type\":[\"boolean\",\"null\"]},\"nmResponsavel\":{\"type\":[\"string\",\"null\"]},\"nrVersao\":{\"type\":[\"integer\",\"null\"]},\"qtComprovantes\":{\"type\":[\"integer\",\"null\"]},\"txInsumo\":{\"type\":[\"string\",\"null\"]},\"vlValor\":{\"type\":[\"number\",\"null\"]}},\"type\":\"object\"},\"CaixinhaResponsavelDto\":{\"properties\":{\"idResponsavel\":{\"type\":[\"integer\",\"null\"]},\"inAtivo\":{\"type\":[\"boolean\",\"null\"]},\"nmResponsavel\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\"}},\"respostas\":{\"GET /caixinha/lancamentos\":\"ApiResponseBodyCaixinhaListaDto\"},\"front\":{\"GET /caixinha/lancamentos\":[{\"tipo\":\"CaixinhaLista\",\"forma\":{\"k\":\"object\",\"nome\":\"CaixinhaLista\",\"campos\":{\"lancamentos\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"CaixinhaLancamento\",\"campos\":{\"idLancamento\":{\"k\":\"number\"},\"dtLancamento\":{\"k\":\"string\"},\"idResponsavel\":{\"k\":\"number\"},\"nmResponsavel\":{\"k\":\"string\"},\"txInsumo\":{\"k\":\"string\"},\"vlValor\":{\"k\":\"number\"},\"inLancado\":{\"k\":\"boolean\"},\"inPago\":{\"k\":\"boolean\"},\"nrVersao\":{\"k\":\"number\"},\"qtComprovantes\":{\"k\":\"number\"}}}},\"responsaveis\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"CaixinhaResponsavel\",\"campos\":{\"idResponsavel\":{\"k\":\"number\"},\"nmResponsavel\":{\"k\":\"string\"},\"inAtivo\":{\"k\":\"boolean\"}}}}}}}]}}"
+      "value": "{\"schemas\":{\"ApiResponseBodyCaixinhaListaDto\":{\"properties\":{\"body\":{\"anyOf\":[{\"$ref\":\"#/definitions/CaixinhaListaDto\"},{\"type\":\"null\"}]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"CaixinhaListaDto\":{\"properties\":{\"lancamentos\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/CaixinhaLancamentoDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"responsaveis\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/CaixinhaResponsavelDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]}},\"type\":\"object\"},\"CaixinhaLancamentoDto\":{\"properties\":{\"dtLancamento\":{\"type\":[\"string\",\"null\"]},\"idLancamento\":{\"type\":[\"integer\",\"null\"]},\"idResponsavel\":{\"type\":[\"integer\",\"null\"]},\"inLancado\":{\"type\":[\"boolean\",\"null\"]},\"inPago\":{\"type\":[\"boolean\",\"null\"]},\"nmResponsavel\":{\"type\":[\"string\",\"null\"]},\"nrVersao\":{\"type\":[\"integer\",\"null\"]},\"qtComprovantes\":{\"type\":[\"integer\",\"null\"]},\"txInsumo\":{\"type\":[\"string\",\"null\"]},\"vlValor\":{\"type\":[\"number\",\"null\"]}},\"type\":\"object\"},\"CaixinhaResponsavelDto\":{\"properties\":{\"idResponsavel\":{\"type\":[\"integer\",\"null\"]},\"inAtivo\":{\"type\":[\"boolean\",\"null\"]},\"nmResponsavel\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\"},\"ApiResponseBodyListCaixinhaResponsavelDto\":{\"properties\":{\"body\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/CaixinhaResponsavelDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]}},\"respostas\":{\"GET /caixinha/lancamentos\":\"ApiResponseBodyCaixinhaListaDto\",\"GET /caixinha/responsaveis\":\"ApiResponseBodyListCaixinhaResponsavelDto\"},\"front\":{\"GET /caixinha/lancamentos\":[{\"tipo\":\"CaixinhaLista\",\"forma\":{\"k\":\"object\",\"nome\":\"CaixinhaLista\",\"campos\":{\"lancamentos\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"CaixinhaLancamento\",\"campos\":{\"idLancamento\":{\"k\":\"number\"},\"dtLancamento\":{\"k\":\"string\"},\"idResponsavel\":{\"k\":\"number\"},\"nmResponsavel\":{\"k\":\"string\"},\"txInsumo\":{\"k\":\"string\"},\"vlValor\":{\"k\":\"number\"},\"inLancado\":{\"k\":\"boolean\"},\"inPago\":{\"k\":\"boolean\"},\"nrVersao\":{\"k\":\"number\"},\"qtComprovantes\":{\"k\":\"number\"}}}},\"responsaveis\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"CaixinhaResponsavel\",\"campos\":{\"idResponsavel\":{\"k\":\"number\"},\"nmResponsavel\":{\"k\":\"string\"},\"inAtivo\":{\"k\":\"boolean\"}}}}}}}],\"GET /caixinha/responsaveis\":[{\"tipo\":\"CaixinhaResponsavel[]\",\"forma\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"CaixinhaResponsavel\",\"campos\":{\"idResponsavel\":{\"k\":\"number\"},\"nmResponsavel\":{\"k\":\"string\"},\"inAtivo\":{\"k\":\"boolean\"}}}}}]}}"
     }
   ],
   "item": [
@@ -119,6 +119,49 @@
         "url": "{{baseUrl}}/api/v1/nord-tool/caixinha/lancamentos?situacao=QUALQUER",
         "description": "**GET /api/v1/nord-tool/caixinha/lancamentos** — Lista os lançamentos (com qtComprovantes) e os responsáveis; filtros opcionais\n\nEspera: 400 (ENTRADA_INVALIDA)."
       }
+    },
+    {
+      "name": "GET /caixinha/responsaveis (contrato)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, */*"
+          },
+          {
+            "key": "X-Obra",
+            "value": "{{idObra}}"
+          },
+          {
+            "key": "X-Fase",
+            "value": "{{idFase}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/nord-tool/caixinha/responsaveis"
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "if (pm.collectionVariables.get('nordContextoPronto') !== '1') { pm.execution.skipRequest(); }",
+              "eval(pm.collectionVariables.get('nordLib'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('nordLib'));",
+              "nord.verificar({\"op\":\"GET /caixinha/responsaveis\",\"status\":200});"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
