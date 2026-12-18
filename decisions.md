@@ -99,3 +99,33 @@ O backend continua convertendo entre camadas à mão: fábrica `de(...)` no DTO,
 - **API de logs incerta:** a E06 reavalia Sentry Logs contra Grafana Cloud quando sair do bloqueio, e registra a escolha num ADR novo se mudar a ferramenta.
 
 **Alternativas descartadas:** GlitchTip ou Sentry hospedado por nós (exigiria mais um serviço no Railway, com custo); só logs no Railway (sem alerta nem agrupamento de erros).
+
+## ADR-019: Resend no plano gratuito para o e-mail transacional (SPEC-38)
+
+**Decisão:** o adaptador por API da SPEC-38 E04 usa o Resend no plano Free. O Mailjet Free fica como segunda opção, se o volume passar de 100 e-mails por dia antes de haver orçamento. O SMTP de hoje continua como padrão (`NORD_EMAIL_PROVEDOR=SMTP`) até a E05, e a troca é só de variável, sem deploy de código.
+
+**Limites conferidos em 2026-12-18**, nas páginas oficiais de preço:
+
+| Critério do plano (E03) | Resend Free | Mailjet Free | Brevo Free |
+|---|---|---|---|
+| Custo e cartão | US$ 0, "free-forever plan"; a página não exige cartão no Free ([preço](https://resend.com/pricing)) | US$ 0, "no credit card required for the free plan" ([preço](https://www.mailjet.com/pricing/)) | US$ 0, "Free forever, no credit card needed" ([preço](https://www.brevo.com/pricing/)) |
+| Cota | 100 por dia, 3.000 por mês | 200 por dia, 6.000 por mês | Não confirmada: a página de preço só mostra a cota dos planos pagos, e a central de ajuda respondeu 403 |
+| API HTTP | Sim (API REST, também SMTP) | Sim (Send API, também SMTP) | Não confirmado na página; a página cita "Free SMTP server" |
+| DKIM, SPF e DMARC no domínio próprio | Sim | Não citado na página de preço | Não citado na página de preço |
+| Rejeições e reclamações | Detalhe de rejeições, 1 webhook com todos os eventos | Webhooks citados no Free; rejeições não detalhadas | Não confirmado |
+| Marca do provedor no e-mail | Não citada | O "No Mailjet Logo" só aparece do Essential para cima, o que indica logo no Free | Selo "Sent by Brevo" no Free; removê-lo é pago |
+| Retenção dos registros | 30 dias | Não citada | Não citada |
+| Servidor (SPEC-20) | "Multi-region", com escolha da região de envio; GDPR | DPA no rodapé; região não citada | Não confirmado |
+
+**Por quê:**
+- **O Resend é o único com fonte para os critérios técnicos:** API HTTP, DKIM/SPF/DMARC no domínio próprio, detalhe de rejeições e webhook. É também o único sem a marca do provedor no e-mail, o que importa para os avisos de cobrança da SPEC-22.
+- **A cota menor (100 por dia) cabe no MVP:** os envios de hoje são cadastro, confirmação, nova senha, aprovação e exclusão, e a fila da E01 segura o excedente para o dia seguinte, em vez de perder.
+- **O Mailjet tem o dobro da cota,** mas põe o logo no Free, e o DKIM não aparece na página.
+- **O Brevo ficou sem a cota do Free confirmada,** e também põe o selo no Free.
+
+**Limites aceitos e como lidar:**
+- **Volume não medido:** os 90 dias de cadastros e avisos não foram contados, porque o banco de produção não está acessível aos agentes. A fila registra cada envio (`email_envio`), e a contagem diária entra no log do job. Se passar de 80 por dia, o Mailjet é reavaliado antes de qualquer plano pago.
+- **Envio sem domínio próprio:** a página não diz se o Free envia para qualquer destinatário sem domínio verificado. Isso é conferido na criação da conta (passo 👤 da E04). Se exigir domínio, a ativação espera a E05, como a P2 já prevê.
+- **Transferência internacional:** o Resend entra como suboperador na SPEC-20 E07, com a região escolhida na criação da conta.
+
+**Alternativas descartadas:** Gmail pessoal (o critério da spec é sair dele); servidor SMTP próprio (custo de VPS e reputação de IP).

@@ -34,7 +34,7 @@
 - **Contexto:** a spec pede um provedor no plano gratuito. Os limites gratuitos mudam com frequência, então o plano não fixa números: o ADR da E03 confere as páginas de preço no dia e mede o volume real dos últimos 90 dias.
 - **Recomendação:** decidir pelo ADR da E03, etapa própria que sai antes, entre Brevo, Resend e Mailjet, pelo critério: cota com folga sobre o volume, sem cartão, API HTTP, DKIM no domínio próprio e registro de rejeições. A conta é criada pelo Nicolas (passo 👤 da E04), sem custo.
 - **Decidir em:** E04
-- **Resposta:** pendente
+- **Resposta:** Resend no plano Free, conforme o ADR-019 (limites conferidos em 2026-12-18); Mailjet Free como segunda opção se passar de 100 e-mails por dia. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P2 — Até o domínio existir, o envio continua pelo Gmail pessoal?
 
