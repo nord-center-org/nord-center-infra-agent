@@ -1,6 +1,6 @@
 # SPEC-24 — Spec
 
-> Copiado do plano de origem ("NordTool — Plano de specs", 26/11/2026). A situação atual ainda não foi conferida no código: confira antes de escrever o plano de implementação (policies/specs.md, seção 3).
+> Copiado do plano de origem ("NordTool — Plano de specs", 26/11/2026). A situação atual foi conferida no código em 2026-12-18; veja a tabela no fim.
 
 **Origem:** pedido de documentar todas as funcionalidades do sistema, menos as de segurança, como uma das primeiras entregas. A partir daí, cada spec nova fica documentada numa pasta junto com as collections da funcionalidade, no projeto de infra e seguindo SDD. Reaproveita a parte de documentação que estava na SPEC-14 (fichas, collections, READMEs e mapa do sistema).
 
@@ -87,3 +87,19 @@ specs/
 - READMEs e mapa: 2 a 3 dias (16 a 24 horas).
 
 No MVP entram as duas primeiras partes, de 11 a 16 dias (88 a 128 horas).
+
+## Situação atual conferida no código (2026-12-18)
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| `policies/features.md` define `features/<slug>/` com ficha e versões | sim | Seção 4; sem `contexto/` e sem `collections/`. |
+| `templates/feature/vN.md` traz pedido, escopo, especificação por repositório, decisões e validação | sim | Também há `templates/feature/README.md` (ficha). |
+| Catálogo `features/README.md` vazio, ~30 telas sem registro | diferente | Hoje são 43 pastas registradas. A lista "ainda sem registro" tem ~12 rotas, com duplicatas e `/configuracoes` já registrada; o catálogo repete `bloco-notas`. |
+| Não há contexto por repositório | sim | Nenhuma pasta de `features/` tem `contexto/`; as specs (`specs/SPEC-NN/contexto/`) já têm. |
+| Não há collections | diferente | Há a collection geral gerada `collections/nord-tool/` (339 operações, 733 requisições, Postman v2.1) e `scripts/api/newman-run.ps1 -Feature <slug>`; falta só o recorte por funcionalidade. |
+| Collection "Bruno" | diferente | O que existe é Postman com Newman; ver P1. |
+| Não há lugar para specs transversais | diferente | `specs/SPEC-NN-*/` já existe (policies/specs.md), com spec, plano, decisões e contexto. |
+| `get_feature_context` no MCP | não encontrado | Só `get_project_context`, que devolve os catálogos inteiros. |
+| Garantia de documentação no PR | não encontrado | Nem o MCP nem o CI conferem `features/<slug>/`. |
+| READMEs com o mesmo esqueleto | diferente | Backend 10 seções, SQL 5, infra 4, frontend 1. |
+| Mapa do sistema | não encontrado | `docs/architecture.md` trata da infra de agentes, não do NordTool. |
