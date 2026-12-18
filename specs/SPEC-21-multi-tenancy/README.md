@@ -5,7 +5,7 @@
 | ID | SPEC-21 |
 | Tipo | implementacao |
 | Prioridade | MVP |
-| Plano | pendente |
+| Plano | aprovado 2026-12-18 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-03, SPEC-11 |
 | Depende de | SPEC-11 (backup antes da migração de dados), SPEC-03 (versão nova) e o ADR da política de testes (SPEC-01). |
@@ -13,7 +13,7 @@
 
 Cada empresa cliente vira uma **conta**, e todo dado passa a pertencer a uma conta. Um usuário só enxerga os dados da conta em que está logado; nem um bug numa query deixa vazar dado de outro cliente. A spec também traz o cadastro self-service da empresa, os convites de usuários e os módulos liberados por conta.
 
-Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) espera a aprovação do responsável, com as perguntas em [decisoes.md](decisoes.md). Backend e SQL (E01 a E11) com a Helena; telas (E12 a E14) com o Bento.
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). Backend e SQL (E01 a E11) com a Helena; telas (E12 a E14) com o Bento.
 
 ## Etapas
 
