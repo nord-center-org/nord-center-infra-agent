@@ -16,11 +16,11 @@
 - **Contexto:** a tabela da rodada informa preferências, não o resultado da pesquisa de marca ou da revisão das artes.
 - **Recomendação:** liberar por lote com evidência suficiente; manter casos inconclusivos fora, começando a triagem por Arka-Nord e Apex Run. Não promover alternativa automaticamente.
 - **Decidir em:** E02
-- **Resposta:** pendente
+- **Resposta:** liberar por lote com evidência suficiente; manter casos inconclusivos fora, começando a triagem por Arka-Nord e Apex Run. Não promover alternativa automaticamente. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P2 — Qual público a equipe pode liberar no primeiro lote após a validação de proteção?
 
 - **Contexto:** a E03 inventaria os controles e a E04 deve produzir os testes de proteção, sem depender desta resposta.
 - **Recomendação:** preservar elegibilidade atual até revisão jurídica/do produto, testes com perfis fictícios e registro de decisão do dono.
 - **Decidir em:** E05
-- **Resposta:** pendente
+- **Resposta:** preservar elegibilidade atual até revisão jurídica/do produto, testes com perfis fictícios e registro de decisão do dono. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
