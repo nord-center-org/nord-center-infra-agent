@@ -12,11 +12,10 @@ O NordTool tem um app Android (feature [`app-android`](../features/app-android/R
 
 1. **Mudou o app:** no mesmo PR do frontend,
    - aumente `versionCode` (+1) e `versionName` em `android/app/build.gradle`;
-   - gere o APK assinado com `./gradlew assembleRelease`;
-   - copie o resultado para `public/app/nordtool.apk`;
-   - atualize `public/app/versao.json` com o mesmo `versionCode` e `versionName` (o app instalado lê esse arquivo para se atualizar sozinho; o teste `appAndroidVersao.test.ts` falha se não bater);
-   - confira com `apksigner verify` que a assinatura é a mesma da versão anterior.
-2. **Assine sempre com a chave original**, que está com o Nick (`nordtool.jks` + `assinatura.properties`). Ela nunca vai para o repositório. Sem a chave, peça ao Nick; nunca gere uma chave nova, porque o Android recusa instalar a atualização por cima.
+   - atualize `public/app/versao.json` com o mesmo `versionCode` e `versionName` (o app instalado lê esse arquivo para se atualizar sozinho);
+   - rode o workflow **APK assinado** do frontend na branch do PR (Actions → "APK assinado" → Run workflow). Ele gera o APK, confere o certificado e a versão, publica em `public/app/nordtool.apk` na própria branch e roda a Pipeline no commit novo;
+   - o teste `appAndroidVersao.test.ts` falha se o `versao.json` não bater com o `build.gradle` ou com a versão de dentro do APK publicado.
+2. **A chave de assinatura fica só nos segredos do repositório frontend**, usados pelo workflow "APK assinado". Ela nunca vai para um repositório nem para a pasta de trabalho de um agente. Nunca gere outra chave: o Android recusa instalar a atualização por cima, e todos teriam de reinstalar o app.
 3. **Nova função do site que o app não suporta:** adapte o app na mesma entrega e gere o APK novo. Exemplos: câmera, microfone, notificação, abrir arquivo, compartilhar.
 4. **Domínio publicado mudou:** gere o APK com `-PenderecoNordTool=<novo endereço>` na mesma entrega.
 5. Registre a mudança do app como versão nova ou correção da feature `app-android`.
