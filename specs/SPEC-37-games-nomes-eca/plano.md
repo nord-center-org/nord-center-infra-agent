@@ -70,6 +70,14 @@ A preparação e os testes não dependem da P2. O ambiente de teste usa perfis f
 
 1. 🤖 Com o desenho da E03, preparar e testar por etapas as proteções de menor/responsável, voz, moderação e emulação restrita. Verificar as restrições no servidor e nas telas, a ausência de hospedagem de jogos comerciais e de compra aleatória paga, conforme a spec. Entregar evidências para a E05 sem ativação pública.
 
+**Nota da execução (2026-12-19):** a E04 entra por partes, cada uma com teste no servidor.
+1. Emulação restrita: subacesso `GAMES_EMULACAO`, exigido no servidor para biblioteca, capa e salas SNES. Quem não tem a liberação vê "Emulação não liberada", e quem já estava com a sessão aberta não perde o acesso (backend #237).
+2. Denúncia, banimento temporário e recurso: tabelas no SQL #129 e regras no backend da parte 2. Os registros entram no inventário da SPEC-20 (grupo 21).
+3. Voz para menores só com contatos.
+4. Idade e responsável, com o aceite da SPEC-20.
+
+As telas são do Bento. Nada muda o público atual.
+
 **Aceite:** evidências anexadas, com resultados e lacunas, inclusive por link direto e por sala. Permanece o público atual.
 
 ## E05 — Liberação de público e emuladores
