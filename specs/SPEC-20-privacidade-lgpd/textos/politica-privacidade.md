@@ -32,7 +32,7 @@ Convidados de casamento, familiares no financeiro e funcionários de obra são c
 Só com quem precisa para o NordTool funcionar:
 - **hospedagem:** Railway, onde ficam o site, o servidor e o banco;
 - **e-mail:** o serviço que envia confirmações, recuperação de senha e avisos;
-- **assistente Lugia:** o provedor de IA do modelo escolhido (Anthropic, OpenAI, Google, Groq, OpenRouter, Mistral ou NVIDIA) recebe o que você escreve e envia para a Lugia;
+- **assistente Lugia:** o provedor de IA do modelo escolhido (Anthropic, OpenAI, Google, Groq, OpenRouter, Mistral ou NVIDIA) recebe o que você escreve e envia para a Lugia; pedimos a cada provedor que não guarde nem treine com isso onde ele permite, mas nos planos gratuitos do Gemini (Google) e da NVIDIA o provedor pode usar o conteúdo para melhorar os produtos dele. Se não quiser isso, escolha outro modelo;
 - **erros técnicos:** o Sentry recebe só a tela, a versão e um código do erro, sem nenhum dado seu;
 - **redes sociais:** YouTube, Instagram ou TikTok, só quando você conecta sua conta e publica;
 - **GitHub:** só para quem usa a integração da Central de entregas;
