@@ -24,5 +24,5 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) aguarda a
 | E01 | Inventário e busca de nomes/arte (MVP) | infra | concluida | zzNICK | `docs-spec-37-e01-inventario` | [nord-center-infra-agent#321](https://github.com/nord-center-org/nord-center-infra-agent/pull/321) | 2026-12-18 |
 | E02 | Troca visual e compatibilidade (MVP) | frontend, infra | em-andamento | zzNICK | `feature-spec-37-e02-nomes` | — | 2026-12-18 |
 | E03 | Planejamento de acesso etário e moderação | infra, backend, frontend | concluida | zzNICK | `docs-spec-37-e03-acesso-etario` | [nord-center-infra-agent#298](https://github.com/nord-center-org/nord-center-infra-agent/pull/298) | 2026-12-18 |
-| E04 | Preparar e testar as proteções | infra, backend, frontend | planejada | — | — | — | — |
+| E04 | Preparar e testar as proteções | infra, backend, frontend | em-andamento | zzNICK | `feature-spec-37-e04-protecao-games` | — | 2026-12-19 |
 | E05 | Liberação de público e emuladores | infra | planejada | — | — | — | — |
