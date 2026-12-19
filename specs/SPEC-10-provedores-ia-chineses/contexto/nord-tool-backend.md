@@ -16,6 +16,6 @@ Conferido em `origin/develop` em 2026-12-19.
 
 | Etapa | Arquivos |
 |---|---|
-| E02 | `LugiaProperties`, registro novo dos provedores compatíveis, `LugiaServiceImplTest` |
+| E02 | `LugiaProperties`, registro novo dos provedores compatíveis, `LugiaOpenRouterProvider` (`provider.only`, `allow_fallbacks`), `LugiaServiceImplTest` |
 | E03 | `LugiaServiceImpl`, `LugiaProperties`, `LugiaServiceImplTest` |
 | E05 | `LugiaServiceImpl`, registro dos provedores |

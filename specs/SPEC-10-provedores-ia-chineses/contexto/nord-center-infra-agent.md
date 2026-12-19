@@ -11,6 +11,6 @@ Conferido em `origin/develop` em 2026-12-19.
 
 | Etapa | Arquivos |
 |---|---|
-| E01 | `specs/SPEC-10-provedores-ia-chineses/teste-openrouter.md` |
+| E01 | `specs/SPEC-10-provedores-ia-chineses/endpoints-openrouter.md` |
 | E03 | ADR da política de dados por provedor, `suboperadores.md` |
 | E04 | `docs/agentes/modelos-abertos.md` |

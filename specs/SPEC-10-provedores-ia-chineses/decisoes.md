@@ -16,7 +16,7 @@
 ### D1 — Pesos abertos fora da China, por padrão
 
 - **Decisão:** DeepSeek e Qwen entram por provedores fora da China (OpenRouter com `data_collection: deny`, Groq ou Ollama local). As APIs hospedadas na China (DeepSeek, Moonshot, Zhipu, Alibaba China) não entram sem decisão do Nicolas.
-- **Por quê:** a Lugia recebe dados pessoais, e mandar isso para a China é transferência internacional (LGPD, art. 33). Os pesos abertos dão o mesmo modelo sem essa transferência. No OpenRouter, a garantia vem dos provedores ignorados na conta (E01) e de `provider.ignore` em cada pedido (E02), não do `data_collection`, que só trata de guarda e treino.
+- **Por quê:** a Lugia recebe dados pessoais, e mandar isso para a China é transferência internacional (LGPD, art. 33). Os pesos abertos dão o mesmo modelo sem essa transferência. No OpenRouter, a garantia vem de uma lista fechada de endpoints com local de inferência comprovado (E01), enviada em `provider.only` com `allow_fallbacks: false` em cada pedido (E02). Lista de ignorados e sede do fornecedor não bastam: o OpenRouter pode acrescentar endpoints ou trocar numa falha, e a sede não prova onde a inferência roda. Sem a lista, nenhum dado real vai para esses modelos.
 - **Alternativas descartadas:** API oficial de cada provedor desde o início.
 - **Decidido por:** agente (Claude Code).
 
@@ -39,9 +39,9 @@
 ### P1 — Onde os modelos chineses rodam
 
 - **Contexto:** os pesos abertos de DeepSeek e Qwen rodam no OpenRouter, no Groq ou no Ollama local. Kimi e GLM, pela API oficial, ficam na China.
-- **Recomendação:** só fora da China (D1). As APIs na China ficam para depois, com o provedor antes na lista de suboperadores e com a regra da E03.
+- **Recomendação:** só fora da China, por endpoint com local de inferência comprovado e lista fechada (D1). As APIs na China ficam para depois, com o provedor antes na lista de suboperadores e com a regra da E03.
 - **Decidir em:** E01
-- **Resposta:** só fora da China (D1). As APIs na China ficam para depois, com o provedor antes na lista de suboperadores e com a regra da E03. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
+- **Resposta:** só fora da China, por endpoint com local de inferência comprovado e lista fechada (D1). As APIs na China ficam para depois, com o provedor antes na lista de suboperadores e com a regra da E03. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
 
 ### P2 — Quais modelos primeiro
 
@@ -53,9 +53,9 @@
 ### P3 — O que conta como contexto sensível
 
 - **Contexto:** a regra da E03 esconde o provedor "sem dados pessoais" quando a conversa tem dados pessoais.
-- **Recomendação:** qualquer anexo, e caderno aberto de Financeiro, Casamento ou Fitness. Na dúvida, o módulo conta como sensível.
+- **Recomendação:** qualquer anexo e qualquer caderno de Financeiro, Casamento ou Fitness, na mensagem atual ou em qualquer mensagem do histórico. Na dúvida, o módulo conta como sensível.
 - **Decidir em:** E03
-- **Resposta:** qualquer anexo, e caderno aberto de Financeiro, Casamento ou Fitness. Na dúvida, o módulo conta como sensível. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
+- **Resposta:** qualquer anexo e qualquer caderno de Financeiro, Casamento ou Fitness, na mensagem atual ou em qualquer mensagem do histórico. Na dúvida, o módulo conta como sensível. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
 
 ### P4 — Provedor pago com custo baixo
 

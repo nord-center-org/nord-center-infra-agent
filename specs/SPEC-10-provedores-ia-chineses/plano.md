@@ -6,32 +6,29 @@
 
 | Etapa | Itens da spec | Repositórios | Estimativa | Depende de |
 |---|---|---|---|---|
-| E01 Teste pelo OpenRouter, só configuração | critério 1 | infra | 3–4 h | — |
-| E02 Provedor genérico por configuração | 1, 2 e critério 2 | backend, frontend, infra | 14–18 h | E01 |
+| E01 Levantamento dos endpoints do OpenRouter | base do critério 1 | infra | 3–4 h | — |
+| E02 Provedor genérico e lista fechada de endpoints | 1, 2 e critérios 1 e 2 | backend, frontend, infra | 16–20 h | E01 |
 | E03 Regra de dados por provedor | 3 e critério 3 | backend, frontend, infra | 12–16 h | E02 |
 | E04 Agentes de código | 4 | infra | 4–6 h | SPEC-02 E01 (papéis) |
 | E05 Métricas por provedor | 5 e critério 4 | backend | 6–8 h | SPEC-06 E07 (métricas) |
 
 **Ordem e paralelismo:** E01 → E02 → E03 em sequência, porque mexem nos mesmos arquivos da Lugia (`LugiaProperties`, `LugiaServiceImpl`, `utils/lugia.ts`). A E04 pode andar junto, só na infra, depois que a SPEC-02 definir os papéis. A E05 espera a SPEC-06 ter métricas. Fora do MVP: a Lugia não está na venda.
 
-## E01 — Teste pelo OpenRouter, só configuração
+## E01 — Levantamento dos endpoints do OpenRouter
 
-O OpenRouter já serve DeepSeek e Qwen, e cada pedido da Lugia já vai com `provider.data_collection: "deny"`. Escolher modelos gratuitos (`:free`) desses dois e ligá-los só por `LUGIA_MODELOS_OPENROUTER`, sem código. O OpenRouter é intermediário: um mesmo modelo pode ser servido por vários provedores, e o `data_collection` só trata de guarda e treino, não de onde roda. Por isso, antes de ligar, a conta do OpenRouter passa a ignorar os provedores com inferência na China, e o roteiro confere qual provedor respondeu (D1).
+O OpenRouter é intermediário: um mesmo modelo pode ser servido por vários endpoints, ele pode trocar de endpoint numa falha e acrescentar endpoints novos sem aviso. Uma lista de ignorados só exclui o que já se conhece, a sede do fornecedor não prova onde a inferência roda, e o `data_collection` trata só de guarda e treino. Por isso a E01 não liga nada na Lugia: ela só levanta, para DeepSeek e Qwen gratuitos, quais endpoints têm local de inferência comprovado fora da China (D1). A proteção (lista fechada, sem fallback) vem na E02, e só depois dela algum dado real vai para esses modelos.
 
 **Execução:** (em ordem; 🤖 IA entrega por PR, 👤 só uma pessoa faz; a execução para no primeiro 👤 pendente)
 
-1. 🤖 `specs/SPEC-10-provedores-ia-chineses/teste-openrouter.md` na infra: os ids gratuitos de DeepSeek e Qwen conferidos na lista pública de modelos do OpenRouter, com os provedores que servem cada um e a sede deles; a lista de provedores a ignorar (os com inferência na China); o valor sugerido para a variável (nomes, sem chave); e o roteiro de teste (streaming, modo Automático, anexo recusado por quem não lê anexos, provedor que respondeu no registro de atividade da conta).
-2. 👤 **Nicolas, no OpenRouter (configurações da conta):** incluir em provedores ignorados os da lista do passo 1. Não tem custo. Conferir: os provedores aparecem como ignorados, e na página de cada modelo escolhido resta ao menos um provedor fora da China. **Confirmado:** pendente
-3. 👤 **Nicolas, no Railway (serviço do backend):** acrescentar os ids do passo 1 a `LUGIA_MODELOS_OPENROUTER`. Conferir: os modelos aparecem no seletor da Lugia, e uma pergunta recebe a resposta em streaming. **Confirmado:** pendente
-4. 🤖 Registrar o resultado do roteiro (tempo da primeira palavra, erros e o provedor que respondeu) no mesmo arquivo.
+1. 🤖 `specs/SPEC-10-provedores-ia-chineses/endpoints-openrouter.md` na infra: os ids gratuitos de DeepSeek e Qwen na lista pública de modelos do OpenRouter, os endpoints que servem cada um, o local de inferência de cada endpoint com a fonte (documentação do fornecedor ou do OpenRouter) e a data da conferência. Endpoint sem local comprovado fica de fora. Sai também a proposta da lista fechada por modelo para a E02, só com nomes, sem chave.
 
-**Aceite:** um modelo DeepSeek ou Qwen responde na Lugia em streaming, só por configuração (critério 1), e o registro de atividade mostra que respondeu um provedor fora da China.
+**Aceite:** cada modelo proposto tem ao menos um endpoint com local de inferência comprovado fora da China, com a fonte. Nenhum modelo foi ligado na Lugia e nenhum dado real foi enviado.
 
 ## E02 — Provedor genérico por configuração
 
 Hoje Groq, OpenRouter, Mistral e NVIDIA já herdam `LugiaChatCompletionsProvider` e repetem em 429/5xx por `LugiaSseHttp.postarComRetentativa`. Mesmo assim, cada provedor é uma classe com URL, chave e lista de modelos fixas, e o frontend tem o tipo `ProvedorIa` fechado. A etapa troca isso por uma lista em configuração.
 
-- **Backend, OpenRouter:** `LUGIA_OPENROUTER_PROVEDORES_IGNORADOS` vai em `provider.ignore` de cada pedido, a mesma lista da E01. Assim a restrição não depende só da conta.
+- **Backend, OpenRouter, lista fechada:** `LUGIA_OPENROUTER_ENDPOINTS`, um mapa de modelo para a lista de endpoints aprovados na E01. Cada pedido a um desses modelos vai com `provider.only` igual à lista e `allow_fallbacks: false`, para o OpenRouter não sair dela nem numa falha. Modelo de DeepSeek ou Qwen sem lista não aparece no seletor, não entra no Automático e, se for pedido por id, é recusado sem chamar o OpenRouter. Os modelos que já estão em `LUGIA_MODELOS_OPENROUTER` continuam como hoje.
 - **Backend:** `LUGIA_PROVEDORES_COMPATIVEIS`, uma lista JSON com `id`, `nome`, `baseUrl`, o nome da variável da chave, modelos, `leAnexos`, `gratuito` e `sede`. Um registro cria um provedor por item, com a mesma retentativa. Fica vazio por padrão. Não há modelo padrão no código. O `id` não pode repetir um provedor fixo, e uma `baseUrl` sem HTTPS é recusada na partida.
 - **Frontend:** `ProvedorIa` aceita um id vindo do servidor, e o rótulo vem do `nome` em `/lugia/modelos`. Os rótulos fixos continuam para os provedores atuais.
 - **Infra:** `suboperadores.md` da SPEC-20 diz que o provedor novo entra na lista no mesmo PR que o liga. A E02 documenta isso no guia da variável.
@@ -39,22 +36,24 @@ Hoje Groq, OpenRouter, Mistral e NVIDIA já herdam `LugiaChatCompletionsProvider
 
 **Execução:**
 
-1. 🤖 Backend: `LugiaProperties`, um `LugiaProvedoresCompativeis` (registro), testes em `LugiaServiceImplTest` (provedor da lista aparece, conversa em streaming com servidor falso, 429 repete, id repetido e URL sem HTTPS recusados).
+1. 🤖 Backend: `LugiaProperties`, um `LugiaProvedoresCompativeis` (registro), o envio de `provider.only` e `allow_fallbacks: false` no `LugiaOpenRouterProvider`, testes em `LugiaServiceImplTest`: provedor da lista aparece; conversa em streaming com servidor falso; 429 repete; id repetido e URL sem HTTPS recusados; o pedido leva `only` e `allow_fallbacks: false`; modelo chinês sem lista não aparece e, pedido por id, é recusado sem chamada.
 2. 🤖 Frontend: `utils/lugia.ts` e o seletor, com teste do rótulo vindo do servidor; novidade na tela inicial (`policies/novidades.md`).
+3. 👤 **Nicolas, no Railway (serviço do backend), depois do merge do backend:** gravar `LUGIA_OPENROUTER_ENDPOINTS` com a lista da E01 e acrescentar os mesmos ids a `LUGIA_MODELOS_OPENROUTER`. Não tem custo. Conferir: os modelos aparecem no seletor, uma pergunta de teste sem dados pessoais recebe a resposta em streaming, e o registro de atividade da conta do OpenRouter mostra um endpoint da lista. **Confirmado:** pendente
+4. 🤖 Registrar o resultado (tempo da primeira palavra, erros e o endpoint que respondeu) em `endpoints-openrouter.md`.
 
-**Aceite:** num teste, um segundo provedor compatível entra só pela lista, sem classe nova, e responde em streaming (critério 2).
+**Aceite:** num teste, um segundo provedor compatível entra só pela lista, sem classe nova, e responde em streaming (critério 2). Um modelo DeepSeek ou Qwen responde na Lugia em streaming só por configuração e só por endpoint da lista fechada (critério 1).
 
 ## E03 — Regra de dados por provedor
 
-A Lugia recebe dados pessoais (Financeiro, Casamento, anexos, cadernos abertos). Cada provedor ganha a marca `dadosPessoais` (`sim` ou `nao`). Um provedor marcado `nao` some do seletor e sai da cadeia do Automático quando a conversa tem anexo ou contexto de módulo sensível (P3). O modo agente continua só com o provedor atual. Um ADR na infra registra a regra.
+A Lugia recebe dados pessoais (Financeiro, Casamento, anexos, cadernos abertos). Cada provedor ganha a marca `dadosPessoais` (`sim` ou `nao`). Um provedor marcado `nao` some do seletor e sai da cadeia do Automático quando a conversa tem dado sensível (P3) em qualquer ponto: anexo na mensagem atual, anexo ou caderno sensível em mensagem anterior do histórico já carregado, ou caderno sensível aberto. Uma conversa que já teve dado sensível fica marcada assim até o fim, mesmo que o anexo saia da tela, e trocar para um provedor `nao` no meio dela é recusado; para usar esse provedor, a pessoa abre uma conversa nova. O modo agente continua só com o provedor atual. Um ADR na infra registra a regra.
 
 **Execução:**
 
 1. 🤖 Backend: a marca na configuração (padrão `sim` para os provedores fixos, que já estão na lista de suboperadores), o filtro em `LugiaServiceImpl` na escolha e na cadeia do Automático, e uma recusa clara se alguém forçar o provedor por id. Testes em `LugiaServiceImplTest`.
-2. 🤖 Frontend: o seletor esconde o provedor e mostra o motivo quando a conversa tem anexo.
+2. 🤖 Frontend: o seletor esconde o provedor e mostra o motivo quando a conversa tem ou já teve dado sensível, com a opção de abrir uma conversa nova.
 3. 🤖 Infra: ADR da política de dados por provedor e a coluna nova em `specs/SPEC-20-privacidade-lgpd/suboperadores.md`.
 
-**Aceite:** os testes cobrem: com anexo, o provedor `nao` some da escolha e da cadeia; sem anexo e fora de módulo sensível, ele aparece; o modo agente não muda (critério 3).
+**Aceite:** os testes cobrem: com anexo na mensagem atual ou em mensagem anterior, ou com caderno sensível no histórico, o provedor `nao` some da escolha e da cadeia, e a troca para ele é recusada; numa conversa nova, sem anexo e fora de módulo sensível, ele aparece; o modo agente não muda (critério 3).
 
 ## E04 — Agentes de código
 
@@ -80,7 +79,7 @@ Com as métricas da SPEC-06 E07, contar por provedor: latência da primeira pala
 
 | Etapa | Branch |
 |---|---|
-| E01 | `docs-spec-10-e01-openrouter` |
+| E01 | `docs-spec-10-e01-endpoints` |
 | E02 | `feature-spec-10-e02-provedor-generico` |
 | E03 | `feature-spec-10-e03-regra-dados` |
 | E04 | `docs-spec-10-e04-agentes-codigo` |
@@ -89,6 +88,7 @@ Com as métricas da SPEC-06 E07, contar por provedor: latência da primeira pala
 ## Riscos
 
 - **Modelo gratuito some ou muda de id:** os ids ficam só na variável. A E01 registra a data da conferência.
+- **Endpoint novo ou fallback no OpenRouter:** a lista fechada com `allow_fallbacks: false` (E02) impede que o pedido saia dos endpoints aprovados; sem lista, o modelo nem aparece.
 - **Transferência internacional:** um provedor com API hospedada na China fica fora por padrão (D1). Ligá-lo depende de decisão do Nicolas e entra antes na lista de suboperadores.
 - **Configuração errada derruba a partida:** a validação da E02 recusa com uma mensagem que diz o item e o campo, e há teste para isso.
 - **Custo:** nenhum provedor pago entra sem autorização expressa (D3).

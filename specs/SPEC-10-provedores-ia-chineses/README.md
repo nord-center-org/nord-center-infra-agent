@@ -21,8 +21,8 @@ Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md)
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Teste pelo OpenRouter, só configuração | infra | planejada | — | — | — | — |
-| E02 | Provedor genérico por configuração | backend, frontend, infra | planejada | — | — | — | — |
+| E01 | Levantamento dos endpoints do OpenRouter | infra | planejada | — | — | — | — |
+| E02 | Provedor genérico e lista fechada de endpoints | backend, frontend, infra | planejada | — | — | — | — |
 | E03 | Regra de dados por provedor | backend, frontend, infra | planejada | — | — | — | — |
 | E04 | Agentes de código | infra | bloqueada | — | — | — | — |
 | E05 | Métricas por provedor | backend | bloqueada | — | — | — | — |
