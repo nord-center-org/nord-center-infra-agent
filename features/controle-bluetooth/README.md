@@ -30,7 +30,7 @@ No app Android, o celular vira um controle de videogame Bluetooth do computador.
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
-| [v1](v1.md) | 2026-12-19 | Celular como gamepad Bluetooth do PC (app 16.0) | `feature-controle-bluetooth` | [frontend#411](https://github.com/nord-center-org/nord-tool-frontend/pull/411), [frontend#412](https://github.com/nord-center-org/nord-tool-frontend/pull/412), mãe e infra (links no v1.md) |
+| [v1](v1.md) | 2026-12-19 | Celular como gamepad Bluetooth do PC (app 16.0) | `feature-controle-bluetooth` | [frontend#411](https://github.com/nord-center-org/nord-tool-frontend/pull/411), [frontend#412](https://github.com/nord-center-org/nord-tool-frontend/pull/412), [frontend#413](https://github.com/nord-center-org/nord-tool-frontend/pull/413), [infra#341](https://github.com/nord-center-org/nord-center-infra-agent/pull/341) |
 
 ## Correções
 
