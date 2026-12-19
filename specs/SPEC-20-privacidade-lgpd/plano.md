@@ -229,6 +229,10 @@ Os casos de QA com duas empresas dependem da SPEC-21. Até lá vale a regra glob
 
 **Aceite:** em `develop`, o job apaga o que passou do prazo e deixa o resto.
 
+**Nota da execução (2026-12-19):** o passo 1 entrou com o [SQL #128](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/128) e o [backend #235](https://github.com/nord-center-org/nord-tool-backend/pull/235). O job diário apaga, grupo a grupo, códigos vencidos, aparelhos desconectados, a fila de e-mails concluídos, conversas da Lugia paradas há 12 meses, auditoria de acessos e histórico de compartilhamento com mais de 2 anos e os próprios resumos. Cada execução grava um resumo sem dado pessoal em `retencao_execucao` e no log (`retencao_resumo`), que é o que os alertas da SPEC-06 E05 vão ler. Avisos (30 dias) e alterações (90 dias) já saíam pelo job das notificações. No banco local, o job apagou só as linhas vencidas e manteve as recentes.
+
+O job sai **em simulação**: só conta e registra. Apagar é irreversível, e os prazos valem quando os textos da E01 forem aprovados. Fica um passo 👤 fora da lista de execução: depois de aprovar os textos e olhar o resumo da simulação, o Nicolas liga `NORD_RETENCAO_HABILITADA=true` no Railway (primeiro em Develop). O aceite fecha quando o primeiro resumo com `"modo":"EXPURGO"` aparecer em Develop. Também ficaram fora do expurgo: o histórico de vistoria e as versões de documento, que são registros da empresa (SPEC-21 E11), e o atendimento anonimizado em 2 anos, que precisa decidir o que sai do texto livre.
+
 ## E09 — Registro de tratamento e plano de incidente (depois do MVP)
 
 - **Registro de tratamento:** o inventário da E01 vira o registro oficial, versionado na infra.
