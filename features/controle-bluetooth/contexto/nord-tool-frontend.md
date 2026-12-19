@@ -32,4 +32,4 @@ Nenhuma: tudo roda no celular, entre ele e o PC.
 
 ## Cuidados
 
-Toda mudança em `android/` gera APK novo assinado com a chave original ([app-android](../../../policies/app-android.md)). A conexão vive só com a tela aberta.
+Toda mudança em `android/` gera APK novo assinado pelo workflow "APK assinado" ([app-android](../../../policies/app-android.md)). A conexão vive só com a tela aberta.
