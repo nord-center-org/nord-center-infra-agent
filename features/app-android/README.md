@@ -66,6 +66,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v3](v3.md) | 2026-11-18 | O app se atualiza sozinho (baixa e só pede para confirmar) | `feature-app-android-v3` | [frontend#208](https://github.com/nord-center-org/nord-tool-frontend/pull/208), [infra#79](https://github.com/nord-center-org/nord-center-infra-agent/pull/79) |
 | [v4](v4.md) | 2026-11-21 | Botão "Verificar atualizações" nas Configurações (app 5.0) | `feature-app-android-v4` | frontend (link no PR), infra (este PR) |
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
+| v14 | 2026-12-19 | Controle Bluetooth com botões personalizáveis (app 17.0); detalhes em [controle-bluetooth v2](../controle-bluetooth/v2.md) | `feature-controle-bluetooth-v2` | ver controle-bluetooth v2 |
 | v13 | 2026-12-19 | Controle Bluetooth do PC: tela nativa de gamepad, permissões do Bluetooth e a ponte `abrirControleBluetooth()` (app 16.0); detalhes em [controle-bluetooth v1](../controle-bluetooth/v1.md) | `feature-controle-bluetooth` | ver controle-bluetooth v1 |
 | v12 | 2026-12-03 | Download em pedaços de 1 MB (vídeos grandes sem estourar a memória, app 14.0); detalhes em [drumcam v7](../drumcam/v7.md) | `feature-drumcam-v7` | ver drumcam v7 |
 | v11 | 2026-12-02 | Som do microfone na câmera ao vivo (permissão `MODIFY_AUDIO_SETTINGS`, app 13.0); detalhes em [drumcam v6](../drumcam/v6.md) | `feature-drumcam-v6` | ver drumcam v6 |
