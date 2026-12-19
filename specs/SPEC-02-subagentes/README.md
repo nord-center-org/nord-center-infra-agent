@@ -5,7 +5,7 @@
 | ID | SPEC-02 |
 | Tipo | implementacao |
 | Prioridade | P2 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-19 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | SPEC-01 (regras e steerings); SPEC-06 para o agente de diagnóstico; SPEC-24 para o contexto por funcionalidade |

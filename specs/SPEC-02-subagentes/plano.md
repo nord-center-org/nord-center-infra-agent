@@ -1,6 +1,6 @@
 # SPEC-02 — Plano de implementação
 
-**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)).
+**Situação do plano:** aprovado em 2026-12-19 por zzNICK, pela decisão do Nicolas de usar as recomendações (campo `Plano` da [ficha](README.md)). Nada aqui gera custo novo sem a autorização expressa dele (D10).
 
 ## Visão geral
 
@@ -136,7 +136,7 @@ E09 e E10: independentes
 **Execução:**
 
 1. 🤖 Configuração de deploy versionada (build e start do `mcp/`) e o ajuste das ferramentas `git_*` para o modo remoto, com a lista dos nomes de variáveis que o serviço precisa.
-2. 👤 **Dono, no Railway:** criar o serviço ligado à infra e aprovar o custo mensal. Conferir: o primeiro deploy aparece no painel. **Confirmado:** pendente
+2. 👤 **Dono, no Railway:** criar o serviço ligado à infra e aprovar o custo mensal. Só com a autorização expressa do Nicolas para esse custo (D10); sem ela, a E04 para depois do passo 1. Conferir: o primeiro deploy aparece no painel. **Confirmado:** pendente
 3. 👤 **Dono:** registrar o domínio (ou subdomínio) e apontar o DNS para o Railway. Conferir: o certificado HTTPS aparece como emitido. **Confirmado:** pendente
 4. 👤 **Dono:** cadastrar nas variáveis do serviço o token da conta de máquina (SPEC-01 E01) e as credenciais dos clientes MCP. O agente não vê os valores. Conferir: `https://<domínio>/healthz` responde. **Confirmado:** pendente
 5. 🤖 Testes de sandbox, com o resultado em `decisoes.md`.
@@ -214,7 +214,7 @@ E09 e E10: independentes
 **Execução:**
 
 1. 🤖 Modelo `revisao-ia.yml` em `templates/github-workflows/` e o prompt do Revisor.
-2. 👤 **Dono:** cadastrar a chave da API do modelo como secret de Actions em cada repositório e definir um limite de gasto no console do provedor. Conferir: o secret aparece em Settings > Secrets. **Confirmado:** pendente
+2. 👤 **Dono:** cadastrar a chave da API do modelo como secret de Actions em cada repositório e definir um limite de gasto no console do provedor. Só com a autorização expressa do Nicolas para esse custo (D10); sem ela, a E07 para depois do passo 1. Conferir: o secret aparece em Settings > Secrets. **Confirmado:** pendente
 3. 👤 **Dono:** enviar e mesclar os commits que criam o workflow em cada repositório (depois da SPEC-01 E07, o token do agente não altera `.github/workflows/`). Conferir: o workflow aparece na aba Actions. **Confirmado:** pendente
 4. 🤖 PR de teste em cada repositório, conferindo o comentário por eixo e que a chave não consegue fazer push.
 5. 👤 **Dono (admin), depois de cerca de 4 semanas:** incluir o check no ruleset do backend e do frontend. Conferir: aparece como "Required" num PR. **Confirmado:** pendente
