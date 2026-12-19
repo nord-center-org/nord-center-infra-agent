@@ -239,6 +239,8 @@ Os casos de QA com duas empresas dependem da SPEC-21. Até lá vale a regra glob
 1. 🤖 Registro e plano, num PR da infra.
 2. 👤 **Nicolas:** aprovar o plano de incidente e quem decide. Conferir: comentário no PR. **Confirmado:** pendente
 
+**Situação (2026-12-19):** o registro está em [`docs/lgpd/registro-de-tratamento.md`](../../docs/lgpd/registro-de-tratamento.md) e cobre os 20 grupos do [inventário](inventario-dados.md). O plano de incidente está em [`docs/lgpd/plano-de-incidente.md`](../../docs/lgpd/plano-de-incidente.md): Nicolas Gustavo decide e Nicolas Correia é o substituto. O passo 2 é do Nicolas e fica registrado sem travar as próximas etapas. Até a aprovação, o plano vale como rascunho. Os registros de incidente reais nunca entram neste repositório, que é público.
+
 **Aceite:** o registro cobre todos os grupos do inventário e o plano tem um responsável nomeado.
 
 ## Branches sugeridas
