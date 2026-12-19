@@ -2,7 +2,7 @@
 name: desenvolvimento-jogos
 description: "Projeta, implementa, testa e prepara jogos 2D e 3D para web, desktop e mobile. Use com game design, motor de jogo, protótipo jogável, vertical slice, coop local, controles, gameplay, performance, regressão ou empacotamento de jogos. Não use para modelagem 3D ou criação de avatar isolada."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Desenvolvimento de jogos
@@ -13,6 +13,15 @@ Leia somente as referências que mudam a decisão:
 - [QA, performance e acessibilidade](references/qa-e-performance.md): matriz de testes, métricas por plataforma e travas de regressão.
 - [Empacotar e publicar](references/empacotamento-e-publicacao.md): navegador, desktop, mobile, portais, ativos e validações.
 - [Pesquisa e ferramentas](references/pesquisa-e-ferramentas.md): curadoria por adoção e documentação.
+
+## Padrões para Nord Games
+
+Aplique quando o gênero e o modo justificarem. Confirme as exceções no briefing de cada jogo; não transforme uma decisão de um título em regra geral.
+
+- **Hub interativo:** quando houver modos, eventos ou progressão persistente, use um ponto de entrada para escolher o que jogar, retomar a campanha e gerenciar itens ou melhorias, se existirem. O hub não é lobby obrigatório: mantenha o caminho direto para uma partida e não force quatro vagas; não mude o fluxo geral do catálogo ou das salas por causa de um jogo.
+- **Tela individual e tela principal opcional:** em partidas com dispositivos próprios, cada jogador vê a sua perspectiva em tela cheia. Quando houver tela principal conectada, permita vinculá-la pelo hub ou menu e use uma grade com as perspectivas autorizadas; nunca exponha informação privada de jogadores. A grade é para assistir, não para substituir a tela de quem joga. Não exija uma tela principal para começar.
+- **Analógico virtual configurável:** quando o jogo usar analógico no toque, herde as configurações gerais do Nord Games para alternar entre fixo e dinâmico. No dinâmico, a origem acompanha o ponto inicial do toque na área de movimento. Prefira o dinâmico como padrão em jogos pensados para celular, respeitando a escolha salva; não force o controle em gêneros de toque direto.
+- **Fluidez antes de efeitos:** teste o build distribuível em PC e Android físico de configuração intermediária quando forem alvos, com teclado, toque e gamepad conforme o suporte prometido. Em salas, teste também entrada, reconexão e a tela opcional na capacidade prometida pelo jogo. Registre dispositivo, duração, tempo de quadro e travamentos; reduza efeitos opcionais antes de comprometer resposta dos controles ou a leitura da cena.
 
 ## Sequência de trabalho
 
