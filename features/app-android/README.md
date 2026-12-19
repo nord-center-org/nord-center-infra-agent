@@ -41,6 +41,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 - **RN-24** (app 13.0+) O app tem a permissão `MODIFY_AUDIO_SETTINGS`, que o WebView exige para abrir o microfone pelo WebRTC: a câmera ao vivo manda o som junto com a imagem ([drumcam](../drumcam/README.md) RN-38). _(v11)_
 - **RN-25** No iPhone e no iPad (inclusive o iPad que se apresenta como Mac), o menu lateral mostra "Instalar no iPhone" no lugar do APK, com o passo a passo Safari → Compartilhar → Adicionar à Tela de Início. Some quando o NordTool já está aberto pelo ícone. _(v12)_
 - **RN-26** Pelo ícone da Tela de Início, o NordTool abre em tela cheia e sempre na versão publicada (o `sw.js` não guarda páginas). Avisos no iPhone a partir do iOS 16.4, ativados em Configurações. App nativo de iOS e Play Store ficam de fora (contas pagas). _(v12)_
+- **RN-27** (app 16.0+) O app tem a tela do controle Bluetooth do PC e as permissões `BLUETOOTH_CONNECT` e `BLUETOOTH_ADVERTISE` (pedidas só ao abrir o controle) ([controle-bluetooth](../controle-bluetooth/README.md)). _(v13)_
 - **RN-25** (app 14.0+) Downloads gerados na página (blob/data) chegam à ponte em pedaços de 1 MB (`inicioArquivo`, `parteArquivo`, `fimArquivo`), vão para um arquivo no cache e depois são copiados por stream para Downloads; vídeos grandes não estouram a memória. Apps antigos seguem no `salvar` de uma vez. _(v12)_
 
 ## Onde está no código
@@ -64,6 +65,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v3](v3.md) | 2026-11-18 | O app se atualiza sozinho (baixa e só pede para confirmar) | `feature-app-android-v3` | [frontend#208](https://github.com/nord-center-org/nord-tool-frontend/pull/208), [infra#79](https://github.com/nord-center-org/nord-center-infra-agent/pull/79) |
 | [v4](v4.md) | 2026-11-21 | Botão "Verificar atualizações" nas Configurações (app 5.0) | `feature-app-android-v4` | frontend (link no PR), infra (este PR) |
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
+| v13 | 2026-12-19 | Controle Bluetooth do PC: tela nativa de gamepad, permissões do Bluetooth e a ponte `abrirControleBluetooth()` (app 16.0); detalhes em [controle-bluetooth v1](../controle-bluetooth/v1.md) | `feature-controle-bluetooth` | ver controle-bluetooth v1 |
 | v12 | 2026-12-03 | Download em pedaços de 1 MB (vídeos grandes sem estourar a memória, app 14.0); detalhes em [drumcam v7](../drumcam/v7.md) | `feature-drumcam-v7` | ver drumcam v7 |
 | v11 | 2026-12-02 | Som do microfone na câmera ao vivo (permissão `MODIFY_AUDIO_SETTINGS`, app 13.0); detalhes em [drumcam v6](../drumcam/v6.md) | `feature-drumcam-v6` | ver drumcam v6 |
 | [v12](v12.md) | 2026-12-03 | NordTool no iPhone pela Tela de Início (guia "Instalar no iPhone"), tela cheia e sempre atualizado; metatags do NordTool | `feature-app-android-v12` | [frontend#284](https://github.com/nord-center-org/nord-tool-frontend/pull/284), infra (este PR) |
