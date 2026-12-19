@@ -29,4 +29,4 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 | E06 | Telas de direitos do titular (MVP) | frontend | planejada | — | — | — | — |
 | E07 | Suboperadores e provedores de IA | infra, backend | em-andamento | zzNICK | `chore-spec-20-e07-suboperadores` | — | 2026-12-18 |
 | E08 | Retenção e expurgo automático | sql, backend | em-andamento | zzNICK | `feature-spec-20-e08-retencao` | — | 2026-12-19 |
-| E09 | Registro de tratamento e plano de incidente | infra | planejada | — | — | — | — |
+| E09 | Registro de tratamento e plano de incidente | infra | em-andamento | zzNICK | `docs-spec-20-e09-registro` | — | 2026-12-19 |
