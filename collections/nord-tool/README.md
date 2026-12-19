@@ -74,3 +74,25 @@ node collections/nord-tool/fonte/gerar.mjs
 - O `contratos.mjs` baixa o OpenAPI, lê os status dos controllers (`--backend-src ../nord-tool-backend`) e analisa os `services` do front com o TypeScript dele (`--front ../nord-tool-frontend --ref origin/develop`).
 - O `gerar.mjs` **falha** se alguma rota do OpenAPI ficar sem requisição, se uma requisição citar rota que não existe ou se faltar arquivo de teste. `--verificar` só confere se a collection gravada está atualizada.
 - Para cobrir uma rota nova, acrescente um `req({...})` no domínio dela em `fonte/dominios/` (a DSL está documentada em `fonte/lib/dsl.mjs`).
+
+## Collections por funcionalidade
+
+O mesmo gerador grava recortes Postman v2.1 em `features/<slug>/collections/`. A lista explícita em `fonte/recortes.mjs` liga domínio, slug e caso revisado. Os recortes iniciais são de leitura ou validação de entrada: não executam criação de registros nem a preparação administrativa da suíte geral. Casos que exigem massa específica ficam na suíte geral até terem uma preparação própria revisada. Quando uma consulta de negócio é reutilizada só no modo contrato, o recorte conserva método, URL, cabeçalhos de contexto e testes de resposta, mas não copia scripts, observações de acesso, autenticação por perfil ou asserções que dependem de registros criados pela suíte. Testes internos de permissão ficam fora dos recortes.
+
+No backend **local de teste**, defina `NORD_API_TOKEN` ou `NORD_API_EMAIL` e `NORD_API_SENHA` da conta de teste e rode:
+
+```powershell
+pwsh -NoProfile -File scripts/api/newman-run.ps1 -Feature controle-chaves -Bail
+```
+
+Quando a funcionalidade depende de obra e fase, o recorte usa a única fase encontrada na conta de teste. Se houver mais de uma, indique o par no runner com `-Var idObra=<id>,idFase=<id>`. Use dados sintéticos e não anexe relatórios que contenham respostas de usuários reais.
+
+Para incluir outro caso, cadastre-o no domínio ou reaproveite um existente e adicione a seleção revisada em `recortes.mjs`. Rode o gerador, o validador de features e os testes. `node --test collections/nord-tool/fonte/smoke-recortes.mjs` verifica o runner Newman com HTTP local, sem banco nem conta real; não substitui o teste contra o backend.
+
+### Cobertura inicial (E04)
+
+- Obra: Caixinha, Controle de Chaves, Cronograma Semanal, Cubicagem, Entrega, Escadinha, Placas e Relatório Fotográfico.
+- Pessoal: Avatar, Bloco de Notas, Menu Favoritos, Meus Dados, Notificações e Treinos.
+- Outros nichos: Games, Lugia, Marketing, Repertório e SAC.
+
+São recortes de consulta e validação, não substitutos da suíte completa. Os demais slugs do catálogo não têm recorte nesta entrega: boa parte são telas ou componentes locais; para as que têm API, associe um caso de negócio auditado quando o contrato e a massa de teste estiverem disponíveis. Não publique cenários internos de permissão para preencher lacunas.
