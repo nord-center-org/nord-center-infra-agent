@@ -5,7 +5,7 @@
 | ID | SPEC-10 |
 | Tipo | implementacao |
 | Prioridade | P3 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-19 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | nada para o teste via OpenRouter. A política de dados deve ser decidida antes de liberar para todos os usuários. |
@@ -13,7 +13,7 @@
 
 Adicionar modelos como DeepSeek, Qwen (Alibaba), Kimi (Moonshot) e GLM (Zhipu) como opções na Lugia e nos agentes de código. O motivo costuma ser custo baixo e bom desempenho em código. A maioria desses provedores expõe API compatível com a da OpenAI, o que simplifica a integração; confirmar endpoint por endpoint.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md) e [contexto/](contexto/).
 
 ## Etapas
 
@@ -21,3 +21,8 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Levantamento dos endpoints do OpenRouter | infra | planejada | — | — | — | — |
+| E02 | Provedor genérico e lista fechada de endpoints | backend, frontend, infra | planejada | — | — | — | — |
+| E03 | Regra de dados por provedor | backend, frontend, infra | planejada | — | — | — | — |
+| E04 | Agentes de código | infra | bloqueada | — | — | — | — |
+| E05 | Métricas por provedor | backend | bloqueada | — | — | — | — |
