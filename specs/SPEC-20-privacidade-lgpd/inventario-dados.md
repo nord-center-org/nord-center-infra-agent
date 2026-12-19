@@ -64,5 +64,5 @@ A E07 conferiu a sede de cada um e o uso dos dados para treino nos provedores de
 - **P3 (aceite):** o que o registro de aceite guarda (E02).
 - **P4 (exclusão):** prazo de arrependimento e o que fica guardado (E05).
 - **P7 (banner):** sem analytics, a política explica o armazenamento local sem banner.
-- **Retenção:** os prazos acima são propostas; o expurgo automático é da E08.
+- **Retenção:** os prazos acima são propostas. O expurgo automático da E08 (backend #235) aplica os prazos dos grupos 1, 3 e 16 e da fila de e-mails, em simulação até o dono ligar.
 - **Dados de terceiros** (convidados, funcionários de obra, familiares no financeiro): a pessoa ou a empresa que cadastra é a controladora; os termos dizem isso.
