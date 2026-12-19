@@ -16,20 +16,22 @@
 
 ## E01 — Teste pelo OpenRouter, só configuração
 
-O OpenRouter já serve DeepSeek e Qwen, e cada pedido da Lugia já vai com `provider.data_collection: "deny"`. Escolher modelos gratuitos (`:free`) desses dois e ligá-los só por `LUGIA_MODELOS_OPENROUTER`, sem código. O pedido passa pelo OpenRouter, que é dos EUA, e não vai à API hospedada na China (D1).
+O OpenRouter já serve DeepSeek e Qwen, e cada pedido da Lugia já vai com `provider.data_collection: "deny"`. Escolher modelos gratuitos (`:free`) desses dois e ligá-los só por `LUGIA_MODELOS_OPENROUTER`, sem código. O OpenRouter é intermediário: um mesmo modelo pode ser servido por vários provedores, e o `data_collection` só trata de guarda e treino, não de onde roda. Por isso, antes de ligar, a conta do OpenRouter passa a ignorar os provedores com inferência na China, e o roteiro confere qual provedor respondeu (D1).
 
 **Execução:** (em ordem; 🤖 IA entrega por PR, 👤 só uma pessoa faz; a execução para no primeiro 👤 pendente)
 
-1. 🤖 `specs/SPEC-10-provedores-ia-chineses/teste-openrouter.md` na infra: os ids gratuitos de DeepSeek e Qwen conferidos na lista pública de modelos do OpenRouter, o valor sugerido para a variável (nomes, sem chave) e o roteiro de teste (streaming, modo Automático, anexo recusado por quem não lê anexos).
-2. 👤 **Nicolas, no Railway (serviço do backend):** acrescentar os ids do passo 1 a `LUGIA_MODELOS_OPENROUTER`. Conferir: os modelos aparecem no seletor da Lugia, e uma pergunta recebe a resposta em streaming. **Confirmado:** pendente
-3. 🤖 Registrar o resultado do roteiro (tempo da primeira palavra e erros) no mesmo arquivo.
+1. 🤖 `specs/SPEC-10-provedores-ia-chineses/teste-openrouter.md` na infra: os ids gratuitos de DeepSeek e Qwen conferidos na lista pública de modelos do OpenRouter, com os provedores que servem cada um e a sede deles; a lista de provedores a ignorar (os com inferência na China); o valor sugerido para a variável (nomes, sem chave); e o roteiro de teste (streaming, modo Automático, anexo recusado por quem não lê anexos, provedor que respondeu no registro de atividade da conta).
+2. 👤 **Nicolas, no OpenRouter (configurações da conta):** incluir em provedores ignorados os da lista do passo 1. Não tem custo. Conferir: os provedores aparecem como ignorados, e na página de cada modelo escolhido resta ao menos um provedor fora da China. **Confirmado:** pendente
+3. 👤 **Nicolas, no Railway (serviço do backend):** acrescentar os ids do passo 1 a `LUGIA_MODELOS_OPENROUTER`. Conferir: os modelos aparecem no seletor da Lugia, e uma pergunta recebe a resposta em streaming. **Confirmado:** pendente
+4. 🤖 Registrar o resultado do roteiro (tempo da primeira palavra, erros e o provedor que respondeu) no mesmo arquivo.
 
-**Aceite:** um modelo DeepSeek ou Qwen responde na Lugia em streaming, só por configuração (critério 1).
+**Aceite:** um modelo DeepSeek ou Qwen responde na Lugia em streaming, só por configuração (critério 1), e o registro de atividade mostra que respondeu um provedor fora da China.
 
 ## E02 — Provedor genérico por configuração
 
 Hoje Groq, OpenRouter, Mistral e NVIDIA já herdam `LugiaChatCompletionsProvider` e repetem em 429/5xx por `LugiaSseHttp.postarComRetentativa`. Mesmo assim, cada provedor é uma classe com URL, chave e lista de modelos fixas, e o frontend tem o tipo `ProvedorIa` fechado. A etapa troca isso por uma lista em configuração.
 
+- **Backend, OpenRouter:** `LUGIA_OPENROUTER_PROVEDORES_IGNORADOS` vai em `provider.ignore` de cada pedido, a mesma lista da E01. Assim a restrição não depende só da conta.
 - **Backend:** `LUGIA_PROVEDORES_COMPATIVEIS`, uma lista JSON com `id`, `nome`, `baseUrl`, o nome da variável da chave, modelos, `leAnexos`, `gratuito` e `sede`. Um registro cria um provedor por item, com a mesma retentativa. Fica vazio por padrão. Não há modelo padrão no código. O `id` não pode repetir um provedor fixo, e uma `baseUrl` sem HTTPS é recusada na partida.
 - **Frontend:** `ProvedorIa` aceita um id vindo do servidor, e o rótulo vem do `nome` em `/lugia/modelos`. Os rótulos fixos continuam para os provedores atuais.
 - **Infra:** `suboperadores.md` da SPEC-20 diz que o provedor novo entra na lista no mesmo PR que o liga. A E02 documenta isso no guia da variável.

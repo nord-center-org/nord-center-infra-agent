@@ -16,7 +16,7 @@
 ### D1 — Pesos abertos fora da China, por padrão
 
 - **Decisão:** DeepSeek e Qwen entram por provedores fora da China (OpenRouter com `data_collection: deny`, Groq ou Ollama local). As APIs hospedadas na China (DeepSeek, Moonshot, Zhipu, Alibaba China) não entram sem decisão do Nicolas.
-- **Por quê:** a Lugia recebe dados pessoais, e mandar isso para a China é transferência internacional (LGPD, art. 33). Os pesos abertos dão o mesmo modelo sem essa transferência.
+- **Por quê:** a Lugia recebe dados pessoais, e mandar isso para a China é transferência internacional (LGPD, art. 33). Os pesos abertos dão o mesmo modelo sem essa transferência. No OpenRouter, a garantia vem dos provedores ignorados na conta (E01) e de `provider.ignore` em cada pedido (E02), não do `data_collection`, que só trata de guarda e treino.
 - **Alternativas descartadas:** API oficial de cada provedor desde o início.
 - **Decidido por:** agente (Claude Code).
 
