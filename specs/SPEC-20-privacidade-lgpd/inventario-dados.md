@@ -48,16 +48,16 @@ Tabelas sem dado pessoal (fora do inventário): `dia_semana`, `status_vistoria`,
 
 | Suboperador | Para quê | Dados | País |
 |---|---|---|---|
-| Railway | hospedagem do site, do backend e do banco | todos os grupos | a conferir na E07 |
-| Provedor de e-mail (SMTP, hoje o Gmail; SPEC-38 troca) | confirmação de e-mail, recuperação de senha e avisos | nome, e-mail, conteúdo do aviso | a conferir na E07 |
-| Anthropic, OpenAI, Google (Gemini), Groq, OpenRouter, Mistral, NVIDIA | respostas da Lugia, conforme o modelo escolhido | o que a pessoa escreve e envia à Lugia | a conferir na E07 |
+| Railway | hospedagem do site, do backend e do banco | todos os grupos | EUA |
+| Provedor de e-mail (SMTP, hoje o Gmail; SPEC-38 troca) | confirmação de e-mail, recuperação de senha e avisos | nome, e-mail, conteúdo do aviso | EUA |
+| Anthropic, OpenAI, Google (Gemini), Groq, OpenRouter, Mistral, NVIDIA | respostas da Lugia, conforme o modelo escolhido | o que a pessoa escreve e envia à Lugia | EUA; Mistral na França |
 | Sentry (ADR-018) | captura de erros técnicos | nenhum dado pessoal: só a rota, a versão e o código de correlação (SPEC-06 D2) | Alemanha (região UE) |
-| GitHub | integração da Central de entregas | conta do GitHub da pessoa da equipe | a conferir na E07 |
-| Google (YouTube), Meta (Instagram), TikTok | publicação nas redes conectadas | conteúdo publicado e identificação da conta | a conferir na E07 |
-| Serviços de push do navegador | entrega de notificações | endereço de push, conteúdo do aviso | a conferir na E07 |
-| brapi | cotações | nenhum dado pessoal (só o código do ativo) | a conferir na E07 |
+| GitHub | integração da Central de entregas | conta do GitHub da pessoa da equipe | EUA |
+| Google (YouTube), Meta (Instagram), TikTok | publicação nas redes conectadas | conteúdo publicado e identificação da conta | EUA (Google e Meta); TikTok a conferir no contrato |
+| Serviços de push do navegador | entrega de notificações | endereço de push, conteúdo do aviso | depende do navegador (EUA) |
+| brapi | cotações | nenhum dado pessoal (só o código do ativo) | Brasil |
 
-Só a região do Sentry foi conferida (ADR-018). A E07 confere país, cláusulas de transferência internacional e uso dos dados para treino em cada provedor de IA.
+A E07 conferiu a sede de cada um e o uso dos dados para treino nos provedores de IA; a lista versionada, com o que o código liga em cada provedor, está em [suboperadores.md](suboperadores.md). As cláusulas de transferência internacional seguem para a revisão jurídica (P1).
 
 ## Lacunas para as próximas etapas
 
