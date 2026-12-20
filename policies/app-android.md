@@ -11,7 +11,7 @@ O NordTool tem um app Android (feature [`app-android`](../features/app-android/R
 ## Regras para toda entrega
 
 1. **Mudou o app:** no mesmo PR do frontend,
-   - aumente `versionCode` (+1) e `versionName` em `android/app/build.gradle`;
+   - aumente `versionCode` (+1) e `versionName` em `android/app/build.gradle`. O `versionName` segue o formato `0.0.0.N` e o último número sobe um a cada PR mesclado que publica um APK novo (começou em `0.0.0.0`, com o `versionCode` 19). O `versionCode` continua subindo um a um, porque o Android só atualiza por cima com um número maior;
    - atualize `public/app/versao.json` com o mesmo `versionCode` e `versionName` (o app instalado lê esse arquivo para se atualizar sozinho);
    - rode o workflow **APK assinado** do frontend na branch do PR (Actions → "APK assinado" → Run workflow). Ele gera o APK, confere o certificado e a versão, publica em `public/app/nordtool.apk` na própria branch e roda a Pipeline no commit novo;
    - o teste `appAndroidVersao.test.ts` falha se o `versao.json` não bater com o `build.gradle` ou com a versão de dentro do APK publicado.
