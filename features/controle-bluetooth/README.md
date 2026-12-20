@@ -19,7 +19,7 @@ No app Android, o celular vira um controle de videogame Bluetooth do computador.
 - **RN-03** Parear: "Parear" deixa o celular visível por 2 minutos e a pessoa adiciona o celular no Bluetooth do PC. Se o celular já estava pareado com o PC, é preciso remover e parear de novo com a tela aberta. _(v1)_
 - **RN-04** Ao abrir, a tela volta sozinha para o último PC conectado; "Conectar" escolhe outro aparelho pareado. _(v1)_
 - **RN-05** Celular sem o perfil HID Device (alguns fabricantes desligam) ou sem permissão "Dispositivos por perto" vê o aviso e nada é registrado. _(v1)_
-- **RN-06** Gatilhos LT/RT são digitais (soltos 0, apertados 255) nesta versão. _(v1)_
+- **RN-06** Gatilhos LT/RT são digitais e vão como botões (12 = LT, 13 = RT), para a Steam mapeá-los no "Definir layout"; os eixos Z e Rz ficam em 0. _(v1, corrigida em `fix-controle-bluetooth-gatilhos`)_
 - **RN-07** "Editar" abre o modo de edição: arrastar move um botão, pinçar ou "Menor"/"Maior" muda o tamanho, "Cor" pinta, "Transparência" alterna 100%, 75% e 50%. Sem botão escolhido, tamanho e cor valem para todos. Nesse modo nada vai para o PC (tudo é solto ao entrar). _(v2)_
 - **RN-08** "Salvar" guarda o layout só neste celular; "Cancelar" (ou o voltar do Android) desfaz; "Padrão" volta ao layout original até a pessoa salvar. _(v2)_
 - **RN-09** A Steam não reconhece o controle sozinha: o Android não deixa o app escolher o fabricante e o modelo (VID/PID) que o celular anuncia. A pessoa define o layout uma vez na Steam ("Suporte a configuração de controle genérico" e "Definir layout"); depois disso a Steam entrega aos jogos um controle Xbox virtual, inclusive aos que só aceitam XInput. A Ajuda da tela traz esse passo a passo. _(v2)_
@@ -40,6 +40,7 @@ No app Android, o celular vira um controle de videogame Bluetooth do computador.
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-20 | `fix-controle-bluetooth-gatilhos` | LT e RT não apareciam no "Definir layout" da Steam (iam como eixo Z/Rz de 0 a 255); agora vão como botões 12 e 13 (app 18.0) | frontend (link no PR), infra (este PR) |
 
 ## Dependências e impactos
 
