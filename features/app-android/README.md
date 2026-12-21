@@ -45,11 +45,12 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 - **RN-25** (app 14.0+) Downloads gerados na página (blob/data) chegam à ponte em pedaços de 1 MB (`inicioArquivo`, `parteArquivo`, `fimArquivo`), vão para um arquivo no cache e depois são copiados por stream para Downloads; vídeos grandes não estouram a memória. Apps antigos seguem no `salvar` de uma vez. _(v12)_
 - **RN-28** Quem tem o app anterior ao 16.0 vê no topo do app a faixa "Instale o app de novo, uma única vez", com o botão "Baixar o app novo": desinstala o antigo, instala o novo e entra de novo na conta. A faixa só aparece depois que o 16.0 está publicado e pode ser adiada até a próxima abertura do app. Em Configurações → App Android, a situação diz o mesmo. _(correção `fix-app-android-chave-nova`)_
 - **RN-29** Desde o `versionCode` 19, o nome da versão do app segue `0.0.0.N`: começou em `0.0.0.0` e o último número sobe um a cada PR mesclado que publica um APK novo. O `versionCode` continua subindo um a um, e o app compara as versões só por ele. Um teste do frontend falha se o nome não estiver nesse formato. _(v15)_
+- **RN-30** (app 0.0.0.1+) Um campo de foto da página com câmera (`<input capture>`, como "Tirar foto" no relatório fotográfico, no Diário de Obra e nos comprovantes) abre o app da câmera do celular, como no navegador. Na primeira vez o app pede a permissão da câmera; negada, ou sem app de câmera, abre a escolha de arquivos. A foto fica no cache privado do app (apagada depois de um dia) e volta para a página como arquivo escolhido. Campos sem `capture` continuam na escolha de arquivos. _(correção `fix-app-android-camera-foto`)_
 
 ## Onde está no código
 
 - **Frontend:**
-  - `android/`: projeto Gradle, `MainActivity.java` (WebView e ponte), `ServicoSegundoPlano.java`, `Inicializacao.java`, `Atualizador.java`, `Api.java` e `Armazenamento.java`;
+  - `android/`: projeto Gradle, `MainActivity.java` (WebView e ponte), `ServicoSegundoPlano.java`, `Inicializacao.java`, `Atualizador.java`, `Api.java`, `Armazenamento.java` e `ProvedorFotos.java` (foto da câmera para os campos de foto);
   - `services/sessaoApp.ts` e `components/AuthProvider.tsx`: a sessão pelo aparelho;
   - `public/app/nordtool.apk` e `public/app/versao.json`: APK publicado e a versão dele;
   - `utils/appAndroid.ts`: regra do botão e do guia do iPhone;
@@ -87,6 +88,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | 2026-12-07 | `fix-app-android-copia-galeria` | O código Android do frontend#311 (cópia da gravação da Galeria direto para Downloads, com acesso ao Downloads no Android antigo) foi mesclado sem APK novo, e quem baixava o app não recebia essa parte. APK 15.0 assinado com a chave original (mesmo certificado do 14.0), entregue pela atualização automática. | [frontend#325](https://github.com/nord-center-org/nord-tool-frontend/pull/325), [infra#199](https://github.com/nord-center-org/nord-center-infra-agent/pull/199) |
 | 2026-12-19 | `fix-app-android-versao-apk` | O teste da RN-12 só comparava o `versao.json` com o `build.gradle`. Um PR podia anunciar a versão nova com o APK antigo em `public/app/`, e o app instalado baixaria a mesma versão em loop (caso do controle Bluetooth, versão 16.0 anunciada com o APK 15.0). O teste agora lê a versão de dentro do APK publicado e falha se não for a anunciada. Sem APK novo. | [frontend#414](https://github.com/nord-center-org/nord-tool-frontend/pull/414) |
 | 2026-12-19 | `fix-app-android-chave-nova` | O app 16.0 não atualiza por cima das versões anteriores. Quem tem o app anterior vê no topo a faixa para reinstalar uma única vez (RN-28); os dados continuam na conta. O APK passa a ser gerado pelo workflow "APK assinado" do frontend. | [frontend#415](https://github.com/nord-center-org/nord-tool-frontend/pull/415), [frontend#413](https://github.com/nord-center-org/nord-tool-frontend/pull/413) |
+| 2026-12-21 | `fix-app-android-camera-foto` | No app, o botão de tirar foto do relatório fotográfico abria só a galeria. O app entregava o campo com `capture` ao Android só como escolha de arquivos, e as versões novas do Android abrem direto a galeria. Agora o app abre a câmera (RN-30). App 0.0.0.1 (versionCode 20). | [frontend#419](https://github.com/nord-center-org/nord-tool-frontend/pull/419), infra (este PR) |
 
 ## Dependências e impactos
 
