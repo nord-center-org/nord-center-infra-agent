@@ -231,6 +231,8 @@ E09 e E10: independentes
 - Um PR de teste em cada repositório recebe o comentário por eixo.
 - A chave do workflow não consegue fazer push.
 
+**Nota da execução (2026-12-23):** o passo 1 está em `templates/github-workflows/revisao-ia.yml`, um modelo só para os quatro repositórios, com o teste `revisao-ia.test.mjs` (só `pull_request`, permissões `contents: read` e `pull-requests: write`, sem rascunho, sem PR `mecanico`, sem fork, limite de 20 turnos e 15 minutos). A Action usa o `GITHUB_TOKEN` do workflow, então não consegue fazer push, e o prompt manda seguir `.claude/agents/revisor.md` com os seis eixos da spec. O modelo é `opus`, porque o Revisor é `forte` (D5); trocar para `sonnet` baixa o custo. A etapa para no passo 2 até a autorização de custo (D10).
+
 ## E08 — Agente de diagnóstico (bloqueada)
 
 **Bloqueada até:** SPEC-06 (stack de observabilidade escolhida e no ar).
