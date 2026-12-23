@@ -28,10 +28,16 @@ Cada definição é um Markdown com um cabeçalho entre `---`, uma chave por lin
 | `ferramentas` | sim | lista de ferramentas do MCP desta infra (nomes de `registerTool`); o conversor recusa nome que não existe |
 | `escreve` | sim | `nao`, `docs`, `plano`, `testes` ou `codigo` |
 | `modelo` | sim | `forte`, `medio` ou `rapido`, traduzido por [`config/modelos.json`](../config/modelos.json) |
-| `schema` | sim | nome do schema da saída (SPEC-02 E02) |
+| `schema` | sim | nome do schema da saída, um dos arquivos de [`schema/`](schema/) (SPEC-02 E02) |
 | `limites` | sim | JSON com `voltas` (máximo de interações) e `arquivos` (máximo de arquivos alterados; `0` em quem não escreve) |
 
-O corpo traz as instruções do papel. Ele aponta para as policies e o steering que o subagente deve carregar, em vez de copiá-los.
+O corpo traz as instruções do papel.
+
+## Saída tipada (SPEC-02 E02)
+
+Todo subagente devolve um JSON no schema do seu papel: `resultado`, `arquivos`, `decisoes` (o que, por quê, alternativas), `confianca` (`baixa`, `media` ou `alta`), `evidencias` (arquivo:linha, log ou link) e `pendencias`. Revisor e Segurança acrescentam `apontamentos` (severidade, local, descrição); Diagnóstico acrescenta `hipoteses`. Quem orquestra confere com a ferramenta `validar_saida_agente` do MCP: `aceitar`, `repetir` (fora do schema, até a 2ª repetição) ou `perguntar` (confiança baixa, sem evidência ou terceira falha). A confiança é declarada pelo modelo e só serve para triagem (D2).
+
+Os arquivos de [`schema/`](schema/) são gerados do código (`mcp/server/saida-agente.ts`) por `cd mcp && npm run schemas`; o teste do MCP falha se ficarem diferentes. Ele aponta para as policies e o steering que o subagente deve carregar, em vez de copiá-los.
 
 ### O que `escreve` libera
 

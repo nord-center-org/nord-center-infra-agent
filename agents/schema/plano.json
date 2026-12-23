@@ -1,0 +1,83 @@
+{
+  "$id": "https://github.com/nord-center-org/nord-center-infra-agent/agents/schema/plano.json",
+  "title": "Saída do subagente (plano)",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "resultado": {
+      "description": "o que foi feito ou encontrado, em uma ou duas frases",
+      "type": "string",
+      "minLength": 1
+    },
+    "arquivos": {
+      "description": "arquivos lidos ou alterados",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "decisoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "o_que": {
+            "type": "string",
+            "minLength": 1
+          },
+          "por_que": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alternativas": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "o_que",
+          "por_que",
+          "alternativas"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "confianca": {
+      "description": "declarada pelo modelo; só serve para triagem (D2)",
+      "type": "string",
+      "enum": [
+        "baixa",
+        "media",
+        "alta"
+      ]
+    },
+    "evidencias": {
+      "description": "arquivo:linha, trecho de log ou link que sustenta o resultado",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "pendencias": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "required": [
+    "resultado",
+    "arquivos",
+    "decisoes",
+    "confianca",
+    "evidencias",
+    "pendencias"
+  ],
+  "additionalProperties": false
+}

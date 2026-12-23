@@ -99,6 +99,8 @@ E09 e E10: independentes
 - Confiança baixa devolve `perguntar`.
 - A terceira falha devolve `perguntar`.
 
+**Nota da execução (2026-12-23):** o schema está em `mcp/server/saida-agente.ts` com o zod 4 que vem no pacote `zod` 3.25 (`zod/v4`), que exporta JSON Schema nativamente, sem migrar as outras ferramentas do MCP (P2). Os JSON Schemas ficam em `agents/schema/`, gerados por `npm run schemas` e conferidos pelo teste. A ferramenta é `validar_saida_agente`, e o conversor da E01 passa a recusar definição com schema que não existe.
+
 ## E03 — Ferramentas do MCP por papel
 
 1. **`config/papeis.json`:** para cada papel, as ferramentas liberadas e, para quem escreve, os caminhos permitidos. Exemplo: o Testador só em `src/test/**` e `**/*.test.ts`.
