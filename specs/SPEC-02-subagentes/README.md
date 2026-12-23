@@ -25,7 +25,7 @@ Fora do MVP. As etapas marcadas como bloqueadas esperam outra spec ou etapa; o m
 | E04 | MCP remoto publicado (fases 8 e 9 do roadmap) | infra | planejada | — | — | — | — |
 | E05 | Modo agente da Lugia pelo MCP | backend, infra | bloqueada | — | — | — | — |
 | E06 | Fluxo orquestrado de ponta a ponta | infra, sql, backend, frontend | bloqueada | — | — | — | — |
-| E07 | Revisão de PR com Claude Code Action | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E07 | Revisão de PR com Claude Code Action | infra, sql, backend, frontend | em-andamento | zzNICK | `ci-spec-02-e07-revisao-ia` | — | 2026-12-23 |
 | E08 | Agente de diagnóstico | infra | bloqueada | — | — | — | — |
 | E09 | Grafo de código para contexto | infra, sql, backend, frontend | planejada | — | — | — | — |
 | E10 | Estudo de memória de longo prazo (neural memory) | infra | planejada | — | — | — | — |
