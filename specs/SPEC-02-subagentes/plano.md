@@ -154,6 +154,8 @@ E09 e E10: independentes
 - Um cliente sem o projeto na allowlist é recusado.
 - O cenário de sandbox está registrado com o resultado em `decisoes.md`.
 
+**Nota da execução (2026-12-23):** o passo 1 é a imagem `mcp/Dockerfile` (com `.dockerignore` na raiz), e não `railway.json`: o Railway não aceita mais config as code em serviço novo e passa a usar infraestrutura como código pelo CLI, que é passo do dono. A imagem também serve para a SPEC-07. As ferramentas `git_*` ficam desligadas no serviço remoto (`MCP_REMOTO=true` ou `RAILWAY_ENVIRONMENT`), e a lista das variáveis está em `mcp/README.md`. Conferido rodando o servidor com a mesma árvore de arquivos da imagem: `/healthz` responde, a lista de ferramentas vem sem `git_*` e o contexto do projeto carrega. A etapa para no passo 2 até a autorização de custo (D10).
+
 ## E05 — Modo agente da Lugia pelo MCP (bloqueada)
 
 **Bloqueada até:** E03, E04 e a SPEC-01 E01 (nível 0).

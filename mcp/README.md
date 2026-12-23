@@ -39,6 +39,30 @@ Variáveis opcionais:
 
 Os logs de acesso incluem método, rota sem query string, status, duração, request ID e identificador público da credencial; não incluem bearer token, `GITHUB_TOKEN` nem corpo JSON. Sessões ficam em memória nesta versão; mantenha uma instância enquanto não houver store compartilhado. O `smoke:http` valida autenticação, scopes por projeto, sessões, HTTPS atrás do proxy, limites e logs sem segredos. A implantação Railway e os secrets públicos ainda não foram configurados. Antes de clientes que exijam o fluxo padrão de autorização MCP, será necessário avaliar OAuth 2.1 e descoberta de metadados.
 
+## Publicação remota (SPEC-02 E04)
+
+A imagem do serviço é `mcp/Dockerfile`, com a raiz da infra como contexto, porque o MCP lê `config/`, `policies/`, `projects/`, `steering/`, `skills/`, `features/`, `specs/` e `templates/` em tempo de execução:
+
+```bash
+docker build -f mcp/Dockerfile -t nord-center-infra-mcp .
+```
+
+No Railway, o serviço aponta para a raiz do repositório, com `RAILWAY_DOCKERFILE_PATH=mcp/Dockerfile` e o health check em `/healthz`. Criar o serviço, o domínio e as variáveis é do dono (passos 2 a 4 da E04), e só com a autorização de custo do Nicolas.
+
+No serviço remoto (`MCP_REMOTO=true`, já definido na imagem, ou quando existe `RAILWAY_ENVIRONMENT`), `git_status`, `git_diff` e `git_commit` ficam desligadas, porque dependem de clones locais. A escrita segue por `create_branch`, `update_file`, `create_pr` e `apply_changes_and_merge`, pela API do GitHub.
+
+Variáveis do serviço (só os nomes; os valores ficam no painel e o agente não os vê):
+
+| Variável | Obrigatória | Para quê |
+|---|---|---|
+| `GITHUB_TOKEN` | sim | token da conta de máquina do agente (SPEC-01 E01) |
+| `MCP_CLIENT_TOKENS` | sim | credenciais dos clientes, cada uma com `id`, `token`, `projects` e `papel` |
+| `MCP_REQUIRE_HTTPS` | sim, `true` | recusa pedido sem HTTPS na borda |
+| `MCP_ALLOWED_HOSTS` | sim, se o domínio não for o `RAILWAY_PUBLIC_DOMAIN` | hostnames aceitos |
+| `MCP_ALLOWED_ORIGINS` | não | origens de navegador aceitas |
+| `PORT` | não | o Railway define |
+| `MCP_RATE_LIMIT_WINDOW_MS`, `MCP_RATE_LIMIT_MAX`, `MCP_MAX_SESSIONS`, `MCP_SESSION_IDLE_MS`, `MCP_MAX_BODY_BYTES` | não | limites; os padrões estão em `server/http-config.ts` |
+
 ## Ferramentas previstas
 
 | Área | Ferramenta | Acesso |

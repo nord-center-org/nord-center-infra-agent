@@ -1,0 +1,9 @@
+# SPEC-02 E04: contexto da imagem do MCP (mcp/Dockerfile)
+.git
+.github
+.claude
+**/node_modules
+mcp/dist
+**/.env
+**/.env.*
+!mcp/.env.example

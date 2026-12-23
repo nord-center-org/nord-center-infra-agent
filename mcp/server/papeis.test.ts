@@ -10,8 +10,8 @@ import { loadHttpConfig } from "./http-config.js";
 import { INFRA_ROOT } from "./projects.js";
 import { caminhoPermitido, carregarPapeis, exigirCaminhos, ferramentaLiberada, validarPapel } from "./papeis.js";
 
-async function ferramentas(papel?: string): Promise<string[]> {
-  const server = createMcpServer({ ...loadConfig({}), papel });
+async function ferramentas(papel?: string, remoto = false): Promise<string[]> {
+  const server = createMcpServer({ ...loadConfig({}), papel, remoto });
   const client = new Client({ name: "teste-papeis", version: "0.0.0" });
   const [lado, outro] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(lado), client.connect(outro)]);
@@ -72,4 +72,14 @@ test("cada subagente de agents/ tem papel com as ferramentas dele, e caminhos s�
     assert.equal(papel.caminhos.length > 0, escreve, `${nome}: caminhos só para papel que escreve`);
   }
   for (const ferramenta of config.leitura) assert.ok(!escrita.includes(ferramenta), `${ferramenta} não é de leitura`);
+});
+
+test("SPEC-02 E04: no serviço remoto as ferramentas git_* ficam desligadas", async () => {
+  const remoto = await ferramentas("executor", true);
+  for (const local of ["git_status", "git_diff", "git_commit"]) assert.ok(!remoto.includes(local), local);
+  assert.ok(remoto.includes("apply_changes_and_merge"), "a escrita pela API do GitHub continua");
+  assert.ok((await ferramentas("executor")).includes("git_commit"), "localmente continua");
+  assert.equal(loadConfig({ MCP_REMOTO: "true" }).remoto, true);
+  assert.equal(loadConfig({ RAILWAY_ENVIRONMENT: "production" }).remoto, true);
+  assert.equal(loadConfig({}).remoto, false);
 });
