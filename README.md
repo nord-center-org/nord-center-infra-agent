@@ -2,7 +2,15 @@
 
 Infraestrutura compartilhada para apoiar agentes de desenvolvimento nos projetos Nord, sem acoplamento a um fornecedor ou modelo específico.
 
-## Componentes
+## O que é
+
+O lugar das regras e da documentação do NordTool: as policies e o steering que todo agente segue, o servidor MCP que aplica essas regras ao abrir PRs, o painel das specs do plano de evolução e a ficha de cada funcionalidade. O código do produto fica no `nord-tool-frontend`, no `nord-tool-backend` e no `nord-tool-scripts-sql`; como eles se ligam está no [mapa do sistema](docs/mapa-do-sistema.md).
+
+## Stack
+
+Node.js 24 e TypeScript no MCP (`@modelcontextprotocol/sdk`, `zod`) · scripts em Node e bash · Markdown para policies, specs e features · GitHub Actions (`Specs` e `mcp-ci`).
+
+## Arquitetura
 
 - `mcp/`: servidor MCP local `stdio` e remoto Streamable HTTP, além de ferramentas para GitHub, Git e CI.
 - `skills/<projeto>/`: procedimentos especializados, separados por repositório consumidor.
@@ -25,6 +33,30 @@ Infraestrutura compartilhada para apoiar agentes de desenvolvimento nos projetos
 A estrutura das ferramentas está definida; as integrações serão implementadas incrementalmente. Solicitações de alteração em qualquer projeto consumidor poderão gerar commit e merge automático exclusivamente para `develop`, após as verificações configuradas passarem. `master` espelha produção e recebe promoção por um fluxo de release separado; `develop` pode continuar como branch padrão. O MCP aplica os bloqueios mesmo quando não há proteção nativa configurada no GitHub. `main`, se existir, e outras branches não são destinos permitidos.
 
 O servidor mantém o transporte local `stdio` e está iniciando o modo remoto Streamable HTTP. O modo remoto usa credenciais de cliente independentes do token GitHub e limita cada credencial aos projetos autorizados. A implantação pública no Railway e a configuração final de HTTPS continuam pendentes. Credenciais devem vir de variáveis de ambiente ou gerenciador de segredos. Consulte [mcp/README.md](mcp/README.md) para configuração e estado de implementação.
+
+## Padrões
+
+- Todo trabalho começa numa branch a partir de `develop` e entra só por PR ([policies/git-workflow.md](policies/git-workflow.md)); nome da branch e documentação da feature em [policies/features.md](policies/features.md); nível de autonomia dos agentes em [policies/autonomia.md](policies/autonomia.md).
+- O que vale para os agentes vale aqui: checklist de código de IA ([policies/validacao-codigo-ia.md](policies/validacao-codigo-ia.md)) e detalhe de segurança fora da documentação aberta ([policies/specs.md](policies/specs.md)).
+
+## Como rodar e testar localmente
+
+```bash
+cd mcp
+npm ci
+npm test           # compila e roda os testes do MCP
+npm run dev        # servidor MCP local (stdio)
+cd ..
+node scripts/specs/specs.mjs status SPEC-24      # situação de uma spec
+node scripts/specs/specs.mjs validar --base origin/develop
+node scripts/features/validar.mjs                # catálogo de features
+```
+
+O workflow `Specs` roda essas validações em todo PR; a configuração do MCP (tokens, modo remoto) está em [mcp/README.md](mcp/README.md).
+
+## Funcionalidades
+
+O [catálogo de features](features/README.md) lista cada funcionalidade do NordTool, com a pasta dela em `features/<slug>/`: a ficha, as regras, o contexto de cada repositório e um arquivo por versão. As collections de API por funcionalidade ficam em [`collections/`](collections/).
 
 ## Uso das instruções
 
