@@ -12,6 +12,7 @@ import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
 import { verificarDocumentacao } from "./documentacao.js";
 import { execucoesVigentes } from "../../server/execucoes.js";
 import { validarDescricaoPr } from "../../server/descricao-pr.js";
+import { exigirCaminhos } from "../../server/papeis.js";
 
 const branchSchema = z.string().refine(isWorkBranch, WORK_BRANCH_RULE);
 const inputSchema = {
@@ -189,6 +190,7 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
     inputSchema: { ...inputSchema, project: projectSchema, context_token: z.string().min(32) },
   }, async ({ project, context_token, branch, changes, message, title, body, timeout_seconds, mecanico, comando }) => {
     try {
+      exigirCaminhos(config.papel, changes.map((change) => change.path));
       requireContextToken(project, context_token);
       validateChanges(changes);
       if (mecanico && !comando?.trim()) throw new Error("Mudança mecânica exige o comando que a gerou (campo comando).");

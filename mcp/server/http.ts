@@ -200,7 +200,7 @@ export function startHttpServer(createServerForConfig: McpServerFactory, baseCon
         }
         if (sessions.size >= config.maxSessions) throw new HttpError(503, "Limite de sessões MCP atingido.");
 
-        const scopedConfig: ServerConfig = { ...baseConfig, allowedProjects: credential.projects };
+        const scopedConfig: ServerConfig = { ...baseConfig, allowedProjects: credential.projects, papel: credential.papel };
         const mcpServer = createServerForConfig(scopedConfig);
         let newTransport!: StreamableHTTPServerTransport;
         newTransport = new StreamableHTTPServerTransport({

@@ -1,0 +1,17 @@
+{
+  "$comentario": "SPEC-02 E03. Ferramentas do MCP liberadas por papel e, para quem escreve, os caminhos permitidos (glob relativo à raiz do projeto: ** atravessa pastas, * fica numa pasta). O papel vem de MCP_PAPEL no stdio e do campo papel da credencial no HTTP. Sem papel, o MCP fica só leitura. executor é o papel de quem desenvolve e libera tudo; os demais seguem as definições de agents/.",
+  "leitura": ["get_project_context", "get_project_document", "get_feature_context", "get_file", "search_code", "get_pull_request", "get_workflow", "get_logs", "git_status", "git_diff", "validar_saida_agente"],
+  "papeis": {
+    "executor": { "ferramentas": "todas", "caminhos": ["**"] },
+    "orquestrador": { "ferramentas": ["get_project_context", "get_feature_context", "get_project_document", "get_file", "search_code", "get_pull_request", "get_workflow", "validar_saida_agente"], "caminhos": [] },
+    "planejador": { "ferramentas": ["get_project_context", "get_feature_context", "get_project_document", "get_file", "search_code"], "caminhos": [] },
+    "executor-backend": { "ferramentas": ["get_project_context", "get_feature_context", "get_file", "search_code", "git_status", "git_diff", "git_commit", "create_pr"], "caminhos": ["**"] },
+    "executor-frontend": { "ferramentas": ["get_project_context", "get_feature_context", "get_file", "search_code", "git_status", "git_diff", "git_commit", "create_pr"], "caminhos": ["**"] },
+    "executor-sql": { "ferramentas": ["get_project_context", "get_feature_context", "get_file", "search_code", "git_status", "git_diff", "git_commit", "create_pr"], "caminhos": ["**"] },
+    "testador": { "ferramentas": ["get_project_context", "get_feature_context", "get_file", "search_code", "git_status", "git_diff", "git_commit"], "caminhos": ["src/test/**", "**/*.test.ts", "**/*.test.tsx", "**/*.spec.ts", "**/*.spec.tsx", "**/__tests__/**", "tests/**"] },
+    "revisor": { "ferramentas": ["get_project_context", "get_feature_context", "get_file", "search_code", "get_pull_request", "get_workflow", "git_diff"], "caminhos": [] },
+    "seguranca": { "ferramentas": ["get_project_context", "get_file", "search_code", "get_pull_request", "git_diff"], "caminhos": [] },
+    "consertador": { "ferramentas": ["get_project_context", "get_file", "search_code", "get_pull_request", "get_workflow", "get_logs", "git_status", "git_diff", "git_commit"], "caminhos": ["**"] },
+    "diagnostico": { "ferramentas": ["get_project_context", "get_file", "search_code", "get_workflow", "get_logs", "get_pull_request"], "caminhos": [] }
+  }
+}

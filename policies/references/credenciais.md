@@ -8,7 +8,7 @@ Cada credencial tem o menor escopo que a tarefa dela pede, validade definida e u
 |---|---|---|---|---|
 | Token fine-grained da conta de máquina (`GITHUB_TOKEN` do MCP) | MCP local e agentes | Contents e Pull requests: escrita; Actions e Metadata: leitura. **Sem** Administration, Secrets nem Workflows | ambiente local de quem roda o MCP | até 90 dias; o dono recria antes de vencer, com lembrete |
 | `LUGIA_GITHUB_TOKEN` | modo agente da Lugia, no backend | o mesmo escopo do token da conta de máquina, até a migração da SPEC-02 | variável do backend no Railway | até 90 dias, trocado junto com o do MCP |
-| `MCP_CLIENT_TOKENS` | clientes do MCP remoto (frontend) | só os projetos listados em cada credencial; nunca recebe o `GITHUB_TOKEN` | variável do serviço MCP | trocado a cada atualização da variável |
+| `MCP_CLIENT_TOKENS` | clientes do MCP remoto (frontend) | só os projetos listados em cada credencial e as ferramentas do `papel` dela (sem papel, só leitura); nunca recebe o `GITHUB_TOKEN` | variável do serviço MCP | trocado a cada atualização da variável |
 | `GITHUB_TOKEN` do Actions | workflows | `permissions: contents: read` por padrão; escrita só no job que precisa (ex.: `issues: write` nos alertas do backup) | gerado pelo GitHub a cada run | expira no fim do run |
 | `DATABASE_URL` | pipeline do `nord-tool-scripts-sql` (aplicar scripts) | dono do schema `nord_tool` no banco de desenvolvimento | secret do environment `dev`, só `develop` | rotacionada quando quem tem acesso muda |
 | `BACKUP_DATABASE_URL` | workflow `Backup` | usuário só de leitura (`pg_read_all_data`) | secret do environment `backup`, só `develop` | idem |
