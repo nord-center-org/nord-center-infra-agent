@@ -31,4 +31,4 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 | E08 | Retroativo: Registro de campo (MVP) | infra | planejada | — | — | — | — |
 | E09 | Retroativo: cadastros do MVP (MVP) | infra | planejada | — | — | — | — |
 | E10 | Retroativo: demais funcionalidades | infra | planejada | — | — | — | — |
-| E11 | READMEs dos quatro repositórios e mapa do sistema | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E11 | READMEs dos quatro repositórios e mapa do sistema | infra, sql, backend, frontend | em-andamento | zzNICK | `docs-spec-24-e11-readmes` | — | 2026-12-23 |
