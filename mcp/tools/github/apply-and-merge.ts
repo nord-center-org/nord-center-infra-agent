@@ -9,6 +9,7 @@ import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isWorkBranch } from "../../server/branches.js";
 import { GitHubApiError, encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
+import { verificarDocumentacao } from "./documentacao.js";
 import { execucoesVigentes } from "../../server/execucoes.js";
 import { validarDescricaoPr } from "../../server/descricao-pr.js";
 
@@ -184,7 +185,7 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
   const projectSchema = projectInputSchema(config);
   server.registerTool("apply_changes_and_merge", {
     title: "Aplicar alterações e abrir PR para develop",
-    description: "Cria um único commit multi-arquivo numa branch de trabalho e abre/reutiliza PR para develop. Nos repositórios de código, recusa antes de criar a branch quando o commit passa do limite de linhas (config/programacao-incremental.json), salvo mecanico=true com o comando que gerou a mudança (rótulo mecanico e linha 'Comando:' na descrição). Só aguarda o GitHub Actions e faz squash merge quando o nível de autonomia do projeto permite (config/autonomia.json); no nível 0 devolve o PR com merged=false e aguardando=\"confirmação humana\". Em falha ou timeout, mantém o PR aberto e informa o motivo. A descrição (body) precisa do Checklist de IA completo e, em branches refactor-/ci-/chore-/test-, de \"## Decisões\" (policies/validacao-codigo-ia.md); sem isso, recusa antes de criar a branch.",
+    description: "Cria um único commit multi-arquivo numa branch de trabalho e abre/reutiliza PR para develop. Nos repositórios de código, recusa antes de criar a branch quando o commit passa do limite de linhas (config/programacao-incremental.json), salvo mecanico=true com o comando que gerou a mudança (rótulo mecanico e linha 'Comando:' na descrição). Só aguarda o GitHub Actions e faz squash merge quando o nível de autonomia do projeto permite (config/autonomia.json); no nível 0 devolve o PR com merged=false e aguardando=\"confirmação humana\". Em falha ou timeout, mantém o PR aberto e informa o motivo. A descrição (body) precisa do Checklist de IA completo e, em branches refactor-/ci-/chore-/test-, de \"## Decisões\" (policies/validacao-codigo-ia.md); sem isso, recusa antes de criar a branch. Em branch feature-/fix-, recusa também quando a branch de mesmo nome na infra não altera features/<slug>/ (SPEC-24 E05).",
     inputSchema: { ...inputSchema, project: projectSchema, context_token: z.string().min(32) },
   }, async ({ project, context_token, branch, changes, message, title, body, timeout_seconds, mecanico, comando }) => {
     try {
@@ -192,6 +193,7 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
       validateChanges(changes);
       if (mecanico && !comando?.trim()) throw new Error("Mudança mecânica exige o comando que a gerou (campo comando).");
       validarDescricaoPr(branch, body);
+      const documentacao = await verificarDocumentacao(config, project, branch, "develop", changes.map((change) => change.path));
       const comandoMecanico = mecanico ? comando : undefined;
       const existingBranchSha = await readBranch(config, project, branch);
       let commitSha: string;
@@ -210,7 +212,7 @@ export function registerApplyAndMergeTool(server: McpServer, config: ServerConfi
       if (pull.merged_at) return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", merged: true, alreadyMerged: true });
       const autonomia = podeMesclar(carregarAutonomia(), project, "develop", branch);
       if (!autonomia.permitido) {
-        return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", merged: false, nivel: autonomia.nivel, aguardando: autonomia.aguardando, motivo: autonomia.motivo });
+        return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", merged: false, nivel: autonomia.nivel, aguardando: autonomia.aguardando, motivo: autonomia.motivo, ...(documentacao.aviso ? { aviso: documentacao.aviso } : {}) });
       }
       const result = await waitAndMerge(config, project, pull.number, timeout_seconds);
       return toolText({ project, branch, commitSha, pullRequest: pull.number, url: pull.html_url, base: "develop", ...result });
