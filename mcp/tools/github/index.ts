@@ -11,6 +11,7 @@ import { verificarDocumentacao } from "./documentacao.js";
 import { execucoesVigentes } from "../../server/execucoes.js";
 import { validarDescricaoPr } from "../../server/descricao-pr.js";
 import { encodePath, githubJson, githubRequest, repoPath } from "./client.js";
+import { exigirCaminhos } from "../../server/papeis.js";
 
 const protectedBranches = new Set(["main", "master", "develop"]);
 const isProtectedBranch = (branch: string) => protectedBranches.has(branch) || /^(main|master|develop)\//.test(branch);
@@ -82,6 +83,7 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
     inputSchema: { project: projectSchema, context_token: z.string().min(32), branch: z.string().min(1), path: z.string().min(1), content: z.string(), message: z.string().min(1).max(200) },
   }, async ({ project, context_token, branch, path, content, message }) => {
     try {
+      exigirCaminhos(config.papel, [path]);
       requireContextToken(project, context_token);
       if (isProtectedBranch(branch)) throw new Error("Não é permitido alterar arquivos diretamente em main, master ou develop.");
       let sha: string | undefined;

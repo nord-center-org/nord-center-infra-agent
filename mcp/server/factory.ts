@@ -6,14 +6,24 @@ import { registerGitHubTools } from "../tools/github/index.js";
 import { registerApplyAndMergeTool } from "../tools/github/apply-and-merge.js";
 import { registerProjectContext } from "../tools/projects/index.js";
 import { registerAgentTools } from "../tools/agentes/index.js";
+import { ferramentaLiberada } from "./papeis.js";
 
 export function createMcpServer(config: ServerConfig): McpServer {
   const server = new McpServer({ name: config.name, version: config.version });
+  // SPEC-02 E03: registra só as ferramentas do papel; as outras nem aparecem na lista.
+  const registrar = server.registerTool.bind(server) as (...args: unknown[]) => { remove(): void };
+  const fora: Array<{ remove(): void }> = [];
+  (server as unknown as { registerTool: (...args: unknown[]) => unknown }).registerTool = (...args: unknown[]) => {
+    const ferramenta = registrar(...args);
+    if (!ferramentaLiberada(config.papel, String(args[0]))) fora.push(ferramenta);
+    return ferramenta;
+  };
   registerGitHubTools(server, config);
   registerApplyAndMergeTool(server, config);
   registerGitTools(server, config);
   registerCiTools(server, config);
   registerProjectContext(server, config);
   registerAgentTools(server);
+  for (const ferramenta of fora) ferramenta.remove();
   return server;
 }

@@ -48,8 +48,8 @@ const child = spawn(process.execPath, [serverPath, "--http"], {
     ...process.env,
     GITHUB_TOKEN: "github-test-credential-not-used-by-this-smoke",
     MCP_CLIENT_TOKENS: JSON.stringify([
-      { id: "backend-test", token: backendToken, projects: ["nord-tool-backend"] },
-      { id: "frontend-test", token: frontendToken, projects: ["nord-tool-frontend"] },
+      { id: "backend-test", token: backendToken, projects: ["nord-tool-backend"], papel: "executor" },
+      { id: "frontend-test", token: frontendToken, projects: ["nord-tool-frontend"], papel: "executor" },
     ]),
     MCP_HOST: "127.0.0.1",
     MCP_ALLOWED_HOSTS: "127.0.0.1,localhost",

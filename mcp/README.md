@@ -10,6 +10,7 @@ Servidor MCP em TypeScript/Node.js, independente do agente cliente. `stdio` cont
 - O argumento `project` seleciona um repositório da allowlist em `mcp/server/projects.ts`.
 - `GITHUB_TOKEN` é opcional para leituras de repositórios públicos via `stdio`; configure um token Fine-grained com `Contents: read/write`, `Pull requests: read/write`, `Actions: read` e `Metadata: read`, validade de até 90 dias e sem `Administration`, `Secrets` nem `Workflows` (matriz de credenciais em `policies/references/credenciais.md`, SPEC-01 E07). Sem `Workflows`, o GitHub recusa alterações em `.github/workflows/` feitas por esse token: mudança de pipeline segue pelo caminho descrito na matriz. O merge valida o CI pelas execuções do Actions associadas ao SHA do PR e não depende da API Checks ou de Commit statuses.
 - Não salve tokens nem credenciais em arquivos versionados.
+- **Papel (SPEC-02 E03):** defina `MCP_PAPEL` na configuração local do cliente MCP (variável de ambiente ou `.mcp.json` fora do repositório). Quem desenvolve usa `executor`, que libera todas as ferramentas; os subagentes usam o próprio nome (`revisor`, `testador`…). Sem `MCP_PAPEL`, o MCP fica só leitura. Os papéis, as ferramentas de cada um e os caminhos em que podem escrever estão em [`config/papeis.json`](../config/papeis.json); `update_file`, `apply_changes_and_merge` e `git_commit` recusam caminho fora do papel antes de escrever.
 
 ## Transporte remoto Streamable HTTP
 
@@ -19,12 +20,12 @@ O modo HTTP pode ser executado localmente para validação, sem Railway:
 cd mcp
 npm ci
 $env:GITHUB_TOKEN = "<token-fine-grained-do-servico>"
-$env:MCP_CLIENT_TOKENS = '[{"id":"frontend","token":"<segredo-aleatorio-de-pelo-menos-32-bytes>","projects":["nord-tool-frontend"]}]'
+$env:MCP_CLIENT_TOKENS = '[{"id":"frontend","token":"<segredo-aleatorio-de-pelo-menos-32-bytes>","projects":["nord-tool-frontend"],"papel":"executor"}]'
 $env:MCP_ALLOWED_HOSTS = "127.0.0.1,localhost"
 npm run start:http
 ```
 
-O servidor escuta `127.0.0.1` por padrão e atende em `http://127.0.0.1:3000/mcp`; `/healthz` é o health check. `PORT` escolhe a porta. A credencial bearer configurada em `MCP_CLIENT_TOKENS` é separada de `GITHUB_TOKEN`; cada item contém `id`, `token` e uma lista explícita de `projects`. O MCP só publica as ferramentas, schemas e recursos dos projetos liberados para aquela credencial. Gere tokens aleatórios longos, não os inclua em código frontend e rotacione-os ao atualizar a variável.
+O servidor escuta `127.0.0.1` por padrão e atende em `http://127.0.0.1:3000/mcp`; `/healthz` é o health check. `PORT` escolhe a porta. A credencial bearer configurada em `MCP_CLIENT_TOKENS` é separada de `GITHUB_TOKEN`; cada item contém `id`, `token`, uma lista explícita de `projects` e, opcionalmente, `papel` (SPEC-02 E03; sem ele, a sessão fica só leitura). O MCP só publica as ferramentas, schemas e recursos dos projetos liberados para aquela credencial. Gere tokens aleatórios longos, não os inclua em código frontend e rotacione-os ao atualizar a variável.
 
 Variáveis opcionais:
 

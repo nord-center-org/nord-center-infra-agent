@@ -1,11 +1,14 @@
 import { PROJECT_NAMES, type ProjectName } from "./projects.js";
 import { z } from "zod";
+import { validarPapel } from "./papeis.js";
 
 export interface ServerConfig {
   name: string;
   version: string;
   githubToken?: string;
   allowedProjects: readonly ProjectName[];
+  /** SPEC-02 E03: papel do cliente (MCP_PAPEL no stdio, credencial no HTTP); sem papel, só leitura. */
+  papel?: string;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
@@ -14,6 +17,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     version: "0.1.0",
     githubToken: env.GITHUB_TOKEN,
     allowedProjects: PROJECT_NAMES,
+    papel: validarPapel(env.MCP_PAPEL),
   };
 }
 

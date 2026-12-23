@@ -123,6 +123,8 @@ E09 e E10: independentes
 - Com a credencial do Revisor, `update_file` não existe na lista de ferramentas.
 - O Testador escrevendo em `src/main` é recusado.
 
+**Nota da execução (2026-12-23):** os papéis ficam em `config/papeis.json`, com `executor` para quem desenvolve (todas as ferramentas, qualquer caminho) e um papel por subagente de `agents/`, com as ferramentas da definição dele. O Testador ganha `git_commit` no papel, restrito aos caminhos de teste. `factory.ts` registra tudo e remove o que o papel não libera, então a ferramenta some da lista. O caminho é conferido antes do `context_token`, para a recusa sair mesmo sem contexto carregado. Os smokes passam `executor`.
+
 ## E04 — MCP remoto publicado (fases 8 e 9 do roadmap)
 
 1. **Serviço no Railway** a partir de `mcp/`, só com HTTPS e domínio próprio.
