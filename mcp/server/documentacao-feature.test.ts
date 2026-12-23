@@ -26,6 +26,15 @@ test("pastaCorresponde: feature-<slug>[-vN] e fix-<slug>[-<resumo>]", () => {
   assert.equal(pastaCorresponde("chore-controle-chaves", "controle-chaves"), false);
 });
 
+test("etapa de spec: documentação em specs/SPEC-NN-*/ ou em features/", () => {
+  const ok = avaliarDocumentacao("nord-tool-frontend", "feature-spec-37-e02-nomes", "develop", ["specs/SPEC-37-games-nomes-eca/plano.md"]);
+  assert.equal(ok.permitido, true);
+  assert.deepEqual(ok.pastas, ["specs/SPEC-37-games-nomes-eca"]);
+  const outraSpec = avaliarDocumentacao("nord-tool-frontend", "feature-spec-37-e02-nomes", "develop", ["specs/SPEC-20-privacidade-lgpd/plano.md", "specs/todas-as-specs.md"]);
+  assert.equal(outraSpec.permitido, false);
+  assert.match(outraSpec.motivo, /SPEC-37/);
+});
+
 test("pastasAlteradas: só arquivos dentro de features/<pasta>/", () => {
   assert.deepEqual(pastasAlteradas(["features/b/v2.md", "features/a/README.md", "features/README.md", "specs/x.md", "features/a/v1.md"]), ["a", "b"]);
 });
@@ -80,6 +89,10 @@ test("script do CI: mesma decisão do MCP nos casos do aceite", () => {
     ["feature-x-v2", ["features/x-v/v2.md"], 1],
     ["fix-x-qr", ["features/x/README.md"], 0],
     ["fix-xy", ["features/x/README.md"], 1],
+    ["feature-spec-37-e02-nomes", ["specs/SPEC-37-games-nomes-eca/README.md"], 0],
+    ["feature-spec-37-e02-nomes", ["features/games/v2.md"], 0],
+    ["feature-spec-37-e02-nomes", ["specs/SPEC-20-privacidade-lgpd/plano.md", "specs/todas-as-specs.md"], 1],
+    ["feature-spec-37-e02-nomes", "ausente", 1],
   ];
   for (const [branch, infra, esperado] of casos) {
     const resultado = rodarScript(branch, infra);

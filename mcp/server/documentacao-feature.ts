@@ -29,6 +29,11 @@ export function pastaCorresponde(branch: string, pasta: string): boolean {
   return resto === pasta || resto.startsWith(`${pasta}-`);
 }
 
+/** Etapa de spec (feature-spec-NN-eMM-…): a documentação fica na pasta da spec, specs/SPEC-NN-…, conforme policies/specs.md. Devolve NN. */
+export function specDaBranch(branch: string): string | undefined {
+  return /^(?:feature|fix)-spec-(\d{2})-/.exec(branch)?.[1];
+}
+
 /** Pastas de features/ que os arquivos alterados tocam (features/<pasta>/…). */
 export function pastasAlteradas(arquivos: string[]): string[] {
   const pastas = new Set<string>();
@@ -49,6 +54,14 @@ export function avaliarDocumentacao(projeto: string, head: string, base: string,
   }
   const instrucao = `Abra na infra (nord-center-infra-agent) a branch ${head}, com a ficha e o vN.md em features/<slug>/ (ou a linha em "Correções", num fix), antes deste PR (policies/features.md).`;
   if (!arquivosInfra) return { aplica: true, permitido: false, motivo: `Documentação da feature: a infra não tem a branch ${head} nem um PR mesclado com esse nome. ${instrucao}` };
+  const spec = specDaBranch(head);
+  if (spec) {
+    // Etapa de spec: vale a ficha da spec ou qualquer ficha de feature que a etapa atualize.
+    const pastasSpec = [...new Set(arquivosInfra.filter((arquivo) => arquivo.startsWith(`specs/SPEC-${spec}-`)).map((arquivo) => arquivo.split("/").slice(0, 2).join("/")))];
+    const documentos = [...pastasSpec, ...pastasAlteradas(arquivosInfra).map((pasta) => `features/${pasta}`)].sort();
+    if (!documentos.length) return { aplica: true, permitido: false, motivo: `Documentação da feature: a branch ${head} da infra não altera specs/SPEC-${spec}-…/ nem features/. Registre a etapa na ficha da spec (policies/specs.md) ou a feature em features/<slug>/ antes deste PR.` };
+    return { aplica: true, permitido: true, motivo: `Documentação da etapa em ${documentos.join(", ")}/ na branch ${head} da infra.`, pastas: documentos };
+  }
   const pastas = pastasAlteradas(arquivosInfra).filter((pasta) => pastaCorresponde(head, pasta));
   if (!pastas.length) return { aplica: true, permitido: false, motivo: `Documentação da feature: a branch ${head} da infra não altera a pasta da feature em features/. ${instrucao}` };
   const avaliacao: AvaliacaoDocumentacao = { aplica: true, permitido: true, motivo: `Documentação da feature em features/${pastas.join(", features/")}/ na branch ${head} da infra.`, pastas };
