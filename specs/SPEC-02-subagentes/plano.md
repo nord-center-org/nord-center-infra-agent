@@ -72,6 +72,8 @@ E09 e E10: independentes
 - O conversor valida o cabeçalho de todas as definições e falha com campo faltando.
 - O Claude Code lista os subagentes gerados num repositório consumidor.
 
+**Nota da execução (2026-12-23):** os passos 1 e 2 entraram com `agents/` (formato e os 10 papéis), `config/modelos.json` e `scripts/agentes/converter.mjs`, testado no workflow `Specs`. O passo 3 leva os arquivos do Claude Code (`.claude/agents/`) aos três repositórios de código, na mesma branch; o OpenCode e os Managed Agents ficam gerados sob demanda até algum repositório usar esses runtimes. A infra não recebe `.claude/agents/` neste passo, porque o agente que trabalha nela já lê as definições de `agents/`.
+
 ## E02 — Saída tipada com schema e grau de confiança
 
 1. **Schema base** em `mcp/server/saida-agente.ts` (zod):
