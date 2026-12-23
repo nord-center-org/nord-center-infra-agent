@@ -123,6 +123,7 @@ O que fica em `develop` é o squash do PR, então o título e a descrição do P
 - A descrição tem de duas a cinco linhas com o que foi entregue, o caminho da documentação (`Doc: features/<slug>/vN.md`) e os links dos PRs irmãos.
 - Na branch, faça poucos commits, com mensagens no mesmo formato.
 - Na branch mãe, o PR de cada parte usa o mesmo formato de título com o número da parte no fim (`feat(<slug>): <resumo> (parte 2)`) e traz a seção "Decisões"; o PR da mãe para `develop` lista as partes.
+- **Documentação obrigatória (SPEC-24 E05):** nos repositórios de código, um PR `feature-…` ou `fix-…` para `develop` só passa quando a branch de mesmo nome na infra altera `features/<slug>/`. O MCP (`create_pr` e `apply_changes_and_merge`) recusa sem isso, e o job `Documentação da feature` falha no CI. Abra a branch da infra antes dos PRs de código e rode o job de novo depois de atualizá-la. Um PR do backend que altera `*Controller.java` sem mexer em `collections/` na infra recebe só aviso. As partes `<mãe>-NNN` ficam fora: a conferência vale na mãe. Regra no MCP em `mcp/server/documentacao-feature.ts`; modelo do job em `templates/documentacao-feature/`.
 
 ## 6. Antes de abrir os PRs
 

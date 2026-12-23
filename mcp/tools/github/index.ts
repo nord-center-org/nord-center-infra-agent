@@ -7,6 +7,7 @@ import { requireContextToken } from "../../server/context-gate.js";
 import { carregarAutonomia, podeMesclar } from "../../server/autonomia.js";
 import { WORK_BRANCH_RULE, isAllowedPullBase, isWorkBranch } from "../../server/branches.js";
 import { descricaoDoPr, rotularMecanico, verificarLimite } from "./limite.js";
+import { verificarDocumentacao } from "./documentacao.js";
 import { execucoesVigentes } from "../../server/execucoes.js";
 import { validarDescricaoPr } from "../../server/descricao-pr.js";
 import { encodePath, githubJson, githubRequest, repoPath } from "./client.js";
@@ -98,7 +99,7 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
   });
 
   server.registerTool("create_pr", {
-    description: "Abre um Pull Request para develop, ou de uma parte (<mãe>-NNN) para a sua branch mãe; outros destinos são rejeitados. Nos repositórios de código conta as linhas pela comparação do GitHub e recusa acima do limite (config/programacao-incremental.json), salvo mudança mecânica: mecanico=true com o comando que a gerou, que entra na descrição como 'Comando:' junto com o rótulo mecanico. A descrição precisa do '## Checklist de IA' todo marcado e, em refactor-/ci-/chore-/test-, de '## Decisões' com ao menos um item (policies/validacao-codigo-ia.md).",
+    description: "Abre um Pull Request para develop, ou de uma parte (<mãe>-NNN) para a sua branch mãe; outros destinos são rejeitados. Nos repositórios de código conta as linhas pela comparação do GitHub e recusa acima do limite (config/programacao-incremental.json), salvo mudança mecânica: mecanico=true com o comando que a gerou, que entra na descrição como 'Comando:' junto com o rótulo mecanico. A descrição precisa do '## Checklist de IA' todo marcado e, em refactor-/ci-/chore-/test-, de '## Decisões' com ao menos um item (policies/validacao-codigo-ia.md). Em branch feature-/fix- de repositório de código para develop, exige que a branch de mesmo nome na infra altere features/<slug>/ (SPEC-24 E05).",
     inputSchema: {
       project: projectSchema, context_token: z.string().min(32), head: z.string().min(1), base: z.string().min(1).default("develop"),
       title: z.string().min(1).max(256), body: z.string().default(""), draft: z.boolean().default(false),
@@ -113,9 +114,10 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
       validarDescricaoPr(head, body);
       const comandoMecanico = mecanico ? comando : undefined;
       const limite = await verificarLimite(config, project, base, head, comandoMecanico);
+      const documentacao = await verificarDocumentacao(config, project, head, base);
       const result = await githubJson<{ number: number; html_url: string; base: { ref: string } }>(config, repoPath(project, "/pulls"), "POST", { title, body: descricaoDoPr(body, comandoMecanico), head, base, draft });
       const rotulo = comandoMecanico ? await rotularMecanico(config, project, result.number) : undefined;
-      return text({ project, number: result.number, url: result.html_url, base: result.base.ref, linhas: limite.aplica ? limite.total : undefined, limite: limite.limite, ...(rotulo ? { rotulo } : {}) });
+      return text({ project, number: result.number, url: result.html_url, base: result.base.ref, linhas: limite.aplica ? limite.total : undefined, limite: limite.limite, ...(rotulo ? { rotulo } : {}), ...(documentacao.aviso ? { aviso: documentacao.aviso } : {}) });
     } catch (error) { return failure(error); }
   });
 
