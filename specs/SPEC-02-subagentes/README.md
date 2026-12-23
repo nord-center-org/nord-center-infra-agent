@@ -22,7 +22,7 @@ Fora do MVP. As etapas marcadas como bloqueadas esperam outra spec ou etapa; o m
 | E01 | Formato neutro e definição dos subagentes | infra | concluida | zzNICK | `feature-spec-02-e01-subagentes` | [nord-tool-scripts-sql#133](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/133), [nord-tool-backend#244](https://github.com/nord-center-org/nord-tool-backend/pull/244), [nord-tool-frontend#422](https://github.com/nord-center-org/nord-tool-frontend/pull/422), [nord-center-infra-agent#354](https://github.com/nord-center-org/nord-center-infra-agent/pull/354) | 2026-12-23 |
 | E02 | Saída tipada com schema e grau de confiança | infra | concluida | zzNICK | `feature-spec-02-e02-saida-tipada` | [nord-center-infra-agent#357](https://github.com/nord-center-org/nord-center-infra-agent/pull/357) | 2026-12-23 |
 | E03 | Ferramentas do MCP por papel | infra | em-andamento | zzNICK | `feature-spec-02-e03-papeis` | — | 2026-12-23 |
-| E04 | MCP remoto publicado (fases 8 e 9 do roadmap) | infra | planejada | — | — | — | — |
+| E04 | MCP remoto publicado (fases 8 e 9 do roadmap) | infra | em-andamento | zzNICK | `chore-spec-02-e04-mcp-remoto` | — | 2026-12-23 |
 | E05 | Modo agente da Lugia pelo MCP | backend, infra | bloqueada | — | — | — | — |
 | E06 | Fluxo orquestrado de ponta a ponta | infra, sql, backend, frontend | bloqueada | — | — | — | — |
 | E07 | Revisão de PR com Claude Code Action | infra, sql, backend, frontend | em-andamento | zzNICK | `ci-spec-02-e07-revisao-ia` | — | 2026-12-23 |
