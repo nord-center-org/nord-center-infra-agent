@@ -36,7 +36,7 @@ export function lerDefinicao(texto, arquivo = "definição") {
 }
 
 /** Confere o cabeçalho; devolve a lista de problemas (vazia quando está certo). */
-export function validarDefinicao({ cabecalho }, arquivo, ferramentasMcp) {
+export function validarDefinicao({ cabecalho }, arquivo, ferramentasMcp, schemas) {
   const problemas = [];
   for (const campo of OBRIGATORIOS) if (cabecalho[campo] === undefined || cabecalho[campo] === "") problemas.push(`${arquivo}: falta o campo ${campo}.`);
   const nomeArquivo = path.basename(arquivo, ".md");
@@ -47,6 +47,7 @@ export function validarDefinicao({ cabecalho }, arquivo, ferramentasMcp) {
     if (!Array.isArray(cabecalho.ferramentas)) problemas.push(`${arquivo}: ferramentas deve ser uma lista.`);
     else for (const f of cabecalho.ferramentas) if (ferramentasMcp && !ferramentasMcp.includes(f)) problemas.push(`${arquivo}: a ferramenta ${f} não existe no MCP.`);
   }
+  if (cabecalho.schema && schemas && !schemas.includes(cabecalho.schema)) problemas.push(`${arquivo}: o schema ${cabecalho.schema} não existe em agents/schema/.`);
   if (cabecalho.escreve && !ESCREVE.includes(cabecalho.escreve)) problemas.push(`${arquivo}: escreve deve ser ${ESCREVE.join(", ")}.`);
   if (cabecalho.modelo && !MODELOS.includes(cabecalho.modelo)) problemas.push(`${arquivo}: modelo deve ser ${MODELOS.join(", ")}.`);
   const limites = cabecalho.limites;
@@ -69,13 +70,19 @@ export function ferramentasDoMcp(raiz = RAIZ) {
   return [...nomes].sort();
 }
 
-export function carregarDefinicoes(pasta = PASTA_AGENTES, ferramentasMcp = ferramentasDoMcp()) {
+/** Nomes dos schemas de saída exportados em agents/schema/ (SPEC-02 E02); undefined quando a pasta não existe. */
+export function schemasExportados(pasta = PASTA_AGENTES) {
+  const dir = path.join(pasta, "schema");
+  return existsSync(dir) ? readdirSync(dir).filter((a) => a.endsWith(".json")).map((a) => a.slice(0, -5)).sort() : undefined;
+}
+
+export function carregarDefinicoes(pasta = PASTA_AGENTES, ferramentasMcp = ferramentasDoMcp(), schemas = schemasExportados(pasta)) {
   const definicoes = [];
   const problemas = [];
   for (const arquivo of readdirSync(pasta).filter((a) => a.endsWith(".md") && a !== "README.md").sort()) {
     try {
       const definicao = lerDefinicao(readFileSync(path.join(pasta, arquivo), "utf8"), arquivo);
-      problemas.push(...validarDefinicao(definicao, arquivo, ferramentasMcp));
+      problemas.push(...validarDefinicao(definicao, arquivo, ferramentasMcp, schemas));
       definicoes.push(definicao);
     } catch (error) { problemas.push(error.message); }
   }

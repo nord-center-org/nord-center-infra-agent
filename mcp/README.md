@@ -50,6 +50,7 @@ Os logs de acesso incluem método, rota sem query string, status, duração, req
 | Git | `git_commit` | escrita explícita com `context_token` |
 | CI | `get_workflow`, `get_logs` | leitura |
 | Contexto | `get_project_context`, `get_project_document`, `get_feature_context` e recursos `nord-center-infra://projects/<projeto>/context` | leitura |
+| Subagentes | `validar_saida_agente` (SPEC-02 E02): confere a saída de um subagente contra o schema do papel e devolve `aceitar`, `repetir` ou `perguntar` | leitura |
 
 ## Fluxo obrigatório de desenvolvimento
 

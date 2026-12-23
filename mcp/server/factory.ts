@@ -5,6 +5,7 @@ import { registerGitTools } from "../tools/git/index.js";
 import { registerGitHubTools } from "../tools/github/index.js";
 import { registerApplyAndMergeTool } from "../tools/github/apply-and-merge.js";
 import { registerProjectContext } from "../tools/projects/index.js";
+import { registerAgentTools } from "../tools/agentes/index.js";
 
 export function createMcpServer(config: ServerConfig): McpServer {
   const server = new McpServer({ name: config.name, version: config.version });
@@ -13,5 +14,6 @@ export function createMcpServer(config: ServerConfig): McpServer {
   registerGitTools(server, config);
   registerCiTools(server, config);
   registerProjectContext(server, config);
+  registerAgentTools(server);
   return server;
 }

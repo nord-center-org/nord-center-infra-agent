@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { RAIZ, carregarDefinicoes, compararSaida, ferramentasDoMcp, gerar, gerarParaProjeto, lerDefinicao, main, validarDefinicao } from "./converter.mjs";
+import { RAIZ, carregarDefinicoes, schemasExportados, compararSaida, ferramentasDoMcp, gerar, gerarParaProjeto, lerDefinicao, main, validarDefinicao } from "./converter.mjs";
 
 const modelos = JSON.parse(readFileSync(path.join(RAIZ, "config", "modelos.json"), "utf8"));
 const base = `---
@@ -36,6 +36,9 @@ test("o conversor falha com campo faltando, ferramenta inexistente ou valor fora
   assert.match(validarDefinicao(lerDefinicao(base.replace("modelo: forte", "modelo: gigante"), "exemplo.md"), "exemplo.md", mcp).join(), /modelo deve ser/);
   assert.match(validarDefinicao(lerDefinicao(base.replace('"arquivos": 0', '"arquivos": 3'), "exemplo.md"), "exemplo.md", mcp).join(), /não escreve tem limites.arquivos 0/);
   assert.throws(() => lerDefinicao("sem cabeçalho", "x.md"), /falta o cabeçalho/);
+  const schemas = schemasExportados();
+  assert.ok(schemas.includes("revisao"));
+  assert.match(validarDefinicao(lerDefinicao(base.replace("schema: revisao", "schema: inventado"), "exemplo.md"), "exemplo.md", mcp, schemas).join(), /schema inventado não existe/);
 });
 
 test("Claude Code: quem não escreve só lê, e as ferramentas do MCP ganham o prefixo do servidor", () => {
