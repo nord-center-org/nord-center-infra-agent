@@ -19,7 +19,7 @@ Fora do MVP. As etapas marcadas como bloqueadas esperam outra spec ou etapa; o m
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Formato neutro e definição dos subagentes | infra | planejada | — | — | — | — |
+| E01 | Formato neutro e definição dos subagentes | infra | em-andamento | zzNICK | `feature-spec-02-e01-subagentes` | — | 2026-12-23 |
 | E02 | Saída tipada com schema e grau de confiança | infra | planejada | — | — | — | — |
 | E03 | Ferramentas do MCP por papel | infra | planejada | — | — | — | — |
 | E04 | MCP remoto publicado (fases 8 e 9 do roadmap) | infra | planejada | — | — | — | — |
