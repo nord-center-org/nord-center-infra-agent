@@ -1,0 +1,6 @@
+{
+  "$comentario": "SPEC-02 D5: as definições em agents/ dizem forte, medio ou rapido; esta tabela traduz para o modelo de cada runtime. Trocar de versão é mudar só aqui e rodar o conversor.",
+  "claude-code": { "forte": "opus", "medio": "sonnet", "rapido": "haiku" },
+  "opencode": { "forte": "anthropic/claude-opus-5-5", "medio": "anthropic/claude-sonnet-5-5", "rapido": "anthropic/claude-haiku-5-5" },
+  "managed-agents": { "forte": "claude-opus-5-5", "medio": "claude-sonnet-5-5", "rapido": "claude-haiku-5-5" }
+}

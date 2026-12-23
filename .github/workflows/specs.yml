@@ -42,6 +42,11 @@ jobs:
       - name: Testes dos rulesets (SPEC-01 E02)
         run: node --test scripts/rulesets/gerar.test.mjs
 
+      - name: Subagentes (SPEC-02 E01)
+        run: |
+          node --test scripts/agentes/converter.test.mjs
+          node scripts/agentes/converter.mjs validar
+
       - name: Validar registro de specs
         env:
           EVENTO: ${{ github.event_name }}

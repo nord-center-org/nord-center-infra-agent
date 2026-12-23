@@ -14,6 +14,7 @@ Node.js 24 e TypeScript no MCP (`@modelcontextprotocol/sdk`, `zod`) · scripts e
 
 - `mcp/`: servidor MCP local `stdio` e remoto Streamable HTTP, além de ferramentas para GitHub, Git e CI.
 - `skills/<projeto>/`: procedimentos especializados, separados por repositório consumidor.
+- `agents/`: os subagentes (orquestrador, planejador, executores, testador, revisor, segurança, consertador e diagnóstico) num formato neutro; o conversor gera o arquivo de cada runtime ([agents/README.md](agents/README.md)).
 - `steering/<projeto>/`: regras de arquitetura, código, segurança e validação próprias de cada projeto.
 - `policies/`: limites operacionais e proteções de branches.
 - `projects/`: contexto específico de cada repositório consumidor.
