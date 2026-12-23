@@ -21,7 +21,7 @@ Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md)
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Levantamento dos endpoints do OpenRouter | infra | planejada | — | — | — | — |
+| E01 | Levantamento dos endpoints do OpenRouter | infra | em-andamento | zzNICK | `docs-spec-10-e01-endpoints` | — | 2026-12-23 |
 | E02 | Provedor genérico e lista fechada de endpoints | backend, frontend, infra | planejada | — | — | — | — |
 | E03 | Regra de dados por provedor | backend, frontend, infra | planejada | — | — | — | — |
 | E04 | Agentes de código | infra | bloqueada | — | — | — | — |
