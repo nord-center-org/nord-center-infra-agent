@@ -24,6 +24,8 @@ O OpenRouter é intermediário: um mesmo modelo pode ser servido por vários end
 
 **Aceite:** cada modelo proposto tem ao menos um endpoint com local de inferência comprovado fora da China, com a fonte. Nenhum modelo foi ligado na Lugia e nenhum dado real foi enviado.
 
+**Nota da execução (2026-12-23):** o levantamento está em [endpoints-openrouter.md](endpoints-openrouter.md). Não há DeepSeek nem Qwen gratuito no OpenRouter nessa data, então a lista proposta para a E02 sai vazia e a escolha ficou na P6. A API não traz o local por endpoint; o critério de comprovação para a E02 está no mesmo arquivo.
+
 ## E02 — Provedor genérico por configuração
 
 Hoje Groq, OpenRouter, Mistral e NVIDIA já herdam `LugiaChatCompletionsProvider` e repetem em 429/5xx por `LugiaSseHttp.postarComRetentativa`. Mesmo assim, cada provedor é uma classe com URL, chave e lista de modelos fixas, e o frontend tem o tipo `ProvedorIa` fechado. A etapa troca isso por uma lista em configuração.

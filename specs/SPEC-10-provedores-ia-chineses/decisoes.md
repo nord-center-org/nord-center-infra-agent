@@ -70,3 +70,10 @@
 - **Recomendação:** Revisor e Testador, sim, pelo Ollama local ou pelo OpenRouter gratuito. Segurança e Executor, não, até haver medida de acerto.
 - **Decidir em:** E04
 - **Resposta:** Revisor e Testador, sim, pelo Ollama local ou pelo OpenRouter gratuito. Segurança e Executor, não, até haver medida de acerto. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
+
+### P6 — Sem DeepSeek e Qwen gratuitos no OpenRouter
+
+- **Contexto:** a E01 (2026-12-23) mostrou que o OpenRouter não tem mais versão gratuita de DeepSeek nem de Qwen, então a resposta da P2 não tem como ser seguida. Os pagos mais baratos custam cerca de US$ 0,02 por milhão de tokens de entrada, e a D3 não deixa usá-los sem autorização. Detalhes em [endpoints-openrouter.md](endpoints-openrouter.md).
+- **Recomendação:** esperar uma versão gratuita e conferir de novo antes da E02, sem custo. Se quiser andar antes, a outra saída sem custo é o Qwen pelo Ollama local, já previsto na D1.
+- **Decidir em:** E02
+- **Resposta:** pendente
