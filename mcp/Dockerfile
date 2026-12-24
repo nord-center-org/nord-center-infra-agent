@@ -19,5 +19,6 @@ COPY --from=build --chown=node:node /app/mcp/node_modules mcp/node_modules
 COPY --from=build --chown=node:node /app/mcp/dist mcp/dist
 USER node
 EXPOSE 3000
-HEALTHCHECK --interval=30s --timeout=5s --retries=3 CMD wget -qO- "http://127.0.0.1:${PORT:-3000}/healthz" >/dev/null || exit 1
+# Sem HEALTHCHECK na imagem: /healthz passa pelas mesmas travas de host e HTTPS do MCP, então quem sonda
+# é a plataforma, com um host de MCP_ALLOWED_HOSTS e X-Forwarded-Proto: https (README, publicação remota).
 CMD ["node", "mcp/dist/server/index.js", "--http"]

@@ -12,6 +12,9 @@ public class PlacaController {
         return ok(service.listar(idObra));
     }
 
+    @GetMapping("/{id}/versao")
+    public ResponseEntity<?> versao(@PathVariable Long id) { return ok(service.versao(id)); }
+
     @org.springframework.web.bind.annotation.PostMapping(value = "/obras/{idObra}",
             consumes = "application/json")
     public ResponseEntity<?> inserir(@PathVariable Long idObra,

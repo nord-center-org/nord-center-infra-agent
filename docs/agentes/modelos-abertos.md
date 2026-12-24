@@ -20,7 +20,7 @@ Sem custo e sem enviar código para fora, porque o modelo roda no próprio compu
 
 1. Instale o Ollama (https://ollama.com) e baixe um modelo de código da família Qwen da biblioteca dele, por exemplo `ollama pull qwen3.5`. O plano citava `qwen2.5-coder`; use o mais novo que couber na memória da máquina e confira o nome com `ollama list`.
 2. O OpenCode pede contexto de 64 mil tokens ou mais; ajuste o contexto do modelo no Ollama se o padrão for menor.
-3. No seu `opencode.json` (fora do repositório, como manda a SPEC-02 E03 para a configuração local), registre o provedor e troque o modelo só dos dois papéis liberados:
+3. No seu `opencode.json` global (fora do repositório, como manda a SPEC-02 E03 para a configuração local), registre o provedor:
 
 ```json
 {
@@ -32,13 +32,11 @@ Sem custo e sem enviar código para fora, porque o modelo roda no próprio compu
       "options": { "baseURL": "http://localhost:11434/v1" },
       "models": { "qwen3.5": { "name": "qwen3.5" } }
     }
-  },
-  "agent": {
-    "revisor": { "model": "ollama/qwen3.5" },
-    "testador": { "model": "ollama/qwen3.5" }
   }
 }
 ```
+
+4. Os subagentes gerados pela SPEC-02 E01 (`.opencode/agent/revisor.md` e `testador.md`) trazem o próprio `model`, e o OpenCode carrega a pasta `.opencode` do projeto depois da configuração global, então um `agent.revisor.model` no `opencode.json` não vale para eles. Crie uma cópia com outro nome na sua pasta global de agentes, por exemplo `~/.config/opencode/agents/revisor-local.md` e `testador-local.md`, com o mesmo conteúdo do arquivo gerado e só a linha `model: ollama/qwen3.5` trocada. Chame `revisor-local` ou `testador-local` quando quiser o modelo aberto; os nomes originais continuam no padrão.
 
 O Ollama também oferece modelos "cloud"; esses rodam fora do computador e não contam como este caminho.
 

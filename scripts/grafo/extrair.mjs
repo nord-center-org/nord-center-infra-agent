@@ -26,6 +26,9 @@ export function normalizarCaminho(caminho) {
 
 export const idEndpoint = (verbo, caminho) => `endpoint:${verbo} ${normalizarCaminho(caminho)}`;
 
+/** Lê o arquivo com fim de linha \n, também quando foi salvo com \r\n (Windows). */
+const lerTexto = (arquivo) => readFileSync(arquivo, "utf8").replace(/\r\n?/g, "\n");
+
 function listar(pasta, filtro, saida = []) {
   if (!existsSync(pasta)) return saida;
   for (const nome of readdirSync(pasta)) {
@@ -71,6 +74,18 @@ function saldoChaves(linha) {
   return saldo;
 }
 
+/** A linha abre alguma chave fora de textos entre aspas. */
+function abreChave(linha) {
+  let aspas = null;
+  for (let i = 0; i < linha.length; i++) {
+    const c = linha[i];
+    if (aspas) { if (c === "\\") i++; else if (c === aspas) aspas = null; continue; }
+    if (c === '"' || c === "'" || c === "`") aspas = c;
+    else if (c === "{") return true;
+  }
+  return false;
+}
+
 class Grafo {
   constructor(projeto) { this.projeto = projeto; this.nos = new Map(); this.arestas = new Map(); }
   no(id, tipo, nome, arquivo = null, linha = null) {
@@ -104,7 +119,7 @@ export function tabelasDoSql(sql) {
 
 /** Chaves de query de um .properties, com o SQL e a linha da chave (aceita continuação com \). */
 export function lerProperties(texto) {
-  const linhas = texto.split("\n");
+  const linhas = texto.split(/\r?\n/);
   const saida = [];
   for (let i = 0; i < linhas.length; i++) {
     const m = /^([A-Za-z0-9_.-]+)\s*=(.*)$/.exec(linhas[i]);
@@ -121,7 +136,7 @@ function extrairQueries(grafo, raiz, arquivos) {
   const chaves = new Set();
   for (const arquivo of arquivos) {
     const relativo = path.relative(raiz, arquivo);
-    for (const { chave, sql, linha } of lerProperties(readFileSync(arquivo, "utf8"))) {
+    for (const { chave, sql, linha } of lerProperties(lerTexto(arquivo))) {
       chaves.add(chave);
       const idQuery = grafo.no(`query:${chave}`, "query", chave, relativo, linha);
       const { le, escreve } = tabelasDoSql(sql);
@@ -136,7 +151,7 @@ export function extrairSql(raiz, projeto = "nord-tool-scripts-sql") {
   const grafo = new Grafo(projeto);
   for (const arquivo of listar(raiz, (a) => a.endsWith(".sql"))) {
     const relativo = path.relative(raiz, arquivo);
-    const linhas = readFileSync(arquivo, "utf8").split("\n");
+    const linhas = lerTexto(arquivo).split("\n");
     linhas.forEach((texto, i) => {
       const m = /\bCREATE\s+(?:UNLOGGED\s+)?TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([a-z_][a-z0-9_.]*)/i.exec(texto);
       if (m) {
@@ -229,8 +244,9 @@ export function lerJava(fonte, relativo, chavesQuery = new Set()) {
     profundidade += saldoChaves(linha);
     if (atual) {
       // A assinatura pode ocupar várias linhas: o método só fecha depois de abrir o corpo, ou no ; de uma declaração sem corpo.
+      // Um corpo aberto e fechado na mesma linha (int x() { return 1; }) também fecha.
       if (profundidade > 1) atual.abriu = true;
-      else if (atual.abriu || /;\s*$/.test(linha)) atual = null;
+      else if (atual.abriu || /;\s*$/.test(linha) || abreChave(linha)) atual = null;
     }
   });
   const endpoints = [];
@@ -250,7 +266,7 @@ export function extrairBackend(raiz, projeto = "nord-tool-backend") {
   const grafo = new Grafo(projeto);
   const chaves = extrairQueries(grafo, raiz, listar(path.join(raiz, "src", "main", "resources"), (a) => a.endsWith(".properties") && a.includes(`${path.sep}query${path.sep}`)));
   const classes = listar(path.join(raiz, "src", "main", "java"), (a) => a.endsWith(".java"))
-    .map((a) => lerJava(readFileSync(a, "utf8"), path.relative(raiz, a), chaves)).filter(Boolean);
+    .map((a) => lerJava(lerTexto(a), path.relative(raiz, a), chaves)).filter(Boolean);
   const conhecidas = new Set(classes.map((c) => c.classe));
   for (const c of classes) {
     const idClasse = grafo.no(`classe:${c.classe}`, "classe", `${c.pacote}.${c.classe}`, c.arquivo, c.linha);
@@ -320,10 +336,10 @@ function lerLiteral(texto, i, constantes) {
   return { caminho, fim: j + 1 };
 }
 
-/** Chamadas de apiFetch num trecho: caminho, verbo e linha (o verbo vem de corpo("X") ou method: "X" nos argumentos). */
+/** Chamadas de apiFetch e apiBlob num trecho: caminho, verbo e linha (o verbo vem de corpo("X") ou method: "X" nos argumentos). */
 export function chamadasApiFetch(texto, constantes = new Map(), linhaInicial = 1) {
   const chamadas = [];
-  for (const m of texto.matchAll(/\bapiFetch\b/g)) {
+  for (const m of texto.matchAll(/\bapi(?:Fetch|Blob)\b/g)) {
     let i = m.index + m[0].length;
     while (/\s/.test(texto[i])) i++;
     if (texto[i] === "<") { let nivel = 0; do { if (texto[i] === "<") nivel++; else if (texto[i] === ">") nivel--; i++; } while (i < texto.length && nivel > 0); }
@@ -357,16 +373,17 @@ export function lerServiceFront(fonte, relativo) {
   const linhas = texto.split("\n");
   const metodos = [];
   let atual = null, dentroObjeto = false, profundidade = 0, objeto = null;
-  const abrir = (nome, numero) => { atual = { nome, linha: numero, chamadas: [], trecho: [] }; metodos.push(atual); };
+  const objetos = [];
+  const abrir = (nome, numero, dono = null) => { atual = { nome, objeto: dono, linha: numero, chamadas: [], trecho: [] }; metodos.push(atual); };
   linhas.forEach((linha, i) => {
     const numero = i + 1;
     const inicioObjeto = /^export\s+const\s+(\w+)\s*(?::[^=]+)?=\s*\{/.exec(linha);
-    if (inicioObjeto && profundidade === 0) { dentroObjeto = true; objeto = inicioObjeto[1]; }
+    if (inicioObjeto && profundidade === 0) { dentroObjeto = true; objeto = inicioObjeto[1]; objetos.push(objeto); }
     const funcao = profundidade === 0 ? /^export\s+(?:async\s+)?function\s+(\w+)/.exec(linha) : null;
     if (funcao) abrir(funcao[1], numero);
     if (dentroObjeto && profundidade === 1) {
       const prop = /^\s*(?:async\s+)?(\w+)\s*(?::\s*(?:async\s*)?(?:\([^)]*\)|\w+)\s*(?::\s*[^=]+)?=>|\([^)]*\)\s*(?::[^{]+)?\{)/.exec(linha);
-      if (prop) abrir(prop[1], numero);
+      if (prop) abrir(prop[1], numero, objeto);
     }
     if (atual) atual.trecho.push(linha);
     profundidade += saldoChaves(linha);
@@ -374,20 +391,23 @@ export function lerServiceFront(fonte, relativo) {
     if (funcao === null && !dentroObjeto && profundidade === 0) atual = null;
   });
   for (const m of metodos) { m.chamadas = chamadasApiFetch(m.trecho.join("\n"), constantes, m.linha); delete m.trecho; }
-  return { service: nomeService, objeto, arquivo: relativo, metodos };
+  return { service: nomeService, objetos, arquivo: relativo, metodos };
 }
+
+/** Id do método de um service: o objeto exportado faz parte dele, porque um arquivo pode exportar mais de um. */
+const idMetodoFront = (s, objeto, nome) => `front:${s.service}:${objeto ? `${objeto}.` : ""}${nome}`;
 
 export function extrairFrontend(raiz, projeto = "nord-tool-frontend") {
   const grafo = new Grafo(projeto);
   const pastaApp = path.join(raiz, "src", "react-app");
   const ehCodigo = (a) => /\.(ts|tsx)$/.test(a) && !/\.(test|spec)\.(ts|tsx)$/.test(a) && !a.endsWith(".d.ts");
-  const services = listar(path.join(pastaApp, "services"), ehCodigo).map((a) => lerServiceFront(readFileSync(a, "utf8"), path.relative(raiz, a)));
+  const services = listar(path.join(pastaApp, "services"), ehCodigo).map((a) => lerServiceFront(lerTexto(a), path.relative(raiz, a)));
   const porImport = new Map();
   for (const s of services) {
     const idService = grafo.no(`service:${s.service}`, "service", s.service, s.arquivo, 1);
     porImport.set(s.service, s);
     for (const m of s.metodos) {
-      const idMetodo = grafo.no(`front:${s.service}.${m.nome}`, "metodo_front", `${s.service}.${m.nome}`, s.arquivo, m.linha);
+      const idMetodo = grafo.no(idMetodoFront(s, m.objeto, m.nome), "metodo_front", `${m.objeto ?? s.service}.${m.nome}`, s.arquivo, m.linha);
       grafo.aresta(idService, idMetodo, "define", s.arquivo, m.linha);
       for (const c of m.chamadas) {
         const id = idEndpoint(c.verbo, c.caminho);
@@ -398,14 +418,14 @@ export function extrairFrontend(raiz, projeto = "nord-tool-frontend") {
   }
   for (const arquivo of listar(pastaApp, (a) => ehCodigo(a) && !a.includes(`${path.sep}services${path.sep}`))) {
     const relativo = path.relative(raiz, arquivo);
-    const texto = semComentarios(readFileSync(arquivo, "utf8"));
+    const texto = semComentarios(lerTexto(arquivo));
     const usados = new Map();
     for (const m of texto.matchAll(/import\s*\{([^}]+)\}\s*from\s*["'][^"']*\/services\/(\w+)["']/g)) {
       const s = porImport.get(m[2]);
       if (!s) continue;
       for (const nome of m[1].split(",").map((n) => n.trim().replace(/^type\s+/, "").split(/\s+as\s+/).pop()).filter(Boolean)) {
-        if (nome === s.objeto) usados.set(nome, { s, objeto: true });
-        else if (s.metodos.some((mm) => mm.nome === nome)) usados.set(nome, { s, funcao: nome });
+        if (s.objetos.includes(nome)) usados.set(nome, { s, objeto: nome });
+        else if (s.metodos.some((mm) => mm.nome === nome && !mm.objeto)) usados.set(nome, { s, funcao: nome });
       }
     }
     if (!usados.size) continue;
@@ -416,7 +436,8 @@ export function extrairFrontend(raiz, projeto = "nord-tool-frontend") {
         const re = uso.objeto ? new RegExp(`\\b${nome}\\.(\\w+)\\s*\\(`, "g") : new RegExp(`(?<![.\\w])${nome}\\s*\\(`, "g");
         for (const m of linha.matchAll(re)) {
           const metodo = uso.objeto ? m[1] : uso.funcao;
-          if (uso.s.metodos.some((mm) => mm.nome === metodo)) grafo.aresta(idArquivo, `front:${uso.s.service}.${metodo}`, "usa", relativo, i + 1);
+          const dono = uso.objeto ?? null;
+          if (uso.s.metodos.some((mm) => mm.nome === metodo && mm.objeto === dono)) grafo.aresta(idArquivo, idMetodoFront(uso.s, dono, metodo), "usa", relativo, i + 1);
         }
       }
     });

@@ -33,6 +33,14 @@ test("aceite: saída inválida devolve repetir com os erros", () => {
   assert.equal(avaliarSaida("diagnostico", 1, { ...valida, hipoteses: [] }).decisao, "repetir", "o diagnóstico precisa de ao menos uma hipótese");
 });
 
+test("texto só com espaços é recusado no MCP e no JSON Schema exportado", () => {
+  assert.equal(avaliarSaida("execucao", 1, { ...valida, evidencias: [" "] }).decisao, "repetir");
+  const schema = jsonSchemas().execucao as { properties: { evidencias: { items: { pattern?: string } } } };
+  const pattern = schema.properties.evidencias.items.pattern;
+  assert.ok(pattern, "o JSON Schema precisa levar a regra de texto não vazio");
+  assert.ok(!new RegExp(pattern).test(" ") && new RegExp(pattern).test("a.ts:1"));
+});
+
 test("aceite: confiança baixa ou sem evidência devolve perguntar", () => {
   assert.equal(avaliarSaida("execucao", 1, { ...valida, confianca: "baixa" }).decisao, "perguntar");
   assert.equal(avaliarSaida("execucao", 1, { ...valida, evidencias: [] }).decisao, "perguntar");

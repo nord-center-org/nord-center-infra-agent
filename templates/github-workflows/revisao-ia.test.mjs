@@ -31,6 +31,10 @@ test("limita turnos, tempo e ferramentas, e segue o Revisor da E01", () => {
   assert.match(semComentarios, /timeout-minutes: \d+/);
   assert.match(semComentarios, /--allowedTools "[^"]+"/);
   assert.doesNotMatch(/--allowedTools "([^"]+)"/.exec(semComentarios)[1], /\b(Edit|Write|git push)\b/);
+  // --allowedTools só dispensa a pergunta; quem limita o que existe é --tools (CLI do Claude Code).
+  assert.deepEqual(/--tools "([^"]+)"/.exec(semComentarios)?.[1].split(","), ["Read", "Grep", "Glob", "Bash"]);
+  assert.match(semComentarios, /--disallowedTools "Edit,Write,mcp__\*"/);
+  assert.match(semComentarios, /gh pr view [^`]*--json title,body,files/);
   assert.match(semComentarios, /\.claude\/agents\/revisor\.md/);
   for (const eixo of ["Corretude", "Segurança", "Testes", "Steerings", "Desempenho", "Legibilidade"]) assert.match(semComentarios, new RegExp(eixo));
 });

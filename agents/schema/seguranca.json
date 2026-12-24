@@ -7,14 +7,14 @@
     "resultado": {
       "description": "o que foi feito ou encontrado, em uma ou duas frases",
       "type": "string",
-      "minLength": 1
+      "pattern": "\\S"
     },
     "arquivos": {
       "description": "arquivos lidos ou alterados",
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
+        "pattern": "\\S"
       }
     },
     "decisoes": {
@@ -24,17 +24,17 @@
         "properties": {
           "o_que": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           },
           "por_que": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           },
           "alternativas": {
             "type": "array",
             "items": {
               "type": "string",
-              "minLength": 1
+              "pattern": "\\S"
             }
           }
         },
@@ -60,14 +60,14 @@
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
+        "pattern": "\\S"
       }
     },
     "pendencias": {
       "type": "array",
       "items": {
         "type": "string",
-        "minLength": 1
+        "pattern": "\\S"
       }
     },
     "apontamentos": {
@@ -87,11 +87,11 @@
           "local": {
             "description": "arquivo:linha",
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           },
           "descricao": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
           }
         },
         "required": [
