@@ -73,6 +73,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Verificar recortes Postman gerados
+        run: node --test collections/nord-tool/fonte/recortes.test.mjs
       - name: Testar validador de features
         run: node --test scripts/features/validar.test.mjs
       - name: Validar catálogo e documentação
