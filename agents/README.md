@@ -33,6 +33,10 @@ Cada definição é um Markdown com um cabeçalho entre `---`, uma chave por lin
 
 O corpo traz as instruções do papel.
 
+## Modelos abertos (SPEC-10 E04)
+
+Revisor e Testador podem rodar num modelo de pesos abertos pelo Ollama local, sem custo e sem mandar código para fora. Como configurar e quais papéis podem: [`docs/agentes/modelos-abertos.md`](../docs/agentes/modelos-abertos.md).
+
 ## Saída tipada (SPEC-02 E02)
 
 Todo subagente devolve um JSON no schema do seu papel: `resultado`, `arquivos`, `decisoes` (o que, por quê, alternativas), `confianca` (`baixa`, `media` ou `alta`), `evidencias` (arquivo:linha, log ou link) e `pendencias`. Revisor e Segurança acrescentam `apontamentos` (severidade, local, descrição); Diagnóstico acrescenta `hipoteses`. Quem orquestra confere com a ferramenta `validar_saida_agente` do MCP: `aceitar`, `repetir` (fora do schema, até a 2ª repetição) ou `perguntar` (confiança baixa, sem evidência ou terceira falha). A confiança é declarada pelo modelo e só serve para triagem (D2).
