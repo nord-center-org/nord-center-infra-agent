@@ -1,0 +1,46 @@
+# SPEC-02 E09: extrai o grafo de código a cada push em develop e publica o SQLite como artefato (P5).
+# Modelo comum ao backend, ao frontend e aos scripts SQL: copiar para .github/workflows/grafo-codigo.yml e
+# trocar TIPO. Enviar e mesclar essa cópia é o passo 2 da E09, do dono, depois da SPEC-01 E07.
+name: Grafo de código
+
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: grafo-codigo
+  cancel-in-progress: true
+
+jobs:
+  grafo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TIPO: backend # backend, frontend ou sql
+    steps:
+      - uses: actions/checkout@v4
+
+      # O extrator mora na infra, que é pública: não precisa de token.
+      - uses: actions/checkout@v4
+        with:
+          repository: nord-center-org/nord-center-infra-agent
+          ref: develop
+          path: .infra
+          sparse-checkout: scripts/grafo
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Extrair o grafo
+        run: node --no-warnings .infra/scripts/grafo/extrair.mjs --tipo "$TIPO" --raiz . --saida grafo-codigo.sqlite --commit "$GITHUB_SHA"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: grafo-codigo
+          path: grafo-codigo.sqlite
+          retention-days: 30
