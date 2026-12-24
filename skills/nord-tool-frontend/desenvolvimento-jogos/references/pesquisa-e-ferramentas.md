@@ -15,6 +15,23 @@ Estrelas consultadas na API pública do GitHub em **08/12/2026**; valores arredo
 | Ativos 3D | [donmccurdy/glTF-Transform](https://github.com/donmccurdy/glTF-Transform) | 2,1 mil | MIT | Inspecionar e transformar glTF/GLB; comparar resultado e compatibilidade no motor. |
 | Ativos 3D | [KhronosGroup/glTF-Validator](https://github.com/KhronosGroup/glTF-Validator) | 0,5 mil | Apache-2.0 | Validação de formato, independente da lib mais popular. Sem erros não prova qualidade ou performance. |
 
+### Bibliotecas e ferramentas especializadas
+
+Pedidas pelo Nick em 24/12/2026. Endereços conferidos nas páginas públicas do GitHub nessa data (existem, sem redirecionamento, nenhum arquivado); estrelas e licença como aparecem na página. Servem para estudar ou resolver uma lacuna medida, não entram no projeto por padrão.
+
+| Categoria | Repositório | Estrelas | Licença | Aplicação |
+|---|---|---:|---|---|
+| Física | [jrouwe/JoltPhysics](https://github.com/jrouwe/JoltPhysics) | 13,5 mil | MIT | Física de corpos rígidos e colisões em C++, multinúcleo. No Godot 4.4 ou mais novo, o Jolt já vem embutido como opção de física 3D: use essa opção antes de integrar a biblioteca. |
+| Terreno | [TokisanGames/Terrain3D](https://github.com/TokisanGames/Terrain3D) | 5,5 mil | MIT | Terreno editável e de alto desempenho para Godot 4. |
+| Terreno | [Auburn/FastNoiseLite](https://github.com/Auburn/FastNoiseLite) | 3,7 mil | MIT | Ruído para terreno e mapas procedurais, com versões em várias linguagens (inclusive JavaScript). |
+| Voxel | [Zylann/godot_voxel](https://github.com/Zylann/godot_voxel) | 4,5 mil | MIT | Mundos voxel destrutíveis no Godot; confira na documentação dele a forma de instalar (módulo compilado com o motor ou extensão) que serve à versão do Godot do projeto. |
+| Navegação | [recastnavigation/recastnavigation](https://github.com/recastnavigation/recastnavigation) | 8,9 mil | Zlib | Navmesh e pathfinding (Recast e Detour); o Godot já usa uma versão internamente, confira antes de integrar outra. |
+| Efeitos | [effekseer/Effekseer](https://github.com/effekseer/Effekseer) | 2,8 mil | MIT | Editor e runtime de efeitos de partículas (combate, magias). |
+| Texturas e materiais | [RodZill4/material-maker](https://github.com/RodZill4/material-maker) | 6,7 mil | MIT | Ferramenta de texturas procedurais e pintura de modelos, feita em Godot; gera texturas para usar no jogo. |
+| Animação | [guillaumeblanc/ozz-animation](https://github.com/guillaumeblanc/ozz-animation) | 3,5 mil | MIT | Animação esquelética em C++ para motor próprio; no Godot, prefira o sistema de animação do motor. |
+| Ativos 3D | [zeux/meshoptimizer](https://github.com/zeux/meshoptimizer) | 9,6 mil | MIT | Reduz e otimiza malhas para renderizar mais rápido; o glTF-Transform já usa por baixo para web. |
+| Estudo de engine | [TheCherno/Hazel](https://github.com/TheCherno/Hazel) | 13,2 mil | Apache-2.0 | Engine didática em C++ para aprender arquitetura de motor; não é base para jogo em produção. |
+
 ## Integração opcional, não automática
 
 1. Abra a documentação da **versão já instalada** e teste a lacuna do projeto sem novo pacote. Se precisar, baixe uma versão oficial fixada em sandbox, registre SHA/versão/licença, inspecione scripts de instalação e valide em uma cena fora da aplicação.
