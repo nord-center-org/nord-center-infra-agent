@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `app-android` |
 | Status | ativa |
-| Versão atual | [v12](v12.md) |
+| Versão atual | [v16](v16.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Menu lateral > Baixar app Android (no iPhone/iPad, Instalar no iPhone) |
 
@@ -44,7 +44,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 - **RN-27** (app 16.0+) O app tem a tela do controle Bluetooth do PC e as permissões `BLUETOOTH_CONNECT` e `BLUETOOTH_ADVERTISE` (pedidas só ao abrir o controle) ([controle-bluetooth](../controle-bluetooth/README.md)). _(v13)_
 - **RN-25** (app 14.0+) Downloads gerados na página (blob/data) chegam à ponte em pedaços de 1 MB (`inicioArquivo`, `parteArquivo`, `fimArquivo`), vão para um arquivo no cache e depois são copiados por stream para Downloads; vídeos grandes não estouram a memória. Apps antigos seguem no `salvar` de uma vez. _(v12)_
 - **RN-28** Quem tem o app anterior ao 16.0 vê no topo do app a faixa "Instale o app de novo, uma única vez", com o botão "Baixar o app novo": desinstala o antigo, instala o novo e entra de novo na conta. A faixa só aparece depois que o 16.0 está publicado e pode ser adiada até a próxima abertura do app. Em Configurações → App Android, a situação diz o mesmo. _(correção `fix-app-android-chave-nova`)_
-- **RN-29** Desde o `versionCode` 19, o nome da versão do app segue `0.0.0.N`: começou em `0.0.0.0` e o último número sobe um a cada PR mesclado que publica um APK novo. O `versionCode` continua subindo um a um, e o app compara as versões só por ele. Um teste do frontend falha se o nome não estiver nesse formato. _(v15)_
+- **RN-29** O nome da versão do app (`versionName`) são os dígitos do total de PRs mesclados nos quatro repositórios do NordTool (frontend, backend, SQL e infra), contado quando o APK é gerado, com um ponto entre cada dígito: 1100 PRs viram `1.1.0.0`. O `versionCode` continua subindo um a um, e o app compara as versões só por ele. Um teste do frontend falha se o nome não tiver quatro números separados por pontos. _(v15, alterada na v16; de 19 a 20 o nome seguia `0.0.0.N`)_
 - **RN-30** (app 0.0.0.1+) Um campo de foto da página com câmera (`<input capture>`, como "Tirar foto" no relatório fotográfico, no Diário de Obra e nos comprovantes) abre o app da câmera do celular, como no navegador. Na primeira vez o app pede a permissão da câmera; negada, ou sem app de câmera, abre a escolha de arquivos. A foto fica no cache privado do app (apagada depois de um dia) e volta para a página como arquivo escolhido. Campos sem `capture` continuam na escolha de arquivos. _(correção `fix-app-android-camera-foto`)_
 
 ## Onde está no código
@@ -68,6 +68,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v3](v3.md) | 2026-11-18 | O app se atualiza sozinho (baixa e só pede para confirmar) | `feature-app-android-v3` | [frontend#208](https://github.com/nord-center-org/nord-tool-frontend/pull/208), [infra#79](https://github.com/nord-center-org/nord-center-infra-agent/pull/79) |
 | [v4](v4.md) | 2026-11-21 | Botão "Verificar atualizações" nas Configurações (app 5.0) | `feature-app-android-v4` | frontend (link no PR), infra (este PR) |
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
+| [v16](v16.md) | 2026-12-24 | Versão do app pelo total de PRs mesclados nos quatro repositórios, com pontos (RN-29): app 1.1.0.0, versionCode 21 | `feature-app-android-v16` | frontend (link no PR), infra (este PR) |
 | v15 | 2026-12-20 | Versão do app no formato 0.0.0.0 (RN-29) e a ponte `abrirControleBluetoothComNome()` (app 0.0.0.0); detalhes em [controle-bluetooth v3](../controle-bluetooth/v3.md) | `feature-controle-bluetooth-v3` | ver controle-bluetooth v3 |
 | v14 | 2026-12-19 | Controle Bluetooth com botões personalizáveis (app 17.0); detalhes em [controle-bluetooth v2](../controle-bluetooth/v2.md) | `feature-controle-bluetooth-v2` | ver controle-bluetooth v2 |
 | v13 | 2026-12-19 | Controle Bluetooth do PC: tela nativa de gamepad, permissões do Bluetooth e a ponte `abrirControleBluetooth()` (app 16.0); detalhes em [controle-bluetooth v1](../controle-bluetooth/v1.md) | `feature-controle-bluetooth` | ver controle-bluetooth v1 |
