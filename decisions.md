@@ -129,3 +129,14 @@ O backend continua convertendo entre camadas à mão: fábrica `de(...)` no DTO,
 - **Transferência internacional:** o Resend entra como suboperador na SPEC-20 E07, com a região escolhida na criação da conta.
 
 **Alternativas descartadas:** Gmail pessoal (o critério da spec é sair dele); servidor SMTP próprio (custo de VPS e reputação de IP).
+
+## ADR-020: Regra de dados por provedor na Lugia (SPEC-10 E03)
+
+**Decisão:** cada modelo da Lugia diz se recebe dado pessoal. Numa conversa com dado sensível, quem não recebe some do seletor, sai da cadeia do modo Automático e, pedido pelo id, é recusado com uma mensagem que manda abrir uma conversa nova. Conta como sensível, pela P3 da SPEC-10: qualquer anexo na mensagem atual ou em mensagem anterior da pessoa, e o chat dos cadernos, que leva as notas da pessoa no prompt. A conversa fica marcada no banco (`lugia_conversa.fl_dado_sensivel`) e não volta atrás, mesmo que o anexo saia da tela. O modo agente não muda.
+
+**Quem recebe:** os provedores fixos, que já estão na lista de suboperadores (SPEC-20), recebem. Não recebem: no OpenRouter, os modelos de empresa chinesa (DeepSeek, Qwen, Kimi, GLM, MiniMax), mesmo com a lista fechada de endpoints da E02, e os roteadores `openrouter/*`, como o `openrouter/free`, que escolhe sozinho um modelo gratuito e pode cair num deles; um provedor ligado só por configuração, até ela dizer `"dadosPessoais": "sim"`. O Qwen pelo Ollama da máquina do dono (P6) recebe, porque nada sai para terceiros.
+
+**Por quê:** a Lugia recebe dados de Financeiro, Casamento e anexos, e mandar isso a um modelo servido por terceiros sem garantia de onde roda é transferência internacional (LGPD, art. 33). A marca por modelo, e não por provedor, deixa o OpenRouter servir os modelos de hoje a qualquer conversa e protege só onde há dúvida. A marca no banco cobre o caso do anexo que a pessoa tira da tela e de uma conversa reaberta em outro aparelho. O "na dúvida, conta como sensível" da P3 vale para o chat dos cadernos inteiro, porque o Bloco de notas não diz de qual módulo é cada caderno.
+
+**Alternativas descartadas:** marca por provedor (tiraria o OpenRouter inteiro de toda conversa com anexo); detectar o caderno por módulo (o Bloco de notas não guarda essa informação); só olhar o histórico, sem coluna (o título "Cadernos ·" pode ser renomeado e perderia a marca).
+

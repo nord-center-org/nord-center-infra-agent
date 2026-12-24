@@ -6,7 +6,7 @@ Duas variáveis do serviço do backend no Railway ligam modelos novos na Lugia s
 
 Um provedor novo recebe o que a pessoa escreve na Lugia. Ele entra em [`suboperadores.md`](../../../specs/SPEC-20-privacidade-lgpd/suboperadores.md) da SPEC-20, com sede e situação de treino, **no mesmo PR que o liga**. Provedor pago não entra sem autorização expressa do Nicolas (SPEC-10 D3), e API hospedada na China não entra sem decisão dele (D1).
 
-Até a regra de dados da SPEC-10 E03, nenhum provedor novo é ligado na Lugia publicada.
+Desde a SPEC-10 E03, um provedor que não recebe dado pessoal fica fora das conversas com anexo e do chat dos cadernos (ADR-020).
 
 ## `LUGIA_PROVEDORES_COMPATIVEIS`
 
@@ -22,7 +22,8 @@ Uma lista JSON. Cada item vira um provedor com a API de Chat Completions da Open
     "modelos": ["modelo-a", "modelo-b"],
     "leAnexos": false,
     "gratuito": true,
-    "sede": "EUA"
+    "sede": "EUA",
+    "dadosPessoais": "nao"
   }
 ]
 ```
@@ -37,6 +38,7 @@ Uma lista JSON. Cada item vira um provedor com a API de Chat Completions da Open
 | `leAnexos` | `true` só se o modelo lê imagem e PDF; sem ele, o anexo vira um aviso no texto |
 | `gratuito` | `true` põe o provedor no modo Automático; deixe `false` para qualquer provedor pago |
 | `sede` | país da empresa, para a lista de suboperadores e a regra da E03 |
+| `dadosPessoais` | `"sim"` ou `"nao"` (padrão `"nao"`). Com `"nao"`, o provedor sai da escolha e do Automático numa conversa com anexo ou do chat dos cadernos (SPEC-10 E03, ADR-020) |
 
 Um item errado impede o backend de subir, com uma mensagem que diz o item e o campo. Sem a variável da chave, o provedor só não aparece.
 
