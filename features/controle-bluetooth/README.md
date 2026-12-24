@@ -3,8 +3,8 @@
 | | |
 |---|---|
 | Slug | `controle-bluetooth` |
-| Status | em revisão |
-| Versão atual | [v3](v3.md) |
+| Status | ativa |
+| Versão atual | [v4](v4.md) |
 | Repositórios | nord-tool-frontend (app Android) |
 | Onde no app | App Android > Nord Games > Configurações > Sistema > Controle Bluetooth do PC |
 
@@ -24,6 +24,7 @@ No app Android, o celular vira um controle de videogame Bluetooth do computador.
 - **RN-08** "Salvar" guarda o layout só neste celular; "Cancelar" (ou o voltar do Android) desfaz; "Padrão" volta ao layout original até a pessoa salvar. _(v2)_
 - **RN-09** A Steam não reconhece o controle sozinha: o Android não deixa o app escolher o fabricante e o modelo (VID/PID) que o celular anuncia. A pessoa define o layout uma vez na Steam ("Suporte a configuração de controle genérico" e "Definir layout"); depois disso a Steam entrega aos jogos um controle Xbox virtual, inclusive aos que só aceitam XInput. A Ajuda da tela traz esse passo a passo. _(v2)_
 - **RN-10** No PC, o controle aparece com o nome da pessoa logada: "<nome> Gamepad" (por exemplo, "Nicolas Gustavo Gamepad"), com até 50 caracteres. Sem nome, ou no app anterior ao 0.0.0.0, continua "Controle NordTool". O Windows guarda o nome do pareamento: para ver o nome novo, remova o celular no Bluetooth do PC e pareie de novo. _(v3)_
+- **RN-11** O celular manda ao PC no máximo um relatório a cada 8 ms, sempre o mais novo, e pede ao PC um canal de baixa latência (menos atraso). _(v4)_
 
 ## Onde está no código
 
@@ -34,6 +35,7 @@ No app Android, o celular vira um controle de videogame Bluetooth do computador.
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
+| [v4](v4.md) | 2026-12-24 | Menos atraso no envio para o PC (app 1.1.0.2) | `feature-controle-bluetooth-v4` | frontend (link no PR), infra (este PR) |
 | [v3](v3.md) | 2026-12-20 | Controle com o nome da pessoa e app 0.0.0.0 | `feature-controle-bluetooth-v3` | frontend (link no PR), infra (este PR) |
 | [v2](v2.md) | 2026-12-19 | Botões personalizáveis e passo a passo da Steam (app 17.0) | `feature-controle-bluetooth-v2` | frontend (link no PR), infra (este PR) |
 | [v1](v1.md) | 2026-12-19 | Celular como gamepad Bluetooth do PC (app 16.0) | `feature-controle-bluetooth` | [frontend#411](https://github.com/nord-center-org/nord-tool-frontend/pull/411), [frontend#412](https://github.com/nord-center-org/nord-tool-frontend/pull/412), [frontend#413](https://github.com/nord-center-org/nord-tool-frontend/pull/413), [infra#341](https://github.com/nord-center-org/nord-center-infra-agent/pull/341) |
