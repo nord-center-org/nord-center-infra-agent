@@ -68,6 +68,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v3](v3.md) | 2026-11-18 | O app se atualiza sozinho (baixa e só pede para confirmar) | `feature-app-android-v3` | [frontend#208](https://github.com/nord-center-org/nord-tool-frontend/pull/208), [infra#79](https://github.com/nord-center-org/nord-center-infra-agent/pull/79) |
 | [v4](v4.md) | 2026-11-21 | Botão "Verificar atualizações" nas Configurações (app 5.0) | `feature-app-android-v4` | frontend (link no PR), infra (este PR) |
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
+| v17 | 2026-12-24 | Controle Bluetooth com menos atraso (app 1.1.0.2, versionCode 22); detalhes em [controle-bluetooth v4](../controle-bluetooth/v4.md) | `feature-controle-bluetooth-v4` | ver controle-bluetooth v4 |
 | [v16](v16.md) | 2026-12-24 | Versão do app pelo total de PRs mesclados nos quatro repositórios, com pontos (RN-29): app 1.1.0.0, versionCode 21 | `feature-app-android-v16` | frontend (link no PR), infra (este PR) |
 | v15 | 2026-12-20 | Versão do app no formato 0.0.0.0 (RN-29) e a ponte `abrirControleBluetoothComNome()` (app 0.0.0.0); detalhes em [controle-bluetooth v3](../controle-bluetooth/v3.md) | `feature-controle-bluetooth-v3` | ver controle-bluetooth v3 |
 | v14 | 2026-12-19 | Controle Bluetooth com botões personalizáveis (app 17.0); detalhes em [controle-bluetooth v2](../controle-bluetooth/v2.md) | `feature-controle-bluetooth-v2` | ver controle-bluetooth v2 |
