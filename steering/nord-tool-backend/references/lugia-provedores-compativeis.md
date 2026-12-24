@@ -56,4 +56,4 @@ Em 2026-12-24 a lista é vazia: o OpenRouter não tem DeepSeek nem Qwen gratuito
 
 ## Qwen pela Secretária local
 
-O caminho escolhido na P6 não usa estas variáveis: o Qwen roda no Ollama da máquina do Nicolas, que já é a Secretária local da Lugia. O passo a passo está em [`lugia-secretaria-local.md`](lugia-secretaria-local.md), com `LUGIA_MODELOS_OLLAMA` igual ao modelo baixado (ex.: `qwen2.5:7b`). Nada sai da máquina para terceiros, e o Ollama já está na lista de suboperadores.
+O caminho escolhido na P6 não usa estas variáveis: o Qwen roda no Ollama da máquina do Nicolas, que já é a Secretária local da Lugia. O passo a passo está em [`lugia-secretaria-local.md`](../docs/lugia-secretaria-local.md), com `LUGIA_MODELOS_OLLAMA` igual ao modelo baixado (ex.: `qwen2.5:7b`). Nada sai da máquina para terceiros, e o Ollama já está na lista de suboperadores.
