@@ -66,6 +66,8 @@ Documentar na infra como usar esses modelos no OpenCode: Ollama local com `qwen2
 
 **Aceite:** o guia diz como configurar cada caminho, quais papéis podem usar e o que nunca vai para fora (segredos, dados de clientes).
 
+**Nota da execução (2026-12-24):** o guia está em [`docs/agentes/modelos-abertos.md`](../../docs/agentes/modelos-abertos.md). O Ollama local é o caminho recomendado; o do OpenRouter fica descrito, mas hoje sem modelo gratuito (E01). Os papéis que a P5 não cita ficam no modelo padrão até haver medida de acerto. A troca de modelo é por papel no `opencode.json` de cada dev, fora do repositório, sem mudar `config/modelos.json`.
+
 ## E05 — Métricas por provedor
 
 Com as métricas da SPEC-06 E07, contar por provedor: latência da primeira palavra, erros e pedidos. O custo é zero enquanto valerem só os gratuitos (D3).
