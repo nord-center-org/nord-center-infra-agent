@@ -27,5 +27,5 @@ Fora do MVP. As etapas marcadas como bloqueadas esperam outra spec ou etapa; o m
 | E06 | Fluxo orquestrado de ponta a ponta | infra, sql, backend, frontend | bloqueada | — | — | — | — |
 | E07 | Revisão de PR com Claude Code Action | infra, sql, backend, frontend | em-andamento | zzNICK | `ci-spec-02-e07-revisao-ia` | — | 2026-12-23 |
 | E08 | Agente de diagnóstico | infra | bloqueada | — | — | — | — |
-| E09 | Grafo de código para contexto | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E09 | Grafo de código para contexto | infra, sql, backend, frontend | em-andamento | zzNICK | `chore-spec-02-e09-grafo-codigo` | — | 2026-12-24 |
 | E10 | Estudo de memória de longo prazo (neural memory) | infra | planejada | — | — | — | — |
