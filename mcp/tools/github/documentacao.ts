@@ -22,8 +22,18 @@ async function arquivosDaInfra(config: ServerConfig, branch: string): Promise<st
   const pulls = await githubRequest<PullFechado[]>(config, `${INFRA}/pulls?${params}`);
   const mesclado = pulls.find((pull) => pull.merged_at);
   if (!mesclado) return undefined;
-  const arquivos = await githubRequest<Array<{ filename: string }>>(config, `${INFRA}/pulls/${mesclado.number}/files?per_page=100`);
-  return arquivos.map((arquivo) => arquivo.filename);
+  return arquivosDoPr(config, mesclado.number);
+}
+
+/** Todas as páginas da lista de arquivos de um PR (o GitHub devolve até 3.000, de 100 em 100). */
+export async function arquivosDoPr(config: ServerConfig, numero: number, ler = githubRequest<Array<{ filename: string }>>): Promise<string[]> {
+  const arquivos: string[] = [];
+  for (let pagina = 1; pagina <= 30; pagina++) {
+    const lote = await ler(config, `${INFRA}/pulls/${numero}/files?per_page=100&page=${pagina}`);
+    arquivos.push(...lote.map((arquivo) => arquivo.filename));
+    if (lote.length < 100) break;
+  }
+  return arquivos;
 }
 
 /** Recusa o PR feature-/fix- sem a documentação da feature na infra; devolve o aviso de endpoint sem collection, se houver. */

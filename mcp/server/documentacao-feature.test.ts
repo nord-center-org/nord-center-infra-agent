@@ -109,3 +109,18 @@ test("script do CI: aviso de endpoint sem collection não bloqueia", () => {
   const comCollection = rodarScript("feature-x", ["features/x/v1.md", "collections/nord-tool/fonte/x.json"], ["src/main/java/a/XController.java"]);
   assert.doesNotMatch(comCollection.stdout, /::warning::/);
 });
+
+test("o PR mesclado da infra é lido em todas as páginas da lista de arquivos", async () => {
+  const { arquivosDoPr } = await import("../tools/github/documentacao.js");
+  const pedidos: string[] = [];
+  const tamanhos = [100, 100, 37];
+  const ler = async (_config: unknown, caminho: string) => {
+    pedidos.push(caminho);
+    const pagina = Number(/page=(\d+)$/.exec(caminho)?.[1]);
+    return Array.from({ length: tamanhos[pagina - 1] ?? 0 }, (_, i) => ({ filename: `features/x/${pagina}-${i}.md` }));
+  };
+  const arquivos = await arquivosDoPr({ name: "t", version: "0", allowedProjects: [] }, 7, ler as never);
+  assert.equal(arquivos.length, 237);
+  assert.equal(pedidos.length, 3);
+  assert.match(pedidos[0], /\/pulls\/7\/files\?per_page=100&page=1$/);
+});
