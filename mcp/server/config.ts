@@ -9,6 +9,8 @@ export interface ServerConfig {
   allowedProjects: readonly ProjectName[];
   /** SPEC-02 E03: papel do cliente (MCP_PAPEL no stdio, credencial no HTTP); sem papel, só leitura. */
   papel?: string;
+  /** SPEC-02 E04: serviço remoto, sem clones locais; desliga git_status, git_diff e git_commit. */
+  remoto?: boolean;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
@@ -18,6 +20,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): ServerConfig {
     githubToken: env.GITHUB_TOKEN,
     allowedProjects: PROJECT_NAMES,
     papel: validarPapel(env.MCP_PAPEL),
+    remoto: env.MCP_REMOTO === "true" || Boolean(env.RAILWAY_ENVIRONMENT),
   };
 }
 
