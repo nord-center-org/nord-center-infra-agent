@@ -17,6 +17,8 @@ Estrelas consultadas na API pública do GitHub em **08/12/2026**; valores arredo
 
 ## Integração opcional, não automática
 
+Vale para o que **não** está em [Ferramentas obrigatórias](ferramentas-obrigatorias.md). As ferramentas daquela tabela não são opcionais: quando o jogo aciona a área, elas são usadas.
+
 1. Abra a documentação da **versão já instalada** e teste a lacuna do projeto sem novo pacote. Se precisar, baixe uma versão oficial fixada em sandbox, registre SHA/versão/licença, inspecione scripts de instalação e valide em uma cena fora da aplicação.
 2. Para explorar Godot, use [editor e templates oficiais](https://godotengine.org/download/); não compile o motor do GitHub se o export oficial atende. Para Phaser/Three, reaproveite o gerenciador e lockfile do projeto. Para glTF, rode validador local em cópia autorizada do arquivo; não faça upload de ativos privados por conveniência.
 3. Só incorpore após provar benefício e checar custo de distribuição, transitive dependencies, suporte a alvos e manutenção. Não copie exemplos inteiros, arte ou mídia sem confirmar licença e atribuições. Sem rede ou opção adicional, mantenha roteiros de teste manuais e instrumentos do motor/navegador.
