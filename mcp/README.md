@@ -47,7 +47,7 @@ A imagem do serviço é `mcp/Dockerfile`, com a raiz da infra como contexto, por
 docker build -f mcp/Dockerfile -t nord-center-infra-mcp .
 ```
 
-No Railway, o serviço aponta para a raiz do repositório, com `RAILWAY_DOCKERFILE_PATH=mcp/Dockerfile` e o health check em `/healthz`. Criar o serviço, o domínio e as variáveis é do dono (passos 2 a 4 da E04), e só com a autorização de custo do Nicolas.
+No Railway, o serviço aponta para a raiz do repositório, com `RAILWAY_DOCKERFILE_PATH=mcp/Dockerfile` e o health check em `/healthz`. O `/healthz` passa pelas mesmas travas do `/mcp`: a sonda precisa chegar com um host de `MCP_ALLOWED_HOSTS` e como HTTPS (`X-Forwarded-Proto: https`), senão recebe 403 ou 426. Confira isso no passo 2, ao criar o serviço; por isso a imagem não traz `HEALTHCHECK` próprio. Criar o serviço, o domínio e as variáveis é do dono (passos 2 a 4 da E04), e só com a autorização de custo do Nicolas.
 
 No serviço remoto (`MCP_REMOTO=true`, já definido na imagem, ou quando existe `RAILWAY_ENVIRONMENT`), `git_status`, `git_diff` e `git_commit` ficam desligadas, porque dependem de clones locais. A escrita segue por `create_branch`, `update_file`, `create_pr` e `apply_changes_and_merge`, pela API do GitHub.
 

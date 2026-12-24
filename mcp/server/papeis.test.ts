@@ -47,6 +47,10 @@ test("aceite: o Testador escrevendo em src/main é recusado", () => {
   assert.ok(caminhoPermitido("testador", "a.test.ts"), "** também casa com a raiz");
 });
 
+test("todo papel lê os documentos do projeto sob demanda (get_project_document)", () => {
+  for (const nome of Object.keys(carregarPapeis().papeis)) assert.ok(ferramentaLiberada(nome, "get_project_document"), nome);
+});
+
 test("a credencial HTTP leva o papel, e papel inventado é recusado", () => {
   const token = "x".repeat(40);
   const base = { MCP_HOST: "127.0.0.1" };

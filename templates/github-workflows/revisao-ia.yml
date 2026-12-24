@@ -38,7 +38,7 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           prompt: |
             Você é o Revisor do NordTool. Siga as instruções de .claude/agents/revisor.md: você revisa e não escreve, não aprova e não mescla.
-            Revise o PR #${{ github.event.pull_request.number }} de ${{ github.repository }}. Leia o diff com `gh pr diff ${{ github.event.pull_request.number }}` e a descrição com `gh pr view ${{ github.event.pull_request.number }}`.
+            Revise o PR #${{ github.event.pull_request.number }} de ${{ github.repository }}. Leia o diff com `gh pr diff ${{ github.event.pull_request.number }}` e a descrição com `gh pr view ${{ github.event.pull_request.number }} --json title,body,files` (sem checks, que o token não lê).
             Publique um único comentário no PR, em português, com uma seção por eixo, nesta ordem: Corretude, Segurança, Testes, Steerings, Desempenho e Legibilidade.
             Em cada achado, diga o arquivo e a linha e a gravidade (bloqueante, alta, média ou baixa). Sem achado num eixo, diga o que conferiu.
             Termine com uma linha "Confiança: baixa, média ou alta" e o porquê.
@@ -46,6 +46,8 @@ jobs:
           claude_args: >-
             --model opus
             --max-turns 20
+            --tools "Read,Grep,Glob,Bash"
             --allowedTools "Read,Grep,Glob,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*)"
+            --disallowedTools "Edit,Write,mcp__*"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

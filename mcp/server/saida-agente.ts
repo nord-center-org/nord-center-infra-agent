@@ -7,7 +7,8 @@ export const SEVERIDADES = ["bloqueante", "alta", "media", "baixa"] as const;
 /** Repetições permitidas fora do schema antes de perguntar (D2: até duas). */
 export const MAX_REPETICOES = 2;
 
-const texto = z.string().trim().min(1);
+// Texto com ao menos um caractere que não é espaço; a regra vai para o JSON Schema exportado como pattern.
+const texto = z.string().regex(/\S/, "texto vazio ou só com espaços");
 
 const decisao = z.object({
   o_que: texto,

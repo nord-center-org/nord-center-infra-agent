@@ -28,6 +28,9 @@ test("backend: endpoint → controller → service → repositório → query �
   for (const esperada of [
     "metodo:PlacaController.listar -expoe-> endpoint:GET /placas/obras/{}",
     "metodo:PlacaController.inserir -expoe-> endpoint:POST /placas/obras/{}",
+    "metodo:PlacaController.versao -expoe-> endpoint:GET /placas/{}/versao",
+    "metodo:PlacaController.versao -chama-> metodo:PlacaService.versao",
+    "metodo:PlacaController.inserir -chama-> metodo:PlacaService.inserir",
     "metodo:PlacaController.listar -chama-> metodo:PlacaService.listar",
     "classe:PlacaServiceImpl -implementa-> classe:PlacaService",
     "metodo:PlacaServiceImpl.inserir -chama-> metodo:PlacaRepository.inserir",
@@ -45,11 +48,27 @@ test("backend: endpoint → controller → service → repositório → query �
 test("frontend: tela → service → endpoint, com o mesmo id de endpoint do backend", () => {
   const a = arestas(extrair("frontend", path.join(exemplo, "frontend")));
   for (const esperada of [
-    "tela:src/react-app/pages/Placas.tsx -usa-> front:PlacaService.listar",
-    "tela:src/react-app/pages/Placas.tsx -usa-> front:PlacaService.inserir",
-    "front:PlacaService.listar -chama_endpoint-> endpoint:GET /placas/obras/{}",
-    "front:PlacaService.inserir -chama_endpoint-> endpoint:POST /placas/obras/{}",
+    "tela:src/react-app/pages/Placas.tsx -usa-> front:PlacaService:placaService.listar",
+    "tela:src/react-app/pages/Placas.tsx -usa-> front:PlacaService:placaService.inserir",
+    "tela:src/react-app/pages/Placas.tsx -usa-> front:PlacaService:imagemPlacaService.excluir",
+    "front:PlacaService:placaService.listar -chama_endpoint-> endpoint:GET /placas/obras/{}",
+    "front:PlacaService:placaService.inserir -chama_endpoint-> endpoint:POST /placas/obras/{}",
+    "front:PlacaService:placaService.excluir -chama_endpoint-> endpoint:DELETE /placas/{}",
+    "front:PlacaService:imagemPlacaService.excluir -chama_endpoint-> endpoint:DELETE /placas/{}/imagem",
+    "front:PlacaService:imagemPlacaService.baixar -chama_endpoint-> endpoint:GET /placas/{}/imagem",
   ]) assert.ok(a.has(esperada), esperada);
+  assert.ok(!a.has("tela:src/react-app/pages/Placas.tsx -usa-> front:PlacaService:placaService.excluir"), "o excluir de cada objeto é um nó próprio");
+});
+
+test("properties e Java salvos com CRLF (Windows) dão o mesmo grafo", async () => {
+  const { mkdtempSync: tmp, cpSync, readdirSync: ls, readFileSync: ler, writeFileSync: gravar, statSync: st } = await import("node:fs");
+  const pasta = tmp(path.join(tmpdir(), "grafo-crlf-"));
+  try {
+    cpSync(path.join(exemplo, "backend"), pasta, { recursive: true });
+    const converter = (dir) => { for (const n of ls(dir)) { const c = path.join(dir, n); if (st(c).isDirectory()) converter(c); else gravar(c, ler(c, "utf8").replace(/\n/g, "\r\n")); } };
+    converter(pasta);
+    assert.deepEqual([...arestas(extrair("backend", pasta))].sort(), [...arestas(extrair("backend", path.join(exemplo, "backend")))].sort());
+  } finally { rmSync(pasta, { recursive: true, force: true }); }
 });
 
 test("sql: tabelas do DDL, com arquivo e linha", () => {
