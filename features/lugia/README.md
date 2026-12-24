@@ -62,7 +62,8 @@ está fora recebe uma notificação com o nome e o começo da mensagem, que abre
 - **Backend:**
   - `service/impl/LugiaServiceImpl` e `service/lugia/`, com os provedores, `LugiaSseHttp` e, na v2, `LugiaOllamaProvider`, `LugiaOllamaProperties` e `LugiaProtetor`;
   - configuração em `application.yaml` (`nord-tool.lugia.*`);
-  - guia da secretária local: `docs/lugia-secretaria-local.md`.
+  - guia da secretária local: `docs/lugia-secretaria-local.md`;
+  - na SPEC-10 E02, `LugiaProvedoresCompativeis` e `LugiaProvedorCompativel` (provedores só por configuração) e a lista fechada no `LugiaOpenRouterProvider`, com o guia `docs/lugia-provedores-compativeis.md`.
 - **Frontend:** `pages/Lugia.tsx`, `services/LugiaService.ts`, `utils/lugia.ts` e o chat dos cadernos (`components/bloco/assistente/ChatCadernos.tsx`); na v4, `utils/lugiaProativa.ts`, `components/lugia/SugestoesLugia.tsx` e a dica em `pages/Cronograma_semanal.tsx`; na v5, `utils/lugiaPessoa.ts`.
 - **SQL:** `lugia_conversa` e `lugia_mensagem`; na v5, `DDL/104.lugia_conversa_pessoa_ddl.sql` (pessoa, leituras e autor).
 
