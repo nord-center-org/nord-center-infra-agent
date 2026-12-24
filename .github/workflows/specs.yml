@@ -42,9 +42,9 @@ jobs:
       - name: Testes dos rulesets (SPEC-01 E02)
         run: node --test scripts/rulesets/gerar.test.mjs
 
-      - name: Subagentes (SPEC-02 E01 e E07)
+      - name: Subagentes (SPEC-02 E01, E07 e E09)
         run: |
-          node --test scripts/agentes/converter.test.mjs templates/github-workflows/revisao-ia.test.mjs
+          node --no-warnings --test scripts/agentes/converter.test.mjs templates/github-workflows/revisao-ia.test.mjs scripts/grafo/extrair.test.mjs
           node scripts/agentes/converter.mjs validar
 
       - name: Validar registro de specs

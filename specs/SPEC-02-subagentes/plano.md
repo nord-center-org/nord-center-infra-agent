@@ -272,6 +272,8 @@ E09 e E10: independentes
 
 **Aceite:** as consultas acertam 3 casos conhecidos, e o relatório do piloto está registrado.
 
+**Nota da execução (2026-12-23):** o passo 1 está em `scripts/grafo/extrair.mjs` (com README e teste sobre o exemplo em `scripts/grafo/exemplo/`) e no modelo `templates/github-workflows/grafo-codigo.yml`, que cada repositório de código copia no passo 2. Leitura por expressões regulares sobre as convenções, sem dependência, com `node:sqlite`; JavaParser e tree-sitter ficam para se o piloto mostrar erro. Cada repositório gera o próprio SQLite, e os ids de endpoint e de tabela batem entre eles. Rodado nos três repositórios em 2026-12-23: 365 das 366 chamadas do front casam com um endpoint do backend, todas as 152 tabelas citadas nas queries existem no DDL e 752 das 837 queries têm quem as use (as outras têm a chave montada em partes, na exportação de dados).
+
 ## E10 — Estudo de memória de longo prazo
 
 1. **Antes de começar:** confirmar com quem pediu se "neural memory" é uma ferramenta específica.
