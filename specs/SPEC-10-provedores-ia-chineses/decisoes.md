@@ -76,4 +76,4 @@
 - **Contexto:** a E01 (2026-12-23) mostrou que o OpenRouter não tem mais versão gratuita de DeepSeek nem de Qwen, então a resposta da P2 não tem como ser seguida. Os pagos mais baratos custam cerca de US$ 0,02 por milhão de tokens de entrada, e a D3 não deixa usá-los sem autorização. Detalhes em [endpoints-openrouter.md](endpoints-openrouter.md).
 - **Recomendação:** esperar uma versão gratuita e conferir de novo antes da E02, sem custo. Se quiser andar antes, a outra saída sem custo é o Qwen pelo Ollama local, já previsto na D1.
 - **Decidir em:** E02
-- **Resposta:** pendente
+- **Resposta:** usar o Qwen pelo Ollama local, sem esperar uma versão gratuita no OpenRouter. Resposta do Nicolas no chat (2026-12-24, zzNICK). Na Lugia, o Ollama já é a Secretária local (`OLLAMA_URL` e `LUGIA_MODELOS_OLLAMA`), na máquina do Nicolas e fora da China (D1); a E02 segue com o provedor genérico e com a lista fechada do OpenRouter vazia, então DeepSeek e Qwen pelo OpenRouter continuam recusados.
