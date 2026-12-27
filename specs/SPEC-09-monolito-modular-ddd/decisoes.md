@@ -34,14 +34,14 @@
 - **Contexto:** a spec propôs nove contextos em 26/11/2026, antes da separação em nichos. Hoje há Obras, Pessoal, Fitness, Músicos e Games, mais o módulo Eventos, e as assinaturas são por nicho.
 - **Recomendação:** sim. Contextos: Conta e acesso; Assinaturas (SPEC-22, 23 e 33); Obras, em quatro submódulos (cadastro, vistoria e entrega, planejamento, registro de campo); Pessoal; Eventos; Fitness; Músicos; Games; Assistente; e o núcleo compartilhado.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim. Contextos: Conta e acesso; Assinaturas (SPEC-22, 23 e 33); Obras, em quatro submódulos (cadastro, vistoria e entrega, planejamento, registro de campo); Pessoal; Eventos; Fitness; Músicos; Games; Assistente; e o núcleo compartilhado. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Qual é o contexto piloto?
 
 - **Contexto:** a spec sugere Vida pessoal ou Caixinha. Depois da separação, a Vida pessoal virou Fitness e Eventos, e a Caixinha faz parte do Pessoal. A SPEC-35 vai mexer no Fitness logo depois.
 - **Recomendação:** Fitness. É pequeno, é só por usuário e, migrado primeiro, a SPEC-35 já nasce no formato novo.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** Fitness. É pequeno, é só por usuário e, migrado primeiro, a SPEC-35 já nasce no formato novo. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — Spring Modulith ou ArchUnit para verificar as fronteiras?
 
