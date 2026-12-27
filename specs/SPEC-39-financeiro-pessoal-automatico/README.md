@@ -21,14 +21,14 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Registro da feature e dados por dono | infra | planejada | — | — | — | — |
-| E02 | Importação de extrato: dados e processamento seguro | sql, backend | planejada | — | — | — | — |
-| E03 | Leitores de OFX, CSV e XLSX | backend | planejada | — | — | — | — |
+| E01 | Registro da feature e dados por dono | infra | em-andamento | zzNICK | `docs-spec-39-e01-registro` | — | 2026-12-27 |
+| E02 | Importação de extrato: dados e processamento seguro | sql, backend | em-andamento | zzNICK | `feature-spec-39-e02-importacao` | — | 2026-12-27 |
+| E03 | Leitores de OFX, CSV e XLSX | backend | em-andamento | zzNICK | `feature-spec-39-e03-ofx-csv-xlsx` | — | 2026-12-27 |
 | E04 | Leitor de PDF de extrato | backend | planejada | — | — | — | — |
-| E05 | Categorização automática com regras aprendidas | sql, backend | planejada | — | — | — | — |
-| E06 | Tela de anexar extrato e desfazer importação | frontend | planejada | — | — | — | — |
-| E07 | Recorrentes de entrada e saída detectados | backend, frontend | planejada | — | — | — | — |
-| E08 | Painel de fechamento do mês automático | backend, frontend | planejada | — | — | — | — |
+| E05 | Categorização automática com regras aprendidas | sql, backend | em-andamento | zzNICK | `feature-spec-39-e05-categorias` | — | 2026-12-27 |
+| E06 | Tela de anexar extrato e desfazer importação | frontend | em-andamento | zzNICK | `feature-spec-39-e06-tela-anexar` | — | 2026-12-27 |
+| E07 | Recorrentes de entrada e saída detectados | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e07-recorrentes` | — | 2026-12-27 |
+| E08 | Painel de fechamento do mês automático | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e08-painel-mes` | — | 2026-12-27 |
 | E09 | Análise do passado e gasto sugerido | backend, frontend | planejada | — | — | — | — |
 | E10 | Perfil de investidor | sql, backend, frontend | planejada | — | — | — | — |
 | E11 | Prospecção de investimentos pelo perfil | backend, frontend | planejada | — | — | — | — |
