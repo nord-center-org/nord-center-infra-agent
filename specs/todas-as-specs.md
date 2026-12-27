@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 92 concluídas, 38 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 98 concluídas, 38 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -47,7 +47,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-30 | Obras: pré-obra, viabilidade, orçamento e projetos com fila de liberação | implementacao | P2 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-30-obras-pre-obra](SPEC-30-obras-pre-obra/README.md) |
 | SPEC-31 | Pós-obra e obras do condomínio | implementacao | P2 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-31-pos-obra](SPEC-31-pos-obra/README.md) |
 | SPEC-32 | Marketplace de parceiros com split | implementacao | P2 | não | 🔴 Bloqueada (SPEC-22) | sem plano | [SPEC-32-marketplace](SPEC-32-marketplace/README.md) |
-| SPEC-33 | Cupons, indicação e campanhas | implementacao | P1 | não | 🔴 Bloqueada (SPEC-22) | sem plano | [SPEC-33-cupons-indicacao](SPEC-33-cupons-indicacao/README.md) |
+| SPEC-33 | Cupons, indicação e campanhas | implementacao | P1 | não | 🔴 Bloqueada (SPEC-22) | ▱▱▱▱▱▱▱▱▱▱ 0/6 | [SPEC-33-cupons-indicacao](SPEC-33-cupons-indicacao/README.md) |
 | SPEC-34 | Central e nichos pessoais na estrutura nova | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21) | sem plano | [SPEC-34-central-nichos-pessoais](SPEC-34-central-nichos-pessoais/README.md) |
 | SPEC-35 | Fitness com personal trainer | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-35-fitness-personal](SPEC-35-fitness-personal/README.md) |
 | SPEC-36 | Músicos: bandas, palco e VS | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | sem plano | [SPEC-36-musicos-bandas](SPEC-36-musicos-bandas/README.md) |
