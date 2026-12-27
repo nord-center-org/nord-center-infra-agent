@@ -13,7 +13,7 @@
 
 O personal assina o Fitness no modo empresa e cadastra os alunos; o aluno convidado vê só o treino passado.
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,10 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Aluno convidado com acesso mínimo | sql, backend | bloqueada | — | — | — | — |
+| E02 | Treino passado pelo personal | sql, backend | bloqueada | — | — | — | — |
+| E03 | Limite e preço por faixa de alunos | backend | bloqueada | — | — | — | — |
+| E04 | Saúde do aluno só com autorização | sql, backend | bloqueada | — | — | — | — |
+| E05 | Telas do personal | frontend | bloqueada | — | — | — | — |
+| E06 | Telas do aluno | frontend | bloqueada | — | — | — | — |
+| E07 | Vitrine do marketplace no Fitness | frontend, backend | bloqueada | — | — | — | — |
