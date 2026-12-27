@@ -64,3 +64,15 @@
 **Depende de:** SPEC-03 (imagens novas), SPEC-06 (probes) e SPEC-04 (headers e segredos). A SPEC-08 completa esta com réplicas e autoscaling.
 
 **Prazo estimado:** 20 a 25 dias úteis (160 a 200 horas).
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Deploy | sim, no Railway | O `pipeline-dev.yml` do backend publica com `railway up` a partir de `develop`; o `master` não publica por CI. |
+| Arquivos | sim, no banco | `ArmazenamentoPostgresServiceImpl` guarda no Postgres; a interface `ArmazenamentoService` já permite outra implementação. |
+| MCP remoto | não existe | Sem deploy; o ADR-010 exige uma instância. |
+| Imagens | sim | Backend não root com memória limitada; front em nginx sem root (SPEC-03 E06). |
+| Infraestrutura como código | não existe | Nenhum repositório de infraestrutura nem manifest. |

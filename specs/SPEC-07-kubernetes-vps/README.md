@@ -13,7 +13,7 @@
 
 Tirar backend, frontend e MCP do Railway e rodar em um cluster Kubernetes gerenciado, com infraestrutura como código, deploy por pipeline e ambientes separados. A primeira entrega desta spec é uma decisão de provedor com custo estimado; o que vem depois é execução.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
 
 ## Etapas
 
@@ -21,3 +21,11 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | ADR do provedor, da região e do custo | infra | bloqueada | — | — | — | — |
+| E02 | Infraestrutura como código e máquinas endurecidas | infra | bloqueada | — | — | — | — |
+| E03 | Manifests do backend, do frontend e do MCP | infra | bloqueada | — | — | — | — |
+| E04 | Entrada com TLS e segredos fora dos manifests | infra | bloqueada | — | — | — | — |
+| E05 | Ambientes e deploy pelo pipeline | backend, frontend, infra | bloqueada | — | — | — | — |
+| E06 | Arquivos no armazenamento de objetos | sql, backend | bloqueada | — | — | — | — |
+| E07 | Backup contínuo e versionamento do bucket | infra | bloqueada | — | — | — | — |
+| E08 | Ensaio, virada e saída do Railway | backend, frontend, infra | bloqueada | — | — | — | — |

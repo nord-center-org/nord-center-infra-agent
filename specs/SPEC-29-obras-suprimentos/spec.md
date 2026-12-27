@@ -23,3 +23,14 @@
 - A exportação para o Sienge continua opcional.
 
 **Depende de:** SPEC-21, SPEC-09.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Fornecedores e solicitações | não existe | O cadastro de `empresas` guarda as empresas que trabalham nas obras; não há solicitação, cotação nem pedido. |
+| Medições | sim | `MedicaoReadController` e `MedicaoWriteController` (`/medicoes`): contrato, razão social, número, valor, memorial, status e versão (`nrVersao`, 409 se divergente), lançados à mão. A feature ainda não tem registro em `features/`. |
+| Aprovação em etapas | não existe | Chega com os papéis da SPEC-21 E08 e as regras por modo da SPEC-25 E02. |
+| Exportação para o Sienge | em parte | Não há exportação. A tela de Medições já monta o texto da observação no formato que se digita no Sienge (`moedaSienge` e `observacaoSienge` em `utils/medicoes.ts`), para copiar à mão. |

@@ -59,3 +59,17 @@ Ordem sugerida dos módulos: primeiro os mais usados ou com mais dados (Financei
 **Depende de:** SPEC-03 (`ProblemDetail` nativo no Spring novo). Parte das fichas e do contexto da SPEC-24 para cada módulo.
 
 **Prazo estimado:** 9 a 13 dias úteis (72 a 104 horas), sem a documentação, que foi para a SPEC-24. A base comum (itens 1 e 2), de 3 a 4 dias, já entra no MVP.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Formato de erro | em parte | O `GlobalExceptionHandler` devolve `ApiResponseBody` com mensagem pública, `cdErro` e `idCorrelacao`; o formato é próprio, não o RFC 9457. |
+| Catálogo dos `cdErro` | não existe | São 24 códigos espalhados em constantes das exceções e dos serviços. |
+| Erro no front | em parte | O `apiClient` gera `ApiError` com `cdErro` e correlação, e o `ErrorBoundary` evita a tela branca com "Tentar novamente". |
+| OpenAPI | em parte | O springdoc está no `pom.xml`, mas desligado nos perfis `railway` e `docker`; não há geração no CI nem comparação de contrato. |
+| Paginação e compressão | não existe | Não há tipo de página nem `server.compression`; algumas queries têm `LIMIT` fixo. |
+| Entidade saindo no controller | em parte | Dois controllers recebem objetos de `domain` como filtro (`FinanceiroFiltro` e `CaixinhaFiltro`); as respostas conferidas usam DTO. |
+| `ProblemDetail` nativo | sim | O `develop` do backend está no Spring Boot 4.2.1. |
