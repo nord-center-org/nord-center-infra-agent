@@ -19,22 +19,30 @@ test("recortes versionados batem com o gerador e a collection geral", () => {
       const doc = JSON.parse(readFileSync(resolve(dir, slug+".postman_collection.json"),"utf8"));
       assert.equal(doc.auth.bearer[0].value, "{{token}}");
       const items = doc.item.filter(i => !i.name.startsWith("Preparação:"));
+      assert.equal(doc.item.length - items.length, Number(slugs[slug].some(c => c[2])));
+      const semContexto = r => ({...r, header:r.header.filter(h => !["X-Obra","X-Fase"].includes(h.key))});
       assert.ok(items.length > 0);
-      for (const i of items) {
+      for (const [idx, i] of items.entries()) {
+        const contexto = slugs[slug][idx][2];
+        assert.equal(typeof contexto, "boolean");
+        assert.equal(i.request.header.some(h => h.key === "X-Obra"), contexto);
+        assert.equal(i.request.header.some(h => h.key === "X-Fase"), contexto);
+        assert.equal(i.event.some(e => e.listen === "prerequest" && e.script.exec.some(l => l.includes("nordContextoPronto"))), contexto);
         if (i.name.endsWith(" (contrato)")) {
-          const caso = slugs[slug].find(([op,,seletor]) => seletor && i.name === op + " (contrato)");
+          const caso = slugs[slug].find(([op,,,seletor]) => seletor && i.name === op + " (contrato)");
           assert.ok(caso, "somente casos explicitamente selecionados");
-          const [op, status, seletor] = caso;
+          const [op, status, requerContexto, seletor] = caso;
           const orig = folhas(geral.item).filter(a => a.name.startsWith(op) && a.name.includes(seletor));
           assert.equal(orig.length, 1);
           const {description: _descricao, auth: _auth, ...publicavel} = orig[0].request;
-          assert.deepEqual(i.request, publicavel);
+          assert.deepEqual(i.request, requerContexto ? publicavel : semContexto(publicavel));
           assert.deepEqual(i.event.find(e => e.listen === "test").script.exec, [
             "eval(pm.collectionVariables.get('nordLib'));",
             "nord.verificar(" + JSON.stringify({op,status}) + ");",
           ]);
         } else {
-          assert.deepEqual(i.request, folhas(geral.item).find(original => original.name === i.name)?.request);
+          const original = folhas(geral.item).find(original => original.name === i.name)?.request;
+          assert.deepEqual(i.request, contexto ? original : semContexto(original));
         }
         assert.equal(i.request.method, "GET");
         assert.ok(!i.request.auth);
@@ -53,18 +61,18 @@ function fixture(alteracoes = {}, mapa) {
     dominios: [{ arquivo:"dominio.mjs", itens:[r] }],
     itens: [{item:[{ name:"Caso", request:{ method:"GET", header:[] }, event:[] }]}],
     statusReal: {}, libSandbox:"", schemas:{}, respostas:{}, frontPorOp:{},
-    existeSlug:s => s === "exemplo", mapa: mapa ?? {"dominio.mjs":{exemplo:[[op,200]]}},
+    existeSlug:s => s === "exemplo", mapa: mapa ?? {"dominio.mjs":{exemplo:[[op,200,false]]}},
   };
 }
 
 test("mapeamento rejeita slug inválido, domínio ausente, caso ambíguo e caso repetido", () => {
-  assert.throws(() => gerarRecortes(fixture({}, {"dominio.mjs":{"../exemplo":[["GET /a",200]]}})), /Slug/);
-  assert.throws(() => gerarRecortes(fixture({}, {"outro.mjs":{exemplo:[["GET /a",200]]}})), /ausente/);
+  assert.throws(() => gerarRecortes(fixture({}, {"dominio.mjs":{"../exemplo":[["GET /a",200,false]]}})), /Slug/);
+  assert.throws(() => gerarRecortes(fixture({}, {"outro.mjs":{exemplo:[["GET /a",200,false]]}})), /ausente/);
   const f = fixture();
   f.dominios[0].itens.push(f.dominios[0].itens[0]);
   f.itens[0].item.push(f.itens[0].item[0]);
   assert.throws(() => gerarRecortes(f), /ambíguo/);
-  assert.throws(() => gerarRecortes(fixture({}, {"dominio.mjs":{exemplo:[["GET /a",200],["GET /a",200]]}})), /repetido/);
+  assert.throws(() => gerarRecortes(fixture({}, {"dominio.mjs":{exemplo:[["GET /a",200,false],["GET /a",200,false]]}})), /repetido/);
 });
 
 test("não publica testes internos, dependências de preparação global ou operações de escrita", () => {
@@ -72,4 +80,14 @@ test("não publica testes internos, dependências de preparação global ou oper
     {auth:"usuario"}, {status:403}, {obs:"permissão de teste"}, {pre:"script"},
     {guardar:{variavel:"body.id"}}, {query:{id:"{{outroCaso}}"}}, {op:"POST /a"},
   ]) assert.throws(() => gerarRecortes(fixture(alteracao)), /dependente/);
+});
+
+
+test("contexto é obrigatório na seleção, não inferido pelos cabeçalhos padrão", () => {
+  assert.throws(() => gerarRecortes(fixture({}, {"dominio.mjs":{exemplo:[["GET /a",200]]}})), /Contexto não declarado/);
+  assert.throws(() => gerarRecortes(fixture({}, {"dominio.mjs":{exemplo:[["GET /a",200,true]]}})), /sem cabeçalhos/);
+  const f = fixture();
+  f.itens[0].item[0].request.header = [{key:"X-Obra",value:"{{idObra}}"},{key:"X-Fase",value:"{{idFase}}"}];
+  assert.deepEqual(gerarRecortes(f).get("exemplo").item[0].request.header, []);
+  assert.equal(gerarRecortes(f).get("exemplo").item.length, 1);
 });

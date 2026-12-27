@@ -46,3 +46,33 @@ for (const tipo of ["token", "login", "ambíguo"]) test("Newman controle-chaves:
     assert.deepEqual(trilha, [...(tipo === "login" ? ["auth/login"] : []), "contexto/obras", ...(tipo === "ambíguo" ? [] : ["controleChaves/obras","controleChaves/dashboard","controleChaves/ferramentas"])], out);
   } finally { server.close(); }
 });
+
+for (const [slug, rota, corpo] of [["meus-dados","conta/dados",{nmNome:"Pessoa QA"}], ["bloco-notas","blocos-notas",[]], ["treinos","treinos/sessoes",[]]]) {
+  for (const fases of [[],[{id:20},{id:21}]]) test(`Newman ${slug}: ${fases.length} fases`, {timeout:90000}, async () => {
+    const trilha=[], erros=[];
+    const server=createServer((req,res)=>{
+      const chamada=new URL(req.url,"http://localhost").pathname.split("/api/v1/nord-tool/")[1];
+      trilha.push(chamada);
+      if (req.headers.authorization!=="Bearer somente-token-de-fixture") erros.push("token ausente");
+      if (req.headers["x-obra"]!==undefined||req.headers["x-fase"]!==undefined) erros.push("contexto indevido");
+      const body=chamada==="contexto/obras"?[{id:10,fases}]:corpo;
+      res.writeHead(200,{"Content-Type":"application/json"});
+      res.end(JSON.stringify({timestamp:"2026-01-01T00:00:00Z",nrStatus:200,txMensagem:"OK",body}));
+    }).listen(0,"127.0.0.1");
+    await once(server,"listening");
+    const subprocess=spawn(process.env.NORD_TEST_PWSH||"pwsh",[
+      "-NoProfile","-File","scripts/api/newman-run.ps1","-Feature",slug,
+      "-BaseUrl","http://127.0.0.1:"+server.address().port,
+      "-TokenEnvVar","NORD_FIXTURE_TOKEN","-NewmanVersion","6.2.1",
+    ],{cwd,env:{...process.env,NORD_FIXTURE_TOKEN:"somente-token-de-fixture"}});
+    let out="";
+    subprocess.stdout.on("data",p=>out+=p);
+    subprocess.stderr.on("data",p=>out+=p);
+    try {
+      const [code]=await once(subprocess,"close");
+      assert.equal(code,0,out);
+      assert.deepEqual(trilha,[rota],out);
+      assert.deepEqual(erros,[]);
+    } finally {server.close();}
+  });
+}

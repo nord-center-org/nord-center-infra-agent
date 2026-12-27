@@ -77,7 +77,7 @@ node collections/nord-tool/fonte/gerar.mjs
 
 ## Collections por funcionalidade
 
-O mesmo gerador grava recortes Postman v2.1 em `features/<slug>/collections/`. A lista explícita em `fonte/recortes.mjs` liga domínio, slug e caso revisado. Os recortes iniciais são de leitura ou validação de entrada: não executam criação de registros nem a preparação administrativa da suíte geral. Casos que exigem massa específica ficam na suíte geral até terem uma preparação própria revisada. Quando uma consulta de negócio é reutilizada só no modo contrato, o recorte conserva método, URL, cabeçalhos de contexto e testes de resposta, mas não copia scripts, observações de acesso, autenticação por perfil ou asserções que dependem de registros criados pela suíte. Testes internos de permissão ficam fora dos recortes.
+O mesmo gerador grava recortes Postman v2.1 em `features/<slug>/collections/`. A lista explícita em `fonte/recortes.mjs` liga domínio, slug e caso revisado. Os recortes iniciais são de leitura ou validação de entrada: não executam criação de registros nem a preparação administrativa da suíte geral. Casos que exigem massa específica ficam na suíte geral até terem uma preparação própria revisada. Quando uma consulta de negócio é reutilizada só no modo contrato, o recorte conserva método, URL, cabeçalhos de contexto quando necessários e testes de resposta, mas não copia scripts, observações de acesso, autenticação por perfil ou asserções que dependem de registros criados pela suíte. Testes internos de permissão ficam fora dos recortes.
 
 No backend **local de teste**, defina `NORD_API_TOKEN` ou `NORD_API_EMAIL` e `NORD_API_SENHA` da conta de teste e rode:
 
@@ -85,7 +85,7 @@ No backend **local de teste**, defina `NORD_API_TOKEN` ou `NORD_API_EMAIL` e `NO
 pwsh -NoProfile -File scripts/api/newman-run.ps1 -Feature controle-chaves -Bail
 ```
 
-Quando a funcionalidade depende de obra e fase, o recorte usa a única fase encontrada na conta de teste. Se houver mais de uma, indique o par no runner com `-Var idObra=<id>,idFase=<id>`. Use dados sintéticos e não anexe relatórios que contenham respostas de usuários reais.
+Cada caso declara explicitamente se depende de obra/fase na lista revisada de recortes. Cabeçalhos padrão não definem esse escopo: consultas pessoais e independentes não enviam X-Obra/X-Fase, nem consultam a preparação de contexto. Quando o caso depende de obra e fase, o recorte usa a única fase encontrada na conta de teste. Se houver mais de uma, indique o par no runner com `-Var idObra=<id>,idFase=<id>`. Use dados sintéticos e não anexe relatórios que contenham respostas de usuários reais.
 
 Para incluir outro caso, cadastre-o no domínio ou reaproveite um existente e adicione a seleção revisada em `recortes.mjs`. Rode o gerador, o validador de features e os testes. `node --test collections/nord-tool/fonte/smoke-recortes.mjs` verifica o runner Newman com HTTP local, sem banco nem conta real; não substitui o teste contra o backend.
 

@@ -1,53 +1,54 @@
-// Lista explícita: só entram casos revisados, não pastas inteiras da suíte geral.
+// Lista explícita: [operação, status, requerContextoObraFase, seletor de contrato opcional].
+// A presença dos cabeçalhos padrão na suíte geral não indica dependência de obra/fase.
 export const recortesPorDominio = {
   "03-cadastros.mjs": {
-    "cronograma-semanal": [["GET /statusCronogramaSemanal", 200]],
+    "cronograma-semanal": [["GET /statusCronogramaSemanal", 200, false]],
   },
   "04-vistoria.mjs": {
     entrega: [
-      ["GET /apartamentoVistoria/lista-filtrada", 400],
-      ["GET /apartamentoVistoria/InfoGeralApartamentoVistoria", 200],
-      ["GET /apartamentoVistoria/termos-reprova/resumo", 200],
+      ["GET /apartamentoVistoria/lista-filtrada", 400, true],
+      ["GET /apartamentoVistoria/InfoGeralApartamentoVistoria", 200, true],
+      ["GET /apartamentoVistoria/termos-reprova/resumo", 200, true],
     ],
   },
   "05-controle-chaves.mjs": {
     "controle-chaves": [
-      ["GET /controleChaves/obras", 200],
-      ["GET /controleChaves/dashboard", 200, "indicadores e recentes"],
-      ["GET /controleChaves/ferramentas", 200],
+      ["GET /controleChaves/obras", 200, true],
+      ["GET /controleChaves/dashboard", 200, true, "indicadores e recentes"],
+      ["GET /controleChaves/ferramentas", 200, true],
     ],
   },
   "07-medicoes-mapeamentos.mjs": {
-    cubicagem: [["GET /cubicagens", 200, "minhas cubicagens"]],
+    cubicagem: [["GET /cubicagens", 200, false, "minhas cubicagens"]],
   },
   "08-escadinha-placas.mjs": {
-    escadinha: [["GET /escadinha", 400], ["GET /escadinha", 200, "torres e modelo"]],
-    placas: [["GET /placas", 200, "placas da obra"]],
+    escadinha: [["GET /escadinha", 400, false], ["GET /escadinha", 200, true, "torres e modelo"]],
+    placas: [["GET /placas", 200, true, "placas da obra"]],
   },
   "09-relatorio-fotografico.mjs": {
-    "relatorio-fotografico": [["GET /relatorios-fotograficos/equipes", 200], ["GET /relatorios-fotograficos", 200, "lista (sem itens)"]],
+    "relatorio-fotografico": [["GET /relatorios-fotograficos/equipes", 200, false], ["GET /relatorios-fotograficos", 200, false, "lista (sem itens)"]],
   },
   "10-caixinha.mjs": {
-    caixinha: [["GET /caixinha/lancamentos", 400], ["GET /caixinha/responsaveis", 200, "procura o"]],
+    caixinha: [["GET /caixinha/lancamentos", 400, false], ["GET /caixinha/responsaveis", 200, false, "procura o"]],
   },
   "13-treinos-bloco-notas.mjs": {
-    treinos: [["GET /treinos/sessoes", 200, "(limite)"]],
-    "bloco-notas": [["GET /blocos-notas", 200, "cadernos"]],
+    treinos: [["GET /treinos/sessoes", 200, false, "(limite)"]],
+    "bloco-notas": [["GET /blocos-notas", 200, false, "cadernos"]],
   },
   "14-repertorio-games.mjs": {
-    repertorio: [["GET /repertorio/uso", 200], ["GET /repertorio/musicas", 200, "(sem os dados)"]],
-    games: [["GET /games/resumo", 400], ["GET /games/favoritos", 200, "favoritos"]],
+    repertorio: [["GET /repertorio/uso", 200, false], ["GET /repertorio/musicas", 200, false, "(sem os dados)"]],
+    games: [["GET /games/resumo", 400, false], ["GET /games/favoritos", 200, false, "favoritos"]],
   },
   "15-sac-notificacoes-conta.mjs": {
-    avatar: [["GET /avatares/porta-voz", 200]],
-    notificacoes: [["GET /notificacoes/caixa", 200, "na caixa"]],
-    "meus-dados": [["GET /conta/dados", 200, "dados"]],
-    "menu-favoritos": [["GET /menu-favoritos", 200, "do admin"]],
-    sac: [["GET /sac/chamados", 200, "meus chamados"]],
+    avatar: [["GET /avatares/porta-voz", 200, false]],
+    notificacoes: [["GET /notificacoes/caixa", 200, false, "na caixa"]],
+    "meus-dados": [["GET /conta/dados", 200, false, "dados"]],
+    "menu-favoritos": [["GET /menu-favoritos", 200, false, "do admin"]],
+    sac: [["GET /sac/chamados", 200, false, "meus chamados"]],
   },
   "16-lugia-marketing-sistema.mjs": {
-    lugia: [["GET /lugia/conversas", 200]],
-    marketing: [["GET /marketing/publicacoes", 200]],
+    lugia: [["GET /lugia/conversas", 200, false]],
+    marketing: [["GET /marketing/publicacoes", 200, false]],
   },
 };
 
@@ -66,7 +67,8 @@ export function gerarRecortes({ dominios, itens, statusReal, libSandbox, schemas
       if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || !existeSlug(slug) || resultado.has(slug) || !casos.length) {
         throw new Error("Slug do recorte inválido, ausente ou duplicado: " + slug);
       }
-      const selecionados = casos.map(([op, status, casoDeContrato]) => {
+      const selecionados = casos.map(([op, status, requerContexto, casoDeContrato]) => {
+        if (typeof requerContexto !== "boolean") throw new Error("Contexto não declarado: " + slug + ": " + op);
         const encontrados = folhas(dominios[idx], itens[idx]).filter(([r]) =>
           r.op === op && (r.status ?? statusReal[op] ?? 200) === status &&
           /^GET \/[A-Za-z0-9/_-]+$/.test(op) && [200, 400, 404].includes(status) &&
@@ -82,10 +84,16 @@ export function gerarRecortes({ dominios, itens, statusReal, libSandbox, schemas
         );
         if (encontrados.length !== 1) throw new Error("Recorte " + slug + ": caso ausente, dependente, restrito ou ambíguo: " + op);
         const [original, item] = encontrados[0];
-        if (!casoDeContrato) return item;
+        const requestComEscopo = requerContexto ? item.request : {
+          ...item.request, header: item.request.header.filter(h => !["X-Obra", "X-Fase"].includes(h.key)),
+        };
+        if (requerContexto && !["X-Obra", "X-Fase"].every(k => item.request.header.some(h => h.key === k))) {
+          throw new Error("Caso com contexto sem cabeçalhos: " + slug + ": " + op);
+        }
+        if (!casoDeContrato) return {...item, request: requestComEscopo};
         // Nunca copia funções de preparação, guardas, observações ou testes da
         // sequência global. Mesmo o caso de "usuario" usa a conta local do runner.
-        const { description: _descricao, auth: _auth, ...request } = item.request;
+        const { description: _descricao, auth: _auth, ...request } = requestComEscopo;
         return { name: op + " (contrato)", request, event: [
           script("prerequest", ["eval(pm.collectionVariables.get('nordLib'));"]),
           script("test", [
@@ -108,10 +116,10 @@ export function gerarRecortes({ dominios, itens, statusReal, libSandbox, schemas
         });
       }
       Object.values(respostasRecorte).forEach(incluir);
-      const comContexto = selecionados.some(i => i.request.header.some(h => h.key === "X-Obra"));
+      const comContexto = casos.some(([, , requerContexto]) => requerContexto);
       const itensRecorte = [...selecionados];
       if (comContexto) itensRecorte.unshift(contexto());
-      for (const req of selecionados.filter(i => i.request.header.some(h => h.key === "X-Obra"))) {
+      for (const req of selecionados.filter((_, idx) => casos[idx][2])) {
         const pre = req.event.find(e => e.listen === "prerequest");
         const guardado = { ...req, event: [script("prerequest", [
           "if (pm.collectionVariables.get('nordContextoPronto') !== '1') { pm.execution.skipRequest(); }",
@@ -148,7 +156,7 @@ function contexto() {
   return {
     name: "Preparação: selecionar fase da conta de teste",
     request: { method: "GET", url: "{{baseUrl}}/api/v1/nord-tool/contexto/obras" },
-    event: [script("test", [
+    event: [script("prerequest", ["pm.collectionVariables.unset('nordContextoPronto');"]), script("test", [
       "pm.test('Contexto de teste disponível', function () {",
       "  pm.expect(pm.response.code).to.eql(200);",
       "  var obras = pm.response.json().body;",
