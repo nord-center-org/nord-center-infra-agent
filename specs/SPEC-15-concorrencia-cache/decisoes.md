@@ -34,7 +34,7 @@
 - **Contexto:** o app Android instalado e as versões antigas do front não mandam a chave. Exigir a chave de uma vez quebra essas versões.
 - **Recomendação:** sim. Sem chave, o pedido é aceito sem a proteção e fica registrado no log; a chave passa a ser obrigatória quando a versão do app com o front novo for a mínima aceita.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim. Sem chave, o pedido é aceito sem a proteção e fica registrado no log; a chave passa a ser obrigatória quando a versão do app com o front novo for a mínima aceita. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Quais limites de tempo valem para a requisição, o banco e o pool?
 
