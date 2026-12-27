@@ -34,7 +34,7 @@
 - **Contexto:** o SAC v6 é o canal interno para pedir mudanças no NordTool aos administradores, com tipo, conversa, prints, status, reabertura e notificações. A spec pede para a assistência reaproveitar esse motor.
 - **Recomendação:** sim, separando o motor em canais (D2): o SAC interno continua igual, e cada conta ganha o próprio canal de assistência.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim, separando o motor em canais (D2): o SAC interno continua igual, e cada conta ganha o próprio canal de assistência. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Quais prazos de garantia e de atendimento valem por padrão?
 
