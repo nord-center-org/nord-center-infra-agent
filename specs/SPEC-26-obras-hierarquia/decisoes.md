@@ -34,14 +34,14 @@
 - **Contexto:** hoje a obra tem fases (Nord 1, Nord 2 e Energy), e o Controle de Chaves chama a fase de "obra". A spec fala em empreendimento, fase, torre, pavimento e unidade.
 - **Recomendação:** sim. A obra do cadastro atual é o empreendimento, e as fases ficam como estão. Nas telas, o nome muda para "Empreendimento" só onde hoje aparece "Obra" no sentido do conjunto.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim. A obra do cadastro atual é o empreendimento, e as fases ficam como estão. Nas telas, o nome muda para "Empreendimento" só onde hoje aparece "Obra" no sentido do conjunto. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — O código do apartamento continua o mesmo?
 
 - **Contexto:** o código (`N1-01-0101`) aparece em documentos, termos de reprova, filtros e no Controle de Chaves.
 - **Recomendação:** os apartamentos atuais mantêm o código. Os novos têm o código montado pela hierarquia (sigla da fase, torre e unidade), com o formato configurável por conta.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** os apartamentos atuais mantêm o código. Os novos têm o código montado pela hierarquia (sigla da fase, torre e unidade), com o formato configurável por conta. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — Modelo de ciclos: biblioteca por conta com cópia por obra?
 
