@@ -14,22 +14,36 @@ if ($Pasta.StartsWith($repo, [StringComparison]::OrdinalIgnoreCase)) { throw 'Us
 
 foreach ($r in $lock.repositorios) {
   $destino = Join-Path $Pasta $r.nome
+  $origem = "https://github.com/$($r.repo).git"
   if (-not (Test-Path -LiteralPath (Join-Path $destino '.git'))) {
+    if ((Test-Path -LiteralPath $destino) -and @(Get-ChildItem -LiteralPath $destino -Force).Count -gt 0) {
+      throw "Pasta existente não vazia sem Git: $destino. Preserve o conteúdo e use outra pasta."
+    }
     git init --quiet $destino
-    git -C $destino remote add origin "https://github.com/$($r.repo).git"
+    if ($LASTEXITCODE) { throw "Falha ao inicializar $destino" }
+    git -C $destino remote add origin $origem
+    if ($LASTEXITCODE) { throw "Falha ao configurar origem de $destino" }
   }
-  $atual = git -C $destino rev-parse HEAD 2>$null
+  $remoto = git -C $destino remote get-url origin
+  if ($LASTEXITCODE -or $remoto -ne $origem) { throw "Origem inesperada em $destino. Confira manualmente." }
+  $mudancas = @(git -C $destino status --porcelain --untracked-files=all --ignore-submodules=none)
+  if ($LASTEXITCODE) { throw "Falha ao verificar estado de $destino" }
+  if ($mudancas.Count -gt 0) { throw "Alterações locais em $destino. Preserve-as antes de continuar." }
+  $atual = git -C $destino rev-parse --verify HEAD 2>$null
   if ($atual -ne $r.commit) {
     git -C $destino fetch --quiet --depth 1 origin $r.commit
     if ($LASTEXITCODE) { throw "Falha ao baixar $($r.repo)@$($r.commit)" }
-    git -C $destino checkout --quiet --force $r.commit
+    git -C $destino checkout --quiet --detach $r.commit
+    if ($LASTEXITCODE) { throw "Falha ao mudar para $($r.commit) em $destino" }
   }
   if ($r.submodulos.Count -gt 0 -and (Test-Path -LiteralPath (Join-Path $destino '.gitmodules'))) {
     $caminhos = @(git -C $destino config -f .gitmodules --get-regexp 'submodule\..*\.path' |
       ForEach-Object { ($_ -split ' ', 2)[1] } |
       Where-Object { $c = $_; -not ($r.semSubmodulos | Where-Object { $c -match [regex]::Escape($_) }) })
-    git -C $destino submodule update --init --recursive --depth 1 -- @caminhos
-    if ($LASTEXITCODE) { throw "Falha nos submódulos de $($r.nome)" }
+    if ($caminhos.Count -gt 0) {
+      git -C $destino submodule update --init --recursive --depth 1 -- @caminhos
+      if ($LASTEXITCODE) { throw "Falha nos submódulos de $($r.nome)" }
+    }
   }
   Write-Output "OK  $($r.nome) $($r.commit.Substring(0, 12))"
 }
