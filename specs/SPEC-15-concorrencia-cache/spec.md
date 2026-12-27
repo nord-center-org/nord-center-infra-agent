@@ -63,3 +63,19 @@
 **Depende de:** SPEC-03. A parte de cache distribuído depende da SPEC-08; a outbox é a base da SPEC-19.
 
 **Prazo estimado:** 15 a 18 dias úteis (120 a 144 horas).
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Idempotência | em parte | `cdRequisicao` em 3 formulários (Caixinha e Financeiro) de 137 rotas `POST`. |
+| Fila de e-mail | sim | O cadastro grava o e-mail na fila dentro da transação; `EmailFilaServiceImpl` envia depois, com `FOR UPDATE SKIP LOCKED` e nova tentativa. |
+| Advisory lock | em parte | Usado na biblioteca de games, nas gravações do estúdio e na fila do Marketing; não na criação do agente da Lugia. |
+| Venda de cotas | a corrigir | A posição é calculada no serviço (`PosicaoCalculator`) sem trava no banco. |
+| Resiliência das chamadas externas | não existe | Sem Resilience4j; há limites de tempo soltos (Lugia, e-mail, cotação). |
+| Testes com Postgres real | não existe | O ADR-015 aceita `repository/**/*IT.java`, mas o Testcontainers não está no `pom.xml`. |
+| Limites do banco | em parte | Só o perfil `docker` define `connection-timeout`; não há `statement_timeout`. |
+| Cache | em parte | `CacheConfig` tem duas chaves de vistoria, 10 minutos, sem renovação antes de vencer. |
+| Arquivos | sim, no banco | `ArmazenamentoPostgresServiceImpl` guarda no Postgres; o bucket chega com a SPEC-07. |
