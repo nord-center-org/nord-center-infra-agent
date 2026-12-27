@@ -27,14 +27,14 @@
 - **Contexto:** as rodadas decidiram a demonstração de 2 horas, sem cadastro, como porta de entrada; o plano de specs tem o gratuito de 15 minutos por dia (plano unificado, "Diferenças em relação ao plano de specs"). A demonstração já está planejada na SPEC-34 E05 e apaga tudo depois de 2 horas.
 - **Recomendação:** manter os dois. A demonstração mostra o produto sem cadastro; o gratuito é para quem se cadastrou em Obras e quer seguir com os próprios dados antes de assinar, e é o plano para onde volta quem cancela (SPEC-22).
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** manter os dois. A demonstração mostra o produto sem cadastro; o gratuito é para quem se cadastrou em Obras e quer seguir com os próprios dados antes de assinar, e é o plano para onde volta quem cancela (SPEC-22). Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Os 15 minutos valem para quem: as contas de Obras ou também os nichos pessoais?
 
 - **Contexto:** pelas respostas da P1 e da P2 da SPEC-21, os nichos pessoais seguem por usuário, sem conta, e só Obras cobra no começo (plano unificado).
 - **Recomendação:** só as contas de Obras, como a spec diz ("por conta"). Os nichos pessoais seguem livres até ligarem a cobrança; aí cada um decide o próprio gratuito, por usuário.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** só as contas de Obras, como a spec diz ("por conta"). Os nichos pessoais seguem livres até ligarem a cobrança; aí cada um decide o próprio gratuito, por usuário. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — Os limites do gratuito são os da spec?
 
