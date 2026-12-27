@@ -50,6 +50,8 @@ Separar rótulo visível do ID. Revisar vitrine, recentes, busca, ficha de jogo,
 > - **Revisão de arte jogo a jogo:** os personagens, veículos e tabuleiro de Stray Bullet, New Business, Dinamite Rush e Bombardeio. Os jogos são desenhados por código, mas a conferência individual que a matriz pede ainda falta.
 > - **Fora do lote:** os 4 inconclusivos (Apex Run, Blockline, Trench e Arka-Nord) continuam com o nome atual até decisão humana.
 
+> **Reconciliação de 27/12/2026 — E02:** #407 atualizado com Develop, head `dc602bff73b81b5f539d867df10059dd2fc08ddb`. As alterações concorrentes em `Games.tsx` e `novidades.ts` foram conciliadas sem mudar IDs de jogos nem apagar registros: 209 novidades no Develop, 199 no PR, 210 IDs únicos na união. Os demais 43 arquivos do lote foram preservados. Comparação pós-conciliação: 45 caminhos originais, nenhuma remoção; verificação estática de IDs, sem marcadores de conflito. Não equivale a novo playtest físico ou aprovação de arte. CI do head novo/revisão cruzada pendentes. A branch irmã `feature-spec-37-e02-nomes` na infra registra esta evidência para o gate de documentação. P1 preservada; os quatro candidatos inconclusivos e revisão de artes permanecem pendentes. Passo 3 humano não confirmado; ordem de merge frontend #407 → infra (PR desta branch), sem produção.
+
 ## E03 — Planejamento de acesso etário e moderação
 
 Não presumir que um aviso na tela aplica acesso. Inventariar os fluxos de conta, jogo, sala, voz, denúncias e emulação; não publicar detalhes restritos de segurança ou dados de pessoas. Separar políticas de produto, interface e verificação no servidor. Não acrescentar cadastro, pagamento ou integração de terceiros à etapa de nomes.
