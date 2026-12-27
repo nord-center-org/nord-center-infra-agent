@@ -25,7 +25,7 @@ Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando 
 | E02 | Central de nichos, só com o que já existe | frontend | planejada | — | — | — | — |
 | E03 | Entradas de Obras e de Pessoal | frontend | planejada | — | — | — | — |
 | E04 | Nichos liberados por conta no servidor | backend, frontend | bloqueada | — | — | — | — |
-| E05 | Conta de demonstração isolada | sql, backend | bloqueada | — | — | — | — |
+| E05 | Demonstração isolada no servidor | sql, backend | bloqueada | — | — | — | — |
 | E06 | Expurgo da demonstração em 2 horas | backend | bloqueada | — | — | — | — |
 | E07 | Levar a demonstração para a conta, uma vez | sql, backend | bloqueada | — | — | — | — |
 | E08 | Telas da demonstração | frontend | bloqueada | — | — | — | — |

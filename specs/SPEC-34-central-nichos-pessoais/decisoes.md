@@ -27,10 +27,10 @@
 - **Alternativas descartadas:** entregar a Central já com a demonstração, esperando toda a SPEC-21.
 - **Decidido por:** agente (Claude Code, Helena)
 
-### D4 — A demonstração é uma conta temporária, e não uma cópia de tabelas
+### D4 — A demonstração é um usuário temporário, e não uma cópia de tabelas
 
-- **Decisão:** cada demonstração é uma conta do tipo `DEMONSTRACAO` da SPEC-21. Levar para a conta de verdade é trocar o tipo da conta, e não copiar dados.
-- **Por quê:** o filtro e o RLS da SPEC-21 já isolam uma conta das outras; tabelas paralelas para a demonstração duplicariam cada módulo e as suas regras.
+- **Decisão:** nos nichos pessoais, cada demonstração é um usuário temporário com perfil `DEMONSTRACAO`, dono dos próprios dados; em Obras, também uma conta temporária da SPEC-21. Levar para a conta de verdade é trocar o perfil (e o tipo da conta), e não copiar dados.
+- **Por quê:** os módulos pessoais são por usuário e ficam fora da conta (SPEC-21, respostas da P1 e da P2); o filtro por dono, e em Obras o filtro e o RLS por conta, já isolam uma demonstração das outras. Tabelas paralelas duplicariam cada módulo e as suas regras.
 - **Alternativas descartadas:** esquema separado para demonstrações; dados só no navegador (não serviriam para levar à conta).
 - **Decidido por:** agente (Claude Code, Helena)
 
@@ -73,15 +73,15 @@
 
 ### P5 — Quem já tem conta pode levar uma demonstração?
 
-- **Contexto:** "leva o que montou, uma vez só" está claro para quem assina pela primeira vez. Para quem já tem conta, levar a demonstração juntaria duas contas.
-- **Recomendação:** levar só quando a demonstração vira uma conta nova. Quem já tem conta assina o nicho na própria conta e começa sem os dados da demonstração.
+- **Contexto:** "leva o que montou, uma vez só" está claro para quem assina pela primeira vez. Para quem já tem conta, levar a demonstração juntaria dois usuários.
+- **Recomendação:** levar só quando a demonstração vira um cadastro novo. Quem já tem conta assina o nicho na própria conta e começa sem os dados da demonstração.
 - **Decidir em:** E07
 - **Resposta:** pendente
 
 ### P6 — Para que conta vão os dados atuais do Casamento?
 
-- **Contexto:** hoje os dados do Casamento são da equipe para todos os perfis menos o Básico (`EscopoDono`), que vê só os próprios. No Eventos, cada evento pertence a uma conta da SPEC-21.
-- **Recomendação:** os dados da equipe vão para a conta interna NordTool da SPEC-21 como um evento do tipo casamento, sem perder nada; os do perfil Básico vão para a conta pessoal de cada um. Se o casamento é de uma pessoa só, diga de quem, e ele vai para a conta pessoal dela.
+- **Contexto:** hoje os dados do Casamento são da equipe para todos os perfis menos o Básico (`EscopoDono`), que já vê só os próprios (`id_usuario_dono`). No Eventos, o evento de uma pessoa é dela, como os outros módulos pessoais, e o de uma empresa é da conta da SPEC-21.
+- **Recomendação:** se o casamento da equipe é de uma pessoa só, ele vira um evento dela (dono = essa pessoa), e você diz quem é. Se não, vai para a conta interna NordTool da SPEC-21 como um evento de empresa. Os dados do perfil Básico ficam com o dono que já têm.
 - **Decidir em:** E09
 - **Resposta:** pendente
 

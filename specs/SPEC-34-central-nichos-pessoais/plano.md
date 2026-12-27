@@ -4,7 +4,7 @@
 
 ## Visão geral
 
-A spec vira dez etapas em três blocos. O primeiro (E01 a E04) organiza os cinco nichos na Central com as telas que já existem, sem rota nova, sem cobrança e sem demonstração. O segundo (E05 a E08) cria a demonstração de 2 horas, isolada no servidor. O terceiro (E09 e E10) transforma o Casamento no módulo Eventos. O backend e o SQL ficam com a Helena; as telas, com o Bento ([divisão do trabalho](../plano-unificado/divisao-do-trabalho.md), item 16). Cada um revisa as etapas do outro.
+A spec vira dez etapas em três blocos. O primeiro (E01 a E04) organiza os cinco nichos na Central com as telas que já existem, sem rota nova, sem cobrança e sem demonstração. O segundo (E05 a E08) cria a demonstração de 2 horas, isolada no servidor: nos nichos pessoais, um usuário temporário, porque os dados pessoais são por usuário (SPEC-21, P1 e P2); em Obras, uma conta temporária da SPEC-21. O terceiro (E09 e E10) transforma o Casamento no módulo Eventos. O backend e o SQL ficam com a Helena; as telas, com o Bento ([divisão do trabalho](../plano-unificado/divisao-do-trabalho.md), item 16). Cada um revisa as etapas do outro.
 
 O ponto de partida é o [mapa de navegação dos nichos](../plano-unificado/mapa-navegacao-nichos.md), que já conferiu as rotas atuais e propôs o comportamento da Central e as entradas de Obras e Pessoal.
 
@@ -14,11 +14,11 @@ O ponto de partida é o [mapa de navegação dos nichos](../plano-unificado/mapa
 | E02 Central de nichos, só com o que já existe | 1 | frontend | Bento | 10–14 h | E01, P7 |
 | E03 Entradas de Obras e de Pessoal | 1 | frontend | Bento | 10–14 h | E02 |
 | E04 Nichos liberados por conta no servidor | 1 | backend, frontend | Helena | 8–12 h | E02, SPEC-21 E10 |
-| E05 Conta de demonstração isolada | 2 | sql, backend | Helena | 20–28 h | SPEC-21 E06, SPEC-17 (captcha), P2, P3, P4, P8 |
-| E06 Expurgo da demonstração em 2 horas | 2, critério 1 | backend | Helena | 8–10 h | E05, SPEC-21 E11, SPEC-20 E08 |
+| E05 Demonstração isolada no servidor | 2 | sql, backend | Helena | 20–28 h | dados pessoais por dono no ar, SPEC-21 E06 (só Obras), SPEC-17 (captcha), P2, P3, P4, P8 |
+| E06 Expurgo da demonstração em 2 horas | 2, critério 1 | backend | Helena | 8–10 h | E05, SPEC-20 E05 e E08, SPEC-21 E11 (só Obras) |
 | E07 Levar a demonstração para a conta, uma vez | 2, critério 2 | sql, backend | Helena | 12–16 h | E05, SPEC-22, SPEC-25, P5 |
 | E08 Telas da demonstração | 2 | frontend | Bento | 12–16 h | E05 a E07 |
-| E09 Eventos a partir do Casamento: dados e regras | 3 | sql, backend | Helena | 16–20 h | SPEC-21 E04, SPEC-21 E10, P6 |
+| E09 Eventos a partir do Casamento: dados e regras | 3 | sql, backend | Helena | 16–20 h | dados pessoais por dono no ar, SPEC-21 E04 e E10, P6 |
 | E10 Telas do Eventos | 3 | frontend | Bento | 8–12 h | E09 |
 
 **Total:** 112 a 152 horas.
@@ -28,14 +28,14 @@ O ponto de partida é o [mapa de navegação dos nichos](../plano-unificado/mapa
 ```text
 E01 ──► E02 ──► E03
           └──► E04 ◄── SPEC-21 E10
-SPEC-21 E06 ──► E05 ──► E06
+dados por dono + SPEC-21 E06 ──► E05 ──► E06
                   └───► E07 ──► E08
 SPEC-21 E04 e E10 ──► E09 ──► E10
 ```
 
 - **E01 a E03** só reorganizam telas que já existem. Se a P1 for aprovada, andam antes da SPEC-21; senão, esperam a spec inteira, como diz a ficha hoje.
 - **E04** troca a fonte da Central (o catálogo local da E01) pelo que o servidor diz que a conta pode abrir. O front continua escondendo o que não pode, mas quem decide é o servidor.
-- **E05 a E08** esperam o isolamento por conta da SPEC-21 (filtro e RLS), porque a demonstração é uma conta temporária e não pode enxergar dado de outra.
+- **E05 a E08** esperam o isolamento que cada nicho usa: nos pessoais, o filtro por dono (`id_usuario_dono` e `EscopoDono`) ligado para todos; em Obras, o filtro e o RLS por conta da SPEC-21. A demonstração não pode enxergar dado de outra pessoa nem de outra conta.
 - **E09 e E10** podem andar em paralelo com a demonstração, depois do filtro por conta.
 - **Na ficha,** as E01 a E03 ficam `planejada`, porque só esperam a P1; as E04 a E10 ficam `bloqueada` pelas etapas da SPEC-21 (e das outras specs) da coluna "Depende de".
 - Cada etapa de backend sai em partes de até 500 linhas pela branch mãe (SPEC-01 E03). Ordem de merge de cada entrega: SQL → backend → frontend → infra.
@@ -73,7 +73,7 @@ SPEC-21 E04 e E10 ──► E09 ──► E10
 
 ## E04 — Nichos liberados por conta no servidor
 
-**O que fazer:** `GET /nichos` devolve os nichos e as telas que a conta ativa pode abrir, a partir dos módulos e flags da SPEC-21 E10 e das permissões atuais (`Modulo`, `perfil_permissao` e `usuario_permissao`). A Central passa a ler essa resposta. O mapa de `Modulo` para nicho fica num lugar só no backend, com teste que falha se um módulo novo não tiver nicho.
+**O que fazer:** `GET /nichos` devolve os nichos e as telas que a pessoa pode abrir: os pessoais pelo que ela assinou (SPEC-21, P2) e Obras pelos módulos e flags da conta ativa (SPEC-21 E10), sempre junto das permissões atuais (`Modulo`, `perfil_permissao` e `usuario_permissao`). A Central passa a ler essa resposta. O mapa de `Modulo` para nicho fica num lugar só no backend, com teste que falha se um módulo novo não tiver nicho.
 
 **Execução:**
 
@@ -82,31 +82,31 @@ SPEC-21 E04 e E10 ──► E09 ──► E10
 
 **Aceite:** com o front adulterado, uma tela de nicho não liberado continua recusada pelo servidor; a Central mostra o mesmo que o servidor devolve.
 
-## E05 — Conta de demonstração isolada
+## E05 — Demonstração isolada no servidor
 
-**O que fazer:** a demonstração é uma conta temporária da SPEC-21, com um tipo próprio (`DEMONSTRACAO`), criada sem cadastro, só com os dados fictícios do nicho escolhido (P4). O token dela vale 2 horas, não renova além disso e só abre as telas do nicho. Ela não gera cobrança, não manda e-mail, não usa a Lugia nem provedores de IA e não grava dado pessoal. O limite por aparelho (P3) e o captcha da SPEC-17 seguram o abuso. Tudo o que ela grava fica na própria conta, então o filtro e o RLS da SPEC-21 já isolam as demonstrações umas das outras e do resto.
+**O que fazer:** nos nichos pessoais (Pessoal, Fitness e Músicos), a demonstração é um usuário temporário com um perfil próprio (`DEMONSTRACAO`), dono só dos próprios dados, como qualquer pessoa no modo pessoal (SPEC-21, P1 e P2). Em Obras, é uma conta temporária da SPEC-21 do tipo `DEMONSTRACAO`, com esse usuário dentro. Os dois nascem sem cadastro, só com os dados fictícios do nicho escolhido (P4). O token vale 2 horas, não renova além disso e só abre as telas do nicho. Ela não gera cobrança, não manda e-mail, não usa a Lugia nem provedores de IA e não grava dado pessoal. O limite por aparelho (P3) e o captcha da SPEC-17 seguram o abuso. Tudo o que ela grava tem como dono o usuário temporário (e, em Obras, a conta temporária), então o filtro por dono e, em Obras, o filtro e o RLS da SPEC-21 já isolam as demonstrações umas das outras e do resto.
 
 **Execução:**
 
-1. 🤖 DDL do tipo de conta, da tabela de demonstrações (nicho, início, fim e identificador do aparelho em hash) e dos dados fictícios por nicho no `nord-tool-scripts-sql`, com entrada no `filelist.txt`.
+1. 🤖 DDL do perfil e do tipo de conta `DEMONSTRACAO`, da tabela de demonstrações (nicho, início, fim e identificador do aparelho em hash) e dos dados fictícios por nicho no `nord-tool-scripts-sql`, com entrada no `filelist.txt`.
 2. 👤 **Nicolas (dono):** antes do merge do SQL, confirmar que o backup diário da SPEC-11 rodou no dia, porque o merge aplica o `filelist.txt` no Railway na hora. Conferir: run verde do workflow `Backup` no dia. **Confirmado:** pendente
 3. 🤖 `POST /demonstracao/{nicho}` (público, com captcha e limite), token de 2 horas restrito ao nicho e testes no backend.
 
-**Aceite:** duas demonstrações ao mesmo tempo não se enxergam; a demonstração não abre outra tela nem outro nicho; nenhuma linha fora da conta da demonstração é criada.
+**Aceite:** duas demonstrações ao mesmo tempo não se enxergam; a demonstração não abre outra tela nem outro nicho; nenhuma linha fora do dono (ou da conta) da demonstração é criada.
 
 ## E06 — Expurgo da demonstração em 2 horas
 
-**O que fazer:** um job apaga a conta de demonstração e tudo o que ela gravou quando passa do prazo, reaproveitando a exclusão de conta da SPEC-21 E11 e o resumo de execução do job de retenção da SPEC-20 E08. Diferente do expurgo da SPEC-20, este já nasce ligado, porque só toca contas do tipo `DEMONSTRACAO`.
+**O que fazer:** um job apaga o usuário temporário e tudo o que ele gravou quando passa do prazo, reaproveitando a exclusão do titular da SPEC-20 E05 e, em Obras, a exclusão de conta da SPEC-21 E11, com o resumo de execução do job de retenção da SPEC-20 E08. Diferente do expurgo da SPEC-20, este já nasce ligado, porque só toca usuários e contas `DEMONSTRACAO`.
 
 **Execução:**
 
-1. 🤖 Job, consulta que só enxerga contas de demonstração vencidas e testes, incluindo um que falha se o job tocar outra conta.
+1. 🤖 Job, consulta que só enxerga demonstrações vencidas e testes, incluindo um que falha se o job tocar outro usuário ou outra conta.
 
 **Aceite:** critério 1 da spec: depois de 2 horas não sobra dado da demonstração, e ela não gerou dado de produção nem direito de uso.
 
 ## E07 — Levar a demonstração para a conta, uma vez
 
-**O que fazer:** quem assina o nicho dentro das 2 horas leva o que montou. A conta de demonstração vira a conta de verdade (pessoal ou empresa, pela SPEC-25), em vez de copiar os dados, e só uma vez por demonstração. Depois da conversão, os dados fictícios de exemplo saem e fica só o que a pessoa criou. Os casos de quem já tem conta estão na P5.
+**O que fazer:** quem assina o nicho dentro das 2 horas leva o que montou. O usuário temporário vira o usuário de verdade no cadastro (e, em Obras, a conta temporária vira a conta de verdade, pela SPEC-25), em vez de copiar os dados, e só uma vez por demonstração. Depois da conversão, os dados fictícios de exemplo saem e fica só o que a pessoa criou. Os casos de quem já tem conta estão na P5.
 
 **Execução:**
 
@@ -126,7 +126,7 @@ SPEC-21 E04 e E10 ──► E09 ──► E10
 
 ## E09 — Eventos a partir do Casamento: dados e regras
 
-**O que fazer:** o Casamento vira o módulo Eventos, com o tipo do evento (por exemplo casamento, aniversário, formatura e evento de empresa) e as mesmas partes de hoje (configuração, convidados, fornecedores, marcos, artes, anexos e painel). Hoje os dados do Casamento são da equipe para quem não é do perfil Básico (`EscopoDono`). No Eventos, cada evento pertence à conta (SPEC-21), e o que existe hoje vira um evento do tipo casamento, na conta que a P6 indicar. O módulo é vendido à parte para pessoa e empresa (R$ 9,90 no plano unificado), ligado pela flag de módulo da SPEC-21 E10; a cobrança em si é da SPEC-22. O `Modulo.CASAMENTO` continua valendo como sinônimo até a E10 trocar as telas.
+**O que fazer:** o Casamento vira o módulo Eventos, com o tipo do evento (por exemplo casamento, aniversário, formatura e evento de empresa) e as mesmas partes de hoje (configuração, convidados, fornecedores, marcos, artes, anexos e painel). Hoje os dados do Casamento são da equipe para quem não é do perfil Básico (`EscopoDono`), que já vê só os próprios (`id_usuario_dono`, lote 110). No Eventos, o evento de uma pessoa é dela (por dono, como os outros módulos pessoais) e o de uma empresa é da conta (SPEC-21). O que existe hoje vira um evento do tipo casamento, no dono ou na conta que a P6 indicar. O módulo é vendido à parte para pessoa e empresa (R$ 9,90 no plano unificado), ligado pela flag de módulo da SPEC-21 E10; a cobrança em si é da SPEC-22. O `Modulo.CASAMENTO` continua valendo como sinônimo até a E10 trocar as telas.
 
 **Execução:**
 
@@ -163,7 +163,7 @@ SPEC-21 E04 e E10 ──► E09 ──► E10
 
 ## Riscos
 
-- **Demonstração aberta ao público:** é a primeira rota que cria dados sem login. O captcha da SPEC-17, o limite por aparelho, o prazo curto e a conta isolada da SPEC-21 reduzem o abuso; sem a SPEC-21 E06 (RLS), a E05 não começa.
+- **Demonstração aberta ao público:** é a primeira rota que cria dados sem login. O captcha da SPEC-17, o limite por aparelho, o prazo curto e o isolamento por dono (e por conta em Obras) reduzem o abuso; sem esse isolamento ligado, a E05 não começa.
 - **Esconder no menu não é controle de acesso:** até a E04, a Central só reflete as permissões atuais; o servidor continua decidindo cada rota.
 - **Dados do Casamento da equipe:** a migração para o Eventos mexe em dados compartilhados; por isso o backup do dia antes do SQL e a P6.
 - **Conflito com a SPEC-23:** o plano gratuito de 15 minutos e a demonstração de 2 horas se sobrepõem (P2).
