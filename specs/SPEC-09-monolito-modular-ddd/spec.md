@@ -72,3 +72,15 @@
 
 - backend, todos os contextos: 50 a 65 dias (400 a 520 horas), com o contexto piloto em 10 a 12 dias (80 a 96 horas);
 - front: 10 a 15 dias (80 a 120 horas).
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Organização por camada | sim | 995 classes em `controller` (139), `service` (246), `dto` (194), `repository` (147), `form` (149) e `domain` (69); a spec contou 517. |
+| Spring Boot novo para o Spring Modulith | sim | O `pom.xml` do `develop` está no Spring Boot 4.2.1 com Java 21; a ficha da SPEC-03 ainda tem etapas em andamento. |
+| Teste de domínio permitido | em parte | O ADR-015 aceita `domain/**/*Test.java`; a E01 só acompanha a pasta nova. |
+| Verificação de fronteiras | não existe | Nem Spring Modulith nem ArchUnit no `pom.xml`; há três guardas (`ContratoSegurancaGuardTest`, `DadosPorDonoGuardTest`, `RotasProtegidasGuardTest`). |
+| Componentes base no front | em parte | `components/ui/` tem `Botao`, `CabecalhoPagina`, `Segmentado` e `PreviaPdf`; o front segue por tipo, com 63 itens em `components/`. |

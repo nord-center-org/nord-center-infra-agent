@@ -1,10 +1,13 @@
 import { PROJECT_NAMES, type ProjectName } from "./projects.js";
 import type { ServerConfig } from "./config.js";
+import { validarPapel } from "./papeis.js";
 
 export interface McpClientCredential {
   id: string;
   token: string;
   projects: ProjectName[];
+  /** SPEC-02 E03: papel da credencial; sem papel, a sessão fica só leitura. */
+  papel?: string;
 }
 
 export interface HttpServerConfig {
@@ -45,7 +48,7 @@ function parseCredentials(raw: string | undefined, githubToken: string | undefin
   const credentials = parsed.map((item, index): McpClientCredential => {
     if (!item || typeof item !== "object") throw new Error(`Credencial ${index + 1} inválida.`);
     const candidate = item as Record<string, unknown>;
-    const { id, token, projects } = candidate;
+    const { id, token, projects, papel } = candidate;
     if (typeof id !== "string" || !/^[A-Za-z0-9._-]{1,64}$/.test(id) || ids.has(id)) {
       throw new Error(`Identificador inválido ou duplicado na credencial ${index + 1}.`);
     }
@@ -60,7 +63,8 @@ function parseCredentials(raw: string | undefined, githubToken: string | undefin
     if (authorizedProjects.length !== projects.length) throw new Error(`A credencial ${id} contém projetos duplicados.`);
     ids.add(id);
     tokens.add(token);
-    return { id, token, projects: authorizedProjects };
+    if (papel !== undefined && typeof papel !== "string") throw new Error(`A credencial ${id} tem papel inválido.`);
+    return { id, token, projects: authorizedProjects, papel: validarPapel(papel) };
   });
   return credentials;
 }

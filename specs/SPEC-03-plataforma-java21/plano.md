@@ -146,6 +146,15 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 
 **Aceite:** `npm outdated` só com majors que P5 deixou para depois, registrados.
 
+**Nota da execução (2026-12-18):** a etapa entrou em dez partes, uma família por PR ([nord-tool-frontend#404](https://github.com/nord-center-org/nord-tool-frontend/pull/404)). O `npm audit --omit=dev` caiu de 6 achados (1 crítico, 2 altos) para 3 moderados do `uuid`, que chega pelo `@fortune-sheet` sem correção. O `npm outdated` ficou só com estes itens:
+
+- `tailwindcss` 4: depois do MVP (P5).
+- `typescript` 7: o `typescript-eslint` mais novo (8.76) aceita só `typescript <6.1.0`; o frontend foi ao 6.0.3.
+- `@types/node` 26: fica no 24, o mesmo major do runtime (`.node-version`).
+- `onnxruntime-web` 1.31.1: fica na versão dev que o `@huggingface/transformers` 4.3.2 exige, porque o worker de letras importa os arquivos dela.
+
+O pdfjs 6 passou ao build legacy: o moderno chama `Map.prototype.getOrInsertComputed` sem polyfill, o que quebraria o PDF em WebViews antigos.
+
 ## E10 — Gates bloqueantes no frontend
 
 **O que fazer:** `npm audit --omit=dev --audit-level=high` e Trivy sem `continue-on-error`, também no PR, entrando no resumo como bloqueantes. Exceções por arquivo versionado com CVE, justificativa e expiração (P3).
@@ -156,6 +165,8 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 2. 👤 **Nicolas (dono):** marcar os jobs de scan como obrigatórios na proteção da `develop` do frontend, se o ruleset da SPEC-01 E02 existir. Conferir: um PR de teste com dependência vulnerável fica bloqueado. **Confirmado:** pendente
 
 **Aceite:** critério 4 da spec no frontend; com a E05, a spec inteira. O bloqueio no merge (check obrigatório) só fecha depois da SPEC-01 E02, que cria os rulesets; até lá, a etapa entrega o scanner falhando no CI e fica `em-andamento` no passo 2.
+
+**Nota da execução (2026-12-18):** o passo 1 entrou em [nord-tool-frontend#405](https://github.com/nord-center-org/nord-tool-frontend/pull/405). O `npm audit --omit=dev` (aviso high ou critical) e o Trivy bloqueiam o PR para `develop` e o deploy; as exceções ficam em `vulnerabilidades-excecoes.json` e `.trivyignore`, conferidas por `scripts/vulnerabilidades.mjs` no CI e no `scripts/verificar.sh`. A base `nginx-unprivileged:alpine` mais nova é de outubro e trazia 33 falhas altas ou críticas já corrigidas no Alpine; a imagem passou a rodar `apk upgrade` e voltar ao usuário 101, e o Trivy ficou em zero. A etapa segue em andamento até o passo 👤 2.
 
 ## Branches sugeridas
 

@@ -54,6 +54,8 @@
 
 **Aceite:** os textos têm versão e data, citam todos os grupos de dados do inventário e foram aprovados por uma pessoa.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou com o [inventário](inventario-dados.md) (20 grupos, 147 tabelas conferidas, armazenamento no navegador e suboperadores) e os quatro rascunhos em [textos/](textos/), todos na versão 1, marcados como provisórios e sem revisão de advogado (P1). O país de cada suboperador, fora o Sentry, fica para a E07. A P7 foi respondida pela recomendação. A etapa segue em andamento até o passo 👤 2 (o Nicolas revisa e aprova os textos).
+
 ## E02 — Aceite registrado (MVP)
 
 - **SQL:** tabela nova `aceite_documento` com usuário, documento (`privacidade`, `termos_uso`, `termos_assinatura`), versão e data e hora. Sem IP nem navegador (P3).
@@ -74,6 +76,8 @@
 - um cadastro de teste grava o aceite com a versão vigente;
 - depois de publicar uma versão nova, o mesmo usuário aparece com o aceite pendente;
 - um cadastro enviado com a versão anterior é recusado com `VERSAO_DESATUALIZADA` e não deixa usuário nem aceite parcial no banco.
+
+**Nota da execução (2026-12-18):** entrou em [nord-tool-scripts-sql#124](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/124) (`documento_versao` e `aceite_documento`, carga da versão 1) e [nord-tool-backend#222](https://github.com/nord-center-org/nord-tool-backend/pull/222). Os endpoints são `GET /publico/documentos` (sem login), `POST /conta/aceites` e `documentosPendentes` em `/auth/me`. O cadastro aceita `versaoPrivacidade` e `versaoTermosUso`. A versão é conferida antes de qualquer gravação: com a versão antiga, a resposta é 409 `VERSAO_DESATUALIZADA` e não fica usuário nem aceite. A mensagem diz qual texto mudou e para qual versão, e a tela lê a nova em `/publico/documentos`. O cadastro sem versões, como a tela de hoje, continua funcionando e deixa os dois textos pendentes até a E03. Os Termos da Assinatura não são exigidos no cadastro. Os três critérios de aceite foram conferidos de ponta a ponta, com a jar contra um PostgreSQL local.
 
 ## E03 — Telas públicas e aceite (MVP, Bento)
 
@@ -117,6 +121,19 @@
 - um usuário com arquivos acima do antigo limite de memória baixa o ZIP completo e também cada módulo separado;
 - um download interrompido no meio do ZIP não aparece como concluído: a tela mostra a falha, e a tentativa não conta para o limite de 24 horas.
 
+**Nota da execução (2026-12-18):** entrou em quatro PRs do backend, cada um abaixo de 500 linhas e funcionando sozinho: [#223](https://github.com/nord-center-org/nord-tool-backend/pull/223) (a base e o módulo Conta), [#224](https://github.com/nord-center-org/nord-tool-backend/pull/224) (módulos pessoais), [#225](https://github.com/nord-center-org/nord-tool-backend/pull/225) (arquivos enviados e Música) e [#226](https://github.com/nord-center-org/nord-tool-backend/pull/226) (acessos, notificações, compartilhamentos, obras, marketing e equipe). A parte SQL é o [nord-tool-scripts-sql#125](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/125) (`exportacao_dados`).
+- **Endpoints:** `GET /conta/dados/exportacao` devolve o ZIP com todos os módulos, e `?modulo=` devolve um só. `GET /conta/dados/exportacao/modulos` lista os módulos.
+- **Conteúdo:** 16 módulos, cada item vira um JSON e os arquivos ficam em `<módulo>/arquivos/`.
+- **Como é gerado:** o ZIP é escrito na própria requisição, com cursor de 500 linhas e um arquivo por vez na memória.
+- **Limite:** a segunda completa em 24 horas volta 429 `EXPORTACAO_LIMITE`, com a data de liberação, e o módulo avulso não conta. A conclusão é gravada só depois do último byte.
+
+Conferido de ponta a ponta:
+- dois usuários com dados nos mesmos módulos: nenhum dado do outro aparece;
+- tokens marcados numa conta de marketing não aparecem no ZIP, nem hash;
+- com a JVM em 128 MB de heap, 75 MB de arquivos saem no ZIP completo e no do módulo, sem erro de memória.
+
+O corte no meio do download está coberto em teste de unidade (não grava a conclusão). A parte do critério em que a tela mostra a falha é da E06.
+
 ## E05 — Solicitar exclusão (MVP)
 
 - **Pedido:** fica registrado (tabela `solicitacao_exclusao`), com prazo de arrependimento (P4). Nesse prazo a pessoa pode cancelar.
@@ -140,6 +157,32 @@
   - pessoa em duas empresas;
   - administradora única em uma delas, que recebe `ULTIMO_ADMIN` com o próximo passo de transferência;
   - pessoa sem empresa.
+
+**Nota da execução (2026-12-18):** entrou em dois PRs do backend. O [#227](https://github.com/nord-center-org/nord-tool-backend/pull/227) faz o pedido e o cancelamento, e o [#228](https://github.com/nord-center-org/nord-tool-backend/pull/228) faz a execução diária. A parte SQL é o [nord-tool-scripts-sql#126](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/126) (`solicitacao_exclusao`, com no máximo um pedido aberto por pessoa).
+- **Endpoints:**
+  - `GET /conta/exclusao` mostra a situação, com as datas já formatadas pelo servidor.
+  - `POST /conta/exclusao` (`{"senha"}`) pede a exclusão. Erros possíveis:
+    - senha errada → 400;
+    - já pedida → 409 `EXCLUSAO_JA_PEDIDA`;
+    - última pessoa administradora → 422 `ULTIMO_ADMIN`, com o próximo passo (transferir em Acessos).
+  - `DELETE /conta/exclusao` cancela o pedido.
+
+  Os três mandam e-mail de aviso.
+- **Job:** roda todo dia às 03:17, em São Paulo, numa transação por pessoa:
+  1. marca o pedido, o que trava contra um cancelamento simultâneo;
+  2. apaga os dados e os arquivos dos módulos pessoais;
+  3. anonimiza `usuario` e o cadastro legado;
+  4. invalida as sessões.
+
+  Os registros da empresa continuam apontando para o usuário anonimizado. A `atividade` fica e sai pela retenção que já existe.
+
+Conferido de ponta a ponta no Postgres local:
+- pedir, repetir (409), cancelar, cancelar de novo (404) e pedir outra vez;
+- com o pedido vencido, o job apagou 6 arquivos e as partes de gravação e anonimizou a pessoa;
+- o outro usuário ficou intacto;
+- o login com o e-mail antigo e com o novo dá 401.
+
+Os casos de QA com duas empresas dependem da SPEC-21. Até lá vale a regra global de último administrador, como previsto acima.
 
 ## E06 — Telas de direitos do titular (MVP, Bento)
 
@@ -173,6 +216,8 @@
 
 **Aceite:** cada provedor da lista tem a opção de não treinar ligada ou registrada como indisponível.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou com a [lista de suboperadores](suboperadores.md), na versão 1, e com o backend ([#234](https://github.com/nord-center-org/nord-tool-backend/pull/234)) ligando por pedido o que a API permite: `store: false` na OpenAI e `provider.data_collection: "deny"` no OpenRouter (revertido com `LUGIA_OPENROUTER_COLETA_DADOS=allow`). Anthropic e Groq não treinam por padrão. Gemini e NVIDIA ficaram registrados como indisponíveis no plano gratuito, e a política avisa quem usa esses modelos. A dependência da SPEC-10, que ainda não tem plano, foi contornada: a lista cobre os provedores de hoje, e a SPEC-10 acrescenta os dela. A etapa segue em andamento até o passo 👤 2: no painel, a política de dados e o registro de entradas do OpenRouter, a retenção do Groq e o opt-out de treino da Mistral.
+
 ## E08 — Retenção e expurgo automático (depois do MVP)
 
 - **Job agendado:** apaga ou anonimiza logs, sessões, conversas da Lugia, tokens e arquivos de usuários excluídos, com os prazos do inventário.
@@ -184,6 +229,15 @@
 
 **Aceite:** em `develop`, o job apaga o que passou do prazo e deixa o resto.
 
+**Nota da execução (2026-12-19):** o passo 1 entrou com o [SQL #128](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/128) e o [backend #235](https://github.com/nord-center-org/nord-tool-backend/pull/235). O resumo é gravado antes de ser anunciado; se a gravação falhar, a rodada vira `PARCIAL` com `registrado=false`. O job diário apaga, grupo a grupo, códigos vencidos, aparelhos desconectados, a fila de e-mails concluídos, conversas da Lugia paradas há 12 meses, auditoria de acessos e histórico de compartilhamento com mais de 2 anos e os próprios resumos. Cada execução grava um resumo sem dado pessoal em `retencao_execucao` e no log (`retencao_resumo`), que é o que os alertas da SPEC-06 E05 vão ler. Avisos (30 dias) e alterações (90 dias) já saíam pelo job das notificações. No banco local, o job apagou só as linhas vencidas e manteve as recentes.
+
+O job sai **em simulação**: só conta e registra. Apagar é irreversível, e os prazos valem quando os textos da E01 forem aprovados. Fica um passo 👤 fora da lista de execução: depois de aprovar os textos e olhar o resumo da simulação, o Nicolas liga `NORD_RETENCAO_HABILITADA=true` no Railway (primeiro em Develop). O aceite **não** fecha só com o modo `EXPURGO`, porque uma rodada `PARCIAL` também usa esse modo (revisão do Bento). Ele fecha quando, em Develop, houver as três coisas:
+1. uma rodada `EXPURGO` com `situacao=OK` e `registrado=true` na linha `retencao_resumo`;
+2. o resumo dessa rodada gravado em `retencao_execucao`;
+3. a conferência de que os registros vencidos saíram e os recentes ficaram.
+
+Até os textos serem aprovados e o Nicolas conferir, o job fica em simulação. Também ficaram fora do expurgo: o histórico de vistoria e as versões de documento, que são registros da empresa (SPEC-21 E11), e o atendimento anonimizado em 2 anos, que precisa decidir o que sai do texto livre.
+
 ## E09 — Registro de tratamento e plano de incidente (depois do MVP)
 
 - **Registro de tratamento:** o inventário da E01 vira o registro oficial, versionado na infra.
@@ -193,6 +247,8 @@
 
 1. 🤖 Registro e plano, num PR da infra.
 2. 👤 **Nicolas:** aprovar o plano de incidente e quem decide. Conferir: comentário no PR. **Confirmado:** pendente
+
+**Situação (2026-12-19):** o registro está em [`docs/lgpd/registro-de-tratamento.md`](../../docs/lgpd/registro-de-tratamento.md) e cobre os 20 grupos do [inventário](inventario-dados.md). O plano de incidente está em [`docs/lgpd/plano-de-incidente.md`](../../docs/lgpd/plano-de-incidente.md): Nicolas Gustavo decide e Nicolas Correia é o substituto. O passo 2 é do Nicolas e fica registrado sem travar as próximas etapas. Até a aprovação, o plano vale como rascunho. Os registros de incidente reais nunca entram neste repositório, que é público.
 
 **Aceite:** o registro cobre todos os grupos do inventário e o plano tem um responsável nomeado.
 

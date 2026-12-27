@@ -48,6 +48,8 @@
 - a resposta pública não mostra versão, componentes nem detalhes;
 - o deploy no Railway espera o readiness.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou em [nord-tool-backend#220](https://github.com/nord-center-org/nord-tool-backend/pull/220). O Actuator expõe só `/actuator/health`, `/liveness` e `/readiness`, sem componentes nem detalhes; os outros endpoints respondem 401. Rodando local, `/nord-tool/health` e o readiness responderam 200, 503 com o banco parado e 200 de novo. O indicador de e-mail foi desligado, porque um SMTP fora derrubava a raiz do health com o banco no ar. A etapa segue em andamento até o passo 👤 2: no Railway, o health check do backend aponta para `/actuator/health/readiness`.
+
 ## E02 — Escolha da ferramenta (MVP)
 
 **Ferramenta (P1):**
@@ -68,6 +70,8 @@
 
 **Aceite:** o ADR está mesclado, com os limites e a data da conferência, e a P1 está respondida.
 
+**Nota da execução (2026-12-18):** o passo 1 entrou com o [ADR-018](../../decisions.md#adr-018-sentry-no-plano-gratuito-para-a-captura-de-erros-spec-06): Sentry Developer (5.000 erros por mês, 1 usuário, região UE). A página de preço do Grafana Cloud respondeu 502 no dia, e os limites gratuitos dele ficaram sem conferência; ele volta na E06 e na E07. A P1 e a P3 foram respondidas pela recomendação, com a autorização do Nicolas repassada pelo Rodolfo. A etapa segue em andamento até o passo 👤 2 (o Nicolas aprova a ferramenta no PR).
+
 ## E03 — Captura de erros no backend (MVP)
 
 **Hoje:** um erro 500 vira `log.error` no `GlobalExceptionHandler` (linha 47) e fica só no log do Railway, sem agrupamento nem aviso.
@@ -87,6 +91,8 @@
 - o mesmo `idCorrelacao` aparece no log e na tela de erro;
 - o evento não tem e-mail, nome, corpo nem token;
 - sem `NORD_ERROS_DSN`, a aplicação sobe normalmente e nada é enviado.
+
+**Nota da execução (2026-12-18):** o passo 1 entrou em [nord-tool-backend#221](https://github.com/nord-center-org/nord-tool-backend/pull/221), com o SDK base do Sentry (sem o starter do Spring) e o evento montado no `ErroMonitoradoServiceImpl`. Num coletor HTTP falso local, o evento real teve 1,5 KB: exceções e frames sem mensagem, `rota`, `metodo`, `idCorrelacao`, versão (`RAILWAY_GIT_COMMIT_SHA`) e ambiente, e nenhum dos canários das mensagens. Sem `NORD_ERROS_DSN`, a aplicação sobe e registra "Captura de erros desligada". A etapa segue em andamento até o passo 👤 2. Na criação da conta, vale ligar em *Security & Privacy* a opção de não guardar endereço IP.
 
 ## E04 — Captura de erros no front (MVP, Bento)
 
@@ -139,6 +145,8 @@
 3. 🤖 Dispara o alerta de teste (um erro provocado em `develop`) e registra no PR que ele chegou ao destino, com horário.
 
 **Aceite:** o alerta de teste chega ao destino da P3, e as regras estão descritas no repositório (critério da spec).
+
+**Nota da execução (2026-12-18):** o passo 1 entrou com [docs/observabilidade/alertas.md](../../docs/observabilidade/alertas.md). O Sentry gratuito tem 1 monitor de disponibilidade (checagem por minuto, aviso depois de 3 falhas seguidas), usado no readiness do backend. O filtro de frequência não tem janela de 10 minutos, então o erro em alta ficou em mais de 10 eventos em 15 minutos. A etapa segue em andamento até o passo 👤 2 (o Nicolas cria as regras).
 
 ## E06 — Logs em JSON, envio e guia de logs (depois do MVP)
 

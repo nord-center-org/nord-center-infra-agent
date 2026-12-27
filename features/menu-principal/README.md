@@ -39,6 +39,7 @@ Organiza as telas do NordTool em grupos, numa lista só que alimenta o menu late
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-19 | `fix-menu-principal-estado-obras` | No menu lateral, carregamento, falha de consulta com nova tentativa e lista vazia com link para Ajuda são estados distintos. O seletor continua único e as permissões não mudam. | [frontend#409](https://github.com/nord-center-org/nord-tool-frontend/pull/409) |
 
 ## Dependências e impactos
 

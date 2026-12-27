@@ -24,7 +24,7 @@ Levantamento para o plano da SPEC-24. Não aprova a spec, não reserva etapas e 
 1. Conferir o ponto de entrada, a visibilidade no menu e o fluxo feliz com dados fictícios locais; anotar estados vazio/carregando/erro que existam. Não confundir comportamento previsto com observado.
 2. Vincular a ficha existente e preservar suas versões. Se realmente não houver registro, propor v1 retroativo, com decisões históricas marcadas como não registradas.
 3. Rastrear cada operação da tela ao serviço correspondente e aos artefatos dos repositórios envolvidos; apontar as fontes em vez de duplicar a implementação.
-4. Para uma API de produto, preparar collection Bruno local sem valores de credenciais, com exemplos fictícios. Se a tela não usa API, declarar que a collection não se aplica. Não publicar detalhes de autenticação, autorização interna ou controles de segurança.
+4. Para uma API de produto, preparar collection Postman v2.1 executável pelo Newman, conforme [P1](decisoes.md), sem valores de credenciais, com exemplos fictícios. Se a tela não usa API, declarar que a collection não se aplica. Não publicar detalhes de autenticação, autorização interna ou controles de segurança.
 5. Uma pessoa revisa as fichas retroativas conforme a SPEC-24; Helena e Bento fazem revisão cruzada sem assumir a etapa do outro. Não marcar concluído no painel antes de integrar a entrega e passar nas validações.
 
 ## Limites para as telas dos nichos
@@ -45,6 +45,20 @@ A ficha [Entrega v1](../../features/entrega/v1.md) já descreve a unificação. 
 | Tabela e termo | `Apartamentos.tsx` exporta a planilha a partir da lista filtrada; permite abrir termo e fotos. O botão de baixar termos concluídos desabilita quando não há termo concluído selecionado. | Misturar unidades com e sem termo concluído; filtrar, exportar e comparar linhas. Usar duas fotos sintéticas para conferir abrir, ordenar e baixar o termo; não testar com documentos de morador. |
 
 **Estado da validação:** fontes conferidas em `develop` nesta rodada. Nenhum caso da coluna “Prova” foi executado aqui; os resultados históricos em Entrega v1 não substituem nova execução. Sem alteração de rota, dados, permissão ou status no painel de specs.
+
+### Aceite de interface do lote 1 — teclado, celular e perda de conexão
+
+Este complemento é um roteiro de QA para **Vistoria e Entrega**, não uma execução nem uma reserva da E06. Use apenas uma obra e unidades fictícias autorizadas, um perfil fictício com acesso ao módulo e imagens sintéticas. Anote ambiente, versão, navegador, tamanho de tela e resultado por caso; não anexe dados de moradores nem tokens.
+
+| Caso | O que observar |
+|---|---|
+| Teclado nas três vistas | Percorrer painel, agenda e tabela sem mouse. Verificar foco visível, ordem coerente e ativação das ações por teclado. O elemento anunciado como ativo deve corresponder à vista exibida, inclusive ao abrir um atalho legado. |
+| Termo e retorno do foco | Abrir o termo pela ação da unidade. Ao fechar ou cancelar sem salvar, verificar se o foco volta à ação que abriu o termo (ou, se ela sumiu após a atualização, à lista). Se houver modal, o teclado não deve alcançar os controles que ficaram atrás dele. |
+| Janela estreita | A 390 px, conferir acesso aos filtros, ao controle de limpar e à ação do termo sem rolagem horizontal da página; se a tabela precisar rolar, a rolagem deve ficar dentro dela. Voltar do termo não deve limpar o filtro da lista. |
+| Rede indisponível e recuperação | Simular falha na consulta, sem tocar nos dados. Verificar que a mensagem não confunde falha com lista vazia. Restabelecer a conexão, repetir a consulta e conferir se a lista e os totais representam o mesmo recorte. |
+| Operação indisponível | Selecionar registros fictícios sem termo concluído. Conferir que o download de termos não inicia e que fica claro o que faltou selecionar; não basta mudar só a cor do botão. |
+
+**Critério de registro:** marque `passou`, `falhou` ou `não executado`; nos dois últimos, indique o primeiro ponto observado ou o impedimento. Separe Chromium com viewport móvel de teste no APK físico. O aceite da E06 continua condicionado à E04 e à validação com base isolada, sem alterar o [PR #290](https://github.com/nord-center-org/nord-center-infra-agent/pull/290).
 
 ## Lotes 2 a 4 — Roteiros preparados para a documentação retroativa
 

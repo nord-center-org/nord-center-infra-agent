@@ -45,3 +45,15 @@
 **Depende de:** SPEC-06 (medição). Réplica e particionamento dependem da SPEC-07 e da carga medida na SPEC-08. Os itens 1 a 4 são baratos e podem ser antecipados.
 
 **Prazo estimado:** 13 dias úteis (104 horas) para medição, índices, consultas e CQRS. Mais 6 dias (48 horas) se a réplica de leitura e o particionamento forem necessários, num total de até 19 dias (152 horas).
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| CQRS nos controllers | sim | 67 controllers em `controller/read` e 64 em `controller/write`; quatro controllers de `write` têm rotas `GET`. |
+| Leitura `readOnly` | em parte | 39 arquivos de `service` usam `@Transactional(readOnly = true)`. |
+| `SELECT *` | em parte | Duas consultas em `query/*.properties` usam `SELECT *`. |
+| Medição de consultas | não existe | Nenhum `pg_stat_statements` nem `auto_explain` configurado. |
+| Arquivos no banco | sim | Os arquivos ficam no Postgres até a SPEC-07 E06. |

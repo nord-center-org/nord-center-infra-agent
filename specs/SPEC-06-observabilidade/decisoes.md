@@ -34,7 +34,7 @@
 - **Contexto:** a spec recomenda o Grafana Cloud, por cobrir depois logs, métricas e traces na mesma conta. Para erros, o Sentry é o mais usado e tem SDK para Java e navegador. Os limites gratuitos mudam, então o plano não fixa números: o ADR da E02 confere no dia.
 - **Recomendação:** decidir pelo ADR da E02, que é uma etapa própria e sai antes, com o critério do plano. Se as duas atenderem, preferir o Grafana Cloud, para os logs (E06) e as métricas (E07) não precisarem de outra conta. A conta é criada pelo Nicolas (passo 👤 da E03), sem custo.
 - **Decidir em:** E03
-- **Resposta:** pendente
+- **Resposta:** Sentry no plano gratuito Developer, região UE, conforme o [ADR-018](../../decisions.md#adr-018-sentry-no-plano-gratuito-para-a-captura-de-erros-spec-06): no dia da conferência, só ele teve os critérios do plano confirmados nas páginas oficiais; o Grafana Cloud fica para a reavaliação da E06 e da E07. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação, que era decidir pelo ADR da E02 (2026-12-18, zzNICK)
 
 ### P2 — A parte do MVP (E01 a E05) sai do bloqueio da SPEC-03?
 
@@ -48,4 +48,4 @@
 - **Contexto:** o alerta precisa de um destino que alguém leia. Hoje não há canal de equipe registrado para isso. O e-mail transacional da SPEC-38 ainda não existe.
 - **Recomendação:** o e-mail dos donos (Nicolas Gustavo e Nicolas Correia), direto pela ferramenta, sem custo. Um canal de equipe pode entrar depois, se existir.
 - **Decidir em:** E05
-- **Resposta:** pendente
+- **Resposta:** o e-mail dos donos, direto pela ferramenta, sem custo. Como o plano Developer do Sentry tem 1 usuário (ADR-018), o alerta vai para o e-mail da conta do Nicolas; o Nicolas Correia entra quando houver um canal de equipe ou um segundo usuário sem custo. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)

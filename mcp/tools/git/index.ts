@@ -1,4 +1,5 @@
 import { execFile } from "node:child_process";
+import { existsSync, statSync } from "node:fs";
 import { promisify } from "node:util";
 import path from "node:path";
 import { z } from "zod";
@@ -8,6 +9,7 @@ import type { ProjectName } from "../../server/projects.js";
 import { projectInputSchema, type ServerConfig } from "../../server/config.js";
 import { requireContextToken } from "../../server/context-gate.js";
 import { argumentosCommit, TEMPO_COMMIT_MS } from "../../server/hooks-git.js";
+import { exigirCaminhos } from "../../server/papeis.js";
 
 const execFileAsync = promisify(execFile);
 const protectedBranches = new Set(["main", "master", "develop"]);
@@ -56,6 +58,10 @@ export function registerGitTools(server: McpServer, config: ServerConfig): void 
     inputSchema: { project: projectSchema, context_token: z.string().min(32), message: z.string().min(1).max(200), files: z.array(z.string().min(1)).min(1).max(50) },
   }, async ({ project, context_token, message, files }) => {
     try {
+      exigirCaminhos(config.papel, files.map(validateRelativeFile));
+      // Uma pasta levaria ao commit tudo o que está dentro dela, sem passar pela regra de caminho do papel.
+      const pasta = files.find((file) => { const completo = path.join(getProject(project).localPath, file); return existsSync(completo) && statSync(completo).isDirectory(); });
+      if (pasta) throw new Error(`Informe arquivos, não pastas: ${pasta}.`);
       requireContextToken(project, context_token);
       const branch = (await git(project, ["branch", "--show-current"])).trim();
       if (!branch || isProtectedBranch(branch)) throw new Error(`Commit bloqueado na branch protegida '${branch || "(detached HEAD)"}'. Use uma branch de trabalho derivada de develop.`);

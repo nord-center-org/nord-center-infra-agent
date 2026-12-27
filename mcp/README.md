@@ -10,6 +10,7 @@ Servidor MCP em TypeScript/Node.js, independente do agente cliente. `stdio` cont
 - O argumento `project` seleciona um repositório da allowlist em `mcp/server/projects.ts`.
 - `GITHUB_TOKEN` é opcional para leituras de repositórios públicos via `stdio`; configure um token Fine-grained com `Contents: read/write`, `Pull requests: read/write`, `Actions: read` e `Metadata: read`, validade de até 90 dias e sem `Administration`, `Secrets` nem `Workflows` (matriz de credenciais em `policies/references/credenciais.md`, SPEC-01 E07). Sem `Workflows`, o GitHub recusa alterações em `.github/workflows/` feitas por esse token: mudança de pipeline segue pelo caminho descrito na matriz. O merge valida o CI pelas execuções do Actions associadas ao SHA do PR e não depende da API Checks ou de Commit statuses.
 - Não salve tokens nem credenciais em arquivos versionados.
+- **Papel (SPEC-02 E03):** defina `MCP_PAPEL` na configuração local do cliente MCP (variável de ambiente ou `.mcp.json` fora do repositório). Quem desenvolve usa `executor`, que libera todas as ferramentas; os subagentes usam o próprio nome (`revisor`, `testador`…). Sem `MCP_PAPEL`, o MCP fica só leitura. Os papéis, as ferramentas de cada um e os caminhos em que podem escrever estão em [`config/papeis.json`](../config/papeis.json); `update_file`, `apply_changes_and_merge` e `git_commit` recusam caminho fora do papel antes de escrever.
 
 ## Transporte remoto Streamable HTTP
 
@@ -19,12 +20,12 @@ O modo HTTP pode ser executado localmente para validação, sem Railway:
 cd mcp
 npm ci
 $env:GITHUB_TOKEN = "<token-fine-grained-do-servico>"
-$env:MCP_CLIENT_TOKENS = '[{"id":"frontend","token":"<segredo-aleatorio-de-pelo-menos-32-bytes>","projects":["nord-tool-frontend"]}]'
+$env:MCP_CLIENT_TOKENS = '[{"id":"frontend","token":"<segredo-aleatorio-de-pelo-menos-32-bytes>","projects":["nord-tool-frontend"],"papel":"executor"}]'
 $env:MCP_ALLOWED_HOSTS = "127.0.0.1,localhost"
 npm run start:http
 ```
 
-O servidor escuta `127.0.0.1` por padrão e atende em `http://127.0.0.1:3000/mcp`; `/healthz` é o health check. `PORT` escolhe a porta. A credencial bearer configurada em `MCP_CLIENT_TOKENS` é separada de `GITHUB_TOKEN`; cada item contém `id`, `token` e uma lista explícita de `projects`. O MCP só publica as ferramentas, schemas e recursos dos projetos liberados para aquela credencial. Gere tokens aleatórios longos, não os inclua em código frontend e rotacione-os ao atualizar a variável.
+O servidor escuta `127.0.0.1` por padrão e atende em `http://127.0.0.1:3000/mcp`; `/healthz` é o health check. `PORT` escolhe a porta. A credencial bearer configurada em `MCP_CLIENT_TOKENS` é separada de `GITHUB_TOKEN`; cada item contém `id`, `token`, uma lista explícita de `projects` e, opcionalmente, `papel` (SPEC-02 E03; sem ele, a sessão fica só leitura). O MCP só publica as ferramentas, schemas e recursos dos projetos liberados para aquela credencial. Gere tokens aleatórios longos, não os inclua em código frontend e rotacione-os ao atualizar a variável.
 
 Variáveis opcionais:
 
@@ -38,6 +39,30 @@ Variáveis opcionais:
 
 Os logs de acesso incluem método, rota sem query string, status, duração, request ID e identificador público da credencial; não incluem bearer token, `GITHUB_TOKEN` nem corpo JSON. Sessões ficam em memória nesta versão; mantenha uma instância enquanto não houver store compartilhado. O `smoke:http` valida autenticação, scopes por projeto, sessões, HTTPS atrás do proxy, limites e logs sem segredos. A implantação Railway e os secrets públicos ainda não foram configurados. Antes de clientes que exijam o fluxo padrão de autorização MCP, será necessário avaliar OAuth 2.1 e descoberta de metadados.
 
+## Publicação remota (SPEC-02 E04)
+
+A imagem do serviço é `mcp/Dockerfile`, com a raiz da infra como contexto, porque o MCP lê `config/`, `policies/`, `projects/`, `steering/`, `skills/`, `features/`, `specs/` e `templates/` em tempo de execução:
+
+```bash
+docker build -f mcp/Dockerfile -t nord-center-infra-mcp .
+```
+
+No Railway, o serviço aponta para a raiz do repositório, com `RAILWAY_DOCKERFILE_PATH=mcp/Dockerfile` e o health check em `/healthz`. O `/healthz` passa pelas mesmas travas do `/mcp`: a sonda precisa chegar com um host de `MCP_ALLOWED_HOSTS` e como HTTPS (`X-Forwarded-Proto: https`), senão recebe 403 ou 426. Confira isso no passo 2, ao criar o serviço; por isso a imagem não traz `HEALTHCHECK` próprio. Criar o serviço, o domínio e as variáveis é do dono (passos 2 a 4 da E04), e só com a autorização de custo do Nicolas.
+
+No serviço remoto (`MCP_REMOTO=true`, já definido na imagem, ou quando existe `RAILWAY_ENVIRONMENT`), `git_status`, `git_diff` e `git_commit` ficam desligadas, porque dependem de clones locais. A escrita segue por `create_branch`, `update_file`, `create_pr` e `apply_changes_and_merge`, pela API do GitHub.
+
+Variáveis do serviço (só os nomes; os valores ficam no painel e o agente não os vê):
+
+| Variável | Obrigatória | Para quê |
+|---|---|---|
+| `GITHUB_TOKEN` | sim | token da conta de máquina do agente (SPEC-01 E01) |
+| `MCP_CLIENT_TOKENS` | sim | credenciais dos clientes, cada uma com `id`, `token`, `projects` e `papel` |
+| `MCP_REQUIRE_HTTPS` | sim, `true` | recusa pedido sem HTTPS na borda |
+| `MCP_ALLOWED_HOSTS` | sim, se o domínio não for o `RAILWAY_PUBLIC_DOMAIN` | hostnames aceitos |
+| `MCP_ALLOWED_ORIGINS` | não | origens de navegador aceitas |
+| `PORT` | não | o Railway define |
+| `MCP_RATE_LIMIT_WINDOW_MS`, `MCP_RATE_LIMIT_MAX`, `MCP_MAX_SESSIONS`, `MCP_SESSION_IDLE_MS`, `MCP_MAX_BODY_BYTES` | não | limites; os padrões estão em `server/http-config.ts` |
+
 ## Ferramentas previstas
 
 | Área | Ferramenta | Acesso |
@@ -50,6 +75,7 @@ Os logs de acesso incluem método, rota sem query string, status, duração, req
 | Git | `git_commit` | escrita explícita com `context_token` |
 | CI | `get_workflow`, `get_logs` | leitura |
 | Contexto | `get_project_context`, `get_project_document`, `get_feature_context` e recursos `nord-center-infra://projects/<projeto>/context` | leitura |
+| Subagentes | `validar_saida_agente` (SPEC-02 E02): confere a saída de um subagente contra o schema do papel e devolve `aceitar`, `repetir` ou `perguntar` | leitura |
 
 ## Fluxo obrigatório de desenvolvimento
 

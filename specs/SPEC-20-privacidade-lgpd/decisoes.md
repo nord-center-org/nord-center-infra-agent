@@ -52,21 +52,21 @@
 - **Contexto:** a LGPD exige que a política indique o encarregado e um canal de contato.
 - **Recomendação:** o Nicolas como encarregado, com um e-mail de contato dedicado do domínio do NordTool (não o pessoal), criado junto com o e-mail transacional (SPEC-38).
 - **Decidir em:** E01
-- **Resposta:** pendente
+- **Resposta:** o Nicolas é o encarregado, com um e-mail de contato dedicado do domínio do NordTool (não o pessoal), criado junto com o e-mail transacional (SPEC-38); até lá, a política indica o encarregado e diz que o canal será publicado com o domínio. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P3 — O aceite guarda IP e navegador?
 
 - **Contexto:** guardar IP e navegador reforça a prova do aceite, mas é dado pessoal a mais (minimização).
 - **Recomendação:** guardar só usuário, documento, versão e data e hora. O registro de acesso já existe pela autenticação; o aceite dentro de uma sessão autenticada basta como prova.
 - **Decidir em:** E02
-- **Resposta:** pendente
+- **Resposta:** guardar só usuário, documento, versão e data e hora, sem IP nem navegador. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P4 — Exclusão: qual prazo de arrependimento e o que fica guardado?
 
 - **Contexto:** apagar na hora impede desfazer um engano; um prazo longo atrasa o direito do titular. Algumas coisas a lei obriga a manter (registros de acesso a aplicação por 6 meses, Marco Civil).
 - **Recomendação:** 15 dias para cancelar; depois, apagar os dados pessoais, anonimizar o autor nos registros da empresa e manter só os registros de acesso pelo prazo legal.
 - **Decidir em:** E05
-- **Resposta:** pendente
+- **Resposta:** 15 dias para cancelar; depois, apagar os dados pessoais, anonimizar o autor nos registros da empresa e manter só os registros de acesso pelo prazo legal. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P5 — Exportação e exclusão de uma conta B2B inteira ficam na SPEC-21 E11?
 
@@ -81,11 +81,11 @@
 - **Contexto:** termos de assinatura e DPA só valem quando houver cobrança (SPEC-22) e clientes B2B.
 - **Recomendação:** rascunhar na E01, junto com os outros, e publicar quando a SPEC-22 for ao ar. A política de privacidade e os termos de uso vão ao ar antes.
 - **Decidir em:** E01
-- **Resposta:** pendente
+- **Resposta:** rascunhar os termos de assinatura e o DPA na E01, junto com os outros textos, e publicá-los quando a SPEC-22 for ao ar; a política de privacidade e os termos de uso vão ao ar antes. Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)
 
 ### P7 — Sem banner de cookies enquanto não houver analytics?
 
 - **Contexto:** hoje o front não usa cookie próprio nem analytics; usa `sessionStorage` (sessão por aba e avisos) e `localStorage` (preferências, filtros e progresso dos games), tudo estritamente necessário ou de preferência do próprio usuário.
 - **Recomendação:** sem banner; só a página `/cookies` informando. O banner entra quando a SPEC-06 trouxer RUM ou analytics.
 - **Decidir em:** E03
-- **Resposta:** pendente
+- **Resposta:** sem banner; só a página `/cookies` informando. O banner entra quando a SPEC-06 trouxer RUM ou analytics. A captura de erros do front (SPEC-06 E04) não conta: não guarda nada no navegador nem identifica a pessoa (D2 da SPEC-06). Decisão do Nicolas, repassada pelo Rodolfo no chat: usar a recomendação (2026-12-18, zzNICK)

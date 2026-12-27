@@ -72,6 +72,18 @@
 - depois do envio, os parâmetros da linha estão vazios;
 - dois jobs ao mesmo tempo não mandam o mesmo e-mail duas vezes.
 
+**Nota da execução (2026-12-18):** entrou em dois PRs do backend. O [#229](https://github.com/nord-center-org/nord-tool-backend/pull/229) traz a porta `ProvedorEmailService` e o adaptador `ProvedorEmailSmtpServiceImpl`. O [#230](https://github.com/nord-center-org/nord-tool-backend/pull/230) traz a fila, o job `EmailFilaServiceImpl` e a cifra `CifraParametrosServiceImpl`. A parte SQL é o [nord-tool-scripts-sql#127](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/127).
+- **Nomes:** seguem o padrão `*Service`/`*ServiceImpl` do projeto, para entrar na cobertura de 90%, em vez dos nomes `ProvedorEmail`/`ProvedorEmailSmtp` do plano.
+- **Cifra:** usa uma chave derivada das chaves JWT, com rótulo próprio, sem segredo novo.
+- **Modelo:** até a E02, o "modelo" é só o nome do aviso, e o conteúdo é o texto de hoje.
+- **O que passa pela fila:** cadastro repetido, confirmação, nova senha, cadastro aprovado, pedido e cancelamento de exclusão.
+- **O que continua direto:** a senha provisória (P3) e o aviso de conta excluída. A fila guardaria o endereço recém-apagado, e por isso a exclusão também apaga as linhas da fila da pessoa.
+
+Conferido de ponta a ponta, com um SMTP falso local:
+- a resposta saiu em 0,13 s, com o conteúdo cifrado;
+- a primeira recusa (451) foi reagendada para 1 minuto depois, e a segunda tentativa entregou, com o conteúdo apagado;
+- duas reservas simultâneas no Postgres pegaram linhas diferentes.
+
 ## E02 — Modelos com a marca (MVP)
 
 **Formato:**
@@ -108,6 +120,15 @@
   - reenvio, que invalida o link anterior;
 - as mensagens na tela de cadastro e de recuperação continuam neutras e não confirmam se a conta existe.
 
+**Nota da execução (2026-12-18):** entrou em dois PRs do backend. O [#231](https://github.com/nord-center-org/nord-tool-backend/pull/231) traz os modelos e o renderizador; o [#232](https://github.com/nord-center-org/nord-tool-backend/pull/232) liga a fila e o SMTP a eles.
+- **Thymeleaf (P4):** entrou só a biblioteca, `org.thymeleaf:thymeleaf`, com um motor próprio. O starter ligaria o resolvedor de telas.
+- **Modelos:** oito, os cinco do plano mais os três avisos de exclusão da SPEC-20 E05. O logo é o selo do app sobre o azul da marca, embutido como `cid:logo`.
+- **Renderização:** acontece na hora do envio. Na fila ficam só os parâmetros, cifrados.
+- **Conferido no teste:** parâmetro faltando, sobrando ou vazio falha no teste, e cada modelo usa exatamente os parâmetros do catálogo.
+- **Ponta a ponta com um SMTP falso:** a mensagem saiu `multipart/alternative` (texto e HTML) com o logo inline, e as capturas no desktop, no celular e com as imagens bloqueadas foram passadas no chat.
+- **Telas:** as de link expirado, já usado e reenvio não mudaram (só o conteúdo do e-mail mudou).
+- **O que fica para a E05:** a parte do aceite que pede caixas reais (Gmail e Outlook, no navegador e no celular). Ela depende do domínio e do provedor ativos, que são passos do Nicolas, e criar contas de e-mail de teste não é com os agentes.
+
 ## E03 — Escolha do provedor (MVP)
 
 **ADR:**
@@ -127,6 +148,8 @@
 
 **Aceite:** o ADR está mesclado, com os limites e a data da conferência, e a P1 está respondida.
 
+**Nota da execução (2026-12-18):** o ADR é o [ADR-019](../../decisions.md). Ele recomenda o Resend Free e deixa o Mailjet Free como segunda opção. O passo 2 (👤 aprovação do Nicolas e resposta da P1) fica pendente.
+
 ## E04 — Adaptador do provedor (MVP)
 
 **Adaptador:**
@@ -143,6 +166,8 @@
 - com `NORD_EMAIL_PROVEDOR=SMTP`, que continua o padrão, nada muda em produção.
 
 **Ativação:** a ativação em produção fica na E05, depois do domínio verificado, porque muitos planos gratuitos só enviam com domínio verificado. Se o ADR mostrar que o provedor escolhido envia sem domínio próprio, o Nicolas pode ativar antes, trocando `NORD_EMAIL_PROVEDOR` (P2). Isso não é passo obrigatório e não segura a E05.
+
+> **Execução da E04 (2026-12-18):** passo 1 🤖 feito em nord-tool-backend#233: `ProvedorEmailResendServiceImpl` (Resend, ADR-019), escolhido por `NORD_EMAIL_PROVEDOR=RESEND`. Envia pela API HTTP do JDK com timeout de 10 s. 400/422 dão falha definitiva (`FALHOU`, sem nova tentativa). 429, 5xx, 401/403, rede e timeout dão falha temporária, e a fila tenta de novo. O 403 de "domínio não verificado" entra aqui: a fila retoma sozinha depois do ajuste. Sem chave ou remetente, o envio fica como "não configurado", sem chamar a API. Os testes rodam contra um servidor falso e cobrem envio, rejeição definitiva e timeout. Houve também uma subida local de ponta a ponta com um Resend falso. O padrão continua `SMTP`, então nada muda em produção. **Passo 2 👤 pendente:** o Nicolas cria a conta gratuita no Resend e põe `NORD_EMAIL_API_KEY` no Railway. O passo foi registrado e contornado; a E04 fica em andamento até ele.
 
 ## E05 — Domínio, SPF, DKIM e DMARC (MVP)
 
@@ -169,6 +194,8 @@
 **Aceite:**
 - os quatro tipos de caixa recebem os avisos na entrada, com SPF, DKIM e DMARC `pass`;
 - nada no backend aponta para o Gmail (critério "nenhum envio pelo Gmail pessoal").
+
+> **Execução da E05 (2026-12-18):** passo 2 🤖 feito: o guia [docs/email-dominio.md](../../docs/email-dominio.md) tem os registros que o Resend gera (copiados do painel, nunca digitados), o DMARC em `p=none` com relatório, as variáveis de ativação, o caminho de volta para o SMTP e como a fila reage a cada erro. **Passos 1, 3 e 4 👤 pendentes** (domínio, DNS e ativação, do Nicolas). Eles ficam registrados e contornados. O passo 5 🤖 depende deles.
 
 ## E06 — Descadastro nas mensagens de divulgação (depois do MVP)
 

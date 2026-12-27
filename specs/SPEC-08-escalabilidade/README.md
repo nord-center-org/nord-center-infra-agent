@@ -13,7 +13,7 @@
 
 Deixar o backend apto a rodar em várias réplicas atrás de um balanceador, com autoscaling, e medir a capacidade com testes de carga antes e depois. A parte de infraestrutura é pequena, porque o Kubernetes da SPEC-07 já entrega o balanceamento. O trabalho real está em tirar estado da memória de cada instância.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
 
 ## Etapas
 
@@ -21,3 +21,11 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Limite de tentativas no Postgres | sql, backend | bloqueada | — | — | — | — |
+| E02 | Tarefas agendadas com trava entre instâncias | sql, backend | bloqueada | — | — | — | — |
+| E03 | SSE da Lugia e sessões do MCP | backend, frontend | bloqueada | — | — | — | — |
+| E04 | Desligamento gracioso | backend, infra | bloqueada | — | — | — | — |
+| E05 | Réplicas, HPA, PodDisruptionBudget e conexões | infra | bloqueada | — | — | — | — |
+| E06 | Testes de carga com SLO | backend, infra | bloqueada | — | — | — | — |
+| E07 | Microbenchmarks com JMH | backend | bloqueada | — | — | — | — |
+| E08 | Escala a zero no MCP e no develop | infra | bloqueada | — | — | — | — |

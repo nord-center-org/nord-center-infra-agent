@@ -13,7 +13,7 @@
 
 Preparar o banco para volume maior, do mais barato para o mais caro: medir, indexar, otimizar consultas e, só quando os números pedirem, adicionar réplica de leitura e particionar tabelas grandes. O CQRS entra como regra de organização: leitura e escrita por caminhos separados. Isso permite mandar as leituras para a réplica sem reescrever o sistema.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
 
 ## Etapas
 
@@ -21,3 +21,9 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Medir as consultas | backend, infra | bloqueada | — | — | — | — |
+| E02 | Índices das consultas mais caras | sql | bloqueada | — | — | — | — |
+| E03 | Consultas otimizadas | backend | bloqueada | — | — | — | — |
+| E04 | CQRS verificado | backend, infra | bloqueada | — | — | — | — |
+| E05 | Réplica de leitura com roteamento | backend, infra | bloqueada | — | — | — | — |
+| E06 | Particionamento das tabelas que crescem | sql, backend | bloqueada | — | — | — | — |

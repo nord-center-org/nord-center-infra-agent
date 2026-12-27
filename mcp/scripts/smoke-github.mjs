@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 const mcpDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const client = new Client({ name: "nord-center-github-smoke", version: "0.1.0" });
-const transport = new StdioClientTransport({ command: process.execPath, args: [path.join(mcpDir, "dist", "server", "index.js")] });
+const transport = new StdioClientTransport({ command: process.execPath, args: [path.join(mcpDir, "dist", "server", "index.js")], env: { ...process.env, MCP_PAPEL: process.env.MCP_PAPEL || "executor" } });
 
 function parseToolResult(result, toolName) {
   if (result.isError) throw new Error(`${toolName} failed: ${result.content.map((item) => item.type === "text" ? item.text : "").join("\n")}`);

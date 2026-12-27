@@ -1,6 +1,6 @@
 # SPEC-10 — Spec
 
-> Copiado do plano de origem ("NordTool — Plano de specs", 26/11/2026). A situação atual ainda não foi conferida no código: confira antes de escrever o plano de implementação (policies/specs.md, seção 3).
+> Copiado do plano de origem ("NordTool — Plano de specs", 26/11/2026). A situação atual foi conferida no código em 2026-12-19 (tabela no fim).
 
 **No MVP:** fica fora, junto com a Lugia. Quando a Lugia entrar na venda, os provedores e o custo de IA entram como cota por plano.
 
@@ -34,3 +34,13 @@
 **Depende de:** nada para o teste via OpenRouter. A política de dados deve ser decidida antes de liberar para todos os usuários.
 
 **Prazo estimado:** 5 a 6 dias úteis (40 a 48 horas).
+
+## Situação atual conferida (2026-12-19)
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| A Lugia é multi-provedor, cada um por chave e lista de modelos | sim | Claude, OpenAI, Gemini, Groq, OpenRouter, Mistral, NVIDIA e Ollama, com `LUGIA_MODELOS_*` em `LugiaProperties` |
+| O OpenRouter já serve DeepSeek e Qwen só por configuração | sim | `LUGIA_MODELOS_OPENROUTER`; cada pedido já vai com `provider.data_collection: "deny"` |
+| Cada provedor novo exige código próprio | em parte | Groq, OpenRouter, Mistral e NVIDIA já herdam `LugiaChatCompletionsProvider`, mas cada um é uma classe com URL fixa; o frontend tem o tipo `ProvedorIa` fechado |
+| Repetição em 429/5xx | sim | `LugiaSseHttp.postarComRetentativa` (429, 500, 502, 503, 504) |
+| Métricas por provedor | não encontrado | sem Micrometer; depende da SPEC-06 |

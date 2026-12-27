@@ -59,6 +59,13 @@
 - **Por quê:** backend e front são públicos. `pull_request_target` roda com secrets no contexto da base e, junto com o checkout do PR, permite que um fork leia a chave.
 - **Decidido por:** agente.
 
+### D10 — Sem custo adicional
+
+- **Decisão:** nenhuma etapa cria custo novo (serviço pago, chave de API cobrada por uso, domínio pago) sem a autorização expressa do Nicolas. A E04 (serviço no Railway) e a E07 (chave da API da Action) param antes do passo 👤 que gera o custo; o código e os documentos 🤖 seguem.
+- **Por quê:** regra do Nicolas para todo o plano: "não pode ter nenhum custo adicional". As recomendações da P3 e do passo 2 da E04 têm custo e por isso não valem sozinhas.
+- **Alternativas descartadas:** aprovar o custo junto com o plano.
+- **Decidido por:** agente (Helena), ao aprovar o plano com a autorização do Nicolas.
+
 ## Perguntas ao responsável
 
 Cada pergunta diz quando precisa de resposta: `antes da aprovação` do plano ou antes de a etapa indicada entrar em andamento. O CI e o `pegar` cobram as respostas nesse momento (policies/specs.md, seção 3).
@@ -67,36 +74,36 @@ Cada pergunta diz quando precisa de resposta: `antes da aprovação` do plano ou
 
 - **Recomendação:** Claude Code local com subagentes (usa a assinatura, sem custo de API por chamada). Managed Agents depois, pela Lugia, quando a E05 estiver estável.
 - **Decidir em:** E06
-- **Resposta:** pendente
+- **Resposta:** Claude Code local com subagentes (usa a assinatura, sem custo de API por chamada). Managed Agents depois, pela Lugia, quando a E05 estiver estável. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
 
 ### P2 — Como gerar o JSON Schema
 
 - **Recomendação:** atualizar o MCP para o zod 4, que exporta JSON Schema nativamente, se o SDK do MCP for compatível. Senão, manter o JSON Schema à mão com um teste que compara os dois.
 - **Decidir em:** E02
-- **Resposta:** pendente
+- **Resposta:** atualizar o MCP para o zod 4, que exporta JSON Schema nativamente, se o SDK do MCP for compatível. Senão, manter o JSON Schema à mão com um teste que compara os dois. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
 
 ### P3 — Credencial da Claude Code Action
 
 - **Contexto:** a opção é entre chave de API (custo por uso, controle por repositório) e token da assinatura.
 - **Recomendação:** chave de API com limite de gasto mensal, separada da usada pela Lugia.
 - **Decidir em:** E07
-- **Resposta:** pendente
+- **Resposta:** só sem custo adicional (D10). A chave de API com limite de gasto, separada da usada pela Lugia, entra apenas com a autorização expressa do Nicolas para o custo; sem ela, a E07 para depois do passo 1. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
 
 ### P4 — O que querem dizer "neural memory" e "JEV typesafe ai model vs LEYA"
 
 - **Recomendação:** confirmar com quem pediu. Se for ferramenta ou biblioteca específica, ela entra no estudo da E10 ou no schema da E02.
 - **Decidir em:** E02
-- **Resposta:** pendente
+- **Resposta:** sem a confirmação de quem pediu, os dois termos ficam como pontos a estudar na E10; o schema da E02 não depende deles. Se o Nicolas apontar a ferramenta, ela entra na E10. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
 
 ### P5 — Onde guardar o grafo
 
 - **Recomendação:** artefato do CI do último push em `develop`, baixado pelo MCP. Fica fora do Git, porque o SQLite é binário e muda a cada push.
 - **Decidir em:** E09
-- **Resposta:** pendente
+- **Resposta:** artefato do CI do último push em `develop`, baixado pelo MCP. Fica fora do Git, porque o SQLite é binário e muda a cada push. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
 
 ### P6 — Revisão de PR sem bypass
 
 - **Contexto:** a SPEC-01 decidiu (P3) que não há bypass e que a aprovação só vem depois de todas as validações. Quando a Claude Code Action virar check obrigatório, um comentário dela com apontamento grave também bloqueia o PR.
 - **Recomendação:** começar como aviso (D4) e só tornar obrigatória quando a taxa de falso positivo da calibragem estiver baixa; o critério de "baixo" é definido na própria E07.
 - **Decidir em:** E07
-- **Resposta:** pendente
+- **Resposta:** começar como aviso (D4) e só tornar obrigatória quando a taxa de falso positivo da calibragem estiver baixa; o critério de "baixo" é definido na própria E07. Decisão do Nicolas (usar as recomendações e resolver todos os specs), repassada pelo Rodolfo no chat (2026-12-19, zzNICK)
