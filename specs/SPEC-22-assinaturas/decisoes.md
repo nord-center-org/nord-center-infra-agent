@@ -34,14 +34,14 @@
 - **Contexto:** pelas respostas da P1 e da P2 da SPEC-21 (2026-12-18), a conta vale só para os módulos de empresa e os nichos pessoais seguem por usuário (`id_usuario_dono`). A spec fala só em "conta". Os planos Pessoal, Fitness, Músicos e Eventos são de uma pessoa.
 - **Recomendação:** os dois. A assinatura tem um titular, que é uma conta (Obras) ou um usuário (nichos pessoais e Eventos), no mesmo modelo e com as mesmas regras de ciclo.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** os dois. A assinatura tem um titular, que é uma conta (Obras) ou um usuário (nichos pessoais e Eventos), no mesmo modelo e com as mesmas regras de ciclo. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Recebimento: Pix direto no CPF até haver volume, ou Asaas desde a primeira venda?
 
 - **Contexto:** as rodadas decidiram receber por Pix direto no CPF até haver volume; a spec pede o Asaas com CNPJ antes de vender (plano unificado, "Diferenças em relação ao plano de specs"). Pix direto não tem webhook nem nota, então cada pagamento seria conferido à mão.
 - **Recomendação:** Asaas desde a primeira venda. A conta pode abrir com CPF para o sandbox e para os planos pessoais, e o CNPJ entra antes da primeira venda a uma empresa, que vai exigir nota. Assim não há um fluxo manual para desmontar depois.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** Asaas desde a primeira venda. A conta pode abrir com CPF para o sandbox e para os planos pessoais, e o CNPJ entra antes da primeira venda a uma empresa, que vai exigir nota. Assim não há um fluxo manual para desmontar depois. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — Atraso: vale a regra das rodadas, com o acesso reduzido no primeiro mês?
 
@@ -62,4 +62,4 @@
 - **Contexto:** as rodadas decidiram combo de 10% a 25%, desconto para membros de construtora, empresa pagando nicho pessoal por assento e trabalho social com 40% (este já planejado na SPEC-36). A SPEC-33 cuida de cupons, indicação e campanhas.
 - **Recomendação:** aqui fica só o anual (D2). Combos, desconto para membros e o pagamento por assento entram na SPEC-33, como regras de desconto aplicadas sobre a tabela `plano`.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** aqui fica só o anual (D2). Combos, desconto para membros e o pagamento por assento entram na SPEC-33, como regras de desconto aplicadas sobre a tabela `plano`. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
