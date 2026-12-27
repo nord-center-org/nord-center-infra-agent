@@ -1,0 +1,14 @@
+# Áudio de jogos
+
+## Fluxo para todos os agentes
+
+1. Descobrir a preferência do jogador: clima, estilo, variação, eventos, duração e sons que incomodam. Ouvir apenas o conteúdo que o usuário forneceu ou autorizou acessar; não reproduzir faixas protegidas de fontes externas.
+2. Para criar trilha original e efeitos sonoros, usar a ferramenta Sound (`audiogen:generate-audio`) quando disponível. Procurar pela capacidade exata no ambiente; arquivo de skill não instala nem concede acesso a ferramentas. Se indisponível, informar o bloqueio e solicitar que o usuário adicione o plugin Sound. Não improvisar melodias, MIDI, sintetizadores ou geração de ondas por código; não substituir o serviço por outro gerador sem pedido explícito. Não instalar dependências, criar conta, pagar ou inventar acesso.
+3. Especificar por texto a identidade, referências genéricas de gênero sem copiar músicas de jogos existentes, contexto de cada trecho, duração desejada, repetição discreta e efeitos distintos. Para Wilddraw: fantasia medieval com estética retrô 8-bit, melodia suave e memorável, pouco estridente; variações para hub, exploração, combate e chefe; efeitos curtos, reconhecíveis e menos repetitivos para disparo, impacto, coleta, evolução, magia, dano e interface. Confirmar preferência auditiva antes de substituir toda a trilha.
+4. Obter os arquivos originais aprovados ou arquivos autorizados pelo usuário, registrar origem/direitos, versão e finalidade e manter os recursos dentro da pasta de ativos do jogo. Não baixar trilhas protegidas de jogos existentes ou reaproveitar gravações sem autorização. Guardar os originais e usar cópias para edições.
+5. Implementar apenas reprodução e mixagem dos ativos fornecidos: música e efeitos em barramentos separados (volume e mute independentes), opção por jogo, início após gesto de usuário e respeito ao silêncio, pausa, foco, transição e saída. Evitar iniciar duas vezes a mesma trilha ou persistir instâncias ao trocar de jogo. Normalizar picos e limitar repetição simultânea de eventos comuns; respeitar silêncio e evitar ampliar volume do sistema.
+6. Validar em navegador e dispositivo real: começo/fim da partida, pausa/retorno, trilha sem solavanco nas transições, ausência de reprodução duplicada, controle de volume/mute, desempenho com muitas criaturas e projéteis e compatibilidade mobile. Separar qualidade auditiva de teste automatizado de eventos; não afirmar que o áudio foi ouvido se só houve teste técnico.
+
+## Entrega enquanto o gerador está indisponível
+
+Desativar a trilha/efeitos insatisfatórios apenas no jogo afetado; preservar controles e outros jogos. Registrar a pendência dos novos ativos, com requisitos e origem prevista, sem fingir que foram gerados nem buscar substituto protegido. Wilddraw: preferência atual é melodia e efeitos de jogos antigos em 8-bit, sem monetização ou custo novo aprovado.
