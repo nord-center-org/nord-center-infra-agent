@@ -23,3 +23,15 @@
 - Um condomínio controla uma reforma sem ter o plano Construtora.
 
 **Depende de:** SPEC-21, SPEC-09.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Motor do SAC | sim | SAC v6 em `/sac`: chamados com tipo, conversa, prints, status, reabertura em 7 dias, notificações e esteira. Hoje é só o canal interno de pedidos ao NordTool. |
+| Assistência técnica com público externo | não existe | Nenhuma rota pública de chamado. |
+| Manutenção preventiva | não existe | Nenhuma tela nem tabela. |
+| Condomínio como conta | não existe | Chega com a conta da SPEC-21 e os tipos da SPEC-25. |
+| Obras do condomínio | em parte | As telas de Obras existem; falta liberar uma versão reduzida para a conta de condomínio. |
