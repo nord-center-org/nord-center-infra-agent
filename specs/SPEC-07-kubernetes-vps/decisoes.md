@@ -27,7 +27,7 @@
 - **Contexto:** as rodadas decidiram custo zero até o primeiro cliente pagar e que o Railway atual vira a produção. A spec trata a saída do Railway como evolução depois do MVP.
 - **Recomendação:** depois do primeiro cliente pagante, quando o custo mensal do Railway passar o da estimativa do ADR ou quando a SPEC-08 pedir réplicas. Até lá, o plano fica pronto e ensaiado no cluster local.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** depois do primeiro cliente pagante, quando o custo mensal do Railway passar o da estimativa do ADR ou quando a SPEC-08 pedir réplicas. Até lá, o plano fica pronto e ensaiado no cluster local. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Qual provedor e qual região?
 
