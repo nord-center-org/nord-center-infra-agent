@@ -16,6 +16,8 @@ Leia somente as referências que mudam a decisão:
 
 ## Sequência de trabalho
 
+Aplique os [padrões Nord](references/padroes-nordgames.md).
+
 1. Descubra quem joga, por quanto tempo, em quais dispositivos e qual decisão/player fantasy dá identidade ao jogo. Escreva o ciclo curto: verbo → obstáculo → feedback → escolha seguinte. Defina condição de vitória/derrota e reinício. Não comece por catálogo de fases, inventário ou multiplayer online.
 2. Inspecione o jogo existente e rode a entrada que a pessoa usa. Trave em teste o comportamento que deve ficar (salvamento, rotas, controles, integração no portal). Escolha o menor motor compatível ou mantenha a tecnologia atual; teste a incerteza principal com uma cena descartável antes de migrar.
 3. Entregue um corte vertical jogável: início, controles explicáveis, uma fase ou partida, falha/sucesso, pausa e novo começo. Use arte provisória própria/licenciada quando a dúvida for mecânica. Para validar portabilidade, inclua um aparelho real de menor capacidade e teste teclado, touch e controle só quando prometidos.
