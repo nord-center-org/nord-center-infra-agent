@@ -27,14 +27,14 @@
 - **Contexto:** no marketplace, o NordTool intermedeia a venda e o vendedor entrega. A devolução em 7 dias vale nas compras pela internet.
 - **Recomendação:** o vendedor responde pelo produto e pela entrega; o NordTool é o intermediador, garante a devolução em 7 dias pelo estorno com a divisão desfeita e tira do ar o vendedor que não cumpre. O advogado confirma o texto na E07.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** o vendedor responde pelo produto e pela entrega; o NordTool é o intermediador, garante a devolução em 7 dias pelo estorno com a divisão desfeita e tira do ar o vendedor que não cumpre. O advogado confirma o texto na E07. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — A comissão é de 10% em todos os nichos?
 
 - **Contexto:** as rodadas falam em "cerca de 10%". A taxa do gateway também incide sobre a venda.
 - **Recomendação:** 10% em todos os nichos, guardados numa tabela para mudar sem deploy, com a taxa do gateway paga pelo vendedor e mostrada a ele antes de publicar.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** 10% em todos os nichos, guardados numa tabela para mudar sem deploy, com a taxa do gateway paga pelo vendedor e mostrada a ele antes de publicar. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — Que tipos de oferta entram no começo: produto físico, serviço ou produto digital?
 
