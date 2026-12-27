@@ -13,7 +13,7 @@
 
 Vistorias, pendências, fotos e contagens registradas sem internet, numa fila local no aparelho, com chave de idempotência por registro e envio em lote quando a conexão volta.
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,9 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Chave de idempotência nas rotas de campo | sql, backend | bloqueada | — | — | — | — |
+| E02 | Envio em lote e conflitos no servidor | sql, backend | bloqueada | — | — | — | — |
+| E03 | Fila no aparelho e service worker | frontend | bloqueada | — | — | — | — |
+| E04 | Fotos e anexos pendentes | frontend, backend | bloqueada | — | — | — | — |
+| E05 | Telas de pendentes e de conflito | frontend | bloqueada | — | — | — | — |
+| E06 | Teste em campo antes de anunciar | frontend | bloqueada | — | — | — | — |
