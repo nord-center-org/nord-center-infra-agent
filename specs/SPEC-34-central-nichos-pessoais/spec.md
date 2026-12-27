@@ -22,3 +22,17 @@
 - Quem assina dentro das 2 horas leva o que montou, uma vez só.
 
 **Depende de:** SPEC-21.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do frontend (`b616981`) e do backend (`fdc69e0`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Os cinco nichos aparecem na Central | não existe | Não há Central de nichos. O início (`Home.tsx`) mostra cards por grupo do menu (`CARDS_DO_INICIO` em `utils/navegacao.ts`): Ferramentas, Pessoal, Estúdio e divulgação e os cinco grupos da obra. A Central da Equipe (`/central-equipe`) é outra coisa e continua. |
+| As telas dos nichos já existem | sim | As rotas do [mapa de navegação](../plano-unificado/mapa-navegacao-nichos.md) estão em `App.tsx`. Treinos e Games estão hoje no grupo Pessoal; Estúdio divide o grupo com Marketing. |
+| Menu, início e busca usam a mesma lista | sim | `GRUPOS_NAVEGACAO`, `gruposPermitidos` e `buscarNoMenu` em `utils/navegacao.ts`, filtrados por `podeAbrirRota`. |
+| Pessoal sem a parte de saúde | em parte | A saúde só existe dentro de Treinos (dieta e medidas em `components/treinos`, `TreinoSaudeService.ts`). Pessoal fica sem saúde quando Treinos vai para Fitness. |
+| Demonstração sem cadastro e por aparelho | não existe | Nenhuma rota cria dados sem login (`SecurityConfig`, lista de `permitAll`). O registro de aparelho que existe (`/auth/aparelho`) é do app Android e exige conta. |
+| Dados levados para a conta | não existe | Ainda não há conta da SPEC-21 nem assinatura da SPEC-22. |
+| Casamento como módulo | sim | `Modulo.CASAMENTO`, tela `/gestao/casamento` e `CasamentoRepositoryImpl` (configuração, convidados, fornecedores, marcos, artes, anexos e painel). Os dados são da equipe para todos os perfis menos o Básico, que vê só os próprios (`EscopoDono`, flag `nord.dados.por.dono.basico.habilitado`). |
