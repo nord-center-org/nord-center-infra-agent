@@ -34,14 +34,14 @@
 - **Contexto:** pela SPEC-21 (respostas da P1 e da P2), os nichos pessoais são por usuário e não precisam de conta. A conta pessoal só serve para Obras sozinho, como no plano Obras Campo.
 - **Recomendação:** só para quem usa Obras sozinho. Quem só usa Pessoal, Fitness ou Músicos segue sem conta, como hoje.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** só para quem usa Obras sozinho. Quem só usa Pessoal, Fitness ou Músicos segue sem conta, como hoje. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Uma pessoa pode ter a conta pessoal e também participar de empresas?
 
 - **Contexto:** um engenheiro pode trabalhar por conta própria e também numa construtora que usa o NordTool. A SPEC-21 E01 já prevê uma pessoa em mais de uma conta, com troca de conta.
 - **Recomendação:** sim. A conta pessoal é mais uma conta dela, e a troca da SPEC-21 E12 alterna entre elas.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim. A conta pessoal é mais uma conta dela, e a troca da SPEC-21 E12 alterna entre elas. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — O que acontece com o plano e o preço ao virar empresa?
 
