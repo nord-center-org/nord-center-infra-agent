@@ -27,7 +27,7 @@
 - **Contexto:** a spec cita vistorias, pendências, fotos e contagens. No app, isso é a Entrega (vistorias), o Mapeamento de pendências, o Relatório fotográfico e as Contagens e quantitativos.
 - **Recomendação:** começar pela vistoria da Entrega e pelo Mapeamento de pendências, que são as telas mais usadas no canteiro; Relatório fotográfico e Contagens entram numa etapa seguinte, com o mesmo padrão.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** começar pela vistoria da Entrega e pelo Mapeamento de pendências, que são as telas mais usadas no canteiro; Relatório fotográfico e Contagens entram numa etapa seguinte, com o mesmo padrão. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Em conflito, quem resolve?
 
