@@ -55,4 +55,4 @@
 - **Contexto:** o aceite do morador registra nome, data, hora, o código de uso único e o hash do documento, mas não é uma assinatura digital certificada.
 - **Recomendação:** sim para a primeira versão, como registro da entrega das chaves. Se a construtora precisar de valor de assinatura, ela continua usando a assinatura que já usa e anexa ao registro.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim para a primeira versão, como registro da entrega das chaves. Se a construtora precisar de valor de assinatura, ela continua usando a assinatura que já usa e anexa ao registro. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
