@@ -13,7 +13,7 @@
 
 Esteira própria, sem depender do Sienge: solicitação de material ou serviço, cotação, pedido, aprovação em etapas; depois, material (ordem de compra e recebimento no almoxarifado) ou mão de obra (minuta, contrato e medições).
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,10 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Fornecedores e solicitações | sql, backend | bloqueada | — | — | — | — |
+| E02 | Cotação lado a lado e pedido | sql, backend | bloqueada | — | — | — | — |
+| E03 | Aprovação por valor e papel | sql, backend | bloqueada | — | — | — | — |
+| E04 | Material: ordem de compra e recebimento | sql, backend | bloqueada | — | — | — | — |
+| E05 | Mão de obra: minuta, contrato e medições | sql, backend | bloqueada | — | — | — | — |
+| E06 | Exportação opcional para o Sienge | backend | bloqueada | — | — | — | — |
+| E07 | Telas da esteira | frontend | bloqueada | — | — | — | — |
