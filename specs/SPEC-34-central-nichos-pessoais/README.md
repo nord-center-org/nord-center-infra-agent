@@ -13,7 +13,7 @@
 
 Os cinco nichos aparecem na Central, cada um com demonstração de 2 horas (sem cadastro, com limite por aparelho, dados levados para a conta se assinar no prazo).
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,13 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Catálogo único dos cinco nichos | frontend | planejada | — | — | — | — |
+| E02 | Central de nichos, só com o que já existe | frontend | planejada | — | — | — | — |
+| E03 | Entradas de Obras e de Pessoal | frontend | planejada | — | — | — | — |
+| E04 | Nichos liberados por conta no servidor | backend, frontend | bloqueada | — | — | — | — |
+| E05 | Conta de demonstração isolada | sql, backend | bloqueada | — | — | — | — |
+| E06 | Expurgo da demonstração em 2 horas | backend | bloqueada | — | — | — | — |
+| E07 | Levar a demonstração para a conta, uma vez | sql, backend | bloqueada | — | — | — | — |
+| E08 | Telas da demonstração | frontend | bloqueada | — | — | — | — |
+| E09 | Eventos a partir do Casamento: dados e regras | sql, backend | bloqueada | — | — | — | — |
+| E10 | Telas do Eventos | frontend | bloqueada | — | — | — | — |
