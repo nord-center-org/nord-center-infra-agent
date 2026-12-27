@@ -24,3 +24,14 @@
 - Teste em campo de rascunho, conflito e evidência antes de anunciar offline.
 
 **Depende de:** SPEC-21, SPEC-09.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Service worker e fila local | não existe | `public/sw.js` só recebe notificações push; não guarda cache nem intercepta requisições, de propósito. O registro está em `main.tsx`. |
+| Chave de idempotência | em parte | Só a Caixinha tem envio idempotente (`cdRequisicao` no anexo do comprovante, `CaixinhaService`). As rotas de campo gravam direto. |
+| Telas de campo | sim | Entrega (vistorias), Mapeamento de pendências, Relatório fotográfico e Contagens e quantitativos, todas pedindo rede. |
+| Sessão única | não existe | Chega com a SPEC-12; a fila da E03 precisa sobreviver a ela. |

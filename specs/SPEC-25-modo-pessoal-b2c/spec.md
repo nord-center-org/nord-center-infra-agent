@@ -24,3 +24,15 @@
 - A guarda de isolamento da SPEC-21 continua verde nos dois modos.
 
 **Depende de:** SPEC-21.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Modelo de `conta` da SPEC-21 | não existe | Chega com a SPEC-21 E01; o tipo entra na mesma tabela. |
+| Cadastro pela própria pessoa | sim | `POST /auth/cadastro` (`CadastroServiceImpl`) cria a pessoa ativa no perfil Básico, sem aprovação, com e-mail por confirmar. |
+| Módulos pessoais por pessoa | sim | `EscopoDono` e `id_usuario_dono` (lotes 110 e 111 e tabelas de treino, acadêmico, mapa mental, cronograma pessoal e caixinha). A SPEC-21 manteve esses módulos fora da conta (respostas da P1 e da P2). |
+| Aprovação em etapas | em parte | Não há fluxo genérico de aprovação. Há liberação por cargo nas chaves (`ControleChavesWriteController`), status de aprovação nas FVs e "Liberado para" nos projetos. |
+| Convites e papéis | não existe | Chegam com a SPEC-21 E08 e E09. |
