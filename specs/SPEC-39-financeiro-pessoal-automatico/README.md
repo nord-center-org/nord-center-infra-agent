@@ -7,7 +7,7 @@
 | ID | SPEC-39 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | SPEC-20 (inventário de dados pessoais, para registrar o extrato como dado financeiro); EscopoDono (dados por dono) já existe no backend. |
@@ -21,7 +21,7 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Registro da feature e dados por dono | infra, sql, backend | planejada | — | — | — | — |
+| E01 | Registro da feature e dados por dono | infra | planejada | — | — | — | — |
 | E02 | Importação de extrato: dados e processamento seguro | sql, backend | planejada | — | — | — | — |
 | E03 | Leitores de OFX, CSV e XLSX | backend | planejada | — | — | — | — |
 | E04 | Leitor de PDF de extrato | backend | planejada | — | — | — | — |

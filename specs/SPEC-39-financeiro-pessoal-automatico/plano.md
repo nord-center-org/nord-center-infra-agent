@@ -1,12 +1,12 @@
 # SPEC-39 — Plano de implementação
 
-**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)).
+**Situação do plano:** aprovado em 2026-12-27 por zzNICK, pelas recomendações (campo `Plano` da [ficha](README.md)).
 
 ## Visão geral
 
 | Etapa | Itens da spec | Repositórios | Dono | Estimativa | Depende de |
 |---|---|---|---|---|---|
-| E01 Registro da feature e dados por dono | 1 | infra, sql, backend | Helena | 8–10 h | P1 |
+| E01 Registro da feature e dados por dono | 1 | infra | Helena | 2–3 h | P1 |
 | E02 Importação de extrato: dados e processamento seguro | 2 | sql, backend | Helena | 10–12 h | E01, P4, P5 |
 | E03 Leitores de OFX, CSV e XLSX | 2 | backend | Helena | 10–12 h | E02, P2 |
 | E04 Leitor de PDF de extrato | 2 | backend | Helena | 8–10 h | E02, P3 |
@@ -29,14 +29,14 @@
 
 ## E01 — Registro da feature e dados por dono
 
-Cria `features/gestao-financeira/` com a ficha e o `v1.md` retroativo (o que o código faz hoje, decisões antigas como "não registrada") e a `v2.md` com este pedido (policies/features.md, "Feature existente sem pasta"). Na parte de dados, as tabelas novas desta spec (importação, regras, perfil) nascem com `id_dono`, e os lançamentos importados levam o dono de quem importou, pelo `EscopoDono`, conforme a P1. Os dados de equipe de hoje continuam como estão.
+Cria `features/gestao-financeira/` com a ficha e o `v1.md` retroativo (o que o código faz hoje, decisões antigas como "não registrada") e a `v2.md` com este pedido (policies/features.md, "Feature existente sem pasta"). Na parte de dados, as tabelas novas desta spec (importação, regras, perfil) usam o mesmo escopo de dono do módulo (`id_usuario_dono` pelo `JdbcComDono`), conforme a P1 e a D5. Os dados de equipe de hoje continuam como estão.
 
 **Execução:**
 
 1. 🤖 infra: `features/gestao-financeira/README.md`, `v1.md` (retroativo) e `v2.md`; linha no índice de features; registro do extrato no inventário de dados da SPEC-20 (`specs/SPEC-20-privacidade-lgpd/inventario-dados.md`).
-2. 🤖 sql e backend: coluna `id_dono` onde a P1 pedir, com índice, e a regra no `EscopoDono` para a parte pessoal; testes com usuários fictícios dos dois perfis.
+2. 🤖 infra: confirmar no contexto que o escopo `JdbcComDono` já cobre a Gestão financeira (D5); as colunas `id_usuario_dono` das tabelas novas entram nas etapas que as criam.
 
-**Aceite:** a ficha da feature existe; um usuário da equipe e um Básico fictícios só veem o que a P1 diz que é deles.
+**Aceite:** a ficha da feature existe e aponta para esta spec.
 
 ## E02 — Importação de extrato: dados e processamento seguro
 
