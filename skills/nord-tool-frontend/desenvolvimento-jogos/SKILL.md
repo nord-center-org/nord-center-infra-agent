@@ -2,7 +2,7 @@
 name: desenvolvimento-jogos
 description: "Projeta, implementa, testa e prepara jogos 2D e 3D para web, desktop e mobile. Use com game design, motor de jogo, protótipo jogável, vertical slice, coop local, controles, gameplay, performance, regressão ou empacotamento de jogos. Não use para modelagem 3D ou criação de avatar isolada."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Desenvolvimento de jogos
@@ -12,7 +12,7 @@ Leia somente as referências que mudam a decisão:
 - [Arquitetura, simulação e controles](references/arquitetura-e-controles.md): motor, timestep, colisões, input, coop e multiplayer.
 - [QA, performance e acessibilidade](references/qa-e-performance.md): matriz de testes, métricas por plataforma e travas de regressão.
 - [Empacotar e publicar](references/empacotamento-e-publicacao.md): navegador, desktop, mobile, portais, ativos e validações.
-- [Pesquisa e ferramentas](references/pesquisa-e-ferramentas.md): curadoria por adoção e documentação.
+- [Pesquisa e ferramentas](references/pesquisa-e-ferramentas.md): curadoria por adoção e documentação; bibliotecas de física, terreno, voxel, navegação, efeitos, materiais, animação, malhas e estudo de engine.
 
 ## Sequência de trabalho
 
