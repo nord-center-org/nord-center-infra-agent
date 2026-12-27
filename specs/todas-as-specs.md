@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 13 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 211 concluídas, 38 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 13 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 219 concluídas, 38 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -29,7 +29,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-12 | Autenticação: senhas, 2FA e sessão JWT | implementacao | P0 | item 10 (itens 1, 2 e 4) | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-12-autenticacao](SPEC-12-autenticacao/README.md) |
 | SPEC-13 | Segurança do banco: acesso por IP, usuário mínimo e RLS | correcao | P0 / P2 | item 4 (itens 1 a 3) | 🔴 Bloqueada (SPEC-11) | sem plano | [SPEC-13-seguranca-banco](SPEC-13-seguranca-banco/README.md) |
 | SPEC-14 | Contratos da API: OpenAPI, payloads e erros | implementacao | P1 | item 11 (base) | 🔴 Bloqueada (SPEC-03) | ▱▱▱▱▱▱▱▱▱▱ 0/10 | [SPEC-14-contratos-api](SPEC-14-contratos-api/README.md) |
-| SPEC-15 | Concorrência, consistência e cache | correcao | P1 | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-15-concorrencia-cache](SPEC-15-concorrencia-cache/README.md) |
+| SPEC-15 | Concorrência, consistência e cache | correcao | P1 | não | 🔴 Bloqueada (SPEC-03) | ▱▱▱▱▱▱▱▱▱▱ 0/8 | [SPEC-15-concorrencia-cache](SPEC-15-concorrencia-cache/README.md) |
 | SPEC-16 | Documentação técnica e collections (incorporada à SPEC-14) | implementacao | — | não | ⚪ Incorporada | — | — |
 | SPEC-17 | Borda: proxy reverso, CDN, WAF, rate limit e captcha | implementacao | P1 | item 5 (primeira versão) | 🟡 Em aberto | sem plano | [SPEC-17-borda](SPEC-17-borda/README.md) |
 | SPEC-18 | Banco escalável: índices, réplicas, particionamento e CQRS | implementacao | P3 | não | 🔴 Bloqueada (SPEC-06) | sem plano | [SPEC-18-banco-escalavel](SPEC-18-banco-escalavel/README.md) |
