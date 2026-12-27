@@ -13,7 +13,7 @@
 
 Reorganizar o código por domínio de negócio (bounded contexts) em vez de por camada técnica. As regras passam a morar em entidades e objetos de valor do domínio, com a persistência isolada atrás de interfaces. A refatoração é incremental, um contexto por vez, sem mudar comportamento.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
 
 ## Etapas
 
@@ -21,3 +21,15 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | ADR, arquitetura alvo e mapa de contextos | infra | bloqueada | — | — | — | — |
+| E02 | Fronteiras verificadas no build | backend | bloqueada | — | — | — | — |
+| E03 | Eventos de domínio com registro de publicação | sql, backend | bloqueada | — | — | — | — |
+| E04 | Contexto piloto: Fitness | backend | bloqueada | — | — | — | — |
+| E05 | Contextos pessoais: Pessoal, Eventos e Músicos | backend | bloqueada | — | — | — | — |
+| E06 | Conta e acesso, e o núcleo compartilhado | backend | bloqueada | — | — | — | — |
+| E07 | Obras: cadastro, vistoria e entrega | backend | bloqueada | — | — | — | — |
+| E08 | Obras: planejamento e registro de campo | backend | bloqueada | — | — | — | — |
+| E09 | Assistente e Games | backend | bloqueada | — | — | — | — |
+| E10 | Componentes base e tokens do tema | frontend | bloqueada | — | — | — | — |
+| E11 | Front por contexto, a começar pelo Fitness | frontend | bloqueada | — | — | — | — |
+| E12 | Verificação sem exceções no CI | backend, infra | bloqueada | — | — | — | — |

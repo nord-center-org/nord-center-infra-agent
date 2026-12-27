@@ -21,3 +21,15 @@
 - Um integrante vê o repertório da banda e nada das contas pessoais dos outros.
 
 **Depende de:** SPEC-25.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Repertório por pessoa | diferente | Desde a v16, toda pessoa logada vê, abre e edita as músicas e criações de todas; fica registrado quem criou e quem mexeu por último, e só quem criou exclui (`RepertorioServiceImpl`). |
+| Limites de armazenamento | sim | 300 MB por pessoa (`NORD_REPERTORIO_COTA_MB`), até 300 músicas, 200 criações e áudio de até 15 MB conferido pelo conteúdo. A cota conta para quem criou. |
+| Compartilhar cifra | sim | Cópia para outras pessoas ativas, sem o áudio, com limite por envio e por dia (v12). |
+| Banda e integrantes | não existe | Chega com a conta de empresa da SPEC-25 e os papéis e convites da SPEC-21. |
+| Modo Palco e VS | não existe | Há player, cifra rolando e motor de áudio no Estúdio (`components/repertorio/`), mas não há sequência multipista nem modo de show. |

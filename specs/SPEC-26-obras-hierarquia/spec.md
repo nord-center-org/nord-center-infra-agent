@@ -24,3 +24,14 @@
 - Os dados atuais aparecem iguais na conta interna depois da migração.
 
 **Depende de:** SPEC-03, SPEC-11.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Fases fixas na Entrega | em parte | No backend, obra e fase já são cadastro (`ObraReadController`, `ObraWriteController`: `/administracao/obras`, `/obras/{id}/fases`, `/obras/vincular-apartamentos`). No frontend continuam fixas: `FASES_LEGADAS` em `utils/contextoObra.ts` (usada enquanto nenhuma obra está configurada, em `useObra.tsx` e `Deliveries.tsx`), o mapa de siglas em `utils/apartamentoNome.ts` e o filtro salvo por nome em `Apartamentos.tsx`. |
+| Torre e pavimento só na Escadinha | sim | Torres por obra em `EscadinhaWriteController` (`/escadinha/torres`); pavimento e unidade só no código do apartamento (`N1-01-0101`, lido por `interpretarApartamento`). |
+| Modelo de ciclos | diferente | Já é por obra (`PUT /escadinha/modelo`, `EscadinhaServiceImpl.salvarModelo`), não por construtora. |
+| Conta nas tabelas | não existe | Chega com a SPEC-21 E01 e E02. |
