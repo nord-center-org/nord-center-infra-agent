@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 13 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 128 concluídas, 38 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 13 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 134 concluídas, 38 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -41,7 +41,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-24 | Documentação das funcionalidades no padrão SDD | implementacao | MVP / P1 | item 3 (estrutura e módulos do MVP) | 🟡 Em aberto | ▰▰▰▱▱▱▱▱▱▱ 3/11 · 3 em andamento | [SPEC-24-documentacao-sdd](SPEC-24-documentacao-sdd/README.md) |
 | SPEC-25 | Modo pessoal (B2C) e troca para empresa | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21) | ▱▱▱▱▱▱▱▱▱▱ 0/6 | [SPEC-25-modo-pessoal-b2c](SPEC-25-modo-pessoal-b2c/README.md) |
 | SPEC-26 | Obras: hierarquia cadastrável e Escadinha configurável | implementacao | MVP | item 9 (junto da SPEC-21) | 🔴 Bloqueada (SPEC-03, SPEC-11) | ▱▱▱▱▱▱▱▱▱▱ 0/6 | [SPEC-26-obras-hierarquia](SPEC-26-obras-hierarquia/README.md) |
-| SPEC-27 | Obras: registro sem internet no canteiro | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-27-obras-offline](SPEC-27-obras-offline/README.md) |
+| SPEC-27 | Obras: registro sem internet no canteiro | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | ▱▱▱▱▱▱▱▱▱▱ 0/6 | [SPEC-27-obras-offline](SPEC-27-obras-offline/README.md) |
 | SPEC-28 | Obras: qualidade (FVS, RTE, diário com aceite e aceite do morador) | implementacao | P1 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-28-obras-qualidade](SPEC-28-obras-qualidade/README.md) |
 | SPEC-29 | Obras: suprimentos e contratações | implementacao | P2 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-29-obras-suprimentos](SPEC-29-obras-suprimentos/README.md) |
 | SPEC-30 | Obras: pré-obra, viabilidade, orçamento e projetos com fila de liberação | implementacao | P2 | não | 🔴 Bloqueada (SPEC-21, SPEC-09) | sem plano | [SPEC-30-obras-pre-obra](SPEC-30-obras-pre-obra/README.md) |
