@@ -34,14 +34,14 @@
 - **Contexto:** a ficha é do personal, mas a sessão feita, com carga e repetições, é dado do aluno. Se ficar na conta do personal, o aluno perde o histórico ao sair; se ficar com o aluno, o personal só vê o que o aluno autorizar.
 - **Recomendação:** a sessão fica com o aluno (por usuário). O personal vê sempre que a sessão foi feita e, com a autorização da E04, a carga.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** a sessão fica com o aluno (por usuário). O personal vê sempre que a sessão foi feita e, com a autorização da E04, a carga. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — O aluno precisa ter conta no NordTool para receber o treino?
 
 - **Contexto:** o convite da SPEC-21 E09 pede um cadastro. A spec diz que o aluno convidado vê só o treino, sem dizer se ele precisa se cadastrar.
 - **Recomendação:** sim, um cadastro gratuito, sem assinatura. O aluno usa o Fitness pessoal só se assinar.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim, um cadastro gratuito, sem assinatura. O aluno usa o Fitness pessoal só se assinar. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — Quais são as faixas de alunos e os preços?
 
