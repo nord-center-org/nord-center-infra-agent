@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 92 concluídas, 38 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 12 em aberto · 🔴 25 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 98 concluídas, 38 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -32,7 +32,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-15 | Concorrência, consistência e cache | correcao | P1 | não | 🔴 Bloqueada (SPEC-03) | sem plano | [SPEC-15-concorrencia-cache](SPEC-15-concorrencia-cache/README.md) |
 | SPEC-16 | Documentação técnica e collections (incorporada à SPEC-14) | implementacao | — | não | ⚪ Incorporada | — | — |
 | SPEC-17 | Borda: proxy reverso, CDN, WAF, rate limit e captcha | implementacao | P1 | item 5 (primeira versão) | 🟡 Em aberto | sem plano | [SPEC-17-borda](SPEC-17-borda/README.md) |
-| SPEC-18 | Banco escalável: índices, réplicas, particionamento e CQRS | implementacao | P3 | não | 🔴 Bloqueada (SPEC-06) | sem plano | [SPEC-18-banco-escalavel](SPEC-18-banco-escalavel/README.md) |
+| SPEC-18 | Banco escalável: índices, réplicas, particionamento e CQRS | implementacao | P3 | não | 🔴 Bloqueada (SPEC-06) | ▱▱▱▱▱▱▱▱▱▱ 0/6 | [SPEC-18-banco-escalavel](SPEC-18-banco-escalavel/README.md) |
 | SPEC-19 | Processamento assíncrono e filas | implementacao | P3 | não | 🔴 Bloqueada (SPEC-06, SPEC-15) | sem plano | [SPEC-19-assincrono-filas](SPEC-19-assincrono-filas/README.md) |
 | SPEC-20 | Privacidade e LGPD | implementacao | P1 | item 13 (parcial) | 🟡 Em aberto | ▰▰▰▱▱▱▱▱▱▱ 3/9 · 5 em andamento | [SPEC-20-privacidade-lgpd](SPEC-20-privacidade-lgpd/README.md) |
 | SPEC-21 | Multi-tenancy: isolamento por empresa cliente | implementacao | MVP | item 9 | 🔴 Bloqueada (SPEC-03, SPEC-11) | ▱▱▱▱▱▱▱▱▱▱ 0/14 | [SPEC-21-multi-tenancy](SPEC-21-multi-tenancy/README.md) |
