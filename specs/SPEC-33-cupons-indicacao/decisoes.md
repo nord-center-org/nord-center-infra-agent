@@ -27,7 +27,7 @@
 - **Contexto:** a regra de preço das rodadas soma a taxa do gateway por dentro (cerca de R$ 2 por Pix). Um desconto grande, como o de trabalho social (40%) somado a um cupom, pode deixar o líquido perto de zero.
 - **Recomendação:** o piso é o valor que ainda cobre a taxa do gateway e a nota fiscal mais R$ 1, guardado no `plano`. A isenção de mensalidades da indicação é a única exceção, porque não gera cobrança.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** o piso é o valor que ainda cobre a taxa do gateway e a nota fiscal mais R$ 1, guardado no `plano`. A isenção de mensalidades da indicação é a única exceção, porque não gera cobrança. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Quando dois descontos valem ao mesmo tempo sem aprovação, qual fica?
 
@@ -48,4 +48,4 @@
 - **Contexto:** o plano da SPEC-22 (P5) propõe deixar lá só o anual e trazer para cá o combo de nichos, o desconto para membros de construtora e a empresa pagando nicho pessoal por assento.
 - **Recomendação:** sim, como descontos concedidos (E04), para todos passarem pela mesma regra de soma e de piso.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim, como descontos concedidos (E04), para todos passarem pela mesma regra de soma e de piso. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
