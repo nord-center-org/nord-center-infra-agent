@@ -126,3 +126,16 @@ Refazer a comparação com os preços da data do ADR e com o volume e o ticket e
 **Depende de:** SPEC-21 (contas e limites), SPEC-12 itens 1 e 2 (senha forte e 2FA) e SPEC-20 parcial (termos e aceite). Gateway: Asaas, já decidido; o ADR registra a escolha no primeiro dia, e a conta (com CNPJ) precisa estar aprovada antes do início da integração.
 
 **Prazo estimado:** 24 a 31 dias úteis (192 a 248 horas), sem contar o tempo de aprovação da conta no gateway e as revisões jurídica e contábil.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Cobrança, planos e gateway | não existe | Nenhuma tabela, rota ou integração de pagamento no backend; nenhuma página de planos no frontend. |
+| Interface para trocar de provedor | sim | `ArmazenamentoService` e `ProvedorEmailService` (SMTP e Resend) já seguem o padrão que o `GatewayPagamentoProvider` vai seguir. |
+| Fila com novas tentativas | sim | `EmailFilaServiceImpl` envia fora da requisição, com espera crescente e limite de tentativas; o processamento dos webhooks segue o mesmo padrão. |
+| Termos da assinatura | em parte | `AceiteDocumentoServiceImpl` (SPEC-20 E02) já prevê os termos da assinatura, aceitos por quem contrata, fora do cadastro; falta o tipo do documento e o texto. |
+| Idempotência | em parte | A Caixinha e o Financeiro já usam a chave da requisição; os eventos do gateway ganham o id externo único. |
+| Contas e limites por plano | não existe | Chegam com a SPEC-21 (E01 e E10). |

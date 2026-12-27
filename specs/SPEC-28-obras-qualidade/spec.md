@@ -24,3 +24,15 @@
 - O morador aceita a entrega pelo celular sem ter conta.
 
 **Depende de:** SPEC-21, SPEC-09.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| RTE ligado à Cubicagem e ao pavimento | não existe | `/organizacional/rte` abre um placeholder (`components/Placeholder`). A Cubicagem v1 já calcula o volume das peças. |
+| Diário com fechamento travado | em parte | Diário v2: fechar exige foto, gera o PDF e guarda o histórico; reabrir é só ADMIN, com motivo, e o PDF anterior fica guardado. Falta o aceite com versão travada. |
+| FVS com versão e reinspeção | em parte | Controle de FVs v2: lista de FVs por ciclo, histórico e reinspeção ligada à FV reprovada (RN-09). Falta versão do modelo, critério de aceite e a pendência na reprova. |
+| Aceite do morador | não existe | O Controle de chaves v3 registra retirada e devolução, com comprovante; não há aceite do morador nem rota pública. |
+| Documentos com versão e hash | não existe | Os PDFs do diário ficam no armazenamento, sem hash. |

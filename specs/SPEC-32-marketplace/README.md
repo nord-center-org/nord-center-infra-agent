@@ -13,7 +13,7 @@
 
 Marketplace aberto a todos os nichos e a vendedores pessoais, com pagamento dentro do app e divisão automática (split) pelo gateway: o comprador paga, o vendedor recebe e a comissão de cerca de 10% fica com o NordTool.
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,10 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | ADR do split e da subconta no gateway | infra, backend | bloqueada | — | — | — | — |
+| E02 | Vendedor como subconta verificada | sql, backend | bloqueada | — | — | — | — |
+| E03 | Anúncios por nicho, proibidos e denúncia | sql, backend | bloqueada | — | — | — | — |
+| E04 | Pedido, pagamento com split e conciliação | sql, backend | bloqueada | — | — | — | — |
+| E05 | Publicidade marcada e sugestões sem dado sensível | backend | bloqueada | — | — | — | — |
+| E06 | Telas: vitrine, compra e painel do vendedor | frontend | bloqueada | — | — | — | — |
+| E07 | Termos do marketplace e ensaio no sandbox | backend, infra | bloqueada | — | — | — | — |

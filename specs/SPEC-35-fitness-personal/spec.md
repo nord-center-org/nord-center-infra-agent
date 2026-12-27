@@ -21,3 +21,15 @@
 - O aluno convidado não acessa nada além do treino.
 
 **Depende de:** SPEC-25.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Treinos por pessoa | sim | `TreinoReadController` e `TreinoWriteController` (`/treinos`, `/treinos/sessoes`); tela `pages/Treinos.tsx` com fichas, calendário, histórico e Modo Treino. |
+| Dados de saúde | sim | Dieta (perfil, pratos e receitas) e medidas corporais em `TreinoSaudeReadController` e `TreinoSaudeWriteController`, por dono (`TreinoSaudeRepositoryImpl`). |
+| Personal, aluno e compartilhamento | não existe | Nenhum papel de aluno nem envio de ficha para outra pessoa. |
+| Preço por faixa de alunos | não existe | Depende do serviço de limites da SPEC-21 E10 e da SPEC-22. |
+| Vitrine do marketplace | não existe | Depende da SPEC-32. |
