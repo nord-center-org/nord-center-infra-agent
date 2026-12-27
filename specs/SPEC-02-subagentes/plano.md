@@ -72,6 +72,8 @@ E09 e E10: independentes
 - O conversor valida o cabeçalho de todas as definições e falha com campo faltando.
 - O Claude Code lista os subagentes gerados num repositório consumidor.
 
+**Nota da execução (2026-12-23):** os passos 1 e 2 entraram com `agents/` (formato e os 10 papéis), `config/modelos.json` e `scripts/agentes/converter.mjs`, testado no workflow `Specs`. O passo 3 leva os arquivos do Claude Code (`.claude/agents/`) aos três repositórios de código, na mesma branch; o OpenCode e os Managed Agents ficam gerados sob demanda até algum repositório usar esses runtimes. A infra não recebe `.claude/agents/` neste passo, porque o agente que trabalha nela já lê as definições de `agents/`.
+
 ## E02 — Saída tipada com schema e grau de confiança
 
 1. **Schema base** em `mcp/server/saida-agente.ts` (zod):
@@ -97,6 +99,8 @@ E09 e E10: independentes
 - Confiança baixa devolve `perguntar`.
 - A terceira falha devolve `perguntar`.
 
+**Nota da execução (2026-12-23):** o schema está em `mcp/server/saida-agente.ts` com o zod 4 que vem no pacote `zod` 3.25 (`zod/v4`), que exporta JSON Schema nativamente, sem migrar as outras ferramentas do MCP (P2). Os JSON Schemas ficam em `agents/schema/`, gerados por `npm run schemas` e conferidos pelo teste. A ferramenta é `validar_saida_agente`, e o conversor da E01 passa a recusar definição com schema que não existe.
+
 ## E03 — Ferramentas do MCP por papel
 
 1. **`config/papeis.json`:** para cada papel, as ferramentas liberadas e, para quem escreve, os caminhos permitidos. Exemplo: o Testador só em `src/test/**` e `**/*.test.ts`.
@@ -118,6 +122,8 @@ E09 e E10: independentes
 
 - Com a credencial do Revisor, `update_file` não existe na lista de ferramentas.
 - O Testador escrevendo em `src/main` é recusado.
+
+**Nota da execução (2026-12-23):** os papéis ficam em `config/papeis.json`, com `executor` para quem desenvolve (todas as ferramentas, qualquer caminho) e um papel por subagente de `agents/`, com as ferramentas da definição dele. O Testador ganha `git_commit` no papel, restrito aos caminhos de teste. `factory.ts` registra tudo e remove o que o papel não libera, então a ferramenta some da lista. O caminho é conferido antes do `context_token`, para a recusa sair mesmo sem contexto carregado. Os smokes passam `executor`.
 
 ## E04 — MCP remoto publicado (fases 8 e 9 do roadmap)
 
@@ -147,6 +153,8 @@ E09 e E10: independentes
 - `https://<domínio>/healthz` responde.
 - Um cliente sem o projeto na allowlist é recusado.
 - O cenário de sandbox está registrado com o resultado em `decisoes.md`.
+
+**Nota da execução (2026-12-23):** o passo 1 é a imagem `mcp/Dockerfile` (com `.dockerignore` na raiz), e não `railway.json`: o Railway não aceita mais config as code em serviço novo e passa a usar infraestrutura como código pelo CLI, que é passo do dono. A imagem também serve para a SPEC-07. As ferramentas `git_*` ficam desligadas no serviço remoto (`MCP_REMOTO=true` ou `RAILWAY_ENVIRONMENT`), e a lista das variáveis está em `mcp/README.md`. Conferido rodando o servidor com a mesma árvore de arquivos da imagem: `/healthz` responde, a lista de ferramentas vem sem `git_*` e o contexto do projeto carrega. A etapa para no passo 2 até a autorização de custo (D10).
 
 ## E05 — Modo agente da Lugia pelo MCP (bloqueada)
 
@@ -225,6 +233,8 @@ E09 e E10: independentes
 - Um PR de teste em cada repositório recebe o comentário por eixo.
 - A chave do workflow não consegue fazer push.
 
+**Nota da execução (2026-12-23):** o passo 1 está em `templates/github-workflows/revisao-ia.yml`, um modelo só para os quatro repositórios, com o teste `revisao-ia.test.mjs` (só `pull_request`, permissões `contents: read` e `pull-requests: write`, sem rascunho, sem PR `mecanico`, sem fork, limite de 20 turnos e 15 minutos). A Action usa o `GITHUB_TOKEN` do workflow, então não consegue fazer push, e o prompt manda seguir `.claude/agents/revisor.md` com os seis eixos da spec. O modelo é `opus`, porque o Revisor é `forte` (D5); trocar para `sonnet` baixa o custo. A etapa para no passo 2 até a autorização de custo (D10).
+
 ## E08 — Agente de diagnóstico (bloqueada)
 
 **Bloqueada até:** SPEC-06 (stack de observabilidade escolhida e no ar).
@@ -261,6 +271,8 @@ E09 e E10: independentes
 3. 🤖 Ferramentas MCP de consulta e o relatório do piloto.
 
 **Aceite:** as consultas acertam 3 casos conhecidos, e o relatório do piloto está registrado.
+
+**Nota da execução (2026-12-23):** o passo 1 está em `scripts/grafo/extrair.mjs` (com README e teste sobre o exemplo em `scripts/grafo/exemplo/`) e no modelo `templates/github-workflows/grafo-codigo.yml`, que cada repositório de código copia no passo 2. Leitura por expressões regulares sobre as convenções, sem dependência, com `node:sqlite`; JavaParser e tree-sitter ficam para se o piloto mostrar erro. Cada repositório gera o próprio SQLite, e os ids de endpoint e de tabela batem entre eles. Rodado nos três repositórios em 2026-12-23: 365 das 366 chamadas do front casam com um endpoint do backend, todas as 152 tabelas citadas nas queries existem no DDL e 752 das 837 queries têm quem as use (as outras têm a chave montada em partes, na exportação de dados).
 
 ## E10 — Estudo de memória de longo prazo
 

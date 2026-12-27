@@ -8,6 +8,7 @@ Este repositório, `nord-center-infra-agent`, mantém infraestrutura compartilha
 
 - `mcp/`: servidor e ferramentas MCP. O servidor é independente do agente cliente.
 - `skills/<projeto>/`: procedimentos especializados, aplicáveis conforme a tarefa e o projeto alvo.
+- `agents/`: definições neutras dos subagentes (papel, ferramentas, quanto escreve, classe de modelo); `scripts/agentes/converter.mjs` gera o formato de cada runtime nos consumidores (SPEC-02 E01).
 - `steering/<projeto>/`: regras permanentes de arquitetura, código, segurança e validação específicas de cada projeto.
 - `policies/`: permissões, proteção de branches e níveis de autonomia do agente (`autonomia.md`).
 - `projects/`: contexto específico de cada repositório consumidor.

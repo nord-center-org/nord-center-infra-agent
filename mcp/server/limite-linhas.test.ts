@@ -164,3 +164,33 @@ test("script: na mãe, os squashes das partes não contam de novo; os commits di
   assert.equal(direto.status, 1, "commit direto na mãe acima do limite");
   assert.match(direto.stdout, /501 contadas/);
 });
+
+test("script: na mãe, partes mescladas por merge commit também não contam de novo", () => {
+  const dir = mkdtempSync(path.join(tmpdir(), "limite-mae-merge-"));
+  const git = (...args: string[]) => execFileSync("git", ["-c", "user.name=teste", "-c", "user.email=teste@example.invalid", ...args], { cwd: dir, encoding: "utf8" }).trim();
+  const escrever = (arquivo: string, n: number) => writeFileSync(path.join(dir, arquivo), linhas(n));
+  git("init", "-q", "-b", "develop");
+  git("commit", "-q", "--allow-empty", "-m", "base");
+  git("checkout", "-q", "-b", "feature-x");
+  const merges: string[] = [];
+  for (const [parte, nome] of [["feature-x-001", "a.ts"], ["feature-x-002", "b.ts"]]) {
+    git("checkout", "-q", "-b", parte, "feature-x");
+    escrever(nome, 300);
+    git("add", "-A");
+    git("commit", "-q", "-m", `parte ${nome}`);
+    git("checkout", "-q", "feature-x");
+    git("merge", "-q", "--no-ff", "-m", `Merge ${parte}`, parte);
+    merges.push(git("rev-parse", "HEAD"));
+  }
+  const rodar = (env: Record<string, string>) => spawnSync("bash", [SCRIPT, "develop"], { cwd: dir, env: { ...process.env, ...env }, encoding: "utf8" });
+  assert.equal(rodar({}).status, 1, "600 linhas sem saber das partes");
+  const ok = rodar({ COMMITS_PARTES: merges.join("\n") });
+  assert.equal(ok.status, 0, ok.stdout + ok.stderr);
+  assert.match(ok.stdout, /0 contadas de 500/);
+  escrever("c.ts", 501);
+  git("add", "-A");
+  git("commit", "-q", "-m", "direto na mãe");
+  const direto = rodar({ COMMITS_PARTES: merges.join(" ") });
+  assert.equal(direto.status, 1, "commit direto na mãe acima do limite");
+  assert.match(direto.stdout, /501 contadas/);
+});

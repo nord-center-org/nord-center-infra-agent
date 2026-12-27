@@ -24,6 +24,8 @@ O OpenRouter é intermediário: um mesmo modelo pode ser servido por vários end
 
 **Aceite:** cada modelo proposto tem ao menos um endpoint com local de inferência comprovado fora da China, com a fonte. Nenhum modelo foi ligado na Lugia e nenhum dado real foi enviado.
 
+**Nota da execução (2026-12-23):** o levantamento está em [endpoints-openrouter.md](endpoints-openrouter.md). Não há DeepSeek nem Qwen gratuito no OpenRouter nessa data, então a lista proposta para a E02 sai vazia e a escolha ficou na P6. A API não traz o local por endpoint; o critério de comprovação para a E02 está no mesmo arquivo.
+
 ## E02 — Provedor genérico por configuração
 
 Hoje Groq, OpenRouter, Mistral e NVIDIA já herdam `LugiaChatCompletionsProvider` e repetem em 429/5xx por `LugiaSseHttp.postarComRetentativa`. Mesmo assim, cada provedor é uma classe com URL, chave e lista de modelos fixas, e o frontend tem o tipo `ProvedorIa` fechado. A etapa troca isso por uma lista em configuração.
@@ -40,6 +42,8 @@ Hoje Groq, OpenRouter, Mistral e NVIDIA já herdam `LugiaChatCompletionsProvider
 2. 🤖 Frontend: `utils/lugia.ts` e o seletor, com teste do rótulo vindo do servidor; novidade na tela inicial (`policies/novidades.md`).
 **Aceite:** com servidor falso e dados fictícios, um segundo provedor compatível entra só pela lista, sem classe nova, e responde em streaming (critério 2), e um modelo DeepSeek ou Qwen só é chamado com `provider.only` igual à lista fechada. Nada é ligado na Lugia publicada nesta etapa: a ativação espera o filtro da E03.
 
+**Nota da execução (2026-12-24):** backend em nord-center-org/nord-tool-backend#247 e frontend em nord-center-org/nord-tool-frontend#424; o guia das variáveis está em [`lugia-provedores-compativeis.md`](../../steering/nord-tool-backend/references/lugia-provedores-compativeis.md). Pela P6, a lista fechada do OpenRouter fica vazia e o Qwen entra pelo Ollama, a Secretária local que a Lugia já tem. A chave de um provedor da lista vem de uma variável `LUGIA_CHAVE_*`, para a lista não mandar a chave de outro serviço a outro endereço. O `openrouter/free` continua como antes, como manda o plano: ele escolhe sozinho um modelo gratuito e não aceita lista por modelo, então a E03 precisa decidir se ele fica de fora nas conversas com dado sensível. A novidade na tela inicial fica para a ativação, porque nada muda para quem usa nesta etapa.
+
 ## E03 — Regra de dados por provedor
 
 A Lugia recebe dados pessoais (Financeiro, Casamento, anexos, cadernos abertos). Cada provedor ganha a marca `dadosPessoais` (`sim` ou `nao`). Um provedor marcado `nao` some do seletor e sai da cadeia do Automático quando a conversa tem dado sensível (P3) em qualquer ponto: anexo na mensagem atual, anexo ou caderno sensível em mensagem anterior do histórico já carregado, ou caderno sensível aberto. Uma conversa que já teve dado sensível fica marcada assim até o fim, mesmo que o anexo saia da tela, e trocar para um provedor `nao` no meio dela é recusado; para usar esse provedor, a pessoa abre uma conversa nova. O modo agente continua só com o provedor atual. Um ADR na infra registra a regra.
@@ -49,8 +53,10 @@ A Lugia recebe dados pessoais (Financeiro, Casamento, anexos, cadernos abertos).
 1. 🤖 Backend: a marca na configuração (padrão `sim` para os provedores fixos, que já estão na lista de suboperadores), o filtro em `LugiaServiceImpl` na escolha e na cadeia do Automático, e uma recusa clara se alguém forçar o provedor por id. Testes em `LugiaServiceImplTest`.
 2. 🤖 Frontend: o seletor esconde o provedor e mostra o motivo quando a conversa tem ou já teve dado sensível, com a opção de abrir uma conversa nova.
 3. 🤖 Infra: ADR da política de dados por provedor e a coluna nova em `specs/SPEC-20-privacidade-lgpd/suboperadores.md`.
-4. 👤 **Nicolas, no Railway (serviço do backend), depois do merge do backend da E03:** gravar `LUGIA_OPENROUTER_ENDPOINTS` com a lista da E01 e acrescentar os mesmos ids a `LUGIA_MODELOS_OPENROUTER`. Não tem custo e não cria conta. Conferir: os modelos aparecem no seletor, uma pergunta de teste sem dados pessoais recebe a resposta em streaming, e o registro de atividade da conta do OpenRouter mostra um endpoint da lista. **Confirmado:** pendente
-5. 🤖 Registrar o resultado (tempo da primeira palavra, erros e o endpoint que respondeu) em `endpoints-openrouter.md`.
+4. 👤 **Nicolas, no Railway (serviço do backend), depois do merge do backend da E03:** pela P6, ligar o Qwen pelo Ollama: com a Secretária local montada ([`lugia-secretaria-local.md`](../../steering/nord-tool-backend/docs/lugia-secretaria-local.md)), baixar o modelo (`ollama pull qwen2.5:7b` ou o que couber na placa) e pôr o mesmo id em `LUGIA_MODELOS_OLLAMA`. Não tem custo e não cria conta. Se um DeepSeek ou Qwen gratuito voltar ao OpenRouter, a outra forma é gravar `LUGIA_OPENROUTER_ENDPOINTS` com a lista conferida e acrescentar os ids a `LUGIA_MODELOS_OPENROUTER`. Conferir: o modelo aparece no seletor e uma pergunta de teste sem dados pessoais recebe a resposta em streaming. **Confirmado:** pendente
+5. 🤖 Registrar o resultado (tempo da primeira palavra, erros e quem respondeu: o Ollama ou o endpoint do OpenRouter) em `endpoints-openrouter.md`.
+
+**Nota da execução (2026-12-24):** passos 1 a 3 em nord-center-org/nord-tool-scripts-sql (coluna `fl_dado_sensivel`), nord-center-org/nord-tool-backend, nord-center-org/nord-tool-frontend e nesta infra (ADR-020 e a coluna "Dados pessoais" em `suboperadores.md`, versão 2). A marca é por modelo: no OpenRouter, os modelos de empresa chinesa e os roteadores `openrouter/*` não recebem; o resto dos provedores fixos recebe. A marca da conversa ficou numa coluna do banco, e o SQL entrou na etapa por isso. As conversas que já existem ganham a marca se têm anexo ou nasceram no chat dos cadernos. A etapa para no passo 4, que é seu.
 
 **Aceite:** os testes cobrem: com anexo na mensagem atual ou em mensagem anterior, ou com caderno sensível no histórico, o provedor `nao` some da escolha e da cadeia, e a troca para ele é recusada; numa conversa nova, sem anexo e fora de módulo sensível, ele aparece; o modo agente não muda (critério 3). Depois do passo 4, um modelo DeepSeek ou Qwen responde na Lugia em streaming só por configuração e só por endpoint da lista fechada (critério 1).
 
@@ -63,6 +69,8 @@ Documentar na infra como usar esses modelos no OpenCode: Ollama local com `qwen2
 1. 🤖 `docs/agentes/modelos-abertos.md` na infra e a tabela de papéis, ligada às definições da SPEC-02 E01.
 
 **Aceite:** o guia diz como configurar cada caminho, quais papéis podem usar e o que nunca vai para fora (segredos, dados de clientes).
+
+**Nota da execução (2026-12-24):** o guia está em [`docs/agentes/modelos-abertos.md`](../../docs/agentes/modelos-abertos.md). O Ollama local é o caminho recomendado; o do OpenRouter fica descrito, mas hoje sem modelo gratuito (E01). Os papéis que a P5 não cita ficam no modelo padrão até haver medida de acerto. A troca de modelo é por uma cópia local do subagente (`revisor-local`, `testador-local`) na pasta global de agentes de cada dev, fora do repositório, sem mudar `config/modelos.json`, porque o `model` dos subagentes gerados vence a configuração global.
 
 ## E05 — Métricas por provedor
 

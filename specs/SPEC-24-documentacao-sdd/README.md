@@ -25,10 +25,10 @@ Detalhes em [spec.md](spec.md). Plano de implementação em [plano.md](plano.md)
 | E02 | Validador da documentação no CI da infra (MVP) | infra | concluida | zzNICK | `ci-spec-24-e02-validador-docs` | [nord-center-infra-agent#279](https://github.com/nord-center-org/nord-center-infra-agent/pull/279) | 2026-12-18 |
 | E03 | `get_feature_context` no MCP (MVP) | infra | concluida | zzNICK | `feature-spec-24-e03-feature-context` | [nord-center-infra-agent#283](https://github.com/nord-center-org/nord-center-infra-agent/pull/283) | 2026-12-18 |
 | E04 | Collections por funcionalidade (MVP) | infra | em-andamento | zzNICK | `chore-spec-24-e04-collections` | — | 2026-12-18 |
-| E05 | Documentação obrigatória nos PRs (MVP) | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E05 | Documentação obrigatória nos PRs (MVP) | infra, sql, backend, frontend | em-andamento | zzNICK | `ci-spec-24-e05-doc-obrigatoria` | — | 2026-12-19 |
 | E06 | Retroativo: Vistoria e entrega (MVP) | infra | planejada | — | — | — | — |
 | E07 | Retroativo: Planejamento (MVP) | infra | planejada | — | — | — | — |
 | E08 | Retroativo: Registro de campo (MVP) | infra | planejada | — | — | — | — |
 | E09 | Retroativo: cadastros do MVP (MVP) | infra | planejada | — | — | — | — |
 | E10 | Retroativo: demais funcionalidades | infra | planejada | — | — | — | — |
-| E11 | READMEs dos quatro repositórios e mapa do sistema | infra, sql, backend, frontend | planejada | — | — | — | — |
+| E11 | READMEs dos quatro repositórios e mapa do sistema | infra, sql, backend, frontend | em-andamento | zzNICK | `docs-spec-24-e11-readmes` | — | 2026-12-23 |
