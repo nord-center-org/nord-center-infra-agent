@@ -41,7 +41,7 @@
 - **Contexto:** um orçamento executivo costuma usar composições de custo (por exemplo SINAPI ou a base da própria construtora). Uma base externa tem licença e atualização.
 - **Recomendação:** a primeira versão não traz base pronta: cada conta lança os itens e os preços, e pode importar de planilha. Uma base de composições fica para depois, se valer o custo.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** a primeira versão não traz base pronta: cada conta lança os itens e os preços, e pode importar de planilha. Uma base de composições fica para depois, se valer o custo. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P4 — Qual onda da pré-obra vem depois?
 
