@@ -24,3 +24,14 @@
 - A viabilidade mostra três cenários.
 
 **Depende de:** SPEC-21, SPEC-09.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Pré-obra e checklist de documentos | não existe | Nenhuma tela nem tabela de documentos do empreendimento. |
+| Viabilidade econômica | não existe | Nenhuma tela de VGV, custo ou margem. |
+| Orçamento por versões | não existe | Nenhuma tela de orçamento. |
+| Fila de liberação de projetos | em parte | Controle de projetos v1 (`projeto_entrega`, DDL 84): para quem cada folha foi liberada, só com nomes ativos do TRC, reentregas em destaque e dashboard. Não tem revisão da folha nem estados de liberação. |
