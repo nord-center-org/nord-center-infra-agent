@@ -7,6 +7,8 @@ metadata:
 
 # Desenvolvimento de jogos
 
+Em toda tarefa de jogo, siga [o fluxo obrigatório](references/tecnicas-obrigatorias.md) antes do código.
+
 Leia somente as referências que mudam a decisão:
 - [Design, protótipo e vertical slice](references/design-e-vertical-slice.md): experiência, dificuldade, conteúdo, exemplo inteiro de uma entrega.
 - [Arquitetura, simulação e controles](references/arquitetura-e-controles.md): motor, timestep, colisões, input, coop e multiplayer.
