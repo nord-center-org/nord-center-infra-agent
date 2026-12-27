@@ -7,8 +7,8 @@
 | Prioridade | P1 |
 | Plano | pendente |
 | Responsável pela spec | zzNICK |
-| Bloqueada por | SPEC-21 |
-| Depende de | SPEC-21. |
+| Bloqueada por | — |
+| Depende de | SPEC-21 (a partir da E04; as E01 a E03 andam antes, pela P1). |
 | Origem | Plano unificado do NordTool (dezembro de 2026), Cap. 5, 7 e 12; rodadas 1, 3, 4 e 6 |
 
 Os cinco nichos aparecem na Central, cada um com demonstração de 2 horas (sem cadastro, com limite por aparelho, dados levados para a conta se assinar no prazo).

@@ -33,11 +33,11 @@ dados por dono + SPEC-21 E06 ──► E05 ──► E06
 SPEC-21 E04 e E10 ──► E09 ──► E10
 ```
 
-- **E01 a E03** só reorganizam telas que já existem. Se a P1 for aprovada, andam antes da SPEC-21; senão, esperam a spec inteira, como diz a ficha hoje.
+- **E01 a E03** só reorganizam telas que já existem e andam antes da SPEC-21 (P1 respondida em 2026-12-27).
 - **E04** troca a fonte da Central (o catálogo local da E01) pelo que o servidor diz que a conta pode abrir. O front continua escondendo o que não pode, mas quem decide é o servidor.
 - **E05 a E08** esperam o isolamento que cada nicho usa: nos pessoais, o filtro por dono (`id_usuario_dono` e `EscopoDono`) ligado para todos; em Obras, o filtro e o RLS por conta da SPEC-21. A demonstração não pode enxergar dado de outra pessoa nem de outra conta.
 - **E09 e E10** podem andar em paralelo com a demonstração, depois do filtro por conta.
-- **Na ficha,** as E01 a E03 ficam `planejada`, porque só esperam a P1; as E04 a E10 ficam `bloqueada` pelas etapas da SPEC-21 (e das outras specs) da coluna "Depende de".
+- **Na ficha,** as E01 a E03 ficam `planejada`; as E04 a E10 ficam `bloqueada` pelas etapas da SPEC-21 (e das outras specs) da coluna "Depende de".
 - Cada etapa de backend sai em partes de até 500 linhas pela branch mãe (SPEC-01 E03). Ordem de merge de cada entrega: SQL → backend → frontend → infra.
 
 ## E01 — Catálogo único dos cinco nichos

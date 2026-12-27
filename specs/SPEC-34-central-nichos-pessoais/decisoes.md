@@ -48,14 +48,14 @@
 - **Contexto:** a ficha diz "Bloqueada por SPEC-21", o que trava todas as etapas. As E01 a E03 só reorganizam o menu, o início e duas entradas com as telas e permissões de hoje, sem conta, cobrança ou demonstração. A SPEC-21 ainda espera a SPEC-03 e a SPEC-11, que esperam passos do dono.
 - **Recomendação:** mudar a ficha para "Bloqueada por: —" e deixar a SPEC-21 em "Depende de", com as E04 a E10 como `bloqueada` até as etapas da SPEC-21 de que dependem. Assim os nichos aparecem na Central já com o que existe.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** mudar a ficha para "Bloqueada por: —" e deixar a SPEC-21 em "Depende de", com as E04 a E10 como `bloqueada` até as etapas da SPEC-21 de que dependem. Assim os nichos aparecem na Central já com o que existe. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — A demonstração de 2 horas substitui o plano gratuito de 15 minutos?
 
 - **Contexto:** o plano unificado põe a demonstração de 2 horas, sem cadastro, como porta de entrada; o plano de specs tem o plano gratuito de 15 minutos por dia por conta (SPEC-23). As duas coisas se sobrepõem, e o plano unificado lista essa diferença como pendente do responsável.
 - **Recomendação:** a demonstração vira a porta de entrada para quem ainda não tem conta; os 15 minutos por dia ficam para conta cadastrada que não assinou, se você quiser manter os dois. Se não, a SPEC-23 é descartada e a demonstração fica sozinha.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** a demonstração vira a porta de entrada para quem ainda não tem conta; os 15 minutos por dia ficam para conta cadastrada que não assinou, se você quiser manter os dois. Se não, a SPEC-23 é descartada e a demonstração fica sozinha. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P3 — Como limitar a demonstração por aparelho sem guardar dado pessoal?
 
