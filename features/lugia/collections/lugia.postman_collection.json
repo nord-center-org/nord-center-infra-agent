@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "NordTool · lugia",
+    "description": "Recorte gerado da collection geral. Use apenas dados de teste.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.variables.get('token')) {",
+          "  if (!pm.variables.get('loginEmail') || !pm.variables.get('loginSenha')) { pm.execution.skipRequest(); throw new Error('Informe credenciais de teste pelas variáveis do runner.'); }",
+          "  pm.sendRequest({url: pm.variables.get('baseUrl') + '/api/v1/nord-tool/auth/login', method: 'POST', header: {'Content-Type': 'application/json'}, body: {mode: 'raw', raw: JSON.stringify({email: pm.variables.get('loginEmail'), senha: pm.variables.get('loginSenha')})}}, function (err, res) {",
+          "    if (err || res.code !== 200 || !res.json().body || !res.json().body.token) { pm.execution.skipRequest(); throw new Error('Falha no login da conta de teste.'); }",
+          "    pm.collectionVariables.set('token', res.json().body.token);",
+          "  });",
+          "}"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "nordLib",
+      "value": "/* eslint-disable no-undef */\n// Biblioteca que roda DENTRO do Newman/Postman (sandbox). O gerador grava este arquivo na variável `nordLib`\n// da collection e cada script faz `eval(pm.collectionVariables.get('nordLib'))` antes de usar `nord`.\n// Nada de token, senha ou dado pessoal aqui: credenciais vêm do environment montado pelo newman-run.ps1.\nvar nord = (function () {\n  var cache = {};\n\n  function variavel(nome) {\n    var v = pm.variables.get(nome);\n    return v === undefined || v === null ? \"\" : String(v);\n  }\n\n  function guardar(nome, valor) {\n    pm.collectionVariables.set(nome, valor === undefined || valor === null ? \"\" : valor);\n  }\n\n  function contratos() {\n    if (!cache.contratos) cache.contratos = JSON.parse(pm.collectionVariables.get(\"nordContratos\") || \"{}\");\n    return cache.contratos;\n  }\n\n  function json() {\n    if (!(\"json\" in cache)) {\n      try { cache.json = pm.response.json(); } catch (e) { cache.json = undefined; }\n    }\n    return cache.json;\n  }\n\n  function body() {\n    var j = json();\n    return j && typeof j === \"object\" && \"body\" in j ? j.body : j;\n  }\n\n  function texto() {\n    try { return pm.response.text() || \"\"; } catch (e) { return \"\"; }\n  }\n\n  function ehJson() {\n    var ct = String(pm.response.headers.get(\"Content-Type\") || \"\");\n    return /json/i.test(ct) || json() !== undefined;\n  }\n\n  // ------------------------------------------------------------------ contrato OpenAPI\n  function validarSchema(op, alvo) {\n    var c = contratos();\n    var nome = c.respostas && c.respostas[op];\n    if (!nome) return null;\n    var Ajv = require(\"ajv\");\n    var ajv = new Ajv({ allErrors: true, unknownFormats: \"ignore\", schemaId: \"auto\", jsonPointers: true });\n    var schema = { definitions: c.schemas, $ref: \"#/definitions/\" + nome };\n    var ok = ajv.validate(schema, alvo);\n    if (ok) return [];\n    return (ajv.errors || []).slice(0, 6).map(function (e) {\n      return (e.dataPath || \"(raiz)\") + \" \" + e.message + (e.params && e.params.type ? \" (\" + e.params.type + \")\" : \"\");\n    });\n  }\n\n  // ------------------------------------------------------------------ o que o front lê\n  function conferirForma(valor, forma, caminho, erros, avisos) {\n    if (!forma || forma.k === \"any\" || forma.k === \"map\" || forma.k === \"blob\") return;\n    if (valor === null || valor === undefined) {\n      if (!forma.nulo && !forma.opcional) avisos.push(caminho + \" veio \" + (valor === null ? \"null\" : \"ausente\") + \" e o tipo do front não aceita\");\n      return;\n    }\n    if (forma.k === \"string\" || forma.k === \"number\" || forma.k === \"boolean\") {\n      if (typeof valor !== forma.k) { erros.push(caminho + \": front espera \" + forma.k + \", veio \" + typeof valor); return; }\n      if (forma.valores && forma.valores.indexOf(valor) < 0) erros.push(caminho + \": valor '\" + valor + \"' fora do que o front conhece (\" + forma.valores.join(\", \") + \")\");\n      return;\n    }\n    if (forma.k === \"array\") {\n      if (!Array.isArray(valor)) { erros.push(caminho + \": front espera lista, veio \" + typeof valor); return; }\n      for (var i = 0; i < Math.min(valor.length, 3); i++) conferirForma(valor[i], forma.item, caminho + \"[\" + i + \"]\", erros, avisos);\n      return;\n    }\n    if (forma.k === \"object\") {\n      if (typeof valor !== \"object\" || Array.isArray(valor)) { erros.push(caminho + \": front espera objeto, veio \" + (Array.isArray(valor) ? \"lista\" : typeof valor)); return; }\n      var campos = forma.campos || {};\n      Object.keys(campos).forEach(function (k) { conferirForma(valor[k], campos[k], caminho + \".\" + k, erros, avisos); });\n    }\n  }\n\n  // ------------------------------------------------------------------ verificação padrão\n  // spec: { op, status: 200 | [200, 201], erro: 'CD_ERRO', schema: true, front: true, faltando: [], binario: false }\n  function verificar(spec) {\n    var op = spec.op;\n    var esperados = [].concat(spec.status || 200);\n    var codigo = pm.response.code;\n    var sucesso = codigo >= 200 && codigo < 300;\n    var limite = Number(spec.tempo || variavel(\"tempoMaximoMs\") || 10000);\n    var envelope = spec.envelope !== false;\n\n    pm.test(\"[\" + op + \"] status \" + esperados.join(\" ou \"), function () {\n      pm.expect(esperados, \"veio \" + codigo + \": \" + texto().slice(0, 300)).to.include(codigo);\n    });\n    pm.test(\"[\" + op + \"] responde em até \" + limite + \" ms\", function () {\n      pm.expect(pm.response.responseTime).to.be.below(limite);\n    });\n\n    if (codigo === 204 || codigo === 304) {\n      pm.test(\"[\" + op + \"] \" + codigo + \" sem corpo\", function () { pm.expect(texto().trim()).to.eql(\"\"); });\n      return;\n    }\n\n    if (sucesso && spec.binario) {\n      pm.test(\"[\" + op + \"] devolve conteúdo binário\", function () {\n        pm.expect(pm.response.responseSize, \"corpo vazio\").to.be.above(0);\n        pm.expect(String(pm.response.headers.get(\"Content-Type\") || \"\")).to.not.match(/json/i);\n      });\n      return;\n    }\n\n    if (!ehJson()) {\n      if (spec.texto) return;\n      pm.test(\"[\" + op + \"] devolve JSON\", function () { pm.expect.fail(\"Content-Type \" + pm.response.headers.get(\"Content-Type\")); });\n      return;\n    }\n    var j = json();\n\n    if (envelope) {\n      pm.test(\"[\" + op + \"] envelope: nrStatus igual ao HTTP, timestamp e txMensagem\", function () {\n        pm.expect(j, \"resposta não é objeto\").to.be.an(\"object\");\n        pm.expect(j.nrStatus).to.eql(codigo);\n        pm.expect(j.timestamp, \"timestamp\").to.be.a(\"string\");\n        pm.expect(j.txMensagem, \"txMensagem\").to.be.a(\"string\");\n      });\n    }\n\n    if (!sucesso) {\n      pm.test(\"[\" + op + \"] erro no formato padrão: cdErro\" + (spec.erro ? \" = \" + spec.erro : \"\") + \", idCorrelacao e sem body\", function () {\n        pm.expect(j.cdErro, \"cdErro\").to.be.a(\"string\").and.not.empty;\n        if (spec.erro) pm.expect([].concat(spec.erro), \"cdErro veio \" + j.cdErro + \": \" + j.txMensagem).to.include(j.cdErro);\n        pm.expect(j.idCorrelacao, \"idCorrelacao\").to.be.a(\"string\").and.not.empty;\n        pm.expect(j.body === null || j.body === undefined, \"erro não devolve body\").to.eql(true);\n      });\n      pm.test(\"[\" + op + \"] erro sem detalhe técnico (stack trace, classe, SQL)\", function () {\n        pm.expect(texto()).to.not.match(/\\bat (br\\.com|org\\.|java\\.)|Exception|SQLState|org\\.hibernate|could not execute/i);\n      });\n      return;\n    }\n\n    if (spec.schema !== false) {\n      var problemas = validarSchema(op, j);\n      if (problemas) {\n        pm.test(\"[\" + op + \"] contrato OpenAPI da resposta\", function () {\n          pm.expect(problemas, problemas.join(\"; \")).to.be.empty;\n        });\n      }\n    }\n\n    if (spec.front !== false) {\n      var formas = (contratos().front || {})[op] || [];\n      if (formas.length) {\n        var erros = [], avisos = [];\n        formas.forEach(function (f) { conferirForma(body(), f.forma, \"body\", erros, avisos); });\n        pm.test(\"[\" + op + \"] campos que o front lê (\" + formas.map(function (f) { return f.tipo; }).join(\", \") + \")\", function () {\n          pm.expect(erros, erros.slice(0, 6).join(\"; \")).to.be.empty;\n        });\n        if (avisos.length) console.warn(\"[front] \" + op + \": \" + avisos.slice(0, 5).join(\"; \"));\n      }\n      if (spec.faltando && spec.faltando.length) {\n        pm.test(\"[\" + op + \"] o backend declara todos os campos que o front lê\", function () {\n          pm.expect(spec.faltando, \"o front lê e o OpenAPI não tem: \" + spec.faltando.join(\", \")).to.be.empty;\n        });\n      }\n    }\n  }\n\n  function regra(nome, fn) {\n    pm.test(\"regra: \" + nome, fn);\n  }\n\n  function pular(motivo) {\n    console.log(\"[pulado] \" + pm.info.requestName + \": \" + motivo);\n    pm.execution.skipRequest();\n  }\n\n  function achar(lista, pred) {\n    return (lista || []).filter(pred)[0];\n  }\n\n  function uuid() {\n    return require(\"uuid\").v4();\n  }\n\n  function hoje(deltaDias) {\n    var d = new Date(Date.now() + (deltaDias || 0) * 86400000);\n    return d.toISOString().slice(0, 10);\n  }\n\n  return {\n    variavel: variavel, guardar: guardar, json: json, body: body, texto: texto, verificar: verificar, regra: regra,\n    pular: pular, achar: achar, uuid: uuid, hoje: hoje, contratos: contratos,\n  };\n})();\n"
+    },
+    {
+      "key": "nordContratos",
+      "value": "{\"schemas\":{\"ApiResponseBodyListLugiaConversaDto\":{\"properties\":{\"body\":{\"items\":{\"anyOf\":[{\"$ref\":\"#/definitions/LugiaConversaDto\"},{\"type\":\"null\"}]},\"type\":[\"array\",\"null\"]},\"cdErro\":{\"type\":[\"string\",\"null\"]},\"idCorrelacao\":{\"type\":[\"string\",\"null\"]},\"nrStatus\":{\"type\":[\"integer\",\"null\"]},\"timestamp\":{\"type\":[\"string\",\"null\"]},\"txMensagem\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\",\"required\":[\"timestamp\",\"nrStatus\",\"txMensagem\"]},\"LugiaConversaDto\":{\"properties\":{\"atualizadaEm\":{\"type\":[\"string\",\"null\"]},\"id\":{\"type\":[\"integer\",\"null\"]},\"titulo\":{\"type\":[\"string\",\"null\"]}},\"type\":\"object\"}},\"respostas\":{\"GET /lugia/conversas\":\"ApiResponseBodyListLugiaConversaDto\"},\"front\":{\"GET /lugia/conversas\":[{\"tipo\":\"ConversaResumo[]\",\"forma\":{\"k\":\"array\",\"item\":{\"k\":\"object\",\"nome\":\"ConversaResumo\",\"campos\":{\"id\":{\"k\":\"number\"},\"titulo\":{\"k\":\"string\"},\"atualizadaEm\":{\"k\":\"string\"}}}}}]}}"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET /lugia/conversas · conversas do usuário",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('nordLib'));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "eval(pm.collectionVariables.get('nordLib'));",
+              "nord.verificar({\"op\":\"GET /lugia/conversas\",\"status\":200});",
+              "var j = nord.json(); var b = nord.body();"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json, */*"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/nord-tool/lugia/conversas",
+        "description": "**GET /api/v1/nord-tool/lugia/conversas** — Conversas do usuário\n\nEspera: 200."
+      }
+    }
+  ]
+}
