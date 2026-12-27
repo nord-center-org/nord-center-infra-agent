@@ -13,7 +13,7 @@
 
 Empreendimento, fase, torre, pavimento e unidade viram cadastro, e as fases deixam de ser escritas no código (hoje "Nord 1", "Nord 2" e "Energy" estão fixas na Entrega; torre e pavimento vivem só na Escadinha).
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,9 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Tabelas de torre, pavimento e unidade com a conta | sql | bloqueada | — | — | — | — |
+| E02 | Migrar os apartamentos e as torres atuais | sql | bloqueada | — | — | — | — |
+| E03 | Backend da hierarquia | backend | bloqueada | — | — | — | — |
+| E04 | Entrega sem fases no código | frontend | bloqueada | — | — | — | — |
+| E05 | Modelo de ciclos por construtora | sql, backend | bloqueada | — | — | — | — |
+| E06 | Telas da hierarquia e dos modelos | frontend | bloqueada | — | — | — | — |
