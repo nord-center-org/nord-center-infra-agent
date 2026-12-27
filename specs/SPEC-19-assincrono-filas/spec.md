@@ -42,3 +42,14 @@
 **Depende de:** SPEC-15 (outbox e idempotência) e SPEC-06 (medição). O broker dedicado depende da SPEC-07.
 
 **Prazo estimado:** 10 a 14 dias úteis (80 a 112 horas) com a fila no Postgres. Mais 4 dias (32 horas) se um broker dedicado for necessário.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| E-mail na requisição | não, já em fila | O cadastro grava em `email_envio`; o `EmailFilaServiceImpl` envia a cada 15 s com `FOR UPDATE SKIP LOCKED`, até 5 tentativas (1, 5, 15 e 60 minutos) e a situação `FALHOU` no fim. A spec descreve o envio dentro da requisição, que não é mais o caso. |
+| Fila genérica e DLQ | não existe | Só a fila de e-mail; não há DLQ nem tela de reprocessar. |
+| Tarefas longas | em parte | A exportação de dados (`ExportacaoDadosServiceImpl`) e a importação de proventos rodam na requisição. |
+| Canal de avisos | sim | A Lugia já tem um canal de avisos que reconecta (`utils/lugiaTempoReal` no front). |
