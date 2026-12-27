@@ -13,7 +13,7 @@
 
 Banda, ministério ou igreja como conta empresa; trabalho social com 40% de desconto; VS confirmado como sequência multipista ao vivo, sem clonagem de voz; limites de armazenamento atuais no plano básico e espaço extra vendido à parte..
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,10 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Repertório de cada pessoa e da banda | sql, backend | bloqueada | — | — | — | — |
+| E02 | Conta de banda com integrantes | sql, backend | bloqueada | — | — | — | — |
+| E03 | Desconto de trabalho social | backend | bloqueada | — | — | — | — |
+| E04 | Limites de armazenamento por plano e espaço extra | backend | bloqueada | — | — | — | — |
+| E05 | Faixas do VS no servidor | sql, backend | bloqueada | — | — | — | — |
+| E06 | Modo Palco | frontend | bloqueada | — | — | — | — |
+| E07 | Telas da banda e do espaço | frontend | bloqueada | — | — | — | — |
