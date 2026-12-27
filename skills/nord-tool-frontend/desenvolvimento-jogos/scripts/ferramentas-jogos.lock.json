@@ -1,0 +1,29 @@
+{
+  "registrado": "2026-12-24",
+  "pastaPadrao": "D:\\GameDev",
+  "repositorios": [
+    { "nome": "JoltPhysics", "repo": "jrouwe/JoltPhysics", "commit": "f1b2b0a1291ab81529ebe2d1cb1e5783036a4475", "licenca": "MIT", "submodulos": [] },
+    { "nome": "Terrain3D", "repo": "TokisanGames/Terrain3D", "commit": "ea9067bfcecf8f91d2db0cf96697b4ff7010f5a7", "licenca": "MIT", "submodulos": ["*"] },
+    { "nome": "Effekseer", "repo": "effekseer/Effekseer", "commit": "b5700082b49bc5f919610880dafddc90211a9a4e", "licenca": "MIT", "submodulos": ["*"], "semSubmodulos": ["TestData", "ResourceData"] },
+    { "nome": "godot_voxel", "repo": "Zylann/godot_voxel", "commit": "5c13111d4589f0a2b0ea7fb07837776ab714230b", "licenca": "MIT", "submodulos": [] },
+    { "nome": "recastnavigation", "repo": "recastnavigation/recastnavigation", "commit": "9f4ce64458dfae86e1239c525ddc219c4e9e06f1", "licenca": "Zlib", "submodulos": [] },
+    { "nome": "material-maker", "repo": "RodZill4/material-maker", "commit": "bc8ed144edba4229d50913ad485664b7bc40b6af", "licenca": "MIT", "submodulos": [] },
+    { "nome": "ozz-animation", "repo": "guillaumeblanc/ozz-animation", "commit": "744eb9d99f606eda849acb0b1204f7a3dc20bca1", "licenca": "MIT", "submodulos": [] },
+    { "nome": "meshoptimizer", "repo": "zeux/meshoptimizer", "commit": "67a14bf4845963b35b67f857234ab3baf62260d9", "licenca": "MIT", "submodulos": [] },
+    { "nome": "FastNoiseLite", "repo": "Auburn/FastNoiseLite", "commit": "785f37a9ad76e283586a379675085f2063ae03f7", "licenca": "MIT", "submodulos": [] },
+    { "nome": "Hazel", "repo": "TheCherno/Hazel", "commit": "1feb70572fa87fa1c4ba784a2cfeada5b4a500db", "licenca": "Apache-2.0", "submodulos": ["*"] }
+  ],
+  "ferramentas": {
+    "visualStudioBuildTools": { "versao": "2022 (MSVC v143)", "componentes": ["Microsoft.VisualStudio.Workload.VCTools", "Microsoft.VisualStudio.Component.VC.Tools.x86.x64"], "origem": "https://aka.ms/vs/17/release/vs_BuildTools.exe" },
+    "windowsSdk": { "versao": "10.0.26100.0" },
+    "cmake": { "versao": "4.5.2", "origem": "https://github.com/Kitware/CMake/releases" },
+    "ninja": { "origem": "https://github.com/ninja-build/ninja/releases" },
+    "godot": { "versao": "4.8-stable", "origem": "https://github.com/godotengine/godot/releases/tag/4.8-stable" },
+    "godotVoxelEditor": { "versao": "v1.7", "origem": "https://github.com/Zylann/godot_voxel/releases/tag/v1.7" },
+    "terrain3dAddon": { "versao": "v1.1.0-stable", "origem": "https://github.com/TokisanGames/Terrain3D/releases/tag/v1.1.0-stable" },
+    "vulkanSdk": { "versao": "1.4.370.0", "componentes": ["com.lunarg.vulkan.debug"], "origem": "https://vulkan.lunarg.com/sdk/home" },
+    "dotnetSdk": { "versao": "9.0", "motivo": "editor do Effekseer (net9.0)" },
+    "premake": { "versao": "5.0.0-beta1", "motivo": "Hazel (vendor/premake/bin)" },
+    "scons": { "motivo": "Godot, godot-cpp e Terrain3D a partir do código" }
+  }
+}

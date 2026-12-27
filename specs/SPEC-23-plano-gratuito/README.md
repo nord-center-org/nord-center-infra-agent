@@ -13,7 +13,7 @@
 
 Um plano permanente e gratuito, com limite de uso diário medido no servidor e limites de tamanho. A empresa conhece o NordTool com os próprios dados e, quando assina, continua de onde parou.
 
-Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` com as perguntas ao responsável e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
 
 ## Etapas
 
@@ -21,3 +21,9 @@ Detalhes em [spec.md](spec.md). **Ainda sem plano de implementação.** Quem peg
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Plano gratuito e limites de tamanho | sql, backend | bloqueada | — | — | — | — |
+| E02 | Medição do minuto de uso | sql, backend | bloqueada | — | — | — | — |
+| E03 | Bloqueio ao fim do tempo | backend | bloqueada | — | — | — | — |
+| E04 | Defesas contra abuso | backend | bloqueada | — | — | — | — |
+| E05 | Heartbeat, contador e tela de limite | frontend | bloqueada | — | — | — | — |
+| E06 | Convite para assinar e métricas | backend, frontend | bloqueada | — | — | — | — |

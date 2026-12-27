@@ -63,3 +63,15 @@
 **Depende de:** SPEC-07 (cluster) e SPEC-06 (métricas para HPA e análise).
 
 **Prazo estimado:** 15 a 18 dias úteis (120 a 144 horas).
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Limite de tentativas | em memória | `LimiteTentativasServiceImpl` conta num cache Caffeine de cada instância. |
+| Tarefas agendadas | sem trava | Dez serviços com `@Scheduled`; a fila de e-mail usa `FOR UPDATE SKIP LOCKED` e não duplica envio, as outras rodariam em todas as instâncias. |
+| SSE da Lugia | sim | `LugiaTempoRealServiceImpl` responde por SSE na rota da Lugia. |
+| Desligamento gracioso | não existe | Nenhum `server.shutdown` nos perfis. |
+| Benchmarks JMH | permitido | O ADR-015 aceita `src/jmh/java/**/*Benchmark.java` no profile `jmh`; ainda não há nenhum. |

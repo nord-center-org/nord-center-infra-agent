@@ -17,7 +17,7 @@ Estrelas consultadas na API pública do GitHub em **08/12/2026**; valores arredo
 
 ### Bibliotecas e ferramentas especializadas
 
-Pedidas pelo Nick em 24/12/2026. Endereços conferidos nas páginas públicas do GitHub nessa data (existem, sem redirecionamento, nenhum arquivado); estrelas e licença como aparecem na página. Servem para estudar ou resolver uma lacuna medida, não entram no projeto por padrão.
+Pedidas pelo Nick em 24/12/2026. Endereços conferidos nas páginas públicas do GitHub nessa data (existem, sem redirecionamento, nenhum arquivado); estrelas e licença como aparecem na página. Servem para estudar ou resolver uma lacuna medida, não entram no projeto por padrão; quando o jogo aciona uma área de [Ferramentas obrigatórias](ferramentas-obrigatorias.md), vale aquela tabela.
 
 | Categoria | Repositório | Estrelas | Licença | Aplicação |
 |---|---|---:|---|---|
@@ -33,6 +33,8 @@ Pedidas pelo Nick em 24/12/2026. Endereços conferidos nas páginas públicas do
 | Estudo de engine | [TheCherno/Hazel](https://github.com/TheCherno/Hazel) | 13,2 mil | Apache-2.0 | Engine didática em C++ para aprender arquitetura de motor; não é base para jogo em produção. |
 
 ## Integração opcional, não automática
+
+Vale para o que **não** está em [Ferramentas obrigatórias](ferramentas-obrigatorias.md). As ferramentas daquela tabela não são opcionais: quando o jogo aciona a área, elas são usadas.
 
 1. Abra a documentação da **versão já instalada** e teste a lacuna do projeto sem novo pacote. Se precisar, baixe uma versão oficial fixada em sandbox, registre SHA/versão/licença, inspecione scripts de instalação e valide em uma cena fora da aplicação.
 2. Para explorar Godot, use [editor e templates oficiais](https://godotengine.org/download/); não compile o motor do GitHub se o export oficial atende. Para Phaser/Three, reaproveite o gerenciador e lockfile do projeto. Para glTF, rode validador local em cópia autorizada do arquivo; não faça upload de ativos privados por conveniência.

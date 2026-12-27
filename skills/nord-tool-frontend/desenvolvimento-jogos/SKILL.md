@@ -7,12 +7,15 @@ metadata:
 
 # Desenvolvimento de jogos
 
+Em toda tarefa de jogo, siga [o fluxo obrigatório](references/tecnicas-obrigatorias.md) antes do código.
+
 Leia somente as referências que mudam a decisão:
 - [Design, protótipo e vertical slice](references/design-e-vertical-slice.md): experiência, dificuldade, conteúdo, exemplo inteiro de uma entrega.
 - [Arquitetura, simulação e controles](references/arquitetura-e-controles.md): motor, timestep, colisões, input, coop e multiplayer.
 - [QA, performance e acessibilidade](references/qa-e-performance.md): matriz de testes, métricas por plataforma e travas de regressão.
 - [Empacotar e publicar](references/empacotamento-e-publicacao.md): navegador, desktop, mobile, portais, ativos e validações.
 - [Pesquisa e ferramentas](references/pesquisa-e-ferramentas.md): curadoria por adoção e documentação; bibliotecas de física, terreno, voxel, navegação, efeitos, materiais, animação, malhas e estudo de engine.
+- **[Ferramentas obrigatórias](references/ferramentas-obrigatorias.md)**: leia sempre; usar a ferramenta da área é obrigatório.
 
 ## Sequência de trabalho
 
@@ -25,6 +28,6 @@ Aplique os [padrões Nord](references/padroes-nordgames.md).
 5. Meça orçamento e qualidade no build distribuível. Corrija causa antes de baixar qualidade global. Trate instalação, download, perda de foco, retorno ao jogo, áudio bloqueado, persistência e atualização como parte do jogo.
 6. Entregue compilação reproduzível, instruções e controles, ativos e créditos, matriz de testes, defeitos com gravidade e evidência, limitações e rollback quando aplicável. Só publique na plataforma e ambiente autorizados; não altere jogos vizinhos ou o portal sem necessidade.
 
-**Bloqueiam entrega:** primeiro ciclo impossível de concluir no dispositivo-alvo; input preso; progressão/salvamento perdidos; travamento significativo; arte ou música sem direitos comprovados. Não declare “pronto” se o teste só cobriu menu, modo desenvolvimento ou uma máquina potente.
+**Bloqueiam entrega:** primeiro ciclo impossível de concluir no dispositivo-alvo; input preso; progressão/salvamento perdidos; travamento significativo; arte ou música sem direitos comprovados; área obrigatória sem a ferramenta. Não declare “pronto” se o teste só cobriu menu, modo desenvolvimento ou uma máquina potente.
 
-Jogos inspirados em obras existentes devem ter identidade, assets, níveis, sons, textos e expressão visual próprios ou comprovadamente licenciados; trocar só nomes/texturas não é prova de direitos. Não integre scripts ou ativos externos de forma automática só porque o repositório é popular.
+Jogos inspirados em obras existentes devem ter identidade, assets, níveis, sons, textos e expressão visual próprios ou comprovadamente licenciados; trocar só nomes/texturas não é prova de direitos. Fora das ferramentas obrigatórias, não integre scripts ou ativos externos de forma automática só porque o repositório é popular.

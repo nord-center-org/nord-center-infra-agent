@@ -23,3 +23,15 @@
 - Nenhuma sugestão usa dado sensível.
 
 **Depende de:** SPEC-22.
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Loja, anúncios e split | não existe | Nenhuma tabela, rota ou tela de marketplace no backend nem no frontend. |
+| Interface de provedor | sim | `ArmazenamentoService` e `ProvedorEmailService`; o `GatewayPagamentoProvider` chega com a SPEC-22 E01. |
+| Fotos validadas | sim | `ArquivoValidador` confere o tipo pelo conteúdo antes de guardar. |
+| Gateway, webhooks e conciliação | não existe | Chegam com a SPEC-22 (E04, E05 e E07). |
+| Vitrine no Fitness | planejado em outra spec | A SPEC-35 E07 usa o marketplace desta spec. |
