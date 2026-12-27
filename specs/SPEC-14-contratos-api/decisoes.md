@@ -27,7 +27,7 @@
 - **Contexto:** o front publicado e o app Android instalado leem `nrStatus`, `txMensagem` e `cdErro` do formato de hoje. Uma troca seca quebra as versões antigas do app.
 - **Recomendação:** a resposta de erro leva os dois formatos até a versão do app com o tratamento novo (E03) ser a mínima aceita; aí os campos antigos saem num PR próprio.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** a resposta de erro leva os dois formatos até a versão do app com o tratamento novo (E03) ser a mínima aceita; aí os campos antigos saem num PR próprio. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Onde a documentação da API fica publicada?
 
@@ -41,4 +41,4 @@
 - **Contexto:** a spec sugere Financeiro, Vistoria e entrega e Cronograma, pelos mais usados. O plano unificado diz que só Obras cobra no começo, e a spec diz para começar pelos módulos vendidos.
 - **Recomendação:** vistoria e entrega, depois cronograma e planejamento, depois o Financeiro e o resto.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** vistoria e entrega, depois cronograma e planejamento, depois o Financeiro e o resto. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
