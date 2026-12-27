@@ -27,7 +27,7 @@
 - **Contexto:** o cadastro de `empresas` guarda as empresas que trabalham nas obras, separado da conta do cliente (SPEC-21, D2).
 - **Recomendação:** sim. O fornecedor é uma empresa do cadastro, com os dados de compra a mais. Assim a mesma empresa aparece na obra, no pedido e no contrato.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** sim. O fornecedor é uma empresa do cadastro, com os dados de compra a mais. Assim a mesma empresa aparece na obra, no pedido e no contrato. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Quais são as faixas de valor e quem aprova cada uma?
 
