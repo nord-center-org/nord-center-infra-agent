@@ -59,3 +59,17 @@
 **Depende de:** SPEC-21 (contas e entitlements) e SPEC-22 (tabela de planos e fluxo de assinatura). O padrão de erro vem da SPEC-14 (base).
 
 **Prazo estimado:** 9 a 11 dias úteis (72 a 88 horas).
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Medição de uso | não existe | Nenhuma tabela nem filtro de minutos de uso. |
+| Atividade real no front | sim | O `AuthProvider` só renova a sessão quando houve atividade; o heartbeat segue a mesma ideia. |
+| Erro com `cdErro` estável | sim | O `GlobalExceptionHandler` devolve `cdErro` e mensagem pública; o `LIMITE_DIARIO_ATINGIDO` entra no mesmo formato. |
+| E-mail confirmado no cadastro | sim | `CadastroService` já confirma o e-mail e reenvia a confirmação. |
+| Limite por IP | sim | `LimiteTentativasServiceImpl` responde com `LimiteRequisicoesException`; o limite de contas novas por IP usa o mesmo serviço. |
+| Captcha, CNPJ validado e e-mails descartáveis | não existe | O captcha chega com a SPEC-17; não há validação de CNPJ no cadastro nem lista de e-mails descartáveis. |
+| Rascunho local de formulário | em parte | Alguns editores já guardam rascunho; falta um rascunho geral para o fim do tempo. |
