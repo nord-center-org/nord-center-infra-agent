@@ -34,7 +34,7 @@
 - **Contexto:** desde a v16 do Repertório, qualquer pessoa logada vê, abre e edita as músicas e criações de todas; fica registrado quem criou e quem mexeu por último, e só quem criou exclui (`RepertorioServiceImpl`).
 - **Recomendação:** cada música vai para quem a criou. Se um grupo de pessoas usa hoje o mesmo repertório, como uma banda ou um ministério, diga quem é e ele vira a primeira conta de banda, com essas músicas.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** cada música vai para quem a criou. Se um grupo de pessoas usa hoje o mesmo repertório, como uma banda ou um ministério, diga quem é e ele vira a primeira conta de banda, com essas músicas. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
 
 ### P2 — Quantas faixas o VS aceita por música, e em que formato?
 
@@ -62,4 +62,4 @@
 - **Contexto:** no Fitness (SPEC-35), o aluno convidado só vê o treino e precisa assinar o pessoal para o resto. A spec de Músicos não diz se o integrante paga.
 - **Recomendação:** não. O integrante convidado usa o repertório e o Modo Palco da banda pela assinatura da banda; o repertório pessoal dele segue as regras do Músicos pessoal.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** não. O integrante convidado usa o repertório e o Modo Palco da banda pela assinatura da banda; o repertório pessoal dele segue as regras do Músicos pessoal. Decisão do Nicolas no chat: usar a recomendação, com a autorização de 2026-12-18 ("Use as recomendações e continue") repetida por ele em 2026-12-27 (2026-12-27, zzNICK)
