@@ -5,7 +5,7 @@
 | ID | SPEC-08 |
 | Tipo | implementacao |
 | Prioridade | P2 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-06, SPEC-07 |
 | Depende de | SPEC-07 (cluster) e SPEC-06 (métricas para HPA e análise). |
@@ -13,7 +13,7 @@
 
 Deixar o backend apto a rodar em várias réplicas atrás de um balanceador, com autoscaling, e medir a capacidade com testes de carga antes e depois. A parte de infraestrutura é pequena, porque o Kubernetes da SPEC-07 já entrega o balanceamento. O trabalho real está em tirar estado da memória de cada instância.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 

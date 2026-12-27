@@ -5,7 +5,7 @@
 | ID | SPEC-22 |
 | Tipo | implementacao |
 | Prioridade | MVP |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-21 |
 | Depende de | SPEC-21 (contas e limites), SPEC-12 itens 1 e 2 (senha forte e 2FA) e SPEC-20 parcial (termos e aceite). Gateway: Asaas, já decidido; o ADR registra a escolha no primeiro dia, e a conta (com CNPJ) precisa estar aprovada antes do início da integração. |
@@ -13,7 +13,7 @@
 
 O módulo que vende e cobra o uso do NordTool.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 

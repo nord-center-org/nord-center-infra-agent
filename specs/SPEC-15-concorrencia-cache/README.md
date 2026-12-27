@@ -5,7 +5,7 @@
 | ID | SPEC-15 |
 | Tipo | correcao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-03 |
 | Depende de | SPEC-03. A parte de cache distribuído depende da SPEC-08; a outbox é a base da SPEC-19. |
@@ -13,7 +13,7 @@
 
 Garantir que operações simultâneas e falhas parciais não gerem dado duplicado, perdido ou inconsistente. Estes tópicos vieram juntos porque têm a mesma raiz: duas coisas acontecendo ao mesmo tempo sobre o mesmo recurso. O cache entra aqui pelo mesmo motivo; mal feito, ele causa o próprio stampede e mostra dado velho.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 

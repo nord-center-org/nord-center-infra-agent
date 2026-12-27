@@ -5,7 +5,7 @@
 | ID | SPEC-14 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-03 |
 | Depende de | SPEC-03 (`ProblemDetail` nativo no Spring novo). Parte das fichas e do contexto da SPEC-24 para cada módulo. |
@@ -13,7 +13,7 @@
 
 Uma passada por funcionalidade que deixa cada módulo documentado, enxuto e com erros previsíveis.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 

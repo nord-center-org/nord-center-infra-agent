@@ -5,7 +5,7 @@
 | ID | SPEC-23 |
 | Tipo | implementacao |
 | Prioridade | MVP |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-21, SPEC-22 |
 | Depende de | SPEC-21 (contas e entitlements) e SPEC-22 (tabela de planos e fluxo de assinatura). O padrão de erro vem da SPEC-14 (base). |
@@ -13,7 +13,7 @@
 
 Um plano permanente e gratuito, com limite de uso diário medido no servidor e limites de tamanho. A empresa conhece o NordTool com os próprios dados e, quando assina, continua de onde parou.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 

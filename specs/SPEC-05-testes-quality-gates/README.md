@@ -5,7 +5,7 @@
 | ID | SPEC-05 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-03 |
 | Depende de | SPEC-03 (Node e Vite atualizados). |
@@ -13,7 +13,7 @@
 
 Levar para o front a mesma disciplina que o backend já tem: política escrita do que se testa, script que verifica a política, cobertura mínima bloqueante e análise estática bloqueante. Depois, somar testes de componente e um smoke E2E, que hoje não existem.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 
