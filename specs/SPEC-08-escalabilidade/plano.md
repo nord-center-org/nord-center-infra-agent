@@ -108,6 +108,25 @@ SPEC-07 E03 ──► E04 ──► E05 ──► E06
 
 **Aceite:** os benchmarks rodam pelo profile e o resultado fica registrado.
 
+**Nota da execução (2026-12-28):** o passo 1 está no backend, na branch `test-spec-08-e07-jmh`.
+- **Profile `jmh`:** JMH 1.37 entra só no profile, com o `build-helper` acrescentando `src/jmh/java` às fontes de teste e o `exec-maven-plugin` 3.5.0 rodando o `org.openjdk.jmh.Main`. O `mvn verify` comum não compila nem roda os benchmarks. Comando: `mvn -Pjmh test-compile exec:exec`, ou `-Djmh.args="<Benchmark>"` para um só.
+- **Benchmarks:** `PermissaoCalculatorBenchmark`, `ProjecaoCalculatorBenchmark`, `LeitorXlsxBenchmark` e `LeitorPdfBenchmark`, cada um no pacote da classe medida (ADR-015).
+- **Montagem de PDF:** o plano pedia a montagem de PDF, mas o backend não monta PDF hoje: a montagem fica no frontend. Do lado do servidor, o PDF que vale medir é a leitura do extrato da SPEC-39, que é o benchmark que entrou.
+- **Resultado na máquina de teste** (4 vCPUs, OpenJDK 21.0.13, 1 fork, 3 aquecimentos e 5 medições de 1 s; valores sintéticos):
+
+| Benchmark | Caso | Média |
+|---|---|---|
+| Permissões | perfil completo com exceções | 10,4 µs ± 0,9 |
+| Permissões | administrador por curinga | 9,2 µs ± 1,1 |
+| Projeção do mês | com estimativa (40 categorias, 12 meses) | 8,2 µs ± 1,3 |
+| Projeção do mês | mês fechado | 3,3 µs ± 0,4 |
+| Extrato XLSX | 100 linhas | 2,6 ms ± 1,1 |
+| Extrato XLSX | 2.000 linhas | 26,3 ms ± 5,1 |
+| Extrato PDF | 2 páginas | 2,4 ms ± 0,6 |
+| Extrato PDF | 20 páginas | 20,5 ms ± 5,0 |
+
+Nenhum dos quatro pede otimização agora: as permissões e a projeção ficam em microssegundos, e um extrato de um ano inteiro é lido em menos de 30 ms. A etapa é concluída depois do merge do backend.
+
 ## E08 — Escala a zero no MCP e no `develop`
 
 **O que fazer:** KEDA (ou Knative) desliga o MCP e o ambiente `develop` sem tráfego e liga na primeira requisição. O backend de produção não escala a zero, porque a JVM leva segundos para subir.
