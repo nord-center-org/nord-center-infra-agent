@@ -28,7 +28,7 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 | E05 | Categorização automática com regras aprendidas | sql, backend | em-andamento | zzNICK | `feature-spec-39-e05-categorias` | — | 2026-12-27 |
 | E06 | Tela de anexar extrato e desfazer importação | frontend | em-andamento | zzNICK | `feature-spec-39-e06-tela-anexar` | — | 2026-12-27 |
 | E07 | Recorrentes de entrada e saída detectados | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e07-recorrentes` | — | 2026-12-27 |
-| E08 | Painel de fechamento do mês automático | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e08-painel-mes` | — | 2026-12-27 |
+| E08 | Painel de fechamento do mês automático | frontend | em-andamento | zzNICK | `feature-spec-39-e08-painel-mes` | — | 2026-12-27 |
 | E09 | Análise do passado e gasto sugerido | backend, frontend | planejada | — | — | — | — |
 | E10 | Perfil de investidor | sql, backend, frontend | planejada | — | — | — | — |
 | E11 | Prospecção de investimentos pelo perfil | backend, frontend | planejada | — | — | — | — |

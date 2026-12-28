@@ -20,7 +20,7 @@ Conferido em `origin/develop` em 2026-12-27.
 | E04 | `pom.xml` (pdfbox), `LeitorPdf.java` |
 | E05 | `service/financeiro/CategorizadorExtrato.java`, regras padrão em `resources/financeiro/` |
 | E07 | `service/financeiro/DetectorRecorrencia.java` |
-| E08 | `FinanceiroProjecaoService` (resumo e aviso), job em `AgendamentoConfig` |
+| E08 | nada: o painel e o fechamento que já existem bastaram; o aviso usa a lista de importações da E02 |
 | E09 | `service/financeiro/AnaliseFinanceira.java` |
 | E10 | `FinanceiroPerfilInvestidor*` |
 | E11 | `service/investimento/TesouroDiretoProvider.java`, `BancoCentralSgsProvider.java`, simulador |
