@@ -5,7 +5,7 @@
 | ID | SPEC-25 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-21 |
 | Depende de | SPEC-21. |
@@ -13,7 +13,7 @@
 
 Toda conta nasce pessoal (B2C) ou empresa (B2B), e as funções se comportam de forma diferente em cada modo: no pessoal não há convite nem papéis, e a mesma pessoa registra e aprova; na empresa há papéis e aprovação em etapas.
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,9 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Tipo da conta: pessoal ou empresa | sql, backend | bloqueada | — | — | — | — |
+| E02 | Regras por modo | backend | bloqueada | — | — | — | — |
+| E03 | Cadastro com a escolha do modo | backend | bloqueada | — | — | — | — |
+| E04 | Virar empresa, levando os dados | sql, backend | bloqueada | — | — | — | — |
+| E05 | Voltar para pessoal, com uma pessoa e confirmação | backend | bloqueada | — | — | — | — |
+| E06 | Telas: escolha do modo e troca | frontend | bloqueada | — | — | — | — |

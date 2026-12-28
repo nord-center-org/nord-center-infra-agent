@@ -55,3 +55,16 @@
 **Decidido (backend):** a política do backend proíbe teste de integração, então as queries SQL dos arquivos `query/*.properties` nunca são executadas em teste. Aprovado no ADR único da política de testes, como exceção fechada igual às guardas: testes de repository com Testcontainers + Postgres aplicando os scripts do `nord-tool-scripts-sql`. Isso pega erro de SQL antes do deploy.
 
 **Prazo estimado:** 15 a 20 dias úteis (120 a 160 horas).
+
+## Situação atual conferida (2026-12-27)
+
+Conferido em `develop` do backend (`fdc69e0`) e do frontend (`b616981`).
+
+| Ponto do plano | Conferido | Observação |
+|---|---|---|
+| Testes do front | em parte | 227 arquivos de teste, quase todos em `utils/` (131 na raiz, 48 em `games`, 20 em `musica`); a spec contou cerca de 65. |
+| Lista manual | sim | `scripts/testar-suite.mjs` lê `scripts/testar-suite.txt`; um teste fora da lista não roda. |
+| Cobertura, `tsc` separado, componente e E2E | não existe | O `pipeline.yml` roda `npm run lint`, `npm run build` e `npm test`. |
+| ESLint | em parte | `@eslint/js`, `react-hooks` e `react-refresh`; sem `jsx-a11y` nem `complexity`. |
+| Gates do backend | em parte | JaCoCo com 90% de linhas e PMD e SpotBugs no `pom.xml`; sem regras de complexidade nem CPD. |
+| Vite | sim | O front já está no Vite 8. |

@@ -5,7 +5,7 @@
 | ID | SPEC-30 |
 | Tipo | implementacao |
 | Prioridade | P2 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-21, SPEC-09 |
 | Depende de | SPEC-21, SPEC-09. |
@@ -13,7 +13,7 @@
 
 Pré-obra mínima (cadastro do empreendimento e checklist de documentos com validade) mais a viabilidade econômica (VGV, custo, margem, cenários).
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,9 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Checklist de documentos com validade e alerta | sql, backend | bloqueada | — | — | — | — |
+| E02 | Viabilidade econômica com versões e três cenários | sql, backend | bloqueada | — | — | — | — |
+| E03 | Orçamento por versões | sql, backend | bloqueada | — | — | — | — |
+| E04 | Fila de liberação comum | sql, backend | bloqueada | — | — | — | — |
+| E05 | Telas da pré-obra, do orçamento e da fila | frontend | bloqueada | — | — | — | — |
+| E06 | Ondas seguintes da pré-obra | frontend, backend | bloqueada | — | — | — | — |

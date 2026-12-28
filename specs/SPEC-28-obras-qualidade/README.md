@@ -5,7 +5,7 @@
 | ID | SPEC-28 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-21, SPEC-09 |
 | Depende de | SPEC-21, SPEC-09. |
@@ -13,7 +13,7 @@
 
 RTE com programação da concretagem, notas dos caminhões e corpos de prova aos 7 e 28 dias, no padrão da Cury com cabeçalho editável.
 
-Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.** Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável. Quem pegar esta spec monta primeiro o `plano.md`, o `decisoes.md` e o `contexto/`, pelos modelos de [templates/spec/](../../templates/spec/), e pede a aprovação antes de qualquer código ([policies/specs.md](../../policies/specs.md), seção 3).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 
@@ -21,3 +21,10 @@ Detalhes em [spec.md](spec.md). **Proposta, ainda sem plano de implementação.*
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
+| E01 | Documentos com versão e hash | sql, backend | bloqueada | — | — | — | — |
+| E02 | Diário: fechamento por aceite e versão travada | sql, backend, frontend | bloqueada | — | — | — | — |
+| E03 | FVS: modelo com versão e pendência na reprova | sql, backend, frontend | bloqueada | — | — | — | — |
+| E04 | RTE: dados e regras | sql, backend | bloqueada | — | — | — | — |
+| E05 | RTE: telas | frontend | bloqueada | — | — | — | — |
+| E06 | Aceite do morador por link | sql, backend | bloqueada | — | — | — | — |
+| E07 | Telas do aceite do morador | frontend | bloqueada | — | — | — | — |
