@@ -23,5 +23,5 @@ Conferido em `origin/develop` em 2026-12-27.
 | E08 | nada: o painel e o fechamento que já existem bastaram; o aviso usa a lista de importações da E02 |
 | E09 | `service/financeiro/analise/AnaliseFinanceira.java` (médias, mediana, tendência, fora da curva e sugerido com corte só acima do fixo), `FinanceiroAnaliseService*`, `GET /financeiro/analise/{competencia}?pcReserva=` |
 | E10 | `service/financeiro/perfil/QuestionarioPerfil.java` (10 perguntas, 8 pontuam; limites por prazo e reserva; aviso fixo da P8), `FinanceiroPerfilInvestidor{Service,Repository}*`, `GET`/`POST /financeiro/perfil-investidor`, `GET .../questionario` |
-| E11 | `service/investimento/TesouroDiretoProvider.java`, `BancoCentralSgsProvider.java`, simulador |
+| E11 | `service/investimento/prospeccao/` (`TesouroDiretoProvider`, `BancoCentralSgsProvider` com séries 432, 4389 e 13522, `SimuladorProspeccao` com custódia e IR regressivo), `FinanceiroProspeccaoService*` (cache de 6 h, filtro pelo perfil), `GET /financeiro/prospeccao` |
 | E12 | `BrapiCotacaoProvider` (52 semanas), indicador de aporte |
