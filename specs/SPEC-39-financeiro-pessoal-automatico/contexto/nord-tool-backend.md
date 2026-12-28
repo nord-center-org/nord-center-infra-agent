@@ -21,7 +21,7 @@ Conferido em `origin/develop` em 2026-12-27.
 | E05 | `service/financeiro/importacao/CategorizadorExtrato.java` (regras da pessoa, depois palavras comuns para as categorias que ela tem), `FinanceiroRegraCategoriaRepository*`, `GET`/`POST /financeiro/importacoes/categorias` |
 | E07 | `service/financeiro/recorrencia/DetectorRecorrencia.java`, `FinanceiroRecorrenteService*`, `GET /financeiro/recorrencias/sugeridas` |
 | E08 | nada: o painel e o fechamento que já existem bastaram; o aviso usa a lista de importações da E02 |
-| E09 | `service/financeiro/AnaliseFinanceira.java` |
+| E09 | `service/financeiro/analise/AnaliseFinanceira.java` (médias, mediana, tendência, fora da curva e sugerido com corte só acima do fixo), `FinanceiroAnaliseService*`, `GET /financeiro/analise/{competencia}?pcReserva=` |
 | E10 | `FinanceiroPerfilInvestidor*` |
 | E11 | `service/investimento/TesouroDiretoProvider.java`, `BancoCentralSgsProvider.java`, simulador |
 | E12 | `BrapiCotacaoProvider` (52 semanas), indicador de aporte |
