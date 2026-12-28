@@ -21,7 +21,7 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Catálogo único dos cinco nichos | frontend | em-andamento | Bento | `feature-spec-34-e01-catalogo-nichos` | — | 2026-12-28 |
+| E01 | Catálogo único dos cinco nichos | frontend | em-andamento | zzNICK | `feature-spec-34-e01-catalogo-nichos` | — | 2026-12-28 |
 | E02 | Central de nichos, só com o que já existe | frontend | planejada | — | — | — | — |
 | E03 | Entradas de Obras e de Pessoal | frontend | planejada | — | — | — | — |
 | E04 | Nichos liberados por conta no servidor | backend, frontend | bloqueada | — | — | — | — |
