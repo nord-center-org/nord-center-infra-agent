@@ -21,11 +21,11 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Limite de tentativas no Postgres | sql, backend | bloqueada | — | — | — | — |
-| E02 | Tarefas agendadas com trava entre instâncias | sql, backend | bloqueada | — | — | — | — |
+| E01 | Limite de tentativas no Postgres | sql, backend | em-andamento | zzNICK | `feature-spec-08-e01-tentativas-postgres` | — | 2026-12-28 |
+| E02 | Tarefas agendadas com trava entre instâncias | sql, backend | em-andamento | zzNICK | `feature-spec-08-e02-shedlock` | — | 2026-12-28 |
 | E03 | SSE da Lugia e sessões do MCP | backend, frontend | bloqueada | — | — | — | — |
 | E04 | Desligamento gracioso | backend, infra | bloqueada | — | — | — | — |
 | E05 | Réplicas, HPA, PodDisruptionBudget e conexões | infra | bloqueada | — | — | — | — |
 | E06 | Testes de carga com SLO | backend, infra | bloqueada | — | — | — | — |
-| E07 | Microbenchmarks com JMH | backend | bloqueada | — | — | — | — |
+| E07 | Microbenchmarks com JMH | backend | em-andamento | zzNICK | `test-spec-08-e07-jmh` | — | 2026-12-28 |
 | E08 | Escala a zero no MCP e no develop | infra | bloqueada | — | — | — | — |

@@ -68,6 +68,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v3](v3.md) | 2026-11-18 | O app se atualiza sozinho (baixa e só pede para confirmar) | `feature-app-android-v3` | [frontend#208](https://github.com/nord-center-org/nord-tool-frontend/pull/208), [infra#79](https://github.com/nord-center-org/nord-center-infra-agent/pull/79) |
 | [v4](v4.md) | 2026-11-21 | Botão "Verificar atualizações" nas Configurações (app 5.0) | `feature-app-android-v4` | frontend (link no PR), infra (este PR) |
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
+| v17 | 2026-12-24 | Controle Bluetooth com menos atraso e chave de assinatura nova (app 1.1.9.3, versionCode 22; quem tem o app anterior reinstala uma vez); detalhes em [controle-bluetooth v4](../controle-bluetooth/v4.md) | `feature-controle-bluetooth-v4` | ver controle-bluetooth v4 |
 | [v16](v16.md) | 2026-12-24 | Versão do app pelo total de PRs mesclados nos quatro repositórios, com pontos (RN-29): app 1.1.0.0, versionCode 21 | `feature-app-android-v16` | frontend (link no PR), infra (este PR) |
 | v15 | 2026-12-20 | Versão do app no formato 0.0.0.0 (RN-29) e a ponte `abrirControleBluetoothComNome()` (app 0.0.0.0); detalhes em [controle-bluetooth v3](../controle-bluetooth/v3.md) | `feature-controle-bluetooth-v3` | ver controle-bluetooth v3 |
 | v14 | 2026-12-19 | Controle Bluetooth com botões personalizáveis (app 17.0); detalhes em [controle-bluetooth v2](../controle-bluetooth/v2.md) | `feature-controle-bluetooth-v2` | ver controle-bluetooth v2 |
@@ -90,6 +91,11 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | 2026-12-19 | `fix-app-android-versao-apk` | O teste da RN-12 só comparava o `versao.json` com o `build.gradle`. Um PR podia anunciar a versão nova com o APK antigo em `public/app/`, e o app instalado baixaria a mesma versão em loop (caso do controle Bluetooth, versão 16.0 anunciada com o APK 15.0). O teste agora lê a versão de dentro do APK publicado e falha se não for a anunciada. Sem APK novo. | [frontend#414](https://github.com/nord-center-org/nord-tool-frontend/pull/414) |
 | 2026-12-19 | `fix-app-android-chave-nova` | O app 16.0 não atualiza por cima das versões anteriores. Quem tem o app anterior vê no topo a faixa para reinstalar uma única vez (RN-28); os dados continuam na conta. O APK passa a ser gerado pelo workflow "APK assinado" do frontend. | [frontend#415](https://github.com/nord-center-org/nord-tool-frontend/pull/415), [frontend#413](https://github.com/nord-center-org/nord-tool-frontend/pull/413) |
 | 2026-12-21 | `fix-app-android-camera-foto` | No app, o botão de tirar foto do relatório fotográfico abria só a galeria. O app entregava o campo com `capture` ao Android só como escolha de arquivos, e as versões novas do Android abrem direto a galeria. Agora o app abre a câmera (RN-30). App 0.0.0.1 (versionCode 20). | [frontend#419](https://github.com/nord-center-org/nord-tool-frontend/pull/419), infra (este PR) |
+
+
+## Chave de assinatura
+
+- **Rotação de 2026-12-28 (decisão do Nick):** a chave anterior (certificado `1b3d7826…a86d`) não estava nos segredos, e nenhum APK podia ser gerado pelo workflow "APK assinado". Foi gerada uma chave nova (RSA 3072, alias `nordtool`), com o certificado SHA-256 `5832aa76eaf04ec0b893c2e92c3a1d25e3fcd7329ac67eca5ef3196294bc6c2b`, que o workflow confere. O primeiro APK com ela é o `1.1.9.3` (`versionCode` 22): **quem tem o app anterior desinstala e instala de novo uma vez**; depois disso as atualizações voltam a chegar sozinhas. Uma nova rotação só com decisão explícita do Nick, registrada aqui.
 
 ## Dependências e impactos
 
