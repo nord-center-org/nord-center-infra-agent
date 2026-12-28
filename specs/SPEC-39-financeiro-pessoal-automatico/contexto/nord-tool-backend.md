@@ -15,8 +15,13 @@ Conferido em `origin/develop` em 2026-12-27.
 | Etapa | Arquivos |
 |---|---|
 | E01 | `security/EscopoDono.java`, repositórios do financeiro (filtro por dono) |
+<<<<<<< HEAD
 | E02 | `controller/*/FinanceiroImportacao*Controller.java`, `service/financeiro/importacao/` (porta `LeitorExtrato`) |
 | E03 | `service/financeiro/importacao/LeitorOfx.java`, `LeitorCsv.java`, `LeitorXlsx.java` e `LeituraTabela.java` (colunas achadas pelo cabeçalho, em português e inglês; sem perfis por banco ainda, P2) |
+=======
+| E02 | `controller/{read,write}/FinanceiroImportacao*Controller.java` (`/financeiro/importacoes`), `FinanceiroImportacaoServiceImpl`, `FinanceiroImportacaoRepository*`, queries em `financeiro.properties`, porta `service/financeiro/importacao/LeitorExtrato` |
+| E03 | `service/financeiro/importacao/LeitorOfx.java`, `LeitorCsv.java`, `LeitorXlsx.java`, perfis em `resources/financeiro/bancos/` |
+>>>>>>> origin/develop
 | E04 | `pom.xml` (pdfbox), `LeitorPdf.java` |
 | E05 | `service/financeiro/CategorizadorExtrato.java`, regras padrão em `resources/financeiro/` |
 | E07 | `service/financeiro/DetectorRecorrencia.java` |
