@@ -46,6 +46,8 @@ SPEC-07 E03 ──► E04 ──► E05 ──► E06
 
 **Aceite:** critério 1 da spec, na parte do login: com três instâncias, o limite vale no total.
 
+**Nota da execução (2026-12-28):** o passo 1 está no [SQL #140](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/140): tabela `limite_tentativa` (DDL 129), uma linha por chave com o SHA-256 da chave no lugar do IP ou do e-mail, e janela fixa de 1 minuto contada da primeira tentativa, como o Caffeine de hoje. O backend fará um único `INSERT … ON CONFLICT … RETURNING` por tentativa; no Postgres 16 local, três conexões com 200 tentativas cada somaram 600. O passo 3 (backend) espera o passo 2: os runs agendados do `Backup` falharam em 26 e 27/12.
+
 ## E02 — Tarefas agendadas com trava entre instâncias
 
 **O que fazer:** os dez serviços com `@Scheduled` ganham uma trava entre instâncias (ShedLock com a tabela no Postgres), para cada tarefa rodar numa instância só. O `AdminBootstrapRunner` passa a depender de uma constraint única, e não só da tabela vazia.
