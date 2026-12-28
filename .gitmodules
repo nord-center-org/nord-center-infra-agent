@@ -1,0 +1,3 @@
+[submodule "vendor/open-higgsfield-skills"]
+	path = vendor/open-higgsfield-skills
+	url = https://github.com/mojomast/open-higgsfield-skills

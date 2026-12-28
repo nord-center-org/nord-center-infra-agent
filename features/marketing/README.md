@@ -65,6 +65,7 @@ A pessoa conecta as próprias contas do YouTube, do Instagram e do TikTok pelo l
 |---|---|---|---|---|
 | [v1](v1.md) | 2026-11-24 | Conectar YouTube, Instagram e TikTok, publicar vídeo em todas de uma vez e painel de views | `feature-marketing` | sql, backend, frontend (links nos PRs), infra (este PR) |
 | [v3](v3.md) | 2026-12-05 | Especificação do Gerador de Vídeos: projeto em 3 atos, captura do app, voz local, mockup, legenda palavra por palavra, fila no Postgres e biblioteca de vídeos (ainda não implementada) | `feature-marketing-v3` | infra (spec) |
+| [v4](v4.md) | 2026-12-28 | Estúdio IA: imagens e vídeos curtos no ComfyUI com os workflows do Open Higgsfield, com a licença de uso comercial de cada modelo (desligado por padrão) | `feature-marketing-v4` | backend (partes 1 e 2), frontend, infra (links nos PRs) |
 
 ## Correções
 
@@ -98,3 +99,15 @@ A [v3](v3.md) especifica o **Gerador de Vídeos** do Marketing:
 - biblioteca de vídeos.
 
 Ainda não está implementada; até lá, as regras da v1 (e o piloto da v2) seguem vigentes.
+
+## v4 em revisão
+
+A [v4](v4.md) acrescenta o **Estúdio IA** na aba Gerar peça:
+
+- 5 modelos de pesos abertos do Open Higgsfield (FLUX 3 Klein, FLUX.2 Klein 4B, Ming-Image 0.2, LTX-2.5 e FLUX.2 Klein 9B), cada um com o selo de uso comercial;
+- o FLUX.2 Klein 9B não permite uso comercial e fica bloqueado;
+- geração no servidor ComfyUI configurado em `NORD_MARKETING_IA_COMFY_URL`, ligada por `NORD_MARKETING_IA_HABILITADO` (padrão `false`);
+- endpoints em `/api/v1/nord-tool/marketing/ia` (MARKETING: LEITURA e ESCRITA);
+- o pacote completo de skills fica em `vendor/open-higgsfield-skills` (submódulo fixado), com o instalador `scripts/open-higgsfield/instalar-skills.ps1`.
+
+Até a integração e um servidor de IA ligado, as regras da v1 (e o piloto da v2) seguem vigentes.

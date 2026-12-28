@@ -6,6 +6,7 @@ Ferramentas de linha de comando da infra, usadas por pessoas e por agentes. Nenh
 |---|---|---|
 | [`specs/specs.mjs`](specs/) | Status, reserva, conclusão e validação das specs ([policies/specs.md](../policies/specs.md)) | Node 20+ |
 | [`java/java-local-run.ps1`](java/java-local-run.ps1) | Maven e testes de um projeto Java pelo Maven embutido do IntelliJ, com o JDK que o projeto exige | PowerShell 5.1+, IntelliJ IDEA, JDK da versão do projeto |
+| [`open-higgsfield/instalar-skills.ps1`](open-higgsfield/instalar-skills.ps1) | Instalar no Claude Code as skills do Open Higgsfield, do submódulo `vendor/open-higgsfield-skills` no commit revisado ([Marketing v4](../features/marketing/v4.md)) | PowerShell 5.1+, git |
 | [`api/newman-run.ps1`](api/newman-run.ps1) | Rodar collections Postman contra a API (endpoints e contratos) | PowerShell 5.1+, Node 18+ |
 | [`../collections/nord-tool/fonte/`](../collections/nord-tool/README.md) | Gerar a collection única da API (todas as rotas, contratos e regras) | Node 20+ |
 
