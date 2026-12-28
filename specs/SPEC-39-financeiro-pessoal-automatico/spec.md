@@ -37,6 +37,7 @@ Tudo é análise. O NordTool não executa compra, venda ou aplicação, e não g
 4. Detectar recorrentes de entrada e saída e gerar o painel do mês.
 5. Analisar os meses anteriores e sugerir o gasto do mês seguinte por categoria.
 6. Perfil de investidor, prospecção pelo perfil e carteira com o melhor aporte do momento, só como análise.
+7. Ler o extrato como um contador (pedido de 28/12/2026): conferir cada movimentação contra o que já está lançado, inclusive à mão, e não duplicar; separar a mesma compra lançada duas vezes de duas compras iguais legítimas; reconhecer transferência entre contas próprias cruzando extratos de bancos diferentes, que não conta como gasto nem como receita; criar as categorias a partir dos lançamentos; anexar o extrato como opção dentro do Financeiro, sem aba própria; e se adaptar a cada novo extrato.
 
 ## Critérios de aceite
 
@@ -49,6 +50,9 @@ Tudo é análise. O NordTool não executa compra, venda ou aplicação, e não g
 - [ ] Questionário de perfil grava o perfil; a prospecção só mostra opções compatíveis, com aviso de que não é recomendação.
 - [ ] Carteira mostra cotação com a hora da última atualização e o atraso escrito, e destaca a ação com melhor aporte pelo critério da P9.
 - [ ] Nada no módulo executa operação financeira.
+- [ ] Um extrato fictício de outro banco com a mesma transferência é pareado com o primeiro e os dois lados saem dos totais de entrada e saída.
+- [ ] Um lançamento manual igual a uma movimentação do extrato não se repete; duas compras iguais no mesmo extrato entram as duas; uma parecida fica marcada para revisar.
+- [ ] Uma movimentação sem categoria conhecida cria a categoria sozinha quando o tipo de gasto é reconhecido.
 - [ ] Testes só com dados fictícios.
 
 ## Depende de
@@ -57,4 +61,4 @@ SPEC-20 para o inventário de dados pessoais (o extrato entra como dado financei
 
 ## Prazo estimado
 
-Cerca de 14 dias úteis (110 horas), em 12 etapas.
+Cerca de 18 dias úteis (140 horas), em 16 etapas (E13 a E16 entraram em 28/12/2026, ver D6).
