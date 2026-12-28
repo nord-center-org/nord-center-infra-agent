@@ -13,4 +13,4 @@ Conferido pelo backend em `origin/develop` em 2026-12-27 (o repositório de SQL 
 | E01 | colunas `id_dono` onde a P1 pedir |
 | E02 | `DDL/125.financeiro_importacao_ddl.sql`: `financeiro_importacao` e `id_importacao` no lançamento. Sem `cd_hash_linha`: o `cd_requisicao` estável de cada movimentação (único) já impede a duplicação |
 | E05 | `DDL/126.financeiro_regra_categoria_ddl.sql`: `financeiro_regra_categoria` (padrão normalizado, tipo, categoria, por dono) |
-| E10 | `financeiro_perfil_investidor` |
+| E10 | `DDL/127.financeiro_perfil_investidor_ddl.sql`: `financeiro_perfil_investidor` (uma linha por dono, códigos das respostas em JSONB) |
