@@ -10,7 +10,7 @@ Retrato atual, escrito na v62 (a v62 não muda o backend). O retroativo completo
 
 ## Endpoints
 
-Base `/api/v1/nord-tool/games`. Módulo de acesso `GAMES`; a emulação usa `GAMES_EMULACAO`, que herda de `GAMES`.
+Base `/api/v1/nord-tool/games`. A coluna de permissão traz só o nome do acesso exigido.
 
 | Método | Rota | Permissão exigida | Saída |
 |---|---|---|---|
