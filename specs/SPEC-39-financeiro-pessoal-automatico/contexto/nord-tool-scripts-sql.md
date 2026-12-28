@@ -12,5 +12,5 @@ Conferido pelo backend em `origin/develop` em 2026-12-27 (o repositório de SQL 
 |---|---|
 | E01 | colunas `id_dono` onde a P1 pedir |
 | E02 | `financeiro_importacao`; `id_importacao` e `cd_hash_linha` no lançamento, índice único por dono + hash |
-| E05 | `financeiro_regra_categoria` |
+| E05 | `DDL/126.financeiro_regra_categoria_ddl.sql`: `financeiro_regra_categoria` (padrão normalizado, tipo, categoria, por dono) |
 | E10 | `financeiro_perfil_investidor` |
