@@ -12,8 +12,9 @@ Conferido em `origin/develop` em 2026-12-27.
 
 | Etapa | Arquivos |
 |---|---|
-| E06 | `components/financeiro/AnexarExtrato.tsx`, `ImportacoesLista.tsx`, `FinanceiroService.ts`, novidades |
-| E07 | `ResumoTab.tsx` (bloco de recorrentes) |
+| E05 | `components/financeiro/EnsinarCategorias.tsx` dentro da aba Anexar extrato, `FinanceiroService.ts` (sugestões e ensinar), tipo `FinanceiroSugestaoCategoria`, novidade |
+| E06 | aba "Anexar extrato" (`components/financeiro/AnexarExtratoTab.tsx`, `?aba=anexar`), `utils/financeiroImportacao.ts` com teste, `FinanceiroService.ts` (importar, listar, desfazer), tipo `FinanceiroImportacao`, novidade |
+| E07 | `components/financeiro/RecorrentesSugeridos.tsx` no `ResumoTab.tsx`, `utils/financeiroRecorrentes.ts` com teste, novidade |
 | E08 | `DashboardTab.tsx`: aviso de fechar quando um extrato anexado já cobre o mês (`extratoCobreOMes` em `utils/financeiroImportacao.ts`, com teste). O painel do mês já se recalcula a cada abertura com os lançamentos importados, e o fechamento segue com um toque (P6) |
 | E09 | bloco "Próximo mês" |
 | E10 | aba `PerfilInvestidorTab.tsx` |
