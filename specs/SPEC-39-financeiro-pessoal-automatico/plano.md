@@ -13,7 +13,7 @@
 | E05 Categorização automática com regras aprendidas | 3 | sql, backend, frontend | Helena | 8–10 h | E02 |
 | E06 Tela de anexar extrato e desfazer importação | 2, 3 | frontend | Helena | 8–10 h | E03, E05 |
 | E07 Recorrentes de entrada e saída detectados | 4 | backend, frontend | Helena | 8–10 h | E05 |
-| E08 Painel de fechamento do mês automático | 4 | backend, frontend | Helena | 6–8 h | E07, P6 |
+| E08 Painel de fechamento do mês automático | 4 | frontend | Helena | 6–8 h | E07, P6 |
 | E09 Análise do passado e gasto sugerido | 5 | backend, frontend | Helena | 8–10 h | E07 |
 | E10 Perfil de investidor | 6 | sql, backend, frontend | Helena | 8–10 h | E01, P8 |
 | E11 Prospecção de investimentos pelo perfil | 6 | backend, frontend | Helena | 10–12 h | E10, P8 |
