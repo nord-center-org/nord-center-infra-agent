@@ -27,6 +27,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Emulação no Nord Games | [`emulacao-games`](emulacao-games/README.md) | [v1](emulacao-games/v1.md) | frontend | piloto |
 | Escadinha | [`escadinha`](escadinha/README.md) | [v3](escadinha/v3.md) | scripts-sql, backend, frontend | ativa |
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
+| Gestão financeira | [`gestao-financeira`](gestao-financeira/README.md) | [v2](gestao-financeira/v2.md) | scripts-sql, backend, frontend | ativa |
 | Menu principal | [`menu-principal`](menu-principal/README.md) | [v2](menu-principal/v2.md) | frontend | ativa |
 | Games | [`games`](games/README.md) | [v61](games/v61.md) | scripts-sql, backend, frontend | ativa |
 | Lugia | [`lugia`](lugia/README.md) | [v8](lugia/v8.md) | scripts-sql, backend, frontend | ativa |
@@ -57,7 +58,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 Estas telas já existiam no app quando o registro começou (rotas do frontend em 2026-10-30, conferidas de novo em 2026-12-18) e ainda não têm pasta. Um pedido que mexa em uma delas é tratado como legado: registre o estado atual em `v1.md` retroativo ([modelo](../templates/feature/v1-retroativo.md)) e entregue o pedido como v2, conforme a policy.
 
 - Autenticação e conta: `/login`, `/cadastro`, `/esqueci-senha`, `/redefinir-senha`, `/conta/senha` (área de segurança: a ficha terá só o que o usuário vê, conforme a policy)
-- Gestão: `/gestao/casamento` (só a aba Artes está registrada, em `casamento-artes`), `/gestao/davi-job`, `/gestao/financeiro`
+- Gestão: `/gestao/casamento` (só a aba Artes está registrada, em `casamento-artes`), `/gestao/davi-job`
 - Mapeamentos: `/mapeamentos/conferencias`
 - Organizacional: `/organizacional/medicoes`, `/organizacional/rte`
 
