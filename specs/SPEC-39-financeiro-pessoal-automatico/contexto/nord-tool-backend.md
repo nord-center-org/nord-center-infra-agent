@@ -18,7 +18,7 @@ Conferido em `origin/develop` em 2026-12-27.
 | E02 | `controller/{read,write}/FinanceiroImportacao*Controller.java` (`/financeiro/importacoes`), `FinanceiroImportacaoServiceImpl`, `FinanceiroImportacaoRepository*`, queries em `financeiro.properties`, porta `service/financeiro/importacao/LeitorExtrato` |
 | E03 | `service/financeiro/importacao/LeitorOfx.java`, `LeitorCsv.java`, `LeitorXlsx.java` e `LeituraTabela.java` (colunas achadas pelo cabeçalho, em português e inglês; sem perfis por banco ainda, P2) |
 | E04 | `pom.xml` (pdfbox), `LeitorPdf.java` |
-| E05 | `service/financeiro/CategorizadorExtrato.java`, regras padrão em `resources/financeiro/` |
+| E05 | `service/financeiro/importacao/CategorizadorExtrato.java` (regras da pessoa, depois palavras comuns para as categorias que ela tem), `FinanceiroRegraCategoriaRepository*`, `GET`/`POST /financeiro/importacoes/categorias` |
 | E07 | `service/financeiro/DetectorRecorrencia.java` |
 | E08 | `FinanceiroProjecaoService` (resumo e aviso), job em `AgendamentoConfig` |
 | E09 | `service/financeiro/AnaliseFinanceira.java` |
