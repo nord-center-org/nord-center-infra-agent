@@ -125,7 +125,7 @@ SPEC-07 E03 ──► E04 ──► E05 ──► E06
 | Extrato PDF | 2 páginas | 2,4 ms ± 0,6 |
 | Extrato PDF | 20 páginas | 20,5 ms ± 5,0 |
 
-Nenhum dos quatro pede otimização agora: as permissões e a projeção ficam em microssegundos, e um extrato de um ano inteiro é lido em menos de 30 ms. A etapa é concluída depois do merge do backend.
+Nenhum dos quatro pede otimização agora: as permissões e a projeção ficam em microssegundos, e, nas amostras sintéticas de até 2.000 linhas e 20 páginas, a leitura do extrato fica abaixo de 30 ms. Cada benchmark de extrato confere no `@Setup`, fora da medição, que todos os lançamentos da amostra são lidos (revisão do Bento). A etapa é concluída depois do merge do backend.
 
 ## E08 — Escala a zero no MCP e no `develop`
 
