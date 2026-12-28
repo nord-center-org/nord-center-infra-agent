@@ -24,4 +24,4 @@ Conferido em `origin/develop` em 2026-12-27.
 | E09 | `service/financeiro/analise/AnaliseFinanceira.java` (médias, mediana, tendência, fora da curva e sugerido com corte só acima do fixo), `FinanceiroAnaliseService*`, `GET /financeiro/analise/{competencia}?pcReserva=` |
 | E10 | `FinanceiroPerfilInvestidor*` |
 | E11 | `service/investimento/TesouroDiretoProvider.java`, `BancoCentralSgsProvider.java`, simulador |
-| E12 | `BrapiCotacaoProvider` (52 semanas), indicador de aporte |
+| E12 | `BrapiCotacaoProvider.media52Semanas` (histórico de 1 ano ou máxima e mínima), cache de 6 h no `CotacaoServiceImpl`, `service/investimento/MelhorAporte.java` (nota 50/30/20 da P9), `FinanceiroAporteService*`, `GET /financeiro/investimentos/aporte?alvos=| E12 | `BrapiCotacaoProvider` (52 semanas), indicador de aporte |pesos=` |
