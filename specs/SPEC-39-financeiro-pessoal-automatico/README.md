@@ -26,7 +26,7 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 | E03 | Leitores de OFX, CSV e XLSX | backend | concluida | zzNICK | `feature-spec-39-e03-ofx-csv-xlsx` | [nord-tool-backend#258](https://github.com/nord-center-org/nord-tool-backend/pull/258) | 2026-12-28 |
 | E04 | Leitor de PDF de extrato | backend | planejada | — | — | — | — |
 | E05 | Categorização automática com regras aprendidas | sql, backend | em-andamento | zzNICK | `feature-spec-39-e05-categorias` | — | 2026-12-27 |
-| E06 | Tela de anexar extrato e desfazer importação | frontend | em-andamento | zzNICK | `feature-spec-39-e06-tela-anexar` | — | 2026-12-27 |
+| E06 | Tela de anexar extrato e desfazer importação | frontend | concluida | zzNICK | `feature-spec-39-e06-tela-anexar` | [nord-tool-frontend#436](https://github.com/nord-center-org/nord-tool-frontend/pull/436) | 2026-12-28 |
 | E07 | Recorrentes de entrada e saída detectados | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e07-recorrentes` | — | 2026-12-27 |
 | E08 | Painel de fechamento do mês automático | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e08-painel-mes` | — | 2026-12-27 |
 | E09 | Análise do passado e gasto sugerido | backend, frontend | planejada | — | — | — | — |
