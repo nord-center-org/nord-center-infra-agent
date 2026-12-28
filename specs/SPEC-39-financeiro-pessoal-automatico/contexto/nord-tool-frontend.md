@@ -18,6 +18,6 @@ Conferido em `origin/develop` em 2026-12-27.
 | E07 | `components/financeiro/RecorrentesSugeridos.tsx` no `ResumoTab.tsx`, `utils/financeiroRecorrentes.ts` com teste, novidade |
 | E08 | `DashboardTab.tsx`: aviso de fechar quando um extrato anexado já cobre o mês (`extratoCobreOMes` em `utils/financeiroImportacao.ts`, com teste). O painel do mês já se recalcula a cada abertura com os lançamentos importados, e o fechamento segue com um toque (P6) |
 | E09 | `components/financeiro/ProximoMes.tsx` no `ResumoTab.tsx` (reserva editável, guardada no aparelho), `utils/financeiroAnalise.ts` com teste, novidade |
-| E10 | aba `PerfilInvestidorTab.tsx` |
+| E10 | aba "Preferências de investimento" (`components/financeiro/PerfilInvestidorTab.tsx`, `?aba=perfil`), `utils/financeiroPerfil.ts` com teste, tipos `FinanceiroPerguntaPerfil` e `FinanceiroPerfilInvestidor`, novidade |
 | E11 | aba `ProspeccaoTab.tsx` |
 | E12 | `components/financeiro/MelhorAporte.tsx` na `InvestimentosTab.tsx` (destaque, nota, alvos e pesos no aparelho, hora e atraso), `utils/financeiroAporte.ts` com teste, novidade |
