@@ -92,6 +92,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | 2026-12-19 | `fix-app-android-chave-nova` | O app 16.0 não atualiza por cima das versões anteriores. Quem tem o app anterior vê no topo a faixa para reinstalar uma única vez (RN-28); os dados continuam na conta. O APK passa a ser gerado pelo workflow "APK assinado" do frontend. | [frontend#415](https://github.com/nord-center-org/nord-tool-frontend/pull/415), [frontend#413](https://github.com/nord-center-org/nord-tool-frontend/pull/413) |
 | 2026-12-21 | `fix-app-android-camera-foto` | No app, o botão de tirar foto do relatório fotográfico abria só a galeria. O app entregava o campo com `capture` ao Android só como escolha de arquivos, e as versões novas do Android abrem direto a galeria. Agora o app abre a câmera (RN-30). App 0.0.0.1 (versionCode 20). | [frontend#419](https://github.com/nord-center-org/nord-tool-frontend/pull/419), infra (este PR) |
 
+| 2026-12-28 | `fix-app-android-apk-download` | O botão "Baixar app Android" entregava o APK como `nordtool.zip`: o Caddy do site publicado não conhece a extensão `.apk` e o servia como `application/zip` (o APK é um zip por dentro). O site passa a mandar `application/vnd.android.package-archive` com `Content-Disposition: attachment` (Caddyfile e nginx.conf), e o celular salva `nordtool.apk`. Sem APK novo. | frontend (link no PR), infra (este PR) |
 
 ## Chave de assinatura
 
