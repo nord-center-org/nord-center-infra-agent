@@ -24,12 +24,12 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 | E01 | Registro da feature e dados por dono | infra | concluida | zzNICK | `docs-spec-39-e01-registro` | [nord-center-infra-agent#409](https://github.com/nord-center-org/nord-center-infra-agent/pull/409), [nord-center-infra-agent#414](https://github.com/nord-center-org/nord-center-infra-agent/pull/414) | 2026-12-28 |
 | E02 | Importação de extrato: dados e processamento seguro | sql, backend | concluida | zzNICK | `feature-spec-39-e02-importacao` | [nord-tool-scripts-sql#136](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/136), [nord-tool-backend#257](https://github.com/nord-center-org/nord-tool-backend/pull/257) | 2026-12-28 |
 | E03 | Leitores de OFX, CSV e XLSX | backend | concluida | zzNICK | `feature-spec-39-e03-ofx-csv-xlsx` | [nord-tool-backend#258](https://github.com/nord-center-org/nord-tool-backend/pull/258) | 2026-12-28 |
-| E04 | Leitor de PDF de extrato | backend | planejada | — | — | — | — |
+| E04 | Leitor de PDF de extrato | backend | em-andamento | zzNICK | `feature-spec-39-e04-pdf` | — | 2026-12-28 |
 | E05 | Categorização automática com regras aprendidas | sql, backend, frontend | concluida | zzNICK | `feature-spec-39-e05-categorias` | [nord-tool-scripts-sql#137](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/137), [nord-tool-backend#259](https://github.com/nord-center-org/nord-tool-backend/pull/259), [nord-tool-frontend#437](https://github.com/nord-center-org/nord-tool-frontend/pull/437) | 2026-12-28 |
 | E06 | Tela de anexar extrato e desfazer importação | frontend | concluida | zzNICK | `feature-spec-39-e06-tela-anexar` | [nord-tool-frontend#436](https://github.com/nord-center-org/nord-tool-frontend/pull/436) | 2026-12-28 |
 | E07 | Recorrentes de entrada e saída detectados | backend, frontend | concluida | zzNICK | `feature-spec-39-e07-recorrentes` | [nord-tool-backend#260](https://github.com/nord-center-org/nord-tool-backend/pull/260), [nord-tool-frontend#438](https://github.com/nord-center-org/nord-tool-frontend/pull/438) | 2026-12-28 |
 | E08 | Painel de fechamento do mês automático | frontend | concluida | zzNICK | `feature-spec-39-e08-painel-mes` | [nord-tool-frontend#439](https://github.com/nord-center-org/nord-tool-frontend/pull/439) | 2026-12-28 |
-| E09 | Análise do passado e gasto sugerido | backend, frontend | planejada | — | — | — | — |
-| E10 | Perfil de investidor | sql, backend, frontend | planejada | — | — | — | — |
-| E11 | Prospecção de investimentos pelo perfil | backend, frontend | planejada | — | — | — | — |
-| E12 | Carteira com cotação e melhor aporte agora | backend, frontend | planejada | — | — | — | — |
+| E09 | Análise do passado e gasto sugerido | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e09-gasto-sugerido` | — | 2026-12-28 |
+| E10 | Perfil de investidor | sql, backend, frontend | em-andamento | zzNICK | `feature-spec-39-e10-perfil` | — | 2026-12-28 |
+| E11 | Prospecção de investimentos pelo perfil | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e11-prospeccao` | — | 2026-12-28 |
+| E12 | Carteira com cotação e melhor aporte agora | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e12-melhor-aporte` | — | 2026-12-28 |
