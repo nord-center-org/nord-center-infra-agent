@@ -20,4 +20,4 @@ Conferido em `origin/develop` em 2026-12-27.
 | E09 | `components/financeiro/ProximoMes.tsx` no `ResumoTab.tsx` (reserva editável, guardada no aparelho), `utils/financeiroAnalise.ts` com teste, novidade |
 | E10 | aba `PerfilInvestidorTab.tsx` |
 | E11 | aba `ProspeccaoTab.tsx` |
-| E12 | `InvestimentosTab.tsx` (destaque, colunas, hora e atraso) |
+| E12 | `components/financeiro/MelhorAporte.tsx` na `InvestimentosTab.tsx` (destaque, nota, alvos e pesos no aparelho, hora e atraso), `utils/financeiroAporte.ts` com teste, novidade |
