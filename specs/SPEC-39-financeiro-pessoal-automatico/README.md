@@ -21,7 +21,7 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E01 | Registro da feature e dados por dono | infra | concluida | zzNICK | `docs-spec-39-e01-registro` | [nord-center-infra-agent#409](https://github.com/nord-center-org/nord-center-infra-agent/pull/409) | 2026-12-28 |
+| E01 | Registro da feature e dados por dono | infra | concluida | zzNICK | `docs-spec-39-e01-registro` | [nord-center-infra-agent#409](https://github.com/nord-center-org/nord-center-infra-agent/pull/409), [nord-center-infra-agent#414](https://github.com/nord-center-org/nord-center-infra-agent/pull/414) | 2026-12-28 |
 | E02 | Importação de extrato: dados e processamento seguro | sql, backend | concluida | zzNICK | `feature-spec-39-e02-importacao` | [nord-tool-scripts-sql#136](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/136), [nord-tool-backend#257](https://github.com/nord-center-org/nord-tool-backend/pull/257) | 2026-12-28 |
 | E03 | Leitores de OFX, CSV e XLSX | backend | concluida | zzNICK | `feature-spec-39-e03-ofx-csv-xlsx` | [nord-tool-backend#258](https://github.com/nord-center-org/nord-tool-backend/pull/258) | 2026-12-28 |
 | E04 | Leitor de PDF de extrato | backend | planejada | — | — | — | — |
