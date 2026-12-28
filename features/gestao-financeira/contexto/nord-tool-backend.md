@@ -13,10 +13,10 @@ Base `/api/v1/nord-tool/financeiro`: lançamentos, resumo, pessoas, categorias, 
 ## Classes
 
 - **Controllers:** `Financeiro{,Mes,Investimento,Importacao,Recorrente}{Read,Write}Controller` (o de recorrentes só lê).
-- **Services:** `FinanceiroServiceImpl`, `FinanceiroProjecaoService`, `FinanceiroInvestimentoService`, `FinanceiroImportacaoServiceImpl`, `FinanceiroRecorrenteServiceImpl`.
+- **Services:** `FinanceiroServiceImpl`, `FinanceiroProjecaoServiceImpl`, `FinanceiroInvestimentoServiceImpl`, `FinanceiroImportacaoServiceImpl`, `FinanceiroRecorrenteServiceImpl`.
 - **Leitura de extrato:** `service/financeiro/importacao/` (`LeitorExtrato` com `LeitorOfx`, `LeitorXlsx`, `LeitorCsv`, `LeituraTabela`, `CategorizadorExtrato`).
 - **Recorrência:** `service/financeiro/recorrencia/DetectorRecorrencia`.
-- **Repositories:** `FinanceiroRepositoryImpl`, `FinanceiroImportacaoRepositoryImpl`, `FinanceiroRegraCategoriaRepositoryImpl`, com as consultas em `query/financeiro.properties` (todas filtram por `:dono`).
+- **Repositories:** `FinanceiroRepositoryImpl`, `FinanceiroImportacaoRepositoryImpl`, `FinanceiroRegraCategoriaRepositoryImpl`, com as consultas em `query/financeiro.properties`, `financeiro_investimento.properties` e `financeiro_projecao.properties`; as do extrato filtram por `:dono`.
 
 ## Cuidados
 
