@@ -17,7 +17,7 @@ Conferido em `origin/develop` em 2026-12-27.
 | E01 | `security/EscopoDono.java`, repositórios do financeiro (filtro por dono) |
 | E02 | `controller/{read,write}/FinanceiroImportacao*Controller.java` (`/financeiro/importacoes`), `FinanceiroImportacaoServiceImpl`, `FinanceiroImportacaoRepository*`, queries em `financeiro.properties`, porta `service/financeiro/importacao/LeitorExtrato` |
 | E03 | `service/financeiro/importacao/LeitorOfx.java`, `LeitorCsv.java`, `LeitorXlsx.java` e `LeituraTabela.java` (colunas achadas pelo cabeçalho, em português e inglês; sem perfis por banco ainda, P2) |
-| E04 | `pom.xml` (pdfbox), `LeitorPdf.java` |
+| E04 | `pom.xml` (pdfbox 3.0.8), `service/financeiro/importacao/LeitorPdf.java` (texto no servidor, sem IA) e `LeituraTextoExtrato.java` (perfil genérico: data, descrição, valor e saldo opcional; sinal por "-", D ou C) |
 | E05 | `service/financeiro/importacao/CategorizadorExtrato.java` (regras da pessoa, depois palavras comuns para as categorias que ela tem), `FinanceiroRegraCategoriaRepository*`, `GET`/`POST /financeiro/importacoes/categorias` |
 | E07 | `service/financeiro/recorrencia/DetectorRecorrencia.java`, `FinanceiroRecorrenteService*`, `GET /financeiro/recorrencias/sugeridas` |
 | E08 | nada: o painel e o fechamento que já existem bastaram; o aviso usa a lista de importações da E02 |
