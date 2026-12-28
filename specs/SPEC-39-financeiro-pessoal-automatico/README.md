@@ -23,7 +23,7 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 |---|---|---|---|---|---|---|---|
 | E01 | Registro da feature e dados por dono | infra | em-andamento | zzNICK | `docs-spec-39-e01-registro` | — | 2026-12-27 |
 | E02 | Importação de extrato: dados e processamento seguro | sql, backend | concluida | zzNICK | `feature-spec-39-e02-importacao` | [nord-tool-scripts-sql#136](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/136), [nord-tool-backend#257](https://github.com/nord-center-org/nord-tool-backend/pull/257) | 2026-12-28 |
-| E03 | Leitores de OFX, CSV e XLSX | backend | em-andamento | zzNICK | `feature-spec-39-e03-ofx-csv-xlsx` | — | 2026-12-27 |
+| E03 | Leitores de OFX, CSV e XLSX | backend | concluida | zzNICK | `feature-spec-39-e03-ofx-csv-xlsx` | [nord-tool-backend#258](https://github.com/nord-center-org/nord-tool-backend/pull/258) | 2026-12-28 |
 | E04 | Leitor de PDF de extrato | backend | planejada | — | — | — | — |
 | E05 | Categorização automática com regras aprendidas | sql, backend | em-andamento | zzNICK | `feature-spec-39-e05-categorias` | — | 2026-12-27 |
 | E06 | Tela de anexar extrato e desfazer importação | frontend | em-andamento | zzNICK | `feature-spec-39-e06-tela-anexar` | — | 2026-12-27 |
