@@ -78,3 +78,8 @@
 ## Registro da E03
 
 - O PR [#283](https://github.com/nord-center-org/nord-center-infra-agent/pull/283) integrou a consulta de contexto por funcionalidade em Develop. A consulta é de leitura, limitada ao catálogo e ao contexto do repositório solicitado; não exige token de GitHub nem devolve o contexto de outro projeto.
+
+## Correção do recorte E04 após #290
+
+- A seleção de cada caso declara se exige obra/fase. Os cabeçalhos padrão da suíte geral não são prova dessa dependência; consultas pessoais/independentes não preparam fase nem enviam esses cabeçalhos. Entrega, Controle de Chaves, Placas e o caso contextual da Escadinha continuam com preparação e guarda; o caso de Escadinha sem obra continua sem contexto. A revisão do #290 identificou o salto indevido de Meus Dados, Bloco de Notas e Treinos quando a conta não tem fase ou tem múltiplas fases. Conferido com o código do backend e fichas das funcionalidades.
+- A collection geral permanece intacta. Esta correção não conclui E04: o aceite com backend local, base isolada e conta de QA continua pendente.
