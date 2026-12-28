@@ -5,7 +5,7 @@
 | ID | SPEC-19 |
 | Tipo | implementacao |
 | Prioridade | P3 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-06, SPEC-15 |
 | Depende de | SPEC-15 (outbox e idempotência) e SPEC-06 (medição). O broker dedicado depende da SPEC-07. |
@@ -13,7 +13,7 @@
 
 Tirar da requisição do usuário o trabalho que demora ou que depende de serviço externo. A tarefa vai para uma fila, processada por um *worker* com retry, e as que falham sempre vão para uma fila de mensagens mortas (DLQ) em vez de travar as outras. A própria lista diz "ver necessidade", então a spec começa medindo e só adota um broker se os números justificarem.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 
