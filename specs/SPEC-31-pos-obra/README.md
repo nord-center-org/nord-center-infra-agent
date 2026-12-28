@@ -5,7 +5,7 @@
 | ID | SPEC-31 |
 | Tipo | implementacao |
 | Prioridade | P2 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-21, SPEC-09 |
 | Depende de | SPEC-21, SPEC-09. |
@@ -13,7 +13,7 @@
 
 Assistência técnica com garantia e SLA, manutenção preventiva, condomínio, locação e venda, mais uma versão simplificada do controle de obras para reformas do próprio condomínio.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 

@@ -5,7 +5,7 @@
 | ID | SPEC-33 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-22 |
 | Depende de | SPEC-22. |
@@ -13,7 +13,7 @@
 
 Cupons de parceria criados pelo ADM; código de indicação de cada usuário com desconto e até isenção de mensalidades; campanhas propostas pela Helena e aprovadas pelos donos; desconto de trabalho social (40%) e de membros de construtora.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md). Veio do plano unificado ([../plano-unificado/README.md](../plano-unificado/README.md)) e entra no plano de specs depois da aprovação do responsável.
 
 ## Etapas
 

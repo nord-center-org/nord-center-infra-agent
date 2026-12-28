@@ -5,7 +5,7 @@
 | ID | SPEC-09 |
 | Tipo | implementacao |
 | Prioridade | P0 da evolução |
-| Plano | pendente |
+| Plano | aprovado 2026-12-27 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | SPEC-03 |
 | Depende de | SPEC-03 (Spring Boot novo, que o Spring Modulith exige), SPEC-01 (tamanho de PR e ADR da política de testes). Começa logo depois do MVP comercial (onda A), com a SPEC-03 já concluída no MVP. Os módulos vendidos são os primeiros a migrar. O item 5 (front) fica para depois da SPEC-05, para a reorganização das pastas ter testes protegendo. |
@@ -13,7 +13,7 @@
 
 Reorganizar o código por domínio de negócio (bounded contexts) em vez de por camada técnica. As regras passam a morar em entidades e objetos de valor do domínio, com a persistência isolada atrás de interfaces. A refatoração é incremental, um contexto por vez, sem mudar comportamento.
 
-Detalhes em [spec.md](spec.md). **Plano de implementação proposto, aguardando aprovação** ([plano.md](plano.md), [decisoes.md](decisoes.md)).
+Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprovado; as decisões estão em [decisoes.md](decisoes.md).
 
 ## Etapas
 
