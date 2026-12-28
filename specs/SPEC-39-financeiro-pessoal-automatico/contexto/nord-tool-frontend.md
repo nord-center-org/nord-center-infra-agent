@@ -12,7 +12,7 @@ Conferido em `origin/develop` em 2026-12-27.
 
 | Etapa | Arquivos |
 |---|---|
-| E06 | `components/financeiro/AnexarExtrato.tsx`, `ImportacoesLista.tsx`, `FinanceiroService.ts`, novidades |
+| E06 | aba "Anexar extrato" (`components/financeiro/AnexarExtratoTab.tsx`, `?aba=anexar`), `utils/financeiroImportacao.ts` com teste, `FinanceiroService.ts` (importar, listar, desfazer), tipo `FinanceiroImportacao`, novidade |
 | E07 | `ResumoTab.tsx` (bloco de recorrentes) |
 | E08 | `DashboardTab.tsx`, `PainelMes.tsx` |
 | E09 | bloco "Próximo mês" |
