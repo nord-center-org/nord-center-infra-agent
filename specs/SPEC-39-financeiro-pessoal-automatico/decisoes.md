@@ -41,6 +41,20 @@
 - **Alternativas descartadas:** dono individual só nas tabelas novas (os importados sumiriam das abas atuais para perfis de equipe).
 - **Decidido por:** agente (Claude Code, Helena), dentro da resposta da P1
 
+### D6 — Leitura como contador entra como E13 a E16
+
+- **Decisão:** o pedido de 28/12/2026 do Nicolas (conferir contra o que já está lançado, inclusive à mão; duplicada x igual legítima; transferência entre contas próprias; categorias criadas sozinhas; anexar dentro do Financeiro) entra como etapas novas, sem reabrir as concluídas.
+- **Por quê:** a política de specs não reabre etapa concluída; o comportamento novo muda a importação da E02, a categorização da E05 e a tela da E06.
+- **Alternativas descartadas:** reabrir E02, E05 e E06.
+- **Decidido por:** agente (Claude Code, Helena), pelo pedido do Nicolas ("Faz essa pesquisa e as alterações, já em develop")
+
+### D7 — O que veio de outros apps e planilhas
+
+- **Decisão:** trazer quatro práticas: (1) casar o importado com o lançado à mão pelo mesmo valor e data próxima, um para um, mantendo o manual (YNAB casa até 10 dias; o Actual olha 5 dias antes e compara o nome); (2) parear transferência pela saída e entrada no mesmo valor em contas diferentes, com data próxima e descrição de transferência, e deixar fora de gasto e receita (Mobills e Organizze registram transferência como tipo próprio; o DocuClipper aprova sozinho só o par exato e manda o resto para revisão); (3) categorias com os nomes das planilhas de controle mensal mais comuns, criadas conforme aparecem; (4) uma fila "Revisar" para o que ficou em dúvida, em vez de decidir no escuro.
+- **Por quê:** é o que esses apps fazem para não duplicar e não inflar gasto e receita com dinheiro que só mudou de banco.
+- **Fontes:** YNAB, "Approving and matching transactions" (support.ynab.com); Actual Budget, "How transaction reconciliation works" (medium.com/actualbudget); DocuClipper, "Transfers analysis" (docuclipper.com/docs); Mobills, "How to register a transfer between accounts" (mobills.zendesk.com). Conferidas em 2026-12-28.
+- **Decidido por:** agente (Claude Code, Helena)
+
 ## Perguntas ao responsável
 
 <!--
@@ -119,3 +133,24 @@ Ao responder, mantenha a pergunta e preencha: "- **Resposta:** <texto> (AAAA-MM-
 - **Recomendação:** guardar 10% das entradas recorrentes, editável.
 - **Decidir em:** E09
 - **Resposta:** usar a recomendação: reserva de 10% das entradas recorrentes, editável. (2026-12-27, zzNICK)
+
+### P11 — Quando um lançamento já existente é a mesma movimentação do extrato?
+
+- **Contexto:** ele pediu que a importação "bata com os lançamentos manuais pra ver se não teve nada duplicado".
+- **Recomendação:** mesmo tipo e valor, de 5 dias antes a 3 depois. Manual: casa e fica o manual, marcado como pago. De outro extrato da mesma conta, com a mesma data e descrição parecida: repetida. Outro caso com mesmo valor e data próxima: entra marcado "Revisar". Linhas iguais no mesmo extrato entram todas.
+- **Decidir em:** E13
+- **Resposta:** usar a recomendação, que segue o que ele descreveu no pedido de 28/12/2026 ("Faz essa pesquisa e as alterações, já em develop"); ele pode mudar a regra depois. (2026-12-28, zzNICK)
+
+### P12 — Quando duas movimentações são transferência entre contas próprias?
+
+- **Contexto:** "tirou de um banco e mandou pro outro" não é gasto nem receita.
+- **Recomendação:** saída e entrada no mesmo valor, em contas diferentes, até 3 dias de diferença, e os dois lados com palavra de transferência (Pix, TED, DOC, transferência, mesma titularidade) ou o nome da pessoa. Fica fora dos totais, com "Não é transferência" para desfazer.
+- **Decidir em:** E14
+- **Resposta:** usar a recomendação, que segue o que ele descreveu no pedido de 28/12/2026 ("Faz essa pesquisa e as alterações, já em develop"); ele pode mudar a regra depois. (2026-12-28, zzNICK)
+
+### P13 — Que categorias o NordTool cria sozinho?
+
+- **Contexto:** ele quer que as categorias nasçam dos lançamentos, sem ficar preso às que existem.
+- **Recomendação:** criar só para tipos de gasto reconhecidos, com os nomes das planilhas mais comuns (lista na E15); o resto fica em "A classificar" para ele ensinar.
+- **Decidir em:** E15
+- **Resposta:** usar a recomendação, que segue o que ele descreveu no pedido de 28/12/2026 ("Faz essa pesquisa e as alterações, já em develop"); ele pode mudar a regra depois. (2026-12-28, zzNICK)

@@ -18,10 +18,15 @@
 | E10 Perfil de investidor | 6 | sql, backend, frontend | Helena | 8–10 h | E01, P8 |
 | E11 Prospecção de investimentos pelo perfil | 6 | backend, frontend | Helena | 10–12 h | E10, P8 |
 | E12 Carteira com cotação e melhor aporte agora | 6 | backend, frontend | Helena | 8–10 h | E01, P7, P9 |
+| E13 Conferência contra o que já está lançado | 7 | sql, backend | Helena | 8–10 h | E02, P11 |
+| E14 Transferência entre contas próprias | 7 | backend | Helena | 6–8 h | E13, P12 |
+| E15 Categorias criadas a partir dos lançamentos | 7 | backend | Helena | 4–6 h | E05, P13 |
+| E16 Anexar dentro do Financeiro e revisar o que foi achado | 7 | frontend | Helena | 6–8 h | E13, E14, E15 |
 
 **Ordem e paralelismo:**
 
 - **Caminho do extrato:** E01 → E02 → (E03, E04 e E05 em paralelo, cada uma em arquivos próprios) → E06 → E07 → (E08 e E09).
+- **Leitura como contador (D6):** E13 → (E14 e E15) → E16. Pedido de 28/12/2026 depois da primeira entrega.
 - **Caminho dos investimentos:** E10 → E11, e a E12 anda sozinha depois da E01. Pode correr junto com o caminho do extrato.
 - **Telas:** as telas desta spec são da própria Gestão financeira e ficam com a Helena. O Bento segue nos jogos; se ele assumir telas no futuro, a divisão fica registrada em [divisao-do-trabalho.md](../plano-unificado/divisao-do-trabalho.md), sem duplicar.
 - **Cada etapa** sai em partes de até 500 linhas pela branch mãe (SPEC-01 E03), na ordem SQL → backend → frontend → infra.
@@ -160,6 +165,52 @@ A aba Investimentos já tem ativos, operações, proventos e cotação da brapi.
 
 **Aceite:** com cotações simuladas, o destaque cai na ação esperada pelo critério; a hora e o atraso aparecem; nenhum botão compra ou vende.
 
+## E13 — Conferência contra o que já está lançado
+
+O extrato passa a dizer de que conta é (nome livre, como "Banco A"; o OFX já traz o banco). Antes de lançar, cada movimentação é conferida contra os lançamentos do mesmo dono no mesmo tipo e valor, de 5 dias antes a 3 dias depois (P11):
+
+- **Repetida:** a mesma linha de um extrato anterior da mesma conta (mesma data e descrição parecida) não entra de novo.
+- **Já lançada à mão:** um lançamento manual com o mesmo valor e data próxima conta como a mesma movimentação. O manual fica, é marcado como pago ou recebido, e o extrato não cria outro. Cada lançamento existente só casa com uma movimentação.
+- **Iguais legítimas:** duas linhas iguais dentro do mesmo extrato são duas compras e entram as duas, porque o banco não repete linha.
+- **Parecida:** mesmo valor e data próxima, mas descrição diferente e não manual: entra marcada "Revisar", com o motivo, para a pessoa manter ou apagar.
+
+**Execução:**
+
+1. 🤖 sql: colunas novas em `financeiro_importacao` (conta e contagens: já lançadas, transferências, para revisar, categorias novas) e em `financeiro_lancamento` (conta, revisar e motivo, transferência e par).
+2. 🤖 backend: `ConciliadorExtrato` (regra acima), conta no upload, `POST /financeiro/lancamentos/{id}/revisado` e a lista do que foi achado na resposta da importação; testes com extratos fictícios.
+
+**Aceite:** com um manual fictício e duas compras iguais no extrato, uma casa com o manual e a outra entra; o mesmo extrato de novo não lança nada; uma parecida entra marcada.
+
+## E14 — Transferência entre contas próprias
+
+Uma saída numa conta e uma entrada no mesmo valor em outra conta, com até 3 dias de diferença e descrição de transferência (Pix, TED, DOC, transferência, o nome da própria pessoa) nos dois lados, viram um par de transferência (P12). O par vai para "Transferência entre contas" e sai dos totais de entrada e saída, do resumo e da análise. Funciona também depois: quando o extrato do segundo banco chega dias depois, ele pareia com o que o primeiro já lançou. "Não é transferência" desfaz o par, e desfazer uma importação solta o outro lado.
+
+**Execução:**
+
+1. 🤖 backend: `ParTransferencia`, totais sem transferência no resumo e na análise, `POST /financeiro/lancamentos/{id}/desfazer-transferencia`; testes com dois bancos fictícios.
+
+**Aceite:** dois extratos fictícios de bancos diferentes com uma transferência de um para o outro: o par aparece e o resumo do mês não muda com ela.
+
+## E15 — Categorias criadas a partir dos lançamentos
+
+Quando a movimentação é de um tipo de gasto reconhecido e a pessoa não tem categoria para ele, a categoria é criada sozinha com o nome das planilhas mais usadas (P13): Mercado, Alimentação fora, Transporte, Combustível, Moradia, Contas da casa, Saúde, Educação, Lazer, Compras, Assinaturas, Pets, Viagem, Cuidados pessoais, Impostos e tarifas, Investimentos; e nas entradas Salário, Rendimentos e Estornos. O que não for reconhecido continua em "A classificar", e as regras que a pessoa ensina continuam valendo primeiro.
+
+**Execução:**
+
+1. 🤖 backend: dicionário de tipos de gasto com o nome da categoria a criar, contagem de categorias novas na importação; testes.
+
+**Aceite:** um extrato fictício com uma compra de farmácia e nenhuma categoria de saúde cria "Saúde" e lança nela.
+
+## E16 — Anexar dentro do Financeiro e revisar o que foi achado
+
+A aba "Anexar extrato" sai. Anexar vira um botão no topo do Financeiro, que abre a janela de anexar com o nome da conta. Depois de ler, a janela mostra o que o contador achou: quantos entraram, quantos já estavam lançados (à mão ou antes), as transferências entre contas e as parecidas para revisar, cada uma com "Manter" ou "Apagar" (e "Não é transferência"). O Extrato mostra a marca "Revisar" e "Transferência", e os totais da tela não contam transferência. O endereço antigo `?aba=anexar` abre a janela.
+
+**Execução:**
+
+1. 🤖 frontend: botão e janela de anexar, painel do que foi achado, marcas no Extrato e totais sem transferência; testes.
+
+**Aceite:** a tela não tem mais a aba; anexar pelo botão mostra os números e as listas; as ações de revisar funcionam.
+
 ## Branches sugeridas
 
 | Etapa | Branch |
@@ -176,6 +227,10 @@ A aba Investimentos já tem ativos, operações, proventos e cotação da brapi.
 | E10 | `feature-spec-39-e10-perfil` |
 | E11 | `feature-spec-39-e11-prospeccao` |
 | E12 | `feature-spec-39-e12-melhor-aporte` |
+| E13 | `feature-spec-39-e13-conferencia` |
+| E14 | `feature-spec-39-e14-transferencia` |
+| E15 | `feature-spec-39-e15-categorias-novas` |
+| E16 | `feature-spec-39-e16-anexar-no-financeiro` |
 
 ## Riscos
 
