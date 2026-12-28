@@ -75,7 +75,7 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 
 1. 🤖 Parte 1: `javax` → `jakarta` pelo OpenRewrite, com o comando registrado no PR para quem revisa reproduzir.
 2. 🤖 Parte 2: parent 3.5, springdoc, rotas, `SecurityConfig`, `JwtAuthenticationFilter` e `dependabot.yml`.
-3. 👤 **Nicolas (dono):** depois do merge da parte 2, abrir o NordTool publicado e passar pelos fluxos principais (login, Obras, Lugia, anexos). Conferir: nenhum erro 403/404 novo nos fluxos e o Swagger abrindo. **Confirmado:** pendente (2026-12-28: a Helena conferiu no site publicado, com a conta do Nicolas, o login, a Entrega da obra, o Relatório fotográfico com as fotos carregando e a Lugia, sem erro; falta o Swagger, cujo endereço do backend não está na infra)
+3. 👤 **Nicolas (dono):** depois do merge da parte 2, abrir o NordTool publicado e passar pelos fluxos principais (login, Obras, Lugia, anexos). Conferir: nenhum erro 403/404 novo nos fluxos e o Swagger abrindo. **Confirmado:** sim (2026-12-28, zzNICK; a Helena conferiu no site publicado, com a conta do Nicolas e a pedido dele, o login, a Entrega da obra, o Relatório fotográfico com as fotos carregando e a Lugia, sem erro. O Swagger fica desligado no publicado por configuração (`springdoc` desligado em `application-railway.yaml` e `application-docker.yaml`, e o `SecurityConfig` só libera as rotas dele no perfil local), então a conferência dele é local: o jar do develop, no perfil local e em Java 21, abriu `/swagger-ui/index.html` e `/v3/api-docs` com 377 rotas. Ligar o Swagger no publicado fica para decisão do Nicolas)
 
 **Aceite:** `mvn verify`, PMD, SpotBugs e as duas guardas verdes no Boot 3.5; fluxos principais conferidos no ambiente publicado.
 
