@@ -55,6 +55,13 @@
 - **Fontes:** YNAB, "Approving and matching transactions" (support.ynab.com); Actual Budget, "How transaction reconciliation works" (medium.com/actualbudget); DocuClipper, "Transfers analysis" (docuclipper.com/docs); Mobills, "How to register a transfer between accounts" (mobills.zendesk.com). Conferidas em 2026-12-28.
 - **Decidido por:** agente (Claude Code, Helena)
 
+### D8 — Manual só casa se combinar; Pix sem sinal de conta própria fica para confirmar
+
+- **Decisão:** ajuste da P11 e da P12 depois da revisão do plano. (1) Um lançamento manual só conta como a mesma movimentação se a descrição combinar (ou o nome da categoria, se ele não tem descrição) ou se a categoria provável do extrato for a dele; senão a movimentação entra marcada "Revisar". (2) O par de transferência só sai dos totais sozinho quando um lado diz que é da própria pessoa (mesma titularidade, entre contas, o nome dela ou o nome da outra conta); só "Pix" ou "TED" dos dois lados fica como "Pode ser transferência", com "É transferência" para confirmar.
+- **Por quê:** a revisão automática do #425 mostrou dois erros possíveis: um gasto de R$ 100 no posto sumir porque havia R$ 100 de mercado à mão, e um Pix pago a uma loja e outro recebido de um cliente saírem dos totais. Sobrar um lançamento para apagar é melhor do que sumir um gasto.
+- **Alternativas descartadas:** casar só por valor e data (como o YNAB); parear qualquer Pix nos dois lados.
+- **Decidido por:** agente (Claude Code, Helena), dentro das respostas da P11 e da P12
+
 ## Perguntas ao responsável
 
 <!--
