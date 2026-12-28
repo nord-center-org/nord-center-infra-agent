@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável; a SPEC-39 veio de um pedido de Nicolas em 27/12/2026. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 14 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 24 de 268 concluídas, 45 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 14 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 25 de 268 concluídas, 44 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -53,7 +53,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-36 | Músicos: bandas, palco e VS | implementacao | P2 | não | 🔴 Bloqueada (SPEC-25) | ▱▱▱▱▱▱▱▱▱▱ 0/7 | [SPEC-36-musicos-bandas](SPEC-36-musicos-bandas/README.md) |
 | SPEC-37 | Games: nomes novos, ECA Digital e moderação | implementacao | P1 | não | 🟡 Em aberto | ▰▰▰▰▱▱▱▱▱▱ 2/5 · 2 em andamento | [SPEC-37-games-nomes-eca](SPEC-37-games-nomes-eca/README.md) |
 | SPEC-38 | E-mail transacional | implementacao | P1 | item 14 (avisos de cobrança) | 🟡 Em aberto | ▰▰▰▱▱▱▱▱▱▱ 2/6 · 3 em andamento | [SPEC-38-email-transacional](SPEC-38-email-transacional/README.md) |
-| SPEC-39 | Gestão financeira pessoal automática | implementacao | P1 | não | 🟡 Em aberto | ▱▱▱▱▱▱▱▱▱▱ 0/12 · 7 em andamento | [SPEC-39-financeiro-pessoal-automatico](SPEC-39-financeiro-pessoal-automatico/README.md) |
+| SPEC-39 | Gestão financeira pessoal automática | implementacao | P1 | não | 🟡 Em aberto | ▰▱▱▱▱▱▱▱▱▱ 1/12 · 6 em andamento | [SPEC-39-financeiro-pessoal-automatico](SPEC-39-financeiro-pessoal-automatico/README.md) |
 
 ## Como começar uma spec
 
