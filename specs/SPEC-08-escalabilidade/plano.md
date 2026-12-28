@@ -58,6 +58,8 @@ SPEC-07 E03 ──► E04 ──► E05 ──► E06
 
 **Aceite:** com duas instâncias, cada tarefa agendada roda uma vez por ciclo.
 
+**Nota da execução (2026-12-28):** o passo 1 está no [SQL #141](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/141): tabela `trava_agendamento` (DDL 130), com os prefixos da casa; o backend passa os nomes das colunas ao `JdbcTemplateLockProvider` do ShedLock e usa a hora do banco. A constraint do bootstrap já existe (`usuario.nm_email` é `UNIQUE` e há `ux_usuario_email_lower`); falta o backend tratar a chave duplicada na réplica que perde a corrida, que hoje derrubaria a subida dela. O passo 3 espera o passo 2: os runs agendados do `Backup` falharam em 26 e 27/12.
+
 ## E03 — SSE da Lugia e sessões do MCP
 
 **O que fazer:** a rota SSE da Lugia ganha um limite de leitura maior e manda um aviso de reconexão no desligamento; o chat do front reconecta sozinho e continua de onde parou, como o canal de avisos da Lugia (`utils/lugiaTempoReal`) já faz. O MCP segue com uma réplica, como o ADR-010 exige (P2).
