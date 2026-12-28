@@ -27,7 +27,7 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 | E04 | Leitor de PDF de extrato | backend | planejada | — | — | — | — |
 | E05 | Categorização automática com regras aprendidas | sql, backend, frontend | concluida | zzNICK | `feature-spec-39-e05-categorias` | [nord-tool-scripts-sql#137](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/137), [nord-tool-backend#259](https://github.com/nord-center-org/nord-tool-backend/pull/259), [nord-tool-frontend#437](https://github.com/nord-center-org/nord-tool-frontend/pull/437) | 2026-12-28 |
 | E06 | Tela de anexar extrato e desfazer importação | frontend | concluida | zzNICK | `feature-spec-39-e06-tela-anexar` | [nord-tool-frontend#436](https://github.com/nord-center-org/nord-tool-frontend/pull/436) | 2026-12-28 |
-| E07 | Recorrentes de entrada e saída detectados | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e07-recorrentes` | — | 2026-12-27 |
+| E07 | Recorrentes de entrada e saída detectados | backend, frontend | concluida | zzNICK | `feature-spec-39-e07-recorrentes` | [nord-tool-backend#260](https://github.com/nord-center-org/nord-tool-backend/pull/260), [nord-tool-frontend#438](https://github.com/nord-center-org/nord-tool-frontend/pull/438) | 2026-12-28 |
 | E08 | Painel de fechamento do mês automático | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e08-painel-mes` | — | 2026-12-27 |
 | E09 | Análise do passado e gasto sugerido | backend, frontend | planejada | — | — | — | — |
 | E10 | Perfil de investidor | sql, backend, frontend | planejada | — | — | — | — |
