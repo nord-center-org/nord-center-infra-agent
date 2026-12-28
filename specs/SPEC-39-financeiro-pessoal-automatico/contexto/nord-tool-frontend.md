@@ -13,7 +13,7 @@ Conferido em `origin/develop` em 2026-12-27.
 | Etapa | Arquivos |
 |---|---|
 | E06 | `components/financeiro/AnexarExtrato.tsx`, `ImportacoesLista.tsx`, `FinanceiroService.ts`, novidades |
-| E07 | `ResumoTab.tsx` (bloco de recorrentes) |
+| E07 | `components/financeiro/RecorrentesSugeridos.tsx` no `ResumoTab.tsx`, `utils/financeiroRecorrentes.ts` com teste, novidade |
 | E08 | `DashboardTab.tsx`, `PainelMes.tsx` |
 | E09 | bloco "Próximo mês" |
 | E10 | aba `PerfilInvestidorTab.tsx` |

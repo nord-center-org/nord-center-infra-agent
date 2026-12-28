@@ -19,7 +19,7 @@ Conferido em `origin/develop` em 2026-12-27.
 | E03 | `service/financeiro/importacao/LeitorOfx.java`, `LeitorCsv.java`, `LeitorXlsx.java`, perfis em `resources/financeiro/bancos/` |
 | E04 | `pom.xml` (pdfbox), `LeitorPdf.java` |
 | E05 | `service/financeiro/CategorizadorExtrato.java`, regras padrão em `resources/financeiro/` |
-| E07 | `service/financeiro/DetectorRecorrencia.java` |
+| E07 | `service/financeiro/recorrencia/DetectorRecorrencia.java`, `FinanceiroRecorrenteService*`, `GET /financeiro/recorrencias/sugeridas` |
 | E08 | `FinanceiroProjecaoService` (resumo e aviso), job em `AgendamentoConfig` |
 | E09 | `service/financeiro/AnaliseFinanceira.java` |
 | E10 | `FinanceiroPerfilInvestidor*` |
