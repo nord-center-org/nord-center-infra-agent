@@ -34,6 +34,6 @@ A Gestão financeira (`/gestao/financeiro`) passa a se alimentar sozinha: a pess
 | E11 | Prospecção de investimentos pelo perfil | backend, frontend | concluida | zzNICK | `feature-spec-39-e11-prospeccao` | [nord-tool-backend#265](https://github.com/nord-center-org/nord-tool-backend/pull/265), [nord-tool-frontend#444](https://github.com/nord-center-org/nord-tool-frontend/pull/444) | 2026-12-28 |
 | E12 | Carteira com cotação e melhor aporte agora | backend, frontend | em-andamento | zzNICK | `feature-spec-39-e12-melhor-aporte` | — | 2026-12-28 |
 | E13 | Conferência contra o que já está lançado | sql, backend | concluida | zzNICK | `feature-spec-39-e13-conferencia` | [nord-tool-scripts-sql#139](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/139), [nord-tool-backend#266](https://github.com/nord-center-org/nord-tool-backend/pull/266) | 2026-12-28 |
-| E14 | Transferência entre contas próprias | backend | em-andamento | zzNICK | `feature-spec-39-e14-transferencia` | — | 2026-12-28 |
+| E14 | Transferência entre contas próprias | backend | concluida | zzNICK | `feature-spec-39-e14-transferencia` | [nord-tool-backend#267](https://github.com/nord-center-org/nord-tool-backend/pull/267) | 2026-12-28 |
 | E15 | Categorias criadas a partir dos lançamentos | backend | em-andamento | zzNICK | `feature-spec-39-e15-categorias-novas` | — | 2026-12-28 |
 | E16 | Anexar dentro do Financeiro e revisar o que foi achado | frontend | em-andamento | zzNICK | `feature-spec-39-e16-anexar-no-financeiro` | — | 2026-12-28 |
