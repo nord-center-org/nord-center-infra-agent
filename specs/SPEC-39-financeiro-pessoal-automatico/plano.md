@@ -9,7 +9,7 @@
 | E01 Registro da feature e dados por dono | 1 | infra | Helena | 2–3 h | P1 |
 | E02 Importação de extrato: dados e processamento seguro | 2 | sql, backend | Helena | 10–12 h | E01, P4, P5 |
 | E03 Leitores de OFX, CSV e XLSX | 2 | backend | Helena | 10–12 h | E02, P2 |
-| E04 Leitor de PDF de extrato | 2 | backend | Helena | 8–10 h | E02, P3 |
+| E04 Leitor de PDF de extrato | 2 | backend, frontend | Helena | 8–10 h | E02, P3 |
 | E05 Categorização automática com regras aprendidas | 3 | sql, backend, frontend | Helena | 8–10 h | E02 |
 | E06 Tela de anexar extrato e desfazer importação | 2, 3 | frontend | Helena | 8–10 h | E03, E05 |
 | E07 Recorrentes de entrada e saída detectados | 4 | backend, frontend | Helena | 8–10 h | E05 |
