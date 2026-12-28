@@ -24,6 +24,6 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 | E01 | Medir as consultas | backend, infra | bloqueada | — | — | — | — |
 | E02 | Índices das consultas mais caras | sql | bloqueada | — | — | — | — |
 | E03 | Consultas otimizadas | backend | bloqueada | — | — | — | — |
-| E04 | CQRS verificado | backend, infra | bloqueada | — | — | — | — |
+| E04 | CQRS verificado | backend, infra | em-andamento | zzNICK | `refactor-spec-18-e04-cqrs` | — | 2026-12-28 |
 | E05 | Réplica de leitura com roteamento | backend, infra | bloqueada | — | — | — | — |
 | E06 | Particionamento das tabelas que crescem | sql, backend | bloqueada | — | — | — | — |
