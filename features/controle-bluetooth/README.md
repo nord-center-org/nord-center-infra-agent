@@ -35,7 +35,7 @@ No app Android, o celular vira um controle de videogame Bluetooth do computador.
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
-| [v4](v4.md) | 2026-12-24 | Menos atraso no envio para o PC (app 1.1.1.4) | `feature-controle-bluetooth-v4` | frontend (link no PR), infra (este PR) |
+| [v4](v4.md) | 2026-12-24 | Menos atraso no envio para o PC (app 1.1.9.3) | `feature-controle-bluetooth-v4` | frontend (link no PR), infra (este PR) |
 | [v3](v3.md) | 2026-12-20 | Controle com o nome da pessoa e app 0.0.0.0 | `feature-controle-bluetooth-v3` | frontend (link no PR), infra (este PR) |
 | [v2](v2.md) | 2026-12-19 | Botões personalizáveis e passo a passo da Steam (app 17.0) | `feature-controle-bluetooth-v2` | frontend (link no PR), infra (este PR) |
 | [v1](v1.md) | 2026-12-19 | Celular como gamepad Bluetooth do PC (app 16.0) | `feature-controle-bluetooth` | [frontend#411](https://github.com/nord-center-org/nord-tool-frontend/pull/411), [frontend#412](https://github.com/nord-center-org/nord-tool-frontend/pull/412), [frontend#413](https://github.com/nord-center-org/nord-tool-frontend/pull/413), [infra#341](https://github.com/nord-center-org/nord-center-infra-agent/pull/341) |
