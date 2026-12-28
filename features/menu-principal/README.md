@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `menu-principal` |
 | Status | ativa |
-| Versão atual | [v2](v2.md) |
+| Versão atual | [v3](v3.md) |
 | Repositórios | nord-tool-frontend |
 | Onde no app | Menu lateral e cards do Início (`/`) |
 
@@ -14,15 +14,16 @@ Organiza as telas do NordTool em grupos, numa lista só que alimenta o menu late
 
 ## Regras de negócio vigentes
 
-- **RN-01** Uma tela fica em um único grupo; a lista `GRUPOS_NAVEGACAO` é a fonte única do menu e do Início. _(v1)_
+- **RN-01** Uma tela fica em um único grupo; o catálogo `nichos.ts` é a fonte única do menu e dos cards do Início. _(v3)_
 - **RN-02** Grupo sem nenhuma tela liberada some do menu. _(v1)_
-- **RN-03** Ordem dos grupos: Visão Geral, Ferramentas, Pessoal, Estúdio e divulgação, Planejamento da obra, Campo, Qualidade e materiais, Entrega, Equipe e Ajuda. O grupo Ferramentas (todos os editores e o Design livre) não muda. _(v2)_
-- **RN-04** No Início, card sem nenhuma tela liberada não aparece. Quem só tem os acessos básicos vê Ferramentas e Pessoal. _(v2)_
-- **RN-05** A busca do menu também acha as telas pelos nomes antigos dos grupos ("organizacional", "mapeamentos", "gestão individual"). _(v2)_
+- **RN-03** Ordem: Visão Geral, Ferramentas, Pessoal, Fitness, Músicos, Games, Obras (Planejamento da obra, Campo, Qualidade e materiais, Entrega e Equipe), Marketing e Ajuda. Ferramentas, Marketing e Ajuda permanecem fora dos nichos. _(v3)_
+- **RN-04** No Início, card sem nenhuma tela liberada não aparece. Os cards dos nichos aparecem apenas se a pessoa puder abrir alguma tela deles. _(v3)_
+- **RN-05** A busca do menu também acha as telas pelos nomes antigos dos grupos ("organizacional", "mapeamentos", "gestão individual" e "Estúdio e divulgação"), pelos nomes dos nichos e pelas telas (inclusive Casamento). _(v3)_
 
 ## Onde está no código
 
 - **Frontend:**
+  - `utils/nichos.ts`: catálogo dos cinco nichos (nome, ícone, descrição e grupos) e grupos transversais;
   - `utils/navegacao.ts`: `GRUPOS_NAVEGACAO`, `CARDS_DO_INICIO`, `gruposPermitidos` e `buscarNoMenu`;
   - `components/Layout.tsx`: menu lateral;
   - `pages/Home.tsx`: cards;
@@ -34,6 +35,8 @@ Organiza as telas do NordTool em grupos, numa lista só que alimenta o menu late
 |---|---|---|---|---|
 | [v1](v1.md) | (retroativo) | Grupos Visão Geral, Entrega, Mapeamentos, Organizacional, Gestão Individual e Ferramentas | — | — |
 | [v2](v2.md) | 2026-12-09 | Grupos por uso: primeiro ferramentas e vida pessoal, depois a obra por etapa; cards vazios somem | `feature-menu-principal-v2` | [frontend#329](https://github.com/nord-center-org/nord-tool-frontend/pull/329), [infra#205](https://github.com/nord-center-org/nord-center-infra-agent/pull/205) |
+
+| [v3](v3.md) | 2026-12-28 | Catálogo único dos cinco nichos, compatibilidade de rotas e favoritos (SPEC-34 E01) | `feature-spec-34-e01-catalogo-nichos` | [frontend#449](https://github.com/nord-center-org/nord-tool-frontend/pull/449) |
 
 ## Correções
 
