@@ -159,7 +159,7 @@ O emulador entra como mais um adaptador. Assim o NordGames tem uma família de s
 | 43 Turnos e informação privada | autoridade `servidor` para os jogos de cartas |
 | 44 Tempo real | `entrada` por tick com sequência; reconciliação no adaptador de corrida e FPS |
 | 46 Presença e bots | vaga reservada por 60 s com bot no lugar (`vagas` mostra `bot: true`) |
-| 47 Espectador | papel `espectador` para todos os jogos |
+| 47 Espectador | papel `espectador` para todos os jogos; a parte do servidor já está na seção 5 |
 | 48 Segurança e economia | os limites da tabela 1 continuam; saldo do Wilddraw só no servidor |
 
 ## 4. Decisões
@@ -168,3 +168,19 @@ O emulador entra como mais um adaptador. Assim o NordGames tem uma família de s
 - **Autoridade por sala, escolhida pelo gênero:** cartas precisam do servidor para não vazar a mão; corrida e FPS precisam do host para ter resposta rápida.
 - **Espectador para todos:** hoje só o SNES tem espectador; com o contrato, qualquer jogo ganha espectador sem código próprio.
 - **SNES como adaptador:** o protocolo de quadros do emulador continua o mesmo por dentro, só muda o envelope.
+
+## 5. Implementado
+
+### Espectador nos jogos nativos (etapa 47, servidor)
+
+Branch `feature-games-espectador-nativo` do backend.
+
+- **Como entrar:** `POST /api/v1/nord-tool/games/salas/{codigo}/entrar?assistir=true`. Sem o parâmetro, nada muda: a 9ª pessoa continua recebendo "Sala cheia".
+- **Quem vira espectador:** com `assistir=true`, quem chega com a sala cheia, ou com a partida em andamento (`fase` com `emPartida: true`), mesmo que haja vaga livre.
+- **Vagas e limite:** os espectadores ficam nas vagas de 8 a 19, até 12. O ingresso e a mensagem `sala` vêm com `espectador: true`.
+- **O que o espectador recebe e manda:** ele recebe o que a tela manda a todos (`host`). O servidor descarta o `entrada` e o `sinal` que ele mandar, então ele não controla nem abre canal direto.
+- **Lista de jogadores:** a mensagem `jogadores` lista só as vagas de 0 a 7 e traz `espectadores` com a contagem dos conectados.
+- **Rodada seguinte:** quando a tela manda `fase` com `emPartida: false`, ou um jogador sai fora de partida, cada espectador conectado passa, por ordem de chegada, para a primeira vaga de jogador livre. Ele recebe `{ "t": "vaga", "vaga": N, "espectador": false }`, e quem volta pelo código cai na vaga nova.
+- **Quem cai:** o espectador que cai não guarda lugar. O que não conecta com o bilhete libera a vaga quando o bilhete vence.
+
+Falta a tela do celular mostrar o modo espectador e mandar `assistir=true`. Isso vai num PR do frontend com Novidades, quando a vez das Novidades liberar.
