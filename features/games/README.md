@@ -31,6 +31,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 
 - **RN-v61:** ao escolher Jogar online, a partida nativa abre assim que a sala aceita o anfitrião. Salas disponíveis e Modo Tela seguem separados. O controle virtual tem analógico fixo ou dinâmico. No Dominó o toque escolhe a peça e a ponta; no UNO a mesa volta ao visual clássico e o Espelhinho joga as cartas de mesmo número. O 1945 mantém o jogo de naves com a capa anterior. _(v61)_
 - **RN-v62:** o Arqueiros vira Wilddraw, com o mesmo ID `limiar`. O personagem ataca sozinho enquanto se move, tem duas cargas de esquiva e levanta aliados por proximidade. A Expedição não tem fim fixo e traz guardião a cada cinco capítulos; Surto e Selo mantêm os guardiões dos andares 4, 8 e do último; a Arena é PvE por pontos. _(v62)_
+- **RN-v65:** nas salas nativas, quem entra com `assistir=true` vira espectador (vagas de 8 a 19, até 12) quando a sala está cheia ou a partida está em andamento. O espectador não controla, fica fora da lista de jogadores e passa para uma vaga livre na rodada seguinte.
 
 - **RN-v55:** Dynamike Rush usa cenário lateral, minérios, avatares e carrinhos 3D sem alterar a grade, física ou slots; fallback Canvas. _(v55)_
 - **RN-v54:** Naval war apresenta grades 3D com peças estilizadas e fallback; as posições da frota alheia não afundada continuam privadas, inclusive no fim. _(v54)_
@@ -320,6 +321,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 | [v59](v59.md) | 2026-12-16 | Worms em 3D e lote final | feature-games-release-v59 | Publicado no Develop |
 | [v61](v61.md) | 2026-12-16 | Entrada direta, analógico, UNO, Dominó e capa do 1945 | feature-games-v61 | PRs de frontend e infra |
 | [v62](v62.md) | 2026-12-28 | Wilddraw: combate em movimento (parte 001) | feature-games-v62 | PRs de frontend e infra |
+| [v65](v65.md) | 2026-12-29 | Espectador nas salas nativas (servidor) | feature-games-v65 | PRs de backend e infra |
 
 ## Biblioteca importada (v32)
 
