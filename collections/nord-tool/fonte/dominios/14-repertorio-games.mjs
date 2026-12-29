@@ -88,6 +88,8 @@ Partidas, Copas e pontuações são registradas pelo usuário de teste num jogo 
     req({ nome: "POST /games/salas · jogo inválido → 400", op: "POST /games/salas", status: 400, erro: "ENTRADA_INVALIDA", corpo: { jogo: "Jogo Inválido" } }),
     req({ nome: "POST /games/salas/{codigo}/entrar · o usuário de teste entra pelo código", op: "POST /games/salas/{codigo}/entrar", url: "/games/salas/{{codigoSala}}/entrar", auth: "usuario",
       regras: [["vaga de convidado com bilhete", "pm.expect(b.anfitriao).to.eql(false); pm.expect(b.vaga).to.be.a('number'); pm.expect(b.bilhete).to.be.a('string').and.not.empty;"]] }),
+    req({ nome: "POST /games/salas/{codigo}/entrar?assistir=true · com vaga livre e fora de partida entra como jogador (v65)", op: "POST /games/salas/{codigo}/entrar", url: "/games/salas/{{codigoSala}}/entrar", query: { assistir: true }, auth: "usuario",
+      regras: [["fora de partida e com vaga, assistir não vira espectador", "pm.expect(b.espectador).to.eql(false); pm.expect(b.vaga).to.be.within(1, 7); pm.expect(b.bilhete).to.be.a('string').and.not.empty;"]] }),
     req({ nome: "POST /games/salas/{codigo}/entrar · código inexistente → 404", op: "POST /games/salas/{codigo}/entrar", url: "/games/salas/ZZ99/entrar", status: 404 }),
     req({ nome: "POST /games/salas/{codigo}/entrar · código inválido → 400", op: "POST /games/salas/{codigo}/entrar", url: "/games/salas/ab/entrar", status: 400, erro: "ENTRADA_INVALIDA" }),
   ]),
