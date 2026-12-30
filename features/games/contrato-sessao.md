@@ -6,6 +6,8 @@ Etapa 38 do plano NordGames (Fase 3, multiplayer online). Este documento descrev
 
 ## 1. Como é hoje (v0, sem número de versão)
 
+Fotografia histórica do v0, tirada antes do espectador nativo do backend #274 (etapa 47), que ainda está em revisão. Quando ele entrar, esta seção não é atualizada: o v1 abaixo é que descreve o espectador para todos os jogos.
+
 Conferido no `develop` do backend (`GameSalaServiceImpl`, `GameSalaSnesProtocolo` e `GameSalaWriteController`) e do frontend (`ClienteSala.ts`, `useSessaoSnes.ts` e `Espelho.ts`) em 29/12/2026.
 
 ### Entrada na sala
@@ -74,6 +76,8 @@ Toda mensagem é um objeto JSON com `v` (versão do contrato) e `t` (tipo):
 ```
 
 - **Versão diferente da do servidor** (`v` maior que a suportada): o servidor responde `erro` com `codigo: "versao"` e fecha a conexão. Quem recebe mostra "Atualize a página para jogar nesta sala".
+- **Versão malformada** (`v` que não é inteiro positivo, como `"1"`, `1.5`, `0`, negativo ou nulo): `erro` com `codigo: "versao"` e a conexão fecha, igual à versão maior. Não é tratada como v0.
+- **Versão menor que a da sala:** quando a sala nasceu em v1, uma mensagem v0 (sem `v`) nela é recusada com `codigo: "versao"`, porque a sala não muda de versão no meio. Salas v0 seguem aceitando v0 até a migração terminar.
 - **Mensagem sem `v`:** é tratada como v0 durante a migração, enquanto o servidor aceita os dois. Os jogos migram um piloto por vez; quando nenhum usar v0, o servidor deixa de aceitá-lo.
 
 ### Abertura
@@ -112,6 +116,10 @@ O espectador passa a valer para todos os jogos, não só para o SNES. Ele entra 
 
 A sala guarda a autoridade quando é criada e não troca no meio da partida.
 
+**Autenticação e autoridade por sala:** o bilhete de uso único (60 s, preso à pessoa que o recebeu) é a única forma de abrir o socket, e o papel vem do servidor no `boasvindas`, nunca do `ola`. Quem não tem o papel não manda a mensagem dele: um `jogador` que manda `estado` ou um `espectador` que manda `entrada` recebe `erro` com `codigo: "invalida"`, e o servidor não repassa.
+
+**O que fica sempre no servidor, em qualquer autoridade:** economia (saldo, prêmio, compra), ranking, conquistas e checkpoint de progresso. Mesmo no Wilddraw, em que o anfitrião simula o combate (`host`), o anfitrião só manda o resultado da rodada; o servidor confere e grava o saldo, o ranking e o checkpoint. Valor desses itens vindo de cliente nunca é aceito (etapa 48).
+
 ### Mensagens canônicas
 
 | `t` | Sentido | Conteúdo |
@@ -145,8 +153,9 @@ O emulador entra como mais um adaptador. Assim o NordGames tem uma família de s
 
 ### Privacidade
 
-- Mensagem `estado` nunca leva informação privada. Na autoridade `servidor`, o servidor monta o `estado` público a partir do estado completo. Na autoridade `host`, o adaptador do jogo separa o público e o privado antes de enviar.
-- O piloto de rede (etapa 49) testa isso com o pacote de um terceiro: nenhuma carta secreta pode aparecer nele.
+- Mensagem `estado` nunca leva informação privada: mão, frota, inventário, saldo de outra pessoa, credencial, bilhete ou qualquer identificador de sessão. Na autoridade `servidor`, o servidor monta o `estado` público a partir do estado completo. Na autoridade `host`, o adaptador do jogo separa o público e o privado antes de enviar.
+- **Teste de privacidade antes de ligar cada adaptador:** um cliente de fora da vaga recebe uma partida inteira e o teste confere que nenhuma dessas chaves aparece em `estado` nem em `vagas`. Adaptador sem esse teste não é ligado.
+- O piloto de rede (etapa 49) repete isso com o pacote de um terceiro: nenhuma carta secreta pode aparecer nele.
 
 ## 3. Do contrato às próximas etapas
 
@@ -168,3 +177,4 @@ O emulador entra como mais um adaptador. Assim o NordGames tem uma família de s
 - **Autoridade por sala, escolhida pelo gênero:** cartas precisam do servidor para não vazar a mão; corrida e FPS precisam do host para ter resposta rápida.
 - **Espectador para todos:** hoje só o SNES tem espectador; com o contrato, qualquer jogo ganha espectador sem código próprio.
 - **SNES como adaptador:** o protocolo de quadros do emulador continua o mesmo por dentro, só muda o envelope.
+- **Proposta, sem implementação:** este v1 é a proposta aprovada tecnicamente como documento. Nenhum adaptador está ligado; cada um entra com os testes de versão, papel e privacidade desta página.
