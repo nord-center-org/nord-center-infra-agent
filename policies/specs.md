@@ -49,10 +49,6 @@ specs/
 
 **Progresso** é a barra das etapas concluídas sobre o total, sem as descartadas (`▰▰▱▱▱▱▱▱▱▱ 2/10 · 1 em andamento`), ou `sem plano` quando as etapas ainda não foram definidas.
 
-**Percentual no título:** o título da ficha (`# SPEC-NN — <título> · NN%`) e o nome da spec no painel terminam com a porcentagem de etapas concluídas sobre o total, sem as descartadas, arredondada para baixo (100% só com todas entregues). Spec sem plano não mostra percentual. O `catalogo`, o `pegar` e o `concluir` atualizam o percentual sozinhos, e o `validar` recusa título desatualizado.
-
-**Etapas com três dígitos:** uma spec com mais de 99 etapas usa três dígitos em todas (E001, E002… E320), com o mesmo número do plano de origem, e as branches levam o mesmo número (`feature-spec-41-e051-kart-base`).
-
 **Bloqueada por** (campo da ficha) lista só as specs que precisam estar inteiras antes de qualquer etapa. Dependência parcial (um item de outra spec) fica em "Depende de" e, quando o plano existir, vira etapa `bloqueada`. Quando a última etapa de uma spec é concluída, as que esperavam por ela saem de 🔴 sozinhas no próximo `catalogo`, `pegar` ou `concluir`.
 
 ## 3. Fluxo de uma spec

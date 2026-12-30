@@ -356,7 +356,7 @@ const RE_PERCENTUAL_TITULO = /\s·\s\d{1,3}%$/;
 /** Título sem o percentual do fim: "SPEC-40 — Desktop · 12%" → "SPEC-40 — Desktop". */
 export const tituloSemPercentual = titulo => String(titulo ?? "").trim().replace(RE_PERCENTUAL_TITULO, "").trim();
 
-/** Título com o progresso no fim, para ficar visível na ficha e no painel: "SPEC-40 — Desktop · 12%". Sem plano, sem percentual. */
+/** Título da ficha com o progresso no fim, bem visível: "SPEC-40 — Desktop · 12%". Sem plano, sem percentual. */
 export function tituloComPercentual(titulo, ficha) {
   const base = tituloSemPercentual(titulo);
   const p = percentualDaSpec(ficha);
@@ -453,12 +453,10 @@ export function validarCatalogo(catalogo, fichas) {
     }
     const situacao = situacaoDaSpec(ficha, concluidas, { incorporada });
     const progresso = incorporada ? "—" : progressoDaSpec(ficha);
-    const titulo = ficha ? tituloComPercentual(spec.titulo, ficha) : spec.titulo;
-    calculados.set(spec.id, { situacao, progresso, titulo });
+    calculados.set(spec.id, { situacao, progresso });
     if (spec.situacao !== situacao || spec.progresso !== progresso) {
       erros.push(`${ref}: o catálogo diz "${spec.situacao}" e "${spec.progresso}", mas as etapas dizem "${situacao}" e "${progresso}". Rode: node scripts/specs/specs.mjs catalogo`);
     }
-    if (spec.titulo !== titulo) erros.push(`${ref}: o nome no catálogo deve mostrar o progresso: "${titulo}". Rode: node scripts/specs/specs.mjs catalogo`);
   }
   for (const pasta of fichas.keys()) if (!pastasCitadas.has(pasta)) erros.push(`specs/${pasta}/: pasta sem linha no catálogo ${ARQUIVO_CATALOGO}.`);
   const resumo = resumoDoCatalogo(new Map([...calculados].map(([id, c]) => [id, c.situacao])), fichas);
@@ -583,9 +581,8 @@ export function catalogoAtualizado(texto, catalogo, calculados, resumo) {
   let novo = texto;
   for (const spec of catalogo.specs) {
     const calculado = calculados.get(spec.id);
-    if (!calculado || (calculado.situacao === spec.situacao && calculado.progresso === spec.progresso && (calculado.titulo ?? spec.titulo) === spec.titulo)) continue;
+    if (!calculado || (calculado.situacao === spec.situacao && calculado.progresso === spec.progresso)) continue;
     const c = [...spec.celulas];
-    if (calculado.titulo) c[1] = calculado.titulo;
     c[5] = calculado.situacao;
     c[6] = calculado.progresso;
     novo = trocarLinha(novo, spec.indice, linhaDeTabela(c));
