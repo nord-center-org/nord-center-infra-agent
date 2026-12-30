@@ -7,7 +7,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Feature | Slug | Versão atual | Repositórios | Status |
 |---|---|---|---|---|
 | Acessos | [`acessos`](acessos/README.md) | [v4](acessos/v4.md) | scripts-sql, backend, frontend | ativa |
-| App Android | [`app-android`](app-android/README.md) | [v16](app-android/v16.md) | scripts-sql, backend, frontend | ativa |
+| App Android | [`app-android`](app-android/README.md) | [v18](app-android/v18.md) | scripts-sql, backend, frontend | ativa |
 | Aparência | [`aparencia`](aparencia/README.md) | [v2](aparencia/v2.md) | frontend | ativa |
 | Avatar | [`avatar`](avatar/README.md) | [v3](avatar/v3.md) | backend, frontend | ativa |
 | Bloco de notas | [`bloco-notas`](bloco-notas/README.md) | [v9](bloco-notas/v9.md) | scripts-sql, backend, frontend | ativa |
@@ -29,7 +29,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Favoritos do menu | [`menu-favoritos`](menu-favoritos/README.md) | [v1](menu-favoritos/v1.md) | scripts-sql, backend, frontend | ativa |
 | Gestão financeira | [`gestao-financeira`](gestao-financeira/README.md) | [v2](gestao-financeira/v2.md) | scripts-sql, backend, frontend | ativa |
 | Menu principal | [`menu-principal`](menu-principal/README.md) | [v2](menu-principal/v2.md) | frontend | ativa |
-| Games | [`games`](games/README.md) | [v62](games/v62.md) | scripts-sql, backend, frontend | ativa |
+| Games | [`games`](games/README.md) | [v64](games/v64.md) | scripts-sql, backend, frontend | ativa |
 | Lugia | [`lugia`](lugia/README.md) | [v8](lugia/v8.md) | scripts-sql, backend, frontend | ativa |
 | Marketing | [`marketing`](marketing/README.md) | [v1](marketing/v1.md) | scripts-sql, backend, frontend | ativa |
 | Meus dados | [`meus-dados`](meus-dados/README.md) | [v1](meus-dados/v1.md) | backend, frontend | ativa |

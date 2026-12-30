@@ -76,6 +76,14 @@ E01 + SPEC-20 ──► E06
 
 **Aceite:** critério 2 da spec: nenhum `GET` grava no banco, e todas as leituras rodam em transação `readOnly`.
 
+**Nota da execução (2026-12-28):** o passo 1 está no backend, na branch `refactor-spec-18-e04-cqrs`.
+- **Guarda:** a `CqrsGuardTest` lê o bytecode de cada rota `GET` (com métodos privados e lambdas do controller) e da implementação do serviço chamado. Ela reprova controller fora de `read`/`write`, verbo errado em cada pacote, serviço com transação de escrita, chamada a método de repository que grava e leitura do banco sem `readOnly`. Ela detecta padrões conhecidos, não analisa o SQL: acesso ao banco é chamada a `repository/` ou a `JdbcTemplate`, e gravação é reconhecida pelo nome do método. O que escapar esbarra na transação `readOnly`, que o Postgres recusa para gravação. A varredura não avalia `@ConditionalOnProperty`, então os controllers desligados por padrão também são conferidos.
+- **Rotas fora do lugar:** as rotas `GET` de Salas dos Games (4), Gravações do estúdio (2, com o controller saindo da raiz de `controller`), Orquestração da Lugia (1) e Renderizações do marketing (2) foram para controllers de leitura, no mesmo endereço. O retorno do OAuth do GitHub (`GET /central-equipe/entregas/github/callback`) fica em `write`, porque o provedor só chama por `GET` e a rota grava.
+- **`readOnly`:** 64 leituras chamadas por `GET` ganharam `@Transactional(readOnly = true)`. As leituras que não tocam o banco (salas em memória, APIs externas) ficaram sem transação, para não segurar conexão.
+- **O que ainda grava em `GET`:** 13 leituras, numa lista fechada da guarda, com o motivo. A primeira visita do Financeiro da conta Básica semeia pessoa, categorias e configuração (5). Também gravam: a cotação de investimento, a conclusão da exportação de dados, o último uso do token da integração (2), a conversa da Lugia marcada como lida, os tokens renovados das redes do marketing (2) e as publicações presas. Tirar a gravação dessas rotas muda o contrato com o frontend (um `POST` à parte) ou o momento em que o dado nasce. Isso fica para uma etapa nova, e a E04 segue em andamento até lá.
+- **Achado:** `FinanceiroProjecaoServiceImpl#obterMes` já roda em `readOnly` e pode chamar `garantirConfiguracao` (um `INSERT`) quando a conta ainda não tem configuração. No Postgres, isso falha dentro de uma transação somente leitura.
+- **SPEC-09:** a E01 (arquitetura alvo) leva a mesma regra para a estrutura nova de contextos.
+
 ## E05 — Réplica de leitura com roteamento
 
 **O que fazer:** quando o banco principal for um gargalo medido (P2), escrita no primário e leitura na réplica, roteada por `AbstractRoutingDataSource` pela transação `readOnly`. Depois de uma escrita, as leituras daquele usuário vão ao primário por alguns segundos, e as telas críticas (saldo, conta do mês) leem sempre do primário. No cluster da SPEC-07, o CloudNativePG cuida do primário, das réplicas e do backup.

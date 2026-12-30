@@ -10,6 +10,7 @@
 - Arquivo binário sai como `ResponseEntity<byte[]>` por `ArquivoResponse`.
 - Todo endpoint tem `@Operation(summary = ...)` dizendo o que faz e os códigos de erro relevantes (ex.: "nrVersao divergente → 409").
 - Rota pública nova entra na allowlist de `RotasProtegidasGuardTest` no mesmo PR (`steering/nord-tool-backend/testing.md`).
+- A `CqrsGuardTest` reprova `@RestController` fora de `controller/read` ou `controller/write`, rota que não seja `GET` em `read`, `GET` em `write` e rota `GET` que chame serviço com transação de escrita, que grave ou que leia o banco sem `@Transactional(readOnly = true)`. As exceções são uma lista fechada na própria guarda, com o motivo de cada uma; não acrescente novas.
 
 ## Exemplo
 

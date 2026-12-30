@@ -58,8 +58,12 @@ test("configuração inválida ou ausente falha fechada no nível 0", () => {
   assert.deepEqual(carregarAutonomia(invalido), { padrao: 0, projetos: {}, historico: [] });
 });
 
-test("o config/autonomia.json versionado começa tudo no nível 0", () => {
+test("o config/autonomia.json versionado bate com a última mudança do histórico", () => {
   const c = carregarAutonomia();
   assert.equal(c.padrao, 0);
-  assert.ok(Object.values(c.projetos).every((n) => n === 0));
+  assert.ok(c.historico.length > 0);
+  for (const [projeto, nivel] of Object.entries(c.projetos)) {
+    const ultima = [...c.historico].reverse().find((m) => m.projeto === projeto || m.projeto === "todos");
+    assert.equal(nivel, ultima?.para, projeto);
+  }
 });
