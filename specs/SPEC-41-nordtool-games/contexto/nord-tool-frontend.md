@@ -12,4 +12,4 @@ Conferido em `origin/develop` em 2026-12-30.
 | Etapa | Arquivos |
 |---|---|
 | E011 a E037 | `src/react-app/utils/games/` (kit comum) |
-| unidades dos jogos | a pasta de cada jogo |
+| etapas de cada jogo | a pasta de cada jogo |

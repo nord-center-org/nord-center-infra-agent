@@ -6,7 +6,7 @@
 
 ### D1 — 89 etapas de plataforma e 7 unidades por jogo
 
-- **Decisão:** o plano tem 320 etapas: 89 de plataforma e 33 jogos × 7 unidades.
+- **Decisão:** o plano das 320 tem 89 etapas de plataforma e 33 jogos × 7 unidades.
 - **Por quê:** o kit comum é feito uma vez e aplicado jogo por jogo, com o mesmo aceite.
 - **Alternativas descartadas:** um plano por jogo, que repetiria o kit 33 vezes.
 - **Decidido por:** zzNICK (ordem de começar as 320, 29/12/2026)
@@ -27,25 +27,32 @@
 - **Alternativas descartadas:** —
 - **Decidido por:** zzNICK
 
-### D4 — Etapas com três dígitos
+### D4 — Lista única com 353 etapas
 
-- **Decisão:** as etapas usam E001 a E320, com o mesmo número do plano.
-- **Por quê:** o plano tem mais de 99 etapas e as fichas e decisões citam os números do plano.
-- **Alternativas descartadas:** renumerar.
+- **Decisão:** as fichas, os checklists visuais e os acréscimos da revisão entram na própria lista, junto das etapas de cada jogo; a revisão acrescenta 33 etapas (uma de jogabilidade por jogo Completo e uma de conferência visual por jogo Somente Estética), e a lista é numerada em sequência, de 1 a 353, com o número antigo entre parênteses.
+- **Por quê:** pedido do Nicolas em 30/12/2026: tudo numa lista só, com o que é geral explicado no começo.
+- **Alternativas descartadas:** manter as fichas separadas no fim do documento.
+- **Decidido por:** zzNICK
+
+### D5 — Etapas com três dígitos
+
+- **Decisão:** as etapas usam E001 a E353, com o mesmo número da lista.
+- **Por quê:** a lista tem mais de 99 etapas.
+- **Alternativas descartadas:** —
 - **Decidido por:** agente (Claude Code, Helena)
 
 ## Perguntas ao responsável
 
-### P1 — Aprovar o plano com as 320 etapas como estão?
+### P1 — Aprovar o plano com as 353 etapas como estão?
 
-- **Contexto:** O plano das 320 é o parecer cruzado de 27/12, com as fichas revisadas em 30/12. A ficha lista todas como planejadas, e 28 etapas já têm código na develop.
+- **Contexto:** A lista junta as 320 etapas do parecer de 27/12 com as fichas revisadas em 30/12, que trouxeram 33 etapas novas. A ficha lista todas como planejadas, e 28 etapas já têm código na develop.
 - **Recomendação:** Aprovar como está; depois, marcar como concluídas as etapas com código na develop à medida que o Nicolas confirmar no ar.
 - **Decidir em:** antes da aprovação
 - **Resposta:** pendente
 
-### P2 — Nas 12 fichas que divergem da develop, vale a develop?
+### P2 — Quando a ficha diverge da develop, vale a develop?
 
-- **Contexto:** Stray Bullet, Usurper, New Business, Nord Grand Prix, Pixel Shot, Splef Paf, Last Horde, Great Colossus, Hot Potato, Tower Defense, Worms e Space Run têm na ficha regras ou modos diferentes do que a develop já tem; o Parkour diverge só na câmera.
+- **Contexto:** Stray Bullet, Usurper, New Business, Nord Grand Prix, Pixel Shot, Splef Paf, Last Horde, Great Colossus, Hot Potato, Tower Defense, Worms e Space Run têm na ficha regras ou modos diferentes do que a develop já tem; o Parkour diverge só na câmera. Cada etapa de jogabilidade depende desta resposta.
 - **Recomendação:** Vale a develop e o Preservar, porque a unidade 1 congela regras e modos; o que a ficha propõe de diferente fica como proposta para depois.
 - **Decidir em:** antes da aprovação
 - **Resposta:** pendente
@@ -89,28 +96,28 @@
 
 - **Contexto:** Duelo ao Meio-Dia e Relíquias do Vórtice estão ocultos.
 - **Recomendação:** Mostrar depois do fechamento do lote 6, se a prova passar.
-- **Decidir em:** E299
+- **Decidir em:** E332
 - **Resposta:** pendente
 
 ### P9 — Jogo âncora em Godot
 
-- **Contexto:** A Fase 9 só abre se a etapa 316 provar que o navegador não dá conta.
-- **Recomendação:** Decidir com o relatório da etapa 316; distribuição no navegador primeiro.
-- **Decidir em:** E316
+- **Contexto:** A Fase 9 só abre se a etapa 349 provar que o navegador não dá conta.
+- **Recomendação:** Decidir com o relatório dessa etapa; distribuição no navegador primeiro.
+- **Decidir em:** E349
 - **Resposta:** pendente
 
 ### P10 — Demo e o que é pronto
 
-- **Contexto:** A etapa 314 lança a demo grátis no nicho Games.
+- **Contexto:** A etapa 347 lança a demo grátis no nicho Games.
 - **Recomendação:** Lançar a demo só com os pilotos aprovados no ar.
-- **Decidir em:** E314
+- **Decidir em:** E347
 - **Resposta:** pendente
 
 ### P11 — Revisão de marcas
 
-- **Contexto:** A etapa 312 confere no INPI os nomes que ainda lembram marcas de terceiros.
+- **Contexto:** A etapa 345 confere no INPI os nomes que ainda lembram marcas de terceiros.
 - **Recomendação:** Trocar tudo o que ainda lembrar marca antes da demo.
-- **Decidir em:** E312
+- **Decidir em:** E345
 - **Resposta:** pendente
 
 ### P12 — Copa de Natal e base congelada
