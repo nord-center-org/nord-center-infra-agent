@@ -34,7 +34,7 @@
 - **Contexto:** o ADR-010 exige uma instância, porque as sessões do MCP ficam em memória. Mover as sessões para o Postgres permitiria mais réplicas.
 - **Recomendação:** continuar com uma réplica e escala a zero (E08); mover as sessões só se o uso pedir.
 - **Decidir em:** E03
-- **Resposta:** pendente
+- **Resposta:** continuar com uma réplica e escala a zero (E08); mover as sessões só se o uso pedir. Decisão pela recomendação da equipe, com a autorização do Nicolas de 2026-12-18 ("Use as recomendações e continue"), repassada pelo Rodolfo no chat em 2026-12-28 (2026-12-28, zzNICK)
 
 ### P3 — Pool por réplica ou PgBouncer?
 

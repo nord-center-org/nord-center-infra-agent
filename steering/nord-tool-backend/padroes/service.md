@@ -7,7 +7,7 @@ As regras de nome e de pacote estão em `coding-standards.md` ("Serviços"). Est
 - `<Nome>Service` é a interface em `service/`, com Javadoc curto no método que tem regra não óbvia (idempotência, versão, efeito colateral).
 - `<Nome>ServiceImpl` em `service/impl/`, `@Service`, injeção por construtor. É a única camada com regra de negócio e a única com teste unitário (`*ServiceImplTest`, cobertura mínima de 90%).
 - Todo método público começa pela autorização: `autorizacao.exigir(Modulo.X, Acao.LEITURA | Acao.ESCRITA)`.
-- Transação no método público: `@Transactional(readOnly = true)` em leitura e `@Transactional(rollbackFor = Exception.class)` em escrita.
+- Transação no método público: `@Transactional(readOnly = true)` em leitura e `@Transactional(rollbackFor = Exception.class)` em escrita. Leitura chamada por rota `GET` sem `readOnly`, ou que grave, reprova na `CqrsGuardTest`. Leitura que não toca o banco (sala em memória, chamada a API externa) fica sem transação, para não segurar uma conexão.
 - Busca obrigatória por helper privado que lança 404: `repository.buscar(id).orElseThrow(() -> new NaoEncontradoException("Lançamento não encontrado"))`.
 - Versão otimista: o Form traz `nrVersao`; update que afeta 0 linha vira `ConflitoException` (409).
 - Erros saem como exceções de `exception/` com mensagem para a pessoa usuária ([exception.md](exception.md)).
