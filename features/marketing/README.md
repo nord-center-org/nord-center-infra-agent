@@ -72,6 +72,7 @@ A pessoa conecta as próprias contas do YouTube, do Instagram e do TikTok pelo l
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
 | 2026-12-03 | `fix-marketing-erro-tela` | FUNC-20: a tela dava "Erro nos servidores internos" quando uma rede respondia fora do esperado no Painel (exceção diferente de `FalhaRedeException`). Agora o erro vira aviso só naquela conta (com log do tipo e da conta) e a tela ganhou "Tentar de novo". O gerador de material promocional da FUNC-20 fica para depois (fora do MVP). | back#156, front#271 |
+| 2026-12-30 | `fix-marketing-cqrs` | Correção CQRS do Estúdio IA (v4 em revisão): os três GETs de catálogo, gerações e arquivo passam para o controller de leitura; o POST de geração permanece no controller de escrita. Endereço, método, resposta, cache e autorização MARKETING preservados; consulta de autorização usa transação somente leitura. Corrige bloqueio CqrsGuardTest no pipeline do backend #277. Sem SQL/migração nova, sem habilitar ComfyUI ou alterar custo. Testes locais: 1.419/1.419, empacotamento e cobertura verdes; aguardando revisão e integração. | backend: em preparação (commit ead00d1); infra: branch de documentação |
 
 ## Dependências e impactos
 
