@@ -1,4 +1,4 @@
-# SPEC-15 — Concorrência, consistência e cache
+# SPEC-15 — Concorrência, consistência e cache · 0%
 
 | Campo | Valor |
 |---|---|

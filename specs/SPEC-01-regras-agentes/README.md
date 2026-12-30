@@ -1,4 +1,4 @@
-# SPEC-01 — Regras dos agentes de IA, programação incremental e autonomia progressiva
+# SPEC-01 — Regras dos agentes de IA, programação incremental e autonomia progressiva · 60%
 
 | Campo | Valor |
 |---|---|

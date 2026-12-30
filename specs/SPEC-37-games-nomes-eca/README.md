@@ -1,4 +1,4 @@
-# SPEC-37 — Games: nomes novos, ECA Digital e moderação
+# SPEC-37 — Games: nomes novos, ECA Digital e moderação · 40%
 
 | Campo | Valor |
 |---|---|

@@ -1,4 +1,4 @@
-# SPEC-38 — E-mail transacional
+# SPEC-38 — E-mail transacional · 33%
 
 | Campo | Valor |
 |---|---|

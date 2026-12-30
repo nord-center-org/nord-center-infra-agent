@@ -1,4 +1,4 @@
-# SPEC-02 — Subagentes especializados, orquestração e Lugia via MCP
+# SPEC-02 — Subagentes especializados, orquestração e Lugia via MCP · 20%
 
 | Campo | Valor |
 |---|---|

@@ -1,0 +1,128 @@
+# SPEC-41 — Decisões
+
+<!-- Uma decisão integrada não é apagada: se mudar, uma nova entrada registra o que mudou e por quê. -->
+
+## Tomadas no plano de origem
+
+### D1 — 89 etapas de plataforma e 7 unidades por jogo
+
+- **Decisão:** o plano tem 320 etapas: 89 de plataforma e 33 jogos × 7 unidades.
+- **Por quê:** o kit comum é feito uma vez e aplicado jogo por jogo, com o mesmo aceite.
+- **Alternativas descartadas:** um plano por jogo, que repetiria o kit 33 vezes.
+- **Decidido por:** zzNICK (ordem de começar as 320, 29/12/2026)
+
+### D2 — Só acrescentar nas fichas
+
+- **Decisão:** as fichas por jogo só ganham acréscimos; nada é apagado, renomeado ou trocado, e os nomes vêm da develop.
+- **Por quê:** pedido do Nicolas em 30/12/2026 ao revisar o plano.
+- **Alternativas descartadas:** reescrever as fichas.
+- **Decidido por:** zzNICK
+
+## Tomadas durante o planejamento e a implementação
+
+### D3 — Uma spec por plano, com o percentual no título
+
+- **Decisão:** o plano dos Games é a SPEC-41 e o do Desktop/Apk é a SPEC-40; a ficha e o painel mostram o progresso em porcentagem no título.
+- **Por quê:** pedido do Nicolas em 30/12/2026, para acompanhar pela tabela como as outras specs e ficar bem visual.
+- **Alternativas descartadas:** —
+- **Decidido por:** zzNICK
+
+### D4 — Etapas com três dígitos
+
+- **Decisão:** as etapas usam E001 a E320, com o mesmo número do plano.
+- **Por quê:** o plano tem mais de 99 etapas e as fichas e decisões citam os números do plano.
+- **Alternativas descartadas:** renumerar.
+- **Decidido por:** agente (Claude Code, Helena)
+
+## Perguntas ao responsável
+
+### P1 — Aprovar o plano com as 320 etapas como estão?
+
+- **Contexto:** O plano das 320 é o parecer cruzado de 27/12, com as fichas revisadas em 30/12. A ficha lista todas como planejadas, e 28 etapas já têm código na develop.
+- **Recomendação:** Aprovar como está; depois, marcar como concluídas as etapas com código na develop à medida que o Nicolas confirmar no ar.
+- **Decidir em:** antes da aprovação
+- **Resposta:** pendente
+
+### P2 — Nas 12 fichas que divergem da develop, vale a develop?
+
+- **Contexto:** Stray Bullet, Usurper, New Business, Nord Grand Prix, Pixel Shot, Splef Paf, Last Horde, Great Colossus, Hot Potato, Tower Defense, Worms e Space Run têm na ficha regras ou modos diferentes do que a develop já tem; o Parkour diverge só na câmera.
+- **Recomendação:** Vale a develop e o Preservar, porque a unidade 1 congela regras e modos; o que a ficha propõe de diferente fica como proposta para depois.
+- **Decidir em:** antes da aprovação
+- **Resposta:** pendente
+
+### P3 — RN-01 e orçamento de peso
+
+- **Contexto:** A etapa 3 decide se a regra de ativos fica como está ou ganha uma revisão estreita.
+- **Recomendação:** Revisão estreita: ativo gerado pela equipe, com orçamento de até 8 MB por jogo e 2 MB novos por etapa, licença, cache e fallback.
+- **Decidir em:** E003
+- **Resposta:** pendente
+
+### P4 — Nomes da SPEC-37
+
+- **Contexto:** Redline, Gridlock, Trench com subtítulo e a troca do Arka-Nord esperam a aprovação.
+- **Recomendação:** Aprovar os nomes da SPEC-37 sem trocar os IDs.
+- **Decidir em:** E004
+- **Resposta:** pendente
+
+### P5 — Servidor TURN
+
+- **Contexto:** A etapa 45 só entra se o teste mostrar partidas entre redes que não abrem; o servidor TURN tem custo.
+- **Recomendação:** Medir primeiro e decidir só com o número; até lá, sem servidor novo.
+- **Decidir em:** E045
+- **Resposta:** pendente
+
+### P6 — Android fraco de referência
+
+- **Contexto:** A lista de aparelhos tem o PC Lugia, o POCO X7 Pro e um tablet; falta confirmar o Android fraco.
+- **Recomendação:** Usar o Android mais antigo que a família já tem em casa.
+- **Decidir em:** E008
+- **Resposta:** pendente
+
+### P7 — Onde guardar o estado das salas
+
+- **Contexto:** A etapa 39 tira o estado da sala da memória do servidor; isso mexe no banco, e o backup diário falhou em 30/12.
+- **Recomendação:** Guardar no banco atual, só depois do backup comprovado (SPEC-11).
+- **Decidir em:** E039
+- **Resposta:** pendente
+
+### P8 — Mostrar os jogos ocultos na vitrine
+
+- **Contexto:** Duelo ao Meio-Dia e Relíquias do Vórtice estão ocultos.
+- **Recomendação:** Mostrar depois do fechamento do lote 6, se a prova passar.
+- **Decidir em:** E299
+- **Resposta:** pendente
+
+### P9 — Jogo âncora em Godot
+
+- **Contexto:** A Fase 9 só abre se a etapa 316 provar que o navegador não dá conta.
+- **Recomendação:** Decidir com o relatório da etapa 316; distribuição no navegador primeiro.
+- **Decidir em:** E316
+- **Resposta:** pendente
+
+### P10 — Demo e o que é pronto
+
+- **Contexto:** A etapa 314 lança a demo grátis no nicho Games.
+- **Recomendação:** Lançar a demo só com os pilotos aprovados no ar.
+- **Decidir em:** E314
+- **Resposta:** pendente
+
+### P11 — Revisão de marcas
+
+- **Contexto:** A etapa 312 confere no INPI os nomes que ainda lembram marcas de terceiros.
+- **Recomendação:** Trocar tudo o que ainda lembrar marca antes da demo.
+- **Decidir em:** E312
+- **Resposta:** pendente
+
+### P12 — Copa de Natal e base congelada
+
+- **Contexto:** A etapa 1 publica o trabalho da Copa de Natal que ainda está só no localhost.
+- **Recomendação:** Publicar por jogo corrigido, um PR por jogo.
+- **Decidir em:** E001
+- **Resposta:** pendente
+
+### P13 — Skill de jogos e pasta GameDev
+
+- **Contexto:** A etapa 2 concilia o #381 com o #379 e move a pasta GameDev.
+- **Recomendação:** Manter a skill na develop e mover a pasta para dentro do repositório da infra.
+- **Decidir em:** E002
+- **Resposta:** pendente

@@ -1,4 +1,4 @@
-# SPEC-07 — Kubernetes em VPS, novo deploy e saída do Railway
+# SPEC-07 — Kubernetes em VPS, novo deploy e saída do Railway · 0%
 
 | Campo | Valor |
 |---|---|

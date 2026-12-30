@@ -1,4 +1,4 @@
-# SPEC-22 — Assinaturas: planos, cobrança, cancelamento, diretrizes e segurança
+# SPEC-22 — Assinaturas: planos, cobrança, cancelamento, diretrizes e segurança · 0%
 
 | Campo | Valor |
 |---|---|

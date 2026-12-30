@@ -1,4 +1,4 @@
-# SPEC-28 — Obras: qualidade (FVS, RTE, diário com aceite e aceite do morador)
+# SPEC-28 — Obras: qualidade (FVS, RTE, diário com aceite e aceite do morador) · 0%
 
 | Campo | Valor |
 |---|---|

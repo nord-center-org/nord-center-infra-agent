@@ -1,4 +1,4 @@
-# SPEC-14 — Contratos da API: OpenAPI, payloads e erros
+# SPEC-14 — Contratos da API: OpenAPI, payloads e erros · 0%
 
 | Campo | Valor |
 |---|---|

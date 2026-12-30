@@ -1,4 +1,4 @@
-# SPEC-19 — Processamento assíncrono e filas
+# SPEC-19 — Processamento assíncrono e filas · 0%
 
 | Campo | Valor |
 |---|---|

@@ -1,4 +1,4 @@
-# SPEC-35 — Fitness com personal trainer
+# SPEC-35 — Fitness com personal trainer · 0%
 
 | Campo | Valor |
 |---|---|

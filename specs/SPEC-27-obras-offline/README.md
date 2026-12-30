@@ -1,4 +1,4 @@
-# SPEC-27 — Obras: registro sem internet no canteiro
+# SPEC-27 — Obras: registro sem internet no canteiro · 0%
 
 | Campo | Valor |
 |---|---|

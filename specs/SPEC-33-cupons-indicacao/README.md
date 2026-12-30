@@ -1,4 +1,4 @@
-# SPEC-33 — Cupons, indicação e campanhas
+# SPEC-33 — Cupons, indicação e campanhas · 0%
 
 | Campo | Valor |
 |---|---|

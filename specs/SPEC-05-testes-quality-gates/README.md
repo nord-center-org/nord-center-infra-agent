@@ -1,4 +1,4 @@
-# SPEC-05 — Testes e quality gates (front e back)
+# SPEC-05 — Testes e quality gates (front e back) · 0%
 
 | Campo | Valor |
 |---|---|

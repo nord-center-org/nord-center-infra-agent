@@ -1,4 +1,4 @@
-# SPEC-09 — Arquitetura: monólito modular com DDD
+# SPEC-09 — Arquitetura: monólito modular com DDD · 0%
 
 | Campo | Valor |
 |---|---|

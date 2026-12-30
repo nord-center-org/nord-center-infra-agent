@@ -1,0 +1,140 @@
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 0%
+
+<!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
+
+| Campo | Valor |
+|---|---|
+| ID | SPEC-40 |
+| Tipo | implementacao |
+| Prioridade | P2 |
+| Plano | pendente |
+| Responsável pela spec | zzNICK |
+| Bloqueada por | — |
+| Depende de | SPEC-01 (partes de até 500 linhas e autonomia), SPEC-20 (dados pessoais do inventário e da telemetria), SPEC-24 (documentação). Vem depois da fila das 320 etapas dos Games (SPEC-41), como o Nicolas pediu em 29/12. |
+| Origem | Pedido do Nicolas (29/12/2026), plano cruzado com a Lívia e o parecer da Helena; nomes Web, Apk e Exe e uso offline pedidos em 30/12/2026 |
+
+O NordTool Desktop junta num só produto, com o Web (site), o Apk (app Android) e o Exe (Windows), as funções dos programas que o Nicolas usa no dia a dia: 115 etapas em 12 fases, das funções de uso diário às mais sensíveis. Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md) e [contexto/](contexto/).
+
+O título mostra o progresso em porcentagem (etapas concluídas sobre o total, sem as descartadas). Quem atualiza é o `node scripts/specs/specs.mjs catalogo`, que roda também no `pegar` e no `concluir`.
+
+## Etapas
+
+<!-- Status: planejada, bloqueada, em-andamento, concluida ou descartada. Use — nas células vazias. Reserve com scripts/specs/specs.mjs pegar. -->
+
+| Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
+|---|---|---|---|---|---|---|---|
+| E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | frontend | planejada | — | — | — | — |
+| E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | planejada | — | — | — | — |
+| E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | planejada | — | — | — | — |
+| E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | planejada | — | — | — | — |
+| E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
+| E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | planejada | — | — | — | — |
+| E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | planejada | — | — | — | — |
+| E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | planejada | — | — | — | — |
+| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | planejada | — | — | — | — |
+| E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | planejada | — | — | — | — |
+| E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | planejada | — | — | — | — |
+| E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | planejada | — | — | — | — |
+| E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | planejada | — | — | — | — |
+| E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | planejada | — | — | — | — |
+| E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | frontend | planejada | — | — | — | — |
+| E016 | Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | frontend | planejada | — | — | — | — |
+| E017 | Busca instantânea de arquivos por nome dentro da paleta | frontend | planejada | — | — | — | — |
+| E018 | Ranking por uso, favoritos e temas | frontend | planejada | — | — | — | — |
+| E019 | Explorador de arquivos com abas, painel duplo e pré-visualização | frontend | planejada | — | — | — | — |
+| E020 | Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11 | frontend | planejada | — | — | — | — |
+| E021 | Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade | frontend | planejada | — | — | — | — |
+| E022 | Renomear em lote com prévia e desfazer | frontend | planejada | — | — | — | — |
+| E023 | Achar duplicados por hash e mandar para a lixeira com seleção segura | frontend | planejada | — | — | — | — |
+| E024 | Analisador de disco visual com mapa e maiores arquivos | frontend | planejada | — | — | — | — |
+| E025 | Cliente FTP e SFTP com fila, retomada e favoritos | frontend | planejada | — | — | — | — |
+| E026 | Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga | backend, frontend | planejada | — | — | — | — |
+| E027 | Link de compartilhamento de arquivo ou pasta com prazo | backend, frontend | planejada | — | — | — | — |
+| E028 | Pular para uma pasta recente nas janelas Abrir e Salvar (opcional) | frontend | planejada | — | — | — | — |
+| E029 | Limpeza de cache e temporários com prévia item a item e registro | frontend | planejada | — | — | — | — |
+| E030 | Desinstalador com busca de resíduos revisável e em lote | frontend | planejada | — | — | — | — |
+| E031 | Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | frontend | planejada | — | — | — | — |
+| E032 | Atualizador de programas sobre o WinGet, com prévia | frontend | planejada | — | — | — | — |
+| E033 | Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | frontend | planejada | — | — | — | — |
+| E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | planejada | — | — | — | — |
+| E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | frontend | planejada | — | — | — | — |
+| E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | frontend | planejada | — | — | — | — |
+| E037 | Colar limpo ou formatado e atalhos de texto | frontend | planejada | — | — | — | — |
+| E038 | OCR de tela para o clipboard ou uma nota, sem internet | frontend | planejada | — | — | — | — |
+| E039 | Captura de região ou janela com anotação | frontend | planejada | — | — | — | — |
+| E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | planejada | — | — | — | — |
+| E041 | Gravação curta da tela em MP4 ou GIF | frontend | planejada | — | — | — | — |
+| E042 | Fixar janela no topo com atalho | frontend | planejada | — | — | — | — |
+| E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | planejada | — | — | — | — |
+| E044 | Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows… | frontend | planejada | — | — | — | — |
+| E045 | Dock própria e grupos de ícones na área de trabalho | frontend | planejada | — | — | — | — |
+| E046 | Papel de parede animado que pausa em jogo e na bateria, em vários monitores | frontend | planejada | — | — | — | — |
+| E047 | Widgets na área de trabalho: relógio, clima e monitores | frontend | planejada | — | — | — | — |
+| E048 | Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto… | frontend | planejada | — | — | — | — |
+| E049 | Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e… | frontend | planejada | — | — | — | — |
+| E050 | Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo | frontend | planejada | — | — | — | — |
+| E051 | Painel de hardware com CPU, memória, placa e GPU | frontend | planejada | — | — | — | — |
+| E052 | Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | frontend | planejada | — | — | — | — |
+| E053 | Saúde SMART dos discos com alerta para fazer backup | frontend | planejada | — | — | — | — |
+| E054 | Teste de velocidade do disco com perfis | frontend | planejada | — | — | — | — |
+| E055 | Inventário completo exportável em HTML e CSV | frontend | planejada | — | — | — | — |
+| E056 | Sobreposição de desempenho e alertas de temperatura | frontend | planejada | — | — | — | — |
+| E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | planejada | — | — | — | — |
+| E058 | Backup versionado e cifrado para HD externo ou NAS, com restauração testada | frontend | planejada | — | — | — | — |
+| E059 | Sincronização contínua entre os PCs do Nicolas, sem nuvem central | frontend | planejada | — | — | — | — |
+| E060 | Transferência local entre PC e celular, sem conta e sem cabo | frontend | planejada | — | — | — | — |
+| E061 | Auto-clique com atalho para ligar e desligar | frontend | planejada | — | — | — | — |
+| E062 | Gravador de macros de mouse e teclado, com edição e repetição | frontend | planejada | — | — | — | — |
+| E063 | Atalhos globais e ações visuais sem código, com agendamento | frontend | planejada | — | — | — | — |
+| E064 | Remapear o teclado com backup e desfazer | frontend | planejada | — | — | — | — |
+| E065 | Botões do mouse por programa, com camadas e macros | frontend | planejada | — | — | — | — |
+| E066 | Painel de periféricos de mouse, teclado e headset | frontend | planejada | — | — | — | — |
+| E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | planejada | — | — | — | — |
+| E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
+| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | planejada | — | — | — | — |
+| E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | planejada | — | — | — | — |
+| E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | planejada | — | — | — | — |
+| E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
+| E073 | Conversor de mídia com predefinições e fila | frontend | planejada | — | — | — | — |
+| E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | planejada | — | — | — | — |
+| E075 | Gravador de tela, webcam e microfone, com cenas básicas e replay | frontend | planejada | — | — | — | — |
+| E076 | Integração com o OBS instalado para o uso avançado | frontend | planejada | — | — | — | — |
+| E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | planejada | — | — | — | — |
+| E078 | Leitura de DWG no mesmo visualizador | frontend | planejada | — | — | — | — |
+| E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | frontend | planejada | — | — | — | — |
+| E080 | Visualizador IFC com as propriedades dos elementos | frontend | planejada | — | — | — | — |
+| E081 | Comparar revisões de planta, sobrepondo versões e destacando a diferença | frontend | planejada | — | — | — | — |
+| E082 | Croqui 2D leve sobre a planta, para medição | frontend | planejada | — | — | — | — |
+| E083 | Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões | frontend | planejada | — | — | — | — |
+| E084 | Espelhar e controlar o Android no PC, com áudio e gravação | frontend | planejada | — | — | — | — |
+| E085 | Gerenciar APKs e arquivos do celular: instalar, listar e transferir | frontend | planejada | — | — | — | — |
+| E086 | Usar tablet ou celular como segundo monitor pela rede | frontend | planejada | — | — | — | — |
+| E087 | Controle remoto de outro PC com consentimento e registro | frontend | planejada | — | — | — | — |
+| E088 | Acesso aos PCs do Nicolas sem ninguém do outro lado, só com aparelhos pareados, dois… | frontend | planejada | — | — | — | — |
+| E089 | Transferência de arquivos e chat dentro da sessão remota | frontend | planejada | — | — | — | — |
+| E090 | Clientes OpenVPN e WireGuard com perfis importados e painel do Tailscale | frontend | planejada | — | — | — | — |
+| E091 | Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação | frontend | planejada | — | — | — | — |
+| E092 | Teste de rede com ping, velocidade, histórico e diagnóstico guiado | frontend | planejada | — | — | — | — |
+| E093 | Telefonia SIP embutida | frontend | planejada | — | — | — | — |
+| E094 | Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar | frontend | planejada | — | — | — | — |
+| E095 | Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL | frontend | planejada | — | — | — | — |
+| E096 | Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar | frontend | planejada | — | — | — | — |
+| E097 | Git visual: status, commit, branch, histórico e diferenças | frontend | planejada | — | — | — | — |
+| E098 | Terminal com perfis PowerShell e WSL e servidores SSH salvos | frontend | planejada | — | — | — | — |
+| E099 | Editor de código leve e abrir o projeto no VS Code | frontend | planejada | — | — | — | — |
+| E100 | Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL | frontend | planejada | — | — | — | — |
+| E101 | Laboratório em um clique: máquina virtual descartável para testar arquivo ou programa | frontend | planejada | — | — | — | — |
+| E102 | Catálogo local de ISOs com verificação de hash | frontend | planejada | — | — | — | — |
+| E103 | Pendrive bootável a partir de ISO, com travas de segurança | frontend | planejada | — | — | — | — |
+| E104 | Várias ISOs no mesmo pendrive | frontend | planejada | — | — | — | — |
+| E105 | Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada | frontend | planejada | — | — | — | — |
+| E106 | Painel de monitor seguro: resolução, escala, frequência e perfis por monitor | frontend | planejada | — | — | — | — |
+| E107 | Resolução personalizada, com backup e restauração | frontend | planejada | — | — | — | — |
+| E108 | Voz e vídeo no chat da equipe do NordTool | backend, frontend | planejada | — | — | — | — |
+| E109 | Compartilhar a tela em reunião da equipe a partir do exe | backend, frontend | planejada | — | — | — | — |
+| E110 | IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso | frontend | planejada | — | — | — | — |
+| E111 | Painéis de integração: Defender, cofre de senhas e contas conectadas | frontend | planejada | — | — | — | — |
+| E112 | Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | frontend | planejada | — | — | — | — |
+| E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | frontend | planejada | — | — | — | — |
+| E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | frontend (Apk) | planejada | — | — | — | — |
+| E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | frontend | planejada | — | — | — | — |

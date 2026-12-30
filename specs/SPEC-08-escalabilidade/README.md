@@ -1,4 +1,4 @@
-# SPEC-08 — Balanceamento de carga, escalabilidade e testes de carga
+# SPEC-08 — Balanceamento de carga, escalabilidade e testes de carga · 0%
 
 | Campo | Valor |
 |---|---|

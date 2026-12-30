@@ -1,4 +1,4 @@
-# SPEC-18 — Banco escalável: índices, réplicas, particionamento e CQRS
+# SPEC-18 — Banco escalável: índices, réplicas, particionamento e CQRS · 0%
 
 | Campo | Valor |
 |---|---|

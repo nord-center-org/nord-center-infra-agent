@@ -1,4 +1,4 @@
-# SPEC-21 — Multi-tenancy: isolamento por empresa cliente
+# SPEC-21 — Multi-tenancy: isolamento por empresa cliente · 0%
 
 | Campo | Valor |
 |---|---|
