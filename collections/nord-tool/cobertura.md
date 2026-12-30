@@ -2,7 +2,7 @@
 
 > Gerado por `fonte/gerar.mjs` a partir de `contrato/` e `fonte/dominios/`. Não edite à mão.
 
-- Operações no OpenAPI: **339**, todas com ao menos uma requisição (733 requisições).
+- Operações no OpenAPI: **339**, todas com ao menos uma requisição (734 requisições).
 - Usadas pelo front (origin/develop c078c41): **315**; sem uso no front: 24.
 - Campos que o front lê e o OpenAPI não declara: **0** em 0 operações.
 - Chamadas do front sem rota no backend: **1**.
@@ -355,7 +355,7 @@
 | POST | `/games/partidas` | 200 | POST /games/partidas · registra partida do jogo de teste (200, usuario)<br>POST /games/partidas · bots demais → 400 (400, usuario)<br>POST /games/partidas · colocação maior que jogadores → 400 (400, usuario)<br>POST /games/partidas · dificuldade desconhecida → 400 (400, usuario) | sim | 1 |
 | GET | `/games/resumo` | 200 | GET /games/resumo · números do jogo de teste (200, usuario)<br>GET /games/resumo · jogo inválido → 400 (400) | sim | 1 |
 | POST | `/games/salas` | 200 | POST /games/salas · abre sala (quem abre hospeda) (200)<br>POST /games/salas · jogo inválido → 400 (400) | sim | 1 |
-| POST | `/games/salas/{codigo}/entrar` | 200 | POST /games/salas/{codigo}/entrar · o usuário de teste entra pelo código (200, usuario)<br>POST /games/salas/{codigo}/entrar · código inexistente → 404 (404)<br>POST /games/salas/{codigo}/entrar · código inválido → 400 (400) | sim | 1 |
+| POST | `/games/salas/{codigo}/entrar` | 200 | POST /games/salas/{codigo}/entrar · o usuário de teste entra pelo código (200, usuario)<br>POST /games/salas/{codigo}/entrar?assistir=true · com vaga livre e fora de partida entra como jogador (v65) (200, usuario)<br>POST /games/salas/{codigo}/entrar · código inexistente → 404 (404)<br>POST /games/salas/{codigo}/entrar · código inválido → 400 (400) | sim | 2 |
 
 ### Health
 

@@ -34326,6 +34326,63 @@
               }
             },
             {
+              "name": "POST /games/salas/{codigo}/entrar?assistir=true · com vaga livre e fora de partida entra como jogador (v65)",
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get('nordLib'));",
+                      "if (!(nord.variavel('tokenUsuario'))) { nord.pular(\"sem o usuário comum de teste (veja 00 Preparação)\"); } else {",
+                      "}"
+                    ]
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "eval(pm.collectionVariables.get('nordLib'));",
+                      "nord.verificar({\"op\":\"POST /games/salas/{codigo}/entrar\",\"status\":200});",
+                      "var j = nord.json(); var b = nord.body();",
+                      "nord.regra(\"fora de partida e com vaga, assistir não vira espectador\", function () { pm.expect(b.espectador).to.eql(false); pm.expect(b.vaga).to.be.within(1, 7); pm.expect(b.bilhete).to.be.a('string').and.not.empty; });"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json, */*"
+                  },
+                  {
+                    "key": "X-Obra",
+                    "value": "{{idObra}}"
+                  },
+                  {
+                    "key": "X-Fase",
+                    "value": "{{idFase}}"
+                  }
+                ],
+                "url": "{{baseUrl}}/api/v1/nord-tool/games/salas/{{codigoSala}}/entrar?assistir=true",
+                "description": "**POST /api/v1/nord-tool/games/salas/{codigo}/entrar** — Entra (ou volta) numa sala pelo código e recebe o bilhete do WebSocket\n\nEspera: 200.\n\nRegras:\n- fora de partida e com vaga, assistir não vira espectador",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{tokenUsuario}}",
+                      "type": "string"
+                    }
+                  ]
+                }
+              }
+            },
+            {
               "name": "POST /games/salas/{codigo}/entrar · código inexistente → 404",
               "event": [
                 {
