@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | Feature | [`games`](../README.md) |
-| Atualizado na versão | [v62](../v62.md) |
+| Atualizado na versão | [v64](../v64.md) |
 
-Retrato atual, escrito na v62. O detalhe jogo a jogo das versões anteriores fica nos `vN.md`; o retroativo completo é da SPEC-24.
+Retrato atual, atualizado na v64. O detalhe jogo a jogo das versões anteriores fica nos `vN.md`; o retroativo completo é da SPEC-24.
 
 ## Rotas e telas
 
@@ -21,6 +21,8 @@ Retrato atual, escrito na v62. O detalhe jogo a jogo das versões anteriores fic
 - `src/react-app/components/games/motor2d`, `rede` e `audio`: motor 2D, sincronização das salas e som.
 - `src/react-app/utils/games/catalogo.ts`: nomes, regras, controles e vitrine; `temasEntrada.ts`: textos e cores das telas de entrada; `limiar.ts` e `cartasLimiar.ts`: regras do Wilddraw.
 - `src/react-app/utils/novidades.ts`: entradas de Novidades dos jogos.
+
+- Wilddraw v64: `avatarPintadoWilddraw.ts` cria malha skinned original, 18 articulações e atributos de pintura; `avatarPintado2d.ts` mantém fallback vetorial. CenaLimiar e motorLimiar apenas leem o estado da partida e AvatarConfig.
 
 ## Services e chamadas de API
 

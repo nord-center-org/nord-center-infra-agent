@@ -23,7 +23,7 @@ Detalhes em [spec.md](spec.md). O [plano de implementação](plano.md) foi aprov
 |---|---|---|---|---|---|---|---|
 | E01 | Limite de tentativas no Postgres | sql, backend | em-andamento | zzNICK | `feature-spec-08-e01-tentativas-postgres` | — | 2026-12-28 |
 | E02 | Tarefas agendadas com trava entre instâncias | sql, backend | em-andamento | zzNICK | `feature-spec-08-e02-shedlock` | — | 2026-12-28 |
-| E03 | SSE da Lugia e sessões do MCP | backend, frontend | bloqueada | — | — | — | — |
+| E03 | SSE da Lugia e sessões do MCP | backend, frontend | em-andamento | zzNICK | `feature-spec-08-e03-sse-reconexao` | — | 2026-12-28 |
 | E04 | Desligamento gracioso | backend, infra | bloqueada | — | — | — | — |
 | E05 | Réplicas, HPA, PodDisruptionBudget e conexões | infra | bloqueada | — | — | — | — |
 | E06 | Testes de carga com SLO | backend, infra | bloqueada | — | — | — | — |

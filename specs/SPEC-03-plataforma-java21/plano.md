@@ -75,7 +75,7 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 
 1. 🤖 Parte 1: `javax` → `jakarta` pelo OpenRewrite, com o comando registrado no PR para quem revisa reproduzir.
 2. 🤖 Parte 2: parent 3.5, springdoc, rotas, `SecurityConfig`, `JwtAuthenticationFilter` e `dependabot.yml`.
-3. 👤 **Nicolas (dono):** depois do merge da parte 2, abrir o NordTool publicado e passar pelos fluxos principais (login, Obras, Lugia, anexos). Conferir: nenhum erro 403/404 novo nos fluxos e o Swagger abrindo. **Confirmado:** pendente
+3. 👤 **Nicolas (dono):** depois do merge da parte 2, abrir o NordTool publicado e passar pelos fluxos principais (login, Obras, Lugia, anexos). Conferir: nenhum erro 403/404 novo nos fluxos e o Swagger abrindo. **Confirmado:** sim (2026-12-28, zzNICK; a Helena conferiu no site publicado, com a conta do Nicolas e a pedido dele, o login, a Entrega da obra, o Relatório fotográfico com as fotos carregando e a Lugia, sem erro. O Swagger fica desligado no publicado por configuração (`springdoc` desligado em `application-railway.yaml` e `application-docker.yaml`, e o `SecurityConfig` só libera as rotas dele no perfil local), então a conferência dele é local: o jar do develop, no perfil local e em Java 21, abriu `/swagger-ui/index.html` e `/v3/api-docs` com 377 rotas. Ligar o Swagger no publicado fica para decisão do Nicolas)
 
 **Aceite:** `mvn verify`, PMD, SpotBugs e as duas guardas verdes no Boot 3.5; fluxos principais conferidos no ambiente publicado.
 
@@ -86,7 +86,7 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 **Execução:**
 
 1. 🤖 `pom.xml`, ajustes de Jackson e de configuração, testes.
-2. 👤 **Nicolas (dono):** depois do merge, conferir os fluxos principais no ambiente publicado, com atenção à Lugia (streaming SSE) e às exportações. Conferir: Lugia responde em streaming e nenhum fluxo quebra. **Confirmado:** pendente
+2. 👤 **Nicolas (dono):** depois do merge, conferir os fluxos principais no ambiente publicado, com atenção à Lugia (streaming SSE) e às exportações. Conferir: Lugia responde em streaming e nenhum fluxo quebra. **Confirmado:** pendente (2026-12-28: a Lugia respondeu no modo Automático, pelo Gemini, em cerca de um minuto; faltam as exportações, que ficam com a E08)
 
 **Aceite:** critérios 1 e 2 da spec no Boot 4.x.
 
@@ -108,7 +108,7 @@ O Boot 2.7.18 roda em Java 21. Trocar só o Java primeiro separa os problemas de
 **Execução:**
 
 1. 🤖 `dockerfile`, `nginx.conf` (template com `PORT`), `.github/workflows/pipeline.yml` e `.github/dependabot.yml`, mais um teste de fumaça no CI que sobe a imagem e confere a raiz, uma rota aberta direto (por exemplo `/obras`), um asset do build e um arquivo de `/games-player/`. O PR traz o rollback: reimplantar no Railway o deploy anterior (Deployments → Redeploy).
-2. 👤 **Nicolas (dono):** depois do merge, conferir no site publicado a raiz, uma rota aberta direto pelo endereço, os assets (tela sem erro de carregamento) e uma tela que chama a API (o nginx não faz proxy da API; o navegador chama o backend direto). Se algo falhar, reimplantar o deploy anterior. Conferir: as quatro checagens passam. **Confirmado:** pendente
+2. 👤 **Nicolas (dono):** depois do merge, conferir no site publicado a raiz, uma rota aberta direto pelo endereço, os assets (tela sem erro de carregamento) e uma tela que chama a API (o nginx não faz proxy da API; o navegador chama o backend direto). Se algo falhar, reimplantar o deploy anterior. Conferir: as quatro checagens passam. **Confirmado:** sim (2026-12-28, zzNICK; conferido pela Helena no navegador, com a conta do Nicolas e a pedido dele: raiz, `/cadastro` e `/login` abertos direto, telas sem erro de carregamento, e login, Entrega, Relatório fotográfico e Lugia chamando a API)
 
 **Aceite:** build da imagem em Node 24 com `npm ci`; o container roda sem root na mesma porta externa; o teste de fumaça do CI e as checagens no site publicado passam.
 
