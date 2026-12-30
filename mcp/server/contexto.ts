@@ -3,7 +3,7 @@ import path from "node:path";
 import { INFRA_ROOT, type ProjectName } from "./projects.js";
 
 /** Limite do que vai inteiro em get_project_context. */
-export const MAX_CONTEXT_CHARS = 100_000;
+export const MAX_CONTEXT_CHARS = 120_000;
 
 /**
  * Pastas lidas só quando a tarefa pede (SPEC-01 E08): `references/` das skills e `padroes/` das steerings.
