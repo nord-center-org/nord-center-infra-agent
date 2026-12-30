@@ -65,3 +65,12 @@ A pedido de Nicolas, os PRs anteriores foram substituídos por um rascunho por r
 - SQL #143: 20 arquivos DDL, SQLFluff aprovado; nenhuma alteração em base real. Backup/restore permanece condição de publicação.
 - Backend #277: regressão conjunta em curso, incluindo a preservação da moderação e entrada de espectadores. Não confundir prova da versão isolada com prova do lote consolidado.
 - Infra: o registro de 120 respostas e o validador local passaram (4/4). As etapas de entrega dependentes de revisão/CI e backup continuam abertas.
+
+### Resultado dos merges parciais e validação do restante (30/12)
+
+Os quatro PRs consolidados foram mesclados no GitHub: SQL #143 (c1db4a0), backend #277 (18ec2c9), frontend #481 (a2fa7c3) e infra #440 (aa9c77a). A versão integral de Wilddraw/Kart ainda não entrou no Develop: os merges de código ocorreram antes da incorporação final. O pipeline SQL foi cancelado inclusive na etapa de aplicar ao Railway. A migração só pode ser retomada com confirmação de backup recuperável e autorização para o ambiente; nenhuma base real foi utilizada neste aceite.
+
+Candidatos residuais preservados, não publicados:
+- Frontend `7bb594db07a12e5a701f9c9fc123b3636a081c0c`: 3235/3235 testes, build e lint (zero erros); partida Wilddraw desktop WebGL e viewport móvel Canvas, corrida Kart desktop/móvel com estados e resultados equivalentes.
+- Backend `0c0b7cb9403615d5e5cdde8781567ccc68f2ffc2`: 1439/1439 testes, 122/122 focais, dois testes de PostgreSQL isolado, empacotamento e JaCoCo; regressões da separação de leitura/escrita e da sala corrigidas. Nenhum acesso ao banco de usuários.
+- As etapas de validação no Develop, revisão e integração incremental permanecem pendentes. Não declarar publicação, testar aparelho físico por inferência nem alterar os gates de qualidade.
