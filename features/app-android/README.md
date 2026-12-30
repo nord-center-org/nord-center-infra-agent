@@ -4,7 +4,7 @@
 |---|---|
 | Slug | `app-android` |
 | Status | ativa |
-| Versão atual | [v16](v16.md) |
+| Versão atual | [v19](v19.md) |
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Menu lateral > Baixar app Android (no iPhone/iPad, Instalar no iPhone) |
 
@@ -30,7 +30,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 - **RN-13** A sessão que não cai depende do acesso "Manter conectado no app" (feature [acessos](../acessos/README.md)). Sem ele, o app pede a senha como o navegador. _(acessos v2)_
 - **RN-14** Dentro do app, Configurações → App Android mostra a versão instalada e a publicada e o botão "Verificar atualizações", que confere na hora e sempre responde: baixa a versão nova e pede a autorização, avisa que já está na mais nova ou que está sem conexão. App anterior ao 5.0 (sem a ponte nova) vê "Baixar atualização", que baixa o APK para instalar por cima. Fora do app a seção não aparece. _(v4)_
 - **RN-15** O app (6.0+) tem o modo câmera do Drumcam: câmera, microfone e serviço de câmera em primeiro plano, achado no Wi-Fi e conectado ao relé do NordTool com a conta do app ([drumcam](../drumcam/README.md) RN-14 a RN-16). HTTP liberado só porque o painel da câmera é servido no IP local. _(v5)_
-- **RN-16** A logo oficial do NordTool é a do ícone do navegador (aba, tela inicial e PWA), do iPhone e do app Android (7.0+); a arte fica com fundo transparente no navegador e com fundo branco onde o sistema exige (iPhone, ícone adaptável e Android). _(v6)_
+- **RN-16** A logo oficial do NordTool é o N branco com a seta do norte em âmbar, sobre o azul do app. Ela é o ícone do navegador (aba, tela inicial e PWA), do iPhone e, a partir do próximo APK, do app Android. No iPhone e no ícone maskable o fundo é cheio, sem transparência. _(v6, alterada na v19)_
 - **RN-17** O app (8.0+) libera câmera e microfone para a página do próprio NordTool (só ela, e só esses dois recursos, depois da permissão do Android). No 8.0, mantém a tela ligada enquanto o aparelho é câmera ao vivo; desde o 9.0, vale a RN-18. _(v7, alterada na v8)_
 - **RN-18** O app (9.0+) mantém a câmera ao vivo da página no ar com a tela apagada ou em segundo plano: serviço em primeiro plano de câmera e microfone com a notificação "Câmera ao vivo no ar", CPU e Wi-Fi seguros e a página tratada como visível só enquanto transmite ([drumcam](../drumcam/README.md) RN-30). _(v8)_
 - **RN-19** No app 10.0, a câmera ao vivo não parava ao fechar o app (página guardada). Substituída pela RN-21 no app 11.0. _(v9, substituída na v10)_
@@ -46,6 +46,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 - **RN-28** Quem tem o app anterior ao 16.0 vê no topo do app a faixa "Instale o app de novo, uma única vez", com o botão "Baixar o app novo": desinstala o antigo, instala o novo e entra de novo na conta. A faixa só aparece depois que o 16.0 está publicado e pode ser adiada até a próxima abertura do app. Em Configurações → App Android, a situação diz o mesmo. _(correção `fix-app-android-chave-nova`)_
 - **RN-29** O nome da versão do app (`versionName`) são os dígitos do total de PRs mesclados nos quatro repositórios do NordTool (frontend, backend, SQL e infra), contado quando o APK é gerado, com um ponto entre cada dígito: 1100 PRs viram `1.1.0.0`. O `versionCode` continua subindo um a um, e o app compara as versões só por ele. Um teste do frontend falha se o nome não tiver quatro números separados por pontos. _(v15, alterada na v16; de 19 a 20 o nome seguia `0.0.0.N`)_
 - **RN-30** (app 0.0.0.1+) Um campo de foto da página com câmera (`<input capture>`, como "Tirar foto" no relatório fotográfico, no Diário de Obra e nos comprovantes) abre o app da câmera do celular, como no navegador. Na primeira vez o app pede a permissão da câmera; negada, ou sem app de câmera, abre a escolha de arquivos. A foto fica no cache privado do app (apagada depois de um dia) e volta para a página como arquivo escolhido. Campos sem `capture` continuam na escolha de arquivos. _(correção `fix-app-android-camera-foto`)_
+- **RN-31** O link do NordTool compartilhado no WhatsApp e nas redes mostra a imagem de 1200x630 com o símbolo, o nome e a frase do app (`og:image` e `twitter:image` com endereço absoluto). _(v19)_
 
 ## Onde está no código
 
@@ -55,6 +56,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
   - `public/app/nordtool.apk` e `public/app/versao.json`: APK publicado e a versão dele;
   - `utils/appAndroid.ts`: regra do botão e do guia do iPhone;
   - `components/appAndroid/InstalarIphone.tsx`: o guia "Instalar no iPhone";
+  - `public/icones/`, `public/favicon.ico` e `public/compartilhar/nordtool-1200x630.jpg`: a logo e a imagem de compartilhamento, geradas de `marca/` por `marca/gerar.cjs` (teste em `utils/marcaNordTool.test.ts`);
   - o botão no rodapé de `components/Layout.tsx`.
 - **Backend:** `/auth/aparelho*` em `AuthWriteController` e `AuthServiceImpl`, `AppAparelhoRepositoryImpl`, `query/app-aparelho.properties`.
 - **SQL:** `DDL/76.app_android_atividade_ddl.sql` (`app_aparelho`).
@@ -68,6 +70,7 @@ App Android (APK) que abre o NordTool publicado numa WebView. O APK é baixado p
 | [v3](v3.md) | 2026-11-18 | O app se atualiza sozinho (baixa e só pede para confirmar) | `feature-app-android-v3` | [frontend#208](https://github.com/nord-center-org/nord-tool-frontend/pull/208), [infra#79](https://github.com/nord-center-org/nord-center-infra-agent/pull/79) |
 | [v4](v4.md) | 2026-11-21 | Botão "Verificar atualizações" nas Configurações (app 5.0) | `feature-app-android-v4` | frontend (link no PR), infra (este PR) |
 | [v6](v6.md) | 2026-11-23 | Logo oficial no navegador e no app (APK 7.0) | `feature-app-android-v6` | frontend (link no PR), infra (este PR) |
+| [v19](v19.md) | 2026-12-30 | Logo nova (o N com a seta do norte), favicon e imagem de compartilhamento do WhatsApp | `feature-app-android-v19` | frontend (link no PR), infra (este PR) |
 | [v18](v18.md) | 2026-12-28 | Avisos com o app fechado sem a notificação fixa "NordTool ativo": tarefa agendada a cada 15 minutos (app 1.2.0.1, versionCode 23) | `feature-app-android-v18` | frontend (link no PR), infra (este PR) |
 | v17 | 2026-12-24 | Controle Bluetooth com menos atraso e chave de assinatura nova (app 1.1.9.3, versionCode 22; quem tem o app anterior reinstala uma vez); detalhes em [controle-bluetooth v4](../controle-bluetooth/v4.md) | `feature-controle-bluetooth-v4` | ver controle-bluetooth v4 |
 | [v16](v16.md) | 2026-12-24 | Versão do app pelo total de PRs mesclados nos quatro repositórios, com pontos (RN-29): app 1.1.0.0, versionCode 21 | `feature-app-android-v16` | frontend (link no PR), infra (este PR) |
