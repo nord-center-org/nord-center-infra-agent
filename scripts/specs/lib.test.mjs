@@ -333,11 +333,16 @@ test("percentual no título: arredonda para baixo, ignora descartada e some sem 
   assert.equal(tituloSemPercentual("SPEC-01 — Regras · 0%"), "SPEC-01 — Regras");
 });
 
-test("percentual no título: ficha desatualizada é erro e o catalogo corrige", () => {
+test("percentual no título: ficha e painel desatualizados são erro e o catalogo corrige o painel", () => {
   const texto = ficha({ etapas: [pronta("E01"), livre("E02")], titulo: "SPEC-01 — Regras" });
   const lida = lerFicha(texto);
   assert.match(validarFicha(lida, "SPEC-01-regras").join("\n"), /título deve mostrar o progresso: "SPEC-01 — Regras · 50%"/);
   assert.equal(fichaComTitulo(texto, lida).split("\n")[0], "# SPEC-01 — Regras · 50%");
+  const cat = catalogo("🟡 Em aberto", undefined, "▰▰▰▰▰▱▱▱▱▱ 1/2");
+  const { erros, calculados, resumo } = validarCatalogo(lerCatalogo(cat), new Map([["SPEC-01-regras", lida]]));
+  assert.match(erros.join("\n"), /nome no catálogo deve mostrar o progresso: "Regras · 50%"/);
+  const corrigido = catalogoAtualizado(cat, lerCatalogo(cat), calculados, resumo);
+  assert.equal(lerCatalogo(corrigido).specs[0].titulo, "Regras · 50%");
 });
 
 test("etapas com três dígitos: ID E100 e branch spec-40-e100", () => {
