@@ -6,15 +6,16 @@ Etapa 7 do plano NordGames de 320 etapas ("Inventário dos 33 jogos e emuladores
 
 - Leitura do código do `develop` do `nord-tool-frontend` no commit `23d99ce` (28/12/2026), sem rodar o app e sem aparelho. O catálogo saiu de `src/react-app/utils/games/catalogo.ts`, lido pelo próprio Node. Os demais campos saíram das pastas `src/react-app/components/games/jogos/<pasta>/` e dos módulos de regras que cada jogo importa de `src/react-app/utils/games/`.
 - Não muda nada no código, no catálogo, nos IDs nem nos saves. A Wilddraw v64 (frontend #452) e o Kart v63 (frontend #448) ainda não estavam no `develop` e não entram na contagem de linhas.
-- O nome comercial de cada jogo segue a triagem da SPEC-37, em [`inventario-nomes.md`](../../specs/SPEC-37-games-nomes-eca/inventario-nomes.md). A coluna Nome é o nome que o catálogo mostra hoje.
+- O nome comercial de cada jogo segue a triagem da SPEC-37, em [`inventario-nomes.md`](../../specs/SPEC-37-games-nomes-eca/inventario-nomes.md). A coluna Nome é o nome que o catálogo mostra hoje, e alguns ainda divergem da triagem; quem decide o nome é a triagem, não esta tabela.
+- É uma fotografia do `develop` em `23d99ce`: não substitui os IDs, não muda nenhum deles e não antecipa o aceite dos pilotos.
 
 ## O que vale para os 33
 
-- **Vagas:** todos de 1 a 8 jogadores.
+- **Vagas:** o código de todos aceita de 1 a 8 vagas. Isso não prova que 8 pessoas jogam no aparelho, no mesmo lugar ou pela rede: esse ensaio é das etapas 33 (multitap) e 49 (piloto de rede).
 - **Bots:** todos aceitam vaga de bot (`VagaJogo.bot`), e o motor ou as regras de cada jogo leem esse campo. A qualidade dos bots não foi conferida.
 - **Entradas:** todos rodam dentro da `MolduraPartida` (`components/games/comum/MolduraPartida.tsx`), que dá teclado, gamepad, controle virtual na tela e celular como controle. O `horda` também lê o mouse.
 - **Salvar e retomar:** todos registram o estado com `criarSlotNativo` (`comum/estadoSlotNativo`).
-- **Sem ativos de terceiros e sem modelo carregado:** nenhum usa `GLTFLoader` ou arquivo `.glb`. Tudo é gerado por código, como o ROTEIRO pede.
+- **Sem modelo carregado:** nenhum usa `GLTFLoader` ou arquivo `.glb`, e os modelos são gerados por código, como o ROTEIRO pede. Isso vale só para o código de modelos: não prova que não há ativo ou propriedade de terceiros em nomes, desenhos, sons ou textos, o que fica na triagem de nomes e licenças, separada.
 
 ## Matriz
 
@@ -77,6 +78,7 @@ O ID `run` fica na pasta `runGun`; os outros 32 ficam na pasta com o mesmo nome 
 4. **Sem espelho em 6:** `batata`, `parkour`, `futebol`, `fighter`, `reliquia` e `tycoon` não implementam `quadro` e `aplicar`, então a `MolduraPartida` não manda a partida para outra tela. A unidade 6 de cada um (Entrada e sala) precisa conferir como a sala online e o celular ficam nesses jogos.
 5. **Jogos pequenos:** `reliquia` (oculto) tem 15 linhas entre pasta e regras e desenha retângulos em Canvas 2D. `parkour`, `futebol` e `fighter` têm regras com menos de 70 linhas. São os candidatos a mais trabalho na unidade 1 (Base e direção).
 6. **Ocultos:** só `duelo` e `reliquia` estão fora da vitrine. O plano pede decidir quando mostrar ocultos (decisão do Nicolas).
+7. **Modos do catálogo e do registro divergem em 3:** `torres` (catálogo 2, registro 1), `cozinha` (3 e 2) e `ritmo` (3 e 2). O catálogo anuncia um modo que o jogo não oferece; a unidade de modos de cada um decide qual dos dois corrigir. Achado no teste de invariantes do frontend #470.
 
 ## O que não foi conferido
 
