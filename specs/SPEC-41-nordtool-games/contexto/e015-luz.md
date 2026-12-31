@@ -1,0 +1,10 @@
+# E015 — Luz e céu (retomada)
+
+Reserva E015 já registrada na ficha, decisão P2 preserva módulos atuais. Reaplicação do candidato original e545508 (dois blobs idênticos) em Develop 2c2515c6 sem conflitos; também verificado que nenhum dos dois arquivos diverge na candidata integral #556. Correção do ciclo de vida das sombras e iluminação noturna sem mudar regras de jogos.
+
+## Provas 31/12 18h54 BRT
+
+- 5/5 testes focais, incluindo cinco presets, direção, quatro elementos de luz sem duplicar, liberação de shadow map/mapPass e noite legível.
+- Cena de teste real do NordRender com Chromium WebGL/SwiftShader: 5 presets × 2 viewports (960×540 e 390×844) = 10/10 quadros; 5 imagens distintas por tamanho, GL error 0, quatro elementos de iluminação e quatro texturas estáveis a cada troca, zero canvas após destruir, nenhum pageerror. [Desktop](provas-e015-luz/e015-prova-960x540.png), [retrato](provas-e015-luz/e015-prova-390x844.png).
+- Inspeção da cena de teste: amanhecer e entardecer contrastam com dia/nublado; três volumes permanecem visíveis à noite. Cenário geométrico é apenas o ensaio comum, não representa arte final dos jogos. Sem medir aparelho físico/FPS ou afirmar aplicação a todos os jogos.
+- Aguardando PR de promoção, CI/revisão e confirmação da integração. Revert isolado, sem alteração de dados.
