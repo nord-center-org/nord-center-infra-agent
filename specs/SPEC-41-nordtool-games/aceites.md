@@ -2,7 +2,7 @@
 
 <!-- Gerado por scripts/specs/games-aceites.mjs a partir da ficha, plano, matriz e aceites-dados.json. Não editar à mão. -->
 
-**8/353 etapas concluídas** · 37 em andamento · 0 descartadas (353 cadastradas).
+**8/353 etapas concluídas** · 38 em andamento · 0 descartadas (353 cadastradas).
 
 A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livres são históricos e datados; o status atual vem da ficha. Evidência parcial não conta como etapa final; PR de reserva, teste simulado ou candidato local não é publicação. Dependências, critérios e rollback previsto não significam rollback executado. A [matriz E007](../../features/games/inventario-33-jogos.md) liga nomes aos IDs estáveis.
 
@@ -90,7 +90,7 @@ A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livr
 | E078 | Home com destaques | Fase 5 | plataforma | em-andamento | Bento | —; Capturas reais dos jogos e orçamento RN-01, Wilddraw integral antes de seu vídeo; fila FE #496; sem publicação parcial ou mídia protegida | Sem PR concluído; Registro histórico (31/12/2026 05h11 BRT): Inventário catálogo 31 jogos visíveis + 2 ocultos; destaques atuais têm capas estáticas. FFmpeg local e motores nativos disponíveis para capturas autorais, silenciosas. | Critério: Jogar agora em 1 toque da home. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E079 | Jogar agora e Jogar com amigos | Fase 5 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: dono em 2 cliques; convidado em até 3 interações; até 10 s. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E080 | Saguão em grupo | Fase 5 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: turma troca de jogo sem voltar ao menu. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
-| E081 | Tutorial de 15 segundos | Fase 5 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: presente nos pilotos. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
+| E081 | Tutorial de 15 segundos | Fase 5 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: presente nos pilotos. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E082 | Perfil e avatar | Fase 5 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: avatar igual em todos os jogos. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E083 | Progresso | Fase 5 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: progresso volta depois de fechar o app. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E084 | Copa e torneio | Fase 5 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: noite de jogos sem planilha. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
