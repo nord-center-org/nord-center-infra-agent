@@ -409,6 +409,8 @@ Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e c
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega, parte 2 (31/12, zzNICK):** frontend #538, na branch `feature-spec-40-e016-paleta-002`. No Exe, a paleta lista os programas do menu Iniciar (`sistema.ler`) e abre o escolhido (`processos`, acrescentada à E016 na E002), só atalhos `.lnk` de dentro do menu Iniciar e com registro na ponte. Com as duas partes, a etapa fica pronta para concluir depois dos merges.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E017 — Busca instantânea de arquivos por nome dentro da paleta
