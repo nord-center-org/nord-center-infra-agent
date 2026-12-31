@@ -41,7 +41,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E012 | Renderizador comum | frontend | concluida | Bento | `docs-spec-41-e012-renderizador` | [nord-tool-frontend#481](https://github.com/nord-center-org/nord-tool-frontend/pull/481), [nord-center-infra-agent#480](https://github.com/nord-center-org/nord-center-infra-agent/pull/480) | 2026-12-31 |
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
 | E014 | Pós-processamento | frontend | em-andamento | Bento | `fix-spec-41-e014-pos-recursos` | — | 2026-12-31 |
-| E015 | Luz e céu | frontend | em-andamento | Bento | `fix-spec-41-e015-luz` | — | 2026-12-31 |
+| E015 | Luz e céu | frontend | concluida | Bento | `fix-spec-41-e015-luz` | [nord-tool-frontend#564](https://github.com/nord-center-org/nord-tool-frontend/pull/564) | 2026-12-31 |
 | E016 | Materiais procedurais | frontend | em-andamento | Bento | `feature-spec-41-e016-materiais` | — | 2026-12-31 |
 | E017 | Modelos | frontend | em-andamento | Bento | `feature-spec-41-e017-modelos` | — | 2026-12-31 |
 | E018 | Terreno, estruturas e física | frontend | em-andamento | Bento | `docs-spec-41-e018-terreno` | — | 2026-12-31 |
@@ -130,7 +130,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E101 | Fórmula 1 (Nord Grand Prix) — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e101-micro-entrada` | — | 2026-12-31 |
 | E102 | Fórmula 1 (Nord Grand Prix) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E103 | Space Run — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e103-espacial-base` | [nord-center-infra-agent#538](https://github.com/nord-center-org/nord-center-infra-agent/pull/538) | 2026-12-31 |
-| E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e104-espacial-jogabilidade` | — | 2026-12-31 |
+| E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e104-espacial-jogabilidade` | [nord-tool-frontend#563](https://github.com/nord-center-org/nord-tool-frontend/pull/563) | 2026-12-31 |
 | E105 | Space Run — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e105-espacial-luz` | — | 2026-12-31 |
 | E106 | Space Run — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e106-espacial-modelos` | — | 2026-12-31 |
 | E107 | Space Run — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e107-espacial-movimento` | — | 2026-12-31 |

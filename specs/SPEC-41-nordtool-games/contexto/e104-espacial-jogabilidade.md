@@ -14,3 +14,13 @@ Bug reproduzido: dois lasers no mesmo tick podiam atingir a rocha com raio zero,
 - Chromium/SwiftShader em motor real isolado: 4 vistas em 140 ticks, evento simultaneo testado no navegador (20/50), 3D/2D estado corrida SHA256 9f89f335429f5a979667c8ac1c578cf0756fdfdaa9e9cbd0e3a766d886d6a025 igual a E103; sem pageerror, arena dentro da tela e zero canvas apos destruir. [Desktop 3D](provas-e104-jogabilidade/desktop-corrida.png), [fallback 2D](provas-e104-jogabilidade/desktop-corrida-2d.png), [retrato Coleta](provas-e104-jogabilidade/mobile-coleta.png), [paisagem Asteroides](provas-e104-jogabilidade/landscape-asteroides.png).
 
 Nao e teste fisico, de ranking ou de ambiente publicado. Reverter somente o pequeno diff dos dois arquivos se necessario; sem dados/DDL ou mudanca de save. Integrar com CI verde no nivel permitido e confirmar Develop antes de concluir E104.
+
+## Retomada 31/12 18h49 BRT
+
+Com nível 3 ativo, reaplicação exata do candidato 39a766a sobre Develop FE 2c2515c6 (após E112 e E096), dois blobs idênticos, sem conflitos nem alteração de outros jogos; 8/8 focais repetidos. Aguardando suíte geral/CI/revisão e publicação antes do aceite oficial. Nenhuma reimplementação ou mudança de modo.
+
+FE #563, head 454c861cd3a24ff16ec716f56ad261758eefec95. Instalação pelo lockfile na nuvem falhou uma vez por timeout transitório do proxy do onnxruntime-node; repetição sem alterar dependências passou. Suite atual TZ=UTC 1824/1824, zero falhas. Codex sem apontamentos no head exato; aguardando CI e publicação. Não confundir com infra #563 (paridade integral).
+
+## Publicacao verificada
+
+FE #563 mesclado 96facd87208398259d905b3763704d2bb9abad48. Pipeline push 53044611805 falhou apenas na instalacao onnxruntime-node (timeout de rede); repeticao dos jobs falhos ficou toda verde, checkout exato e Deploy complete 19h05 BRT. Smoke publico 19h17: rota, app, Games e motorEspacial-Y7mjt4SA.js HTTP 200; novo guard de rocha com raio <= 0 confirmado no JavaScript entregue, antes da pontuacao. Sem acesso a sala autenticada ou dispositivo fisico.

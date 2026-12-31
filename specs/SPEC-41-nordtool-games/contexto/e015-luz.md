@@ -10,3 +10,7 @@ Reserva E015 já registrada na ficha, decisão P2 preserva módulos atuais. Reap
 - Aguardando PR de promoção, CI/revisão e confirmação da integração. Revert isolado, sem alteração de dados.
 
 FE #564 head 09683fe44defb7943a83ff5a25678d4e003ae789 promovido sobre 96facd87208398259d905b3763704d2bb9abad48 (E104 mesclada, dois arquivos da E015 idênticos à base de teste). Suite local TZ=UTC 1823/1823 na base 2c2515c6 + E015; CI do SHA exato valida a combinação mais recente. Aguardando revisão/CI/publicação.
+
+## Integracao
+
+FE #564 mesclado 209632ad52d113659e60074732dc96fa3a7b6c90; pipeline push 53046511274 inteiro verde, checkout exato e Deploy complete 19h19 BRT. Smoke publico da rota e asset principal HTTP 200. O aceite especifico da E015 e cinco presets na cena de teste, provado nos dez quadros acima; nao afirmamos que cada jogo ja usa esses presets, nem medicao fisica. As etapas de cada jogo permanecem separadas.
