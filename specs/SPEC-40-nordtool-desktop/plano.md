@@ -427,7 +427,7 @@ Busca instantânea de arquivos por nome dentro da paleta.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
-**Entrega (31/12, zzNICK):** frontend #552, na branch `feature-spec-40-e017-busca-arquivos`. No Exe, a paleta acha arquivos pelo nome, sem acento, nas pastas da pessoa, com um índice só na memória refeito a cada 5 minutos (módulo `arquivos` da ponte, `arq.ler`). Enter abre o arquivo e Ctrl+Enter mostra na pasta (`processos`, acrescentada à E017 em [embalagem-e-permissoes.md](embalagem-e-permissoes.md)); arquivo que roda código só é mostrado na pasta.
+**Entrega (31/12, zzNICK):** frontend #552, na branch `feature-spec-40-e017-busca-arquivos`. No Exe, a paleta acha arquivos pelo nome, sem acento, nas pastas da pessoa, com um índice só na memória refeito a cada 5 minutos (módulo `arquivos` da ponte, `arq.ler`). Enter abre o arquivo e Ctrl+Enter mostra na pasta (`processos`, acrescentada à E017 em [embalagem-e-permissoes.md](embalagem-e-permissoes.md)); só abre direto os tipos de uma lista positiva (documentos, desenhos, imagens, áudio e vídeo sem macro nem script); qualquer outro tipo só é mostrado na pasta.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
