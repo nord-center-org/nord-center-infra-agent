@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "registradoEm": "31/12/2026 01h54 BRT",
+  "registradoEm": "31/12/2026 02h03 BRT",
   "etapas": {
     "E001": {"dependencia":"Wilddraw integral 120/120 e backup/restore SPEC-11; correções da Copa em PRs separados","evidencia":"Kart #494 e doc infra #472 mesclados; Wilddraw 120/120 local, não no Develop; Truco #496 verde aguarda merge humano","teste":"Kart 1741 testes e CI/CD verdes; HTTP 200, partida autenticada e controle físico pendentes","rollback":"Previsto: reverter releases isoladas na ordem inversa segura, preservar slots/dados; sem DDL real antes de backup/restore"},
     "E002": {"evidencia":"#459 entregue e #461 conclusão oficial","teste":"Seis checks do caminho GameDev e preservação da junção local","rollback":"Previsto: preservar ferramenta e junção; reverter somente configuração/documentação, validar caminho alternativo sem excluir arquivos"},
@@ -13,10 +13,10 @@
     "E009": {"dependencia":"E008 e acesso aos aparelhos físicos; cinco capturas por jogo e métricas"},
     "E010": {"evidencia":"#478 painel gerado integrado em 8f57fe7; nenhum número físico inventado; 32 testes e CI/Codex verdes"},
     "E011": {"dependencia":"Comparação lado a lado com prints escolhidos; as duas referências Instagram não abriram na consulta pública de 31/12. Direção original pode avançar sem afirmar aceite visual"},
-    "E012": {"teste":"7/7 testes NordRender; sem WebGL retorna null, perda e restauração confirmadas no navegador", "evidencia":"[#481 frontend](https://github.com/nord-center-org/nord-tool-frontend/pull/481) integrou fábrica; [prova E012](contexto/e012-renderizador.md), real WebGL 2 SwiftShader desktop/mobile simulado, uma cena/canvas, perda e restauração, sem pageerror"},
+    "E012": {"evidencia":"FE #481 e infra #480 mesclados; prova WebGL em software, desktop/mobile simulado; aceite da fabrica comum, nao dos 33 jogos","teste":"7/7, perda e restauracao de contexto"},
     "E013": {"dependencia":"Validar descida automática no celular real; simulação não substitui hardware, diagnóstico sintético de 40ms manteve os quatro objetos e desativou sombras"},
-    "E014": {"dependencia":"60 FPS no POCO com pós ligado exige aparelho físico; diagnóstico de alternância alta/baixa revelou crescimento de texturas 23→56 em quatro ciclos, corrigir descarte de passes"},
-    "E015": {"evidencia":"Diagnóstico WebGL cinco presets desenhou, mas texturas 4→12 e noite quase preta; corrigir descarte de sombras e legibilidade antes do aceite"},
+    "E014": {"evidencia":"Candidato 36362ee preservado; 1743 testes, oito ciclos WebGL com 23 texturas estaveis; revisao achou falha de recuperacao do Bokeh, corrigida localmente com prova de pixel antes/depois; revalidacao pendente","dependencia":"Fila FE #496, SSAO e 60 FPS no POCO fisico pendentes"},
+    "E015": {"evidencia":"Candidato e545508 preservado, 1743 testes; cinco presets desktop/mobile simulado, quatro texturas estaveis e noite legivel; revisao tecnica aprovada; nao publicado","dependencia":"Fila FE #496; merge humano da correcao"},
     "E045": {"dependencia":"P5 TURN/custo pendente, não contratar"}
   },
   "jogos": {}

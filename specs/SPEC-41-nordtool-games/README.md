@@ -38,19 +38,19 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E009 | Linha de base | frontend | planejada | — | — | — | — |
 | E010 | Painel de aceite x/320 (vigente: x/353) | infra | concluida | Bento | `docs-spec-41-e010-aceites` | [nord-center-infra-agent#478](https://github.com/nord-center-org/nord-center-infra-agent/pull/478) | 2026-12-31 |
 | E011 | Direção de arte por família | frontend | em-andamento | Bento | `docs-spec-41-e011-direcao-arte` | — | 2026-12-31 |
-| E012 | Renderizador comum | frontend | em-andamento | Bento | `docs-spec-41-e012-renderizador` | — | 2026-12-31 |
+| E012 | Renderizador comum | frontend | concluida | Bento | `docs-spec-41-e012-renderizador` | [nord-tool-frontend#481](https://github.com/nord-center-org/nord-tool-frontend/pull/481), [nord-center-infra-agent#480](https://github.com/nord-center-org/nord-center-infra-agent/pull/480) | 2026-12-31 |
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
 | E014 | Pós-processamento | frontend | em-andamento | Bento | `fix-spec-41-e014-pos-recursos` | — | 2026-12-31 |
 | E015 | Luz e céu | frontend | em-andamento | Bento | `fix-spec-41-e015-luz` | — | 2026-12-31 |
-| E016 | Materiais procedurais | frontend | planejada | — | — | — | — |
-| E017 | Modelos | frontend | planejada | — | — | — | — |
+| E016 | Materiais procedurais | frontend | em-andamento | Bento | `feature-spec-41-e016-materiais` | — | 2026-12-31 |
+| E017 | Modelos | frontend | em-andamento | Bento | `feature-spec-41-e017-modelos` | — | 2026-12-31 |
 | E018 | Terreno, estruturas e física | frontend | em-andamento | Bento | `docs-spec-41-e018-terreno` | — | 2026-12-31 |
-| E019 | Personagens e animação | frontend | planejada | — | — | — | — |
+| E019 | Personagens e animação | frontend | em-andamento | Bento | `feature-spec-41-e019-personagens` | — | 2026-12-31 |
 | E020 | Partículas e efeitos | frontend | em-andamento | Bento | `docs-spec-41-e020-particulas` | — | 2026-12-31 |
-| E021 | Som original | frontend | planejada | — | — | — | — |
-| E022 | Rig de câmera | frontend | planejada | — | — | — | — |
+| E021 | Som original | frontend | em-andamento | Bento | `feature-spec-41-e021-som` | — | 2026-12-31 |
+| E022 | Rig de câmera | frontend | em-andamento | Bento | `docs-spec-41-e022-camera` | — | 2026-12-31 |
 | E023 | HUD e UI padrão | frontend | planejada | — | — | — | — |
-| E024 | Medidor de desempenho | frontend | planejada | — | — | — | — |
+| E024 | Medidor de desempenho | frontend | em-andamento | Bento | `docs-spec-41-e024-desempenho` | — | 2026-12-31 |
 | E025 | Prints automáticos | frontend | planejada | — | — | — | — |
 | E026 | Kit empacotado | frontend | planejada | — | — | — | — |
 | E027 | NordInput | frontend | planejada | — | — | — | — |
