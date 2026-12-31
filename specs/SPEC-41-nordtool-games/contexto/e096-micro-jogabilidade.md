@@ -14,3 +14,5 @@ Candidato FE [69c7845](https://github.com/nord-center-org/nord-tool-frontend/tre
 - [porto](e096-micro-provas/porto.png) SHA256 f3fc5bf731dac0551224078eca8b52c31a76dc3a4da3c4a8edb3c381295c3c70
 - [lunar](e096-micro-provas/lunar.png) SHA256 4ccb8db86bac20aec032fccc1fe9f431b32e73122a5e87016c257e49b8e59423
 - [viaduto](e096-micro-provas/viaduto.png) SHA256 8b39746ee2eba283e51198a8a9363fbdf08b778d3fa7d943535105d0f14c5ea9
+
+Atualização 31/12 18h28 BRT: nível 3 ativado pelo #562 e fila anterior resolvida. O candidato foi reaplicado sobre e1f572b (Develop atual, após #560), sem conflitos; sete blobs iguais ao 69c7845; novo FE #561, head e9131ff875d3cbc370fef644c3919fb138f2cf43. Revalidação na nova base: 19/19 focais (dois arquivos), 1821/1821 suite TZ=UTC. CI/revisão atual e publicação ainda pendentes; aceite do jogo no aparelho físico continua separado. Sem reimplementar nem modificar Wilddraw/Kart.
