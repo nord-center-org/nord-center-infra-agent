@@ -36,17 +36,17 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E007 | Inventário dos 33 jogos e emuladores | frontend | concluida | Bento | `docs-spec-41-e007-inventario` | [nord-center-infra-agent#443](https://github.com/nord-center-org/nord-center-infra-agent/pull/443), [nord-center-infra-agent#474](https://github.com/nord-center-org/nord-center-infra-agent/pull/474) | 2026-12-31 |
 | E008 | Aparelhos de referência | frontend | concluida | Bento | `docs-spec-41-e008-aparelhos` | [nord-center-infra-agent#476](https://github.com/nord-center-org/nord-center-infra-agent/pull/476) | 2026-12-31 |
 | E009 | Linha de base | frontend | planejada | — | — | — | — |
-| E010 | Painel de aceite x/320 (vigente: x/353) | infra | em-andamento | Bento | `docs-spec-41-e010-aceites` | — | 2026-12-31 |
-| E011 | Direção de arte por família | frontend | planejada | — | — | — | — |
-| E012 | Renderizador comum | frontend | planejada | — | — | — | — |
+| E010 | Painel de aceite x/320 (vigente: x/353) | infra | concluida | Bento | `docs-spec-41-e010-aceites` | [nord-center-infra-agent#478](https://github.com/nord-center-org/nord-center-infra-agent/pull/478) | 2026-12-31 |
+| E011 | Direção de arte por família | frontend | em-andamento | Bento | `docs-spec-41-e011-direcao-arte` | — | 2026-12-31 |
+| E012 | Renderizador comum | frontend | em-andamento | Bento | `docs-spec-41-e012-renderizador` | — | 2026-12-31 |
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
 | E014 | Pós-processamento | frontend | planejada | — | — | — | — |
-| E015 | Luz e céu | frontend | planejada | — | — | — | — |
+| E015 | Luz e céu | frontend | em-andamento | Bento | `fix-spec-41-e015-luz` | — | 2026-12-31 |
 | E016 | Materiais procedurais | frontend | planejada | — | — | — | — |
 | E017 | Modelos | frontend | planejada | — | — | — | — |
-| E018 | Terreno, estruturas e física | frontend | planejada | — | — | — | — |
+| E018 | Terreno, estruturas e física | frontend | em-andamento | Bento | `docs-spec-41-e018-terreno` | — | 2026-12-31 |
 | E019 | Personagens e animação | frontend | planejada | — | — | — | — |
-| E020 | Partículas e efeitos | frontend | planejada | — | — | — | — |
+| E020 | Partículas e efeitos | frontend | em-andamento | Bento | `docs-spec-41-e020-particulas` | — | 2026-12-31 |
 | E021 | Som original | frontend | planejada | — | — | — | — |
 | E022 | Rig de câmera | frontend | planejada | — | — | — | — |
 | E023 | HUD e UI padrão | frontend | planejada | — | — | — | — |
