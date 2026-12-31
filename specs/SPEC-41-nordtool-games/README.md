@@ -24,7 +24,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
 | E001 | Congelar e publicar a base | infra | em-andamento | Bento | `feature-spec-41-e001-base` | — | 2026-12-31 |
-| E002 | Skill de jogos no develop | infra | em-andamento | Bento | `docs-spec-41-e002-skill-games` | — | 2026-12-31 |
+| E002 | Skill de jogos no develop | infra | concluida | Bento | `docs-spec-41-e002-skill-games` | [nord-center-infra-agent#459](https://github.com/nord-center-org/nord-center-infra-agent/pull/459) | 2026-12-31 |
 | E003 | RN-01 e orçamento de peso | infra | planejada | — | — | — | — |
 | E004 | Nomes SPEC-37 | infra | planejada | — | — | — | — |
 | E005 | Origem e licença dos ativos | infra | planejada | — | — | — | — |
