@@ -131,7 +131,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E102 | Fórmula 1 (Nord Grand Prix) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E103 | Space Run — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e103-espacial-base` | [nord-center-infra-agent#538](https://github.com/nord-center-org/nord-center-infra-agent/pull/538) | 2026-12-31 |
 | E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e104-espacial-jogabilidade` | — | 2026-12-31 |
-| E105 | Space Run — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E105 | Space Run — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e105-espacial-luz` | — | 2026-12-31 |
 | E106 | Space Run — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E107 | Space Run — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E108 | Space Run — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
