@@ -53,7 +53,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 
 - **RN-v40:** catálogo público, busca e tela de partida usam somente o título aprovado para cada ID. IDs de salas, saves e histórico não mudam. Metal Slug, 1945, Hot Potato e Parkour têm modelos em 3D e fallback 2D. _(v40)_
 
-- **RN-01** Nenhum arquivo de imagem ou de som. Capas, cenários, personagens, efeitos e músicas são gerados por código (Canvas, Three.js e Web Audio). Um teste do frontend falha se aparecer arquivo de mídia nas pastas dos jogos. _(v1)_
+- **RN-01** Priorizar ativos originais gerados por código/ferramentas. Exceção estreita por P3 da SPEC-41: somente arquivo original criado pela equipe, com origem/licença, hash, orçamento de até 8 MB por jogo e 2 MB novos por etapa, cache, carregamento sob demanda e fallback, conforme [política de ativos](../../policies/ativos-jogos.md). Manter gate de mídia por padrão; a exceção exige validação específica antes da promoção. _(v1 revisada na SPEC-41 E003)_
 - **RN-02** Regras e jogabilidade iguais às dos jogos de referência de cada gênero. Personagens, arte, mapas e sons são próprios do NordTool. Os rótulos da biblioteca são os títulos aprovados pelo responsável. _(v1)_
 - **RN-03** Os personagens são os avatares pixel do NordTool. P1 a P8 têm cores fixas (vermelho, azul, verde, amarelo, roxo, laranja, ciano e rosa). O P1 é quem está jogando; cada bot tem um avatar fixo por vaga. _(v1)_
 - **RN-04** A aba depende do acesso GAMES. O perfil padrão já vem liberado. _(v1)_
