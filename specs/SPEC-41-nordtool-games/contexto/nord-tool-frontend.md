@@ -13,3 +13,5 @@ Conferido em `origin/develop` em 2026-12-30.
 |---|---|
 | E011 a E037 | `src/react-app/utils/games/` (kit comum) |
 | etapas de cada jogo | a pasta de cada jogo |
+
+- E007: [matriz dos 33 jogos e emuladores](../../../features/games/inventario-33-jogos.md), revisada contra Develop 73c8d93 (33 IDs e 31 visíveis).
