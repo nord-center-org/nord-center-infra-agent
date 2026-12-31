@@ -1,7 +1,13 @@
 {
   "versao": 1,
-  "registradoEm": "31/12/2026 02h17 BRT",
+  "registradoEm": "31/12/2026 02h29 BRT",
   "etapas": {
+    "E026": {"dependencia":"E013-E025 kit e prova real no aparelho; nao finalizar com modulos isolados"},
+    "E022": {"evidencia":"Candidato 205e6e1, 1743 testes; 54 quadros de transicao, sem preto/NaN, FOV em faixa; revisao aprovada, nao publicado","dependencia":"Fila FE #496, merge humano"},
+    "E021": {"evidencia":"Candidato 109f974, 1744 testes; Great Colossus real em Chromium, musica original e mix por estado, pausa/desmudo/contas 7 e 8; nao publicado","dependencia":"Fila FE #496, merge humano"},
+    "E020": {"evidencia":"Candidato db3dddf, 1746 testes; sete efeitos Effekseer originais, fallback 56 CPU, hash e cancelamento validado; nao publicado","dependencia":"E005/ativa RN-01, fila FE #496; hardware fisico separado"},
+    "E018": {"evidencia":"Candidato f8de815, 1746 testes; FastNoiseLite e colisao independente do material, raycast limitado; revisao aprovada, nao publicado","dependencia":"Fila FE #496, merge humano"},
+    "E016": {"evidencia":"Sete grafos originais Material Maker, 21 canais, exportacao reproduzida SHA igual, duas seeds desktop/mobile software e limpeza; ainda em gate"},
     "E024": {"evidencia":"[Medidor integrado FE #481, prova WebGL software](contexto/e024-medidor-desempenho.md): overlay visivel 54 quadros desktop/mobile simulado, limpeza e ausencia de pageerror","dependencia":"Aparelho fisico e kit/piloto publicado, nao afirmar 60 FPS do POCO"},
     "E001": {"dependencia":"Wilddraw integral 120/120 e backup/restore SPEC-11; correções da Copa em PRs separados","evidencia":"Kart #494 e doc infra #472 mesclados; Wilddraw 120/120 local, não no Develop; Truco #496 verde aguarda merge humano","teste":"Kart 1741 testes e CI/CD verdes; HTTP 200, partida autenticada e controle físico pendentes","rollback":"Previsto: reverter releases isoladas na ordem inversa segura, preservar slots/dados; sem DDL real antes de backup/restore"},
     "E002": {"evidencia":"#459 entregue e #461 conclusão oficial","teste":"Seis checks do caminho GameDev e preservação da junção local","rollback":"Previsto: preservar ferramenta e junção; reverter somente configuração/documentação, validar caminho alternativo sem excluir arquivos"},
@@ -16,7 +22,7 @@
     "E011": {"dependencia":"Comparar lado a lado com prints escolhidos (referencias Instagram e anexos indisponiveis); sem aceite falso","evidencia":"[Direcao original por 6 familias, 33 IDs](contexto/e011-direcao-arte.md); contratos e aprovacao visual preservados"},
     "E012": {"evidencia":"FE #481 e infra #480 mesclados; prova WebGL em software, desktop/mobile simulado; aceite da fabrica comum, nao dos 33 jogos","teste":"7/7, perda e restauracao de contexto"},
     "E013": {"dependencia":"Validar descida automática no celular real; simulação não substitui hardware, diagnóstico sintético de 40ms manteve os quatro objetos e desativou sombras"},
-    "E014": {"evidencia":"Candidato 36362ee preservado; 1743 testes, oito ciclos WebGL com 23 texturas estaveis; revisao achou falha de recuperacao do Bokeh, corrigida localmente com prova de pixel antes/depois; revalidacao pendente","dependencia":"Fila FE #496, SSAO e 60 FPS no POCO fisico pendentes"},
+    "E014": {"evidencia":"Candidato 969654a, 1744 testes e oito ciclos WebGL estaveis; recuperacao Bokeh restaurou framebuffer e pixel apos excecao; revisao aprovada, nao publicado","dependencia":"Fila FE #496, SSAO e 60 FPS no POCO fisico pendentes"},
     "E015": {"evidencia":"Candidato e545508 preservado, 1743 testes; cinco presets desktop/mobile simulado, quatro texturas estaveis e noite legivel; revisao tecnica aprovada; nao publicado","dependencia":"Fila FE #496; merge humano da correcao"},
     "E045": {"dependencia":"P5 TURN/custo pendente, não contratar"}
   },

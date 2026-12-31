@@ -51,18 +51,18 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E022 | Rig de câmera | frontend | em-andamento | Bento | `docs-spec-41-e022-camera` | — | 2026-12-31 |
 | E023 | HUD e UI padrão | frontend | planejada | — | — | — | — |
 | E024 | Medidor de desempenho | frontend | em-andamento | Bento | `docs-spec-41-e024-desempenho` | — | 2026-12-31 |
-| E025 | Prints automáticos | frontend | planejada | — | — | — | — |
+| E025 | Prints automáticos | frontend | em-andamento | Bento | `test-spec-41-e025-prints` | — | 2026-12-31 |
 | E026 | Kit empacotado | frontend | planejada | — | — | — | — |
-| E027 | NordInput | frontend | planejada | — | — | — | — |
-| E028 | Hub de dispositivos | frontend | planejada | — | — | — | — |
+| E027 | NordInput | frontend | em-andamento | Bento | `feature-spec-41-e027-nordinput` | — | 2026-12-31 |
+| E028 | Hub de dispositivos | frontend | em-andamento | Bento | `feature-spec-41-e028-dispositivos` | — | 2026-12-31 |
 | E029 | Canal direto | frontend | planejada | — | — | — | — |
-| E030 | Diagnóstico de latência | frontend | planejada | — | — | — | — |
-| E031 | Celular por QR | frontend | planejada | — | — | — | — |
+| E030 | Diagnóstico de latência | frontend | em-andamento | Bento | `feature-spec-41-e030-latencia` | — | 2026-12-31 |
+| E031 | Celular por QR | frontend | em-andamento | Bento | `docs-spec-41-e031-qr-privacidade` | — | 2026-12-31 |
 | E032 | App Android como controle Bluetooth | frontend | planejada | — | — | — | — |
 | E033 | Multitap local | frontend | planejada | — | — | — | — |
 | E034 | Telas | frontend | planejada | — | — | — | — |
 | E035 | Preferências e acessibilidade | frontend | planejada | — | — | — | — |
-| E036 | Salvar e retomar | frontend | planejada | — | — | — | — |
+| E036 | Salvar e retomar | frontend | em-andamento | Bento | `docs-spec-41-e036-slots` | — | 2026-12-31 |
 | E037 | Fim de partida | frontend | planejada | — | — | — | — |
 | E038 | Contrato de sessão | backend, frontend | planejada | — | — | — | — |
 | E039 | Salas que não somem | backend, frontend | planejada | — | — | — | — |
