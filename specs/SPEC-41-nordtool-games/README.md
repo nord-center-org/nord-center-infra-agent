@@ -113,7 +113,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E084 | Copa e torneio | backend, frontend | em-andamento | Bento | `feature-spec-41-e084-copa-torneio` | — | 2026-12-31 |
 | E085 | Ranking, missões e Diário | backend, frontend | planejada | — | — | — | — |
 | E086 | Teste de primeira vez | frontend | planejada | — | — | — | — |
-| E087 | Fast and Furious — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e087-caos-base` | — | 2026-12-31 |
+| E087 | Fast and Furious — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e087-caos-base` | [nord-center-infra-agent#501](https://github.com/nord-center-org/nord-center-infra-agent/pull/501) | 2026-12-31 |
 | E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E089 | Fast and Furious — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
