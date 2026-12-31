@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 4%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 5%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -25,7 +25,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 |---|---|---|---|---|---|---|---|
 | E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | frontend | em-andamento | zzNICK | `feature-spec-40-e001-casca-exe` | — | 2026-12-31 |
 | E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | concluida | zzNICK | `docs-spec-40-e002-embalagem` | [nord-center-infra-agent#453](https://github.com/nord-center-org/nord-center-infra-agent/pull/453) | 2026-12-31 |
-| E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | planejada | — | — | — | — |
+| E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | concluida | zzNICK | `docs-spec-40-e003-conclusao-e014-reserva` | [nord-tool-frontend#481](https://github.com/nord-center-org/nord-tool-frontend/pull/481), [nord-tool-frontend#469](https://github.com/nord-center-org/nord-tool-frontend/pull/469) | 2026-12-31 |
 | E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | concluida | zzNICK | `feature-spec-40-e004-peso-modulos` | [nord-tool-frontend#502](https://github.com/nord-center-org/nord-tool-frontend/pull/502) | 2026-12-31 |
 | E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
 | E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | planejada | — | — | — | — |
@@ -36,7 +36,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | concluida | zzNICK | `feature-spec-40-e011-contrato-motores` | [nord-tool-frontend#500](https://github.com/nord-center-org/nord-tool-frontend/pull/500) | 2026-12-31 |
 | E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | em-andamento | zzNICK | `ci-spec-40-e012-windows` | — | 2026-12-31 |
 | E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | planejada | — | — | — | — |
-| E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | planejada | — | — | — | — |
+| E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | em-andamento | zzNICK | `feature-spec-40-e014-meu-computador` | — | 2026-12-31 |
 | E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | frontend | planejada | — | — | — | — |
 | E016 | Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | frontend | planejada | — | — | — | — |
 | E017 | Busca instantânea de arquivos por nome dentro da paleta | frontend | planejada | — | — | — | — |
