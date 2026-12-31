@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 3%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 4%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -122,7 +122,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e093-caos-entrada` | — | 2026-12-31 |
 | E094 | Fast and Furious — Unidade 7: Prova | frontend | em-andamento | Bento | `feature-spec-41-e094-caos-prova` | — | 2026-12-31 |
 | E095 | Fórmula 1 (Nord Grand Prix) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e095-micro-base` | [nord-center-infra-agent#511](https://github.com/nord-center-org/nord-center-infra-agent/pull/511) | 2026-12-31 |
-| E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e096-micro-jogabilidade` | — | 2026-12-31 |
+| E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e096-micro-jogabilidade` | [nord-tool-frontend#561](https://github.com/nord-center-org/nord-tool-frontend/pull/561) | 2026-12-31 |
 | E097 | Fórmula 1 (Nord Grand Prix) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e097-micro-luz` | — | 2026-12-31 |
 | E098 | Fórmula 1 (Nord Grand Prix) — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e098-micro-modelos` | — | 2026-12-31 |
 | E099 | Fórmula 1 (Nord Grand Prix) — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e099-micro-camera` | — | 2026-12-31 |
@@ -130,7 +130,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E101 | Fórmula 1 (Nord Grand Prix) — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e101-micro-entrada` | — | 2026-12-31 |
 | E102 | Fórmula 1 (Nord Grand Prix) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E103 | Space Run — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e103-espacial-base` | [nord-center-infra-agent#538](https://github.com/nord-center-org/nord-center-infra-agent/pull/538) | 2026-12-31 |
-| E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e104-espacial-jogabilidade` | — | 2026-12-31 |
+| E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e104-espacial-jogabilidade` | [nord-tool-frontend#563](https://github.com/nord-center-org/nord-tool-frontend/pull/563) | 2026-12-31 |
 | E105 | Space Run — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e105-espacial-luz` | — | 2026-12-31 |
 | E106 | Space Run — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e106-espacial-modelos` | — | 2026-12-31 |
 | E107 | Space Run — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e107-espacial-movimento` | — | 2026-12-31 |
@@ -138,7 +138,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E109 | Space Run — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e109-espacial-entrada` | — | 2026-12-31 |
 | E110 | Space Run — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E111 | Tank war — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e111-tanques-base` | [nord-center-infra-agent#567](https://github.com/nord-center-org/nord-center-infra-agent/pull/567) | 2026-12-31 |
-| E112 | Tank war — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e112-tanques-jogabilidade` | — | 2026-12-31 |
+| E112 | Tank war — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e112-tanques-jogabilidade` | [nord-tool-frontend#560](https://github.com/nord-center-org/nord-tool-frontend/pull/560) | 2026-12-31 |
 | E113 | Tank war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E114 | Tank war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E115 | Tank war — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
