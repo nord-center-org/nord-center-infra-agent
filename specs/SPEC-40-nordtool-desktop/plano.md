@@ -130,9 +130,13 @@ Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Wi
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** `src-tauri/` no frontend (P2), com o mesmo build do Web embutido no exe. O login volta pelo token do aparelho, como no app Android (`/auth/aparelho/entrar`), e o token fica no Gerenciador de Credenciais do Windows pelos comandos `cofre_ler`, `cofre_gravar` e `cofre_apagar`. A senha nunca vai para o cofre. Sair da conta desconecta o aparelho e limpa o cofre.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** no Railway, serviço do backend, acrescentar `http://tauri.localhost` (a origem da tela dentro do exe no Windows) à variável `NORD_CORS_ORIGINS`, separada por vírgula, sem apagar as outras. Conferir: no exe, a tela de login entra sem erro de rede. **Confirmado:** pendente
+3. 🤖 Gerar o exe pelo job de Windows da E012 e conferir no PC do Nicolas: abrir, entrar, fechar e abrir de novo já logado.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
