@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 1%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 2%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -49,35 +49,35 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E020 | Partículas e efeitos | frontend | em-andamento | Bento | `docs-spec-41-e020-particulas` | — | 2026-12-31 |
 | E021 | Som original | frontend | em-andamento | Bento | `feature-spec-41-e021-som` | — | 2026-12-31 |
 | E022 | Rig de câmera | frontend | em-andamento | Bento | `docs-spec-41-e022-camera` | — | 2026-12-31 |
-| E023 | HUD e UI padrão | frontend | planejada | — | — | — | — |
+| E023 | HUD e UI padrão | frontend | em-andamento | Bento | `feature-spec-41-e023-hud` | — | 2026-12-31 |
 | E024 | Medidor de desempenho | frontend | em-andamento | Bento | `docs-spec-41-e024-desempenho` | — | 2026-12-31 |
-| E025 | Prints automáticos | frontend | planejada | — | — | — | — |
+| E025 | Prints automáticos | frontend | em-andamento | Bento | `test-spec-41-e025-prints` | — | 2026-12-31 |
 | E026 | Kit empacotado | frontend | planejada | — | — | — | — |
-| E027 | NordInput | frontend | planejada | — | — | — | — |
-| E028 | Hub de dispositivos | frontend | planejada | — | — | — | — |
-| E029 | Canal direto | frontend | planejada | — | — | — | — |
-| E030 | Diagnóstico de latência | frontend | planejada | — | — | — | — |
-| E031 | Celular por QR | frontend | planejada | — | — | — | — |
+| E027 | NordInput | frontend | em-andamento | Bento | `feature-spec-41-e027-nordinput` | — | 2026-12-31 |
+| E028 | Hub de dispositivos | frontend | em-andamento | Bento | `feature-spec-41-e028-dispositivos` | — | 2026-12-31 |
+| E029 | Canal direto | frontend | em-andamento | Bento | `feature-spec-41-e029-canal-direto` | — | 2026-12-31 |
+| E030 | Diagnóstico de latência | frontend | em-andamento | Bento | `feature-spec-41-e030-latencia` | — | 2026-12-31 |
+| E031 | Celular por QR | frontend | em-andamento | Bento | `docs-spec-41-e031-qr-privacidade` | — | 2026-12-31 |
 | E032 | App Android como controle Bluetooth | frontend | planejada | — | — | — | — |
 | E033 | Multitap local | frontend | planejada | — | — | — | — |
-| E034 | Telas | frontend | planejada | — | — | — | — |
-| E035 | Preferências e acessibilidade | frontend | planejada | — | — | — | — |
-| E036 | Salvar e retomar | frontend | planejada | — | — | — | — |
+| E034 | Telas | frontend | concluida | Bento | `feature-spec-41-e034-telas` | [nord-tool-frontend#481](https://github.com/nord-center-org/nord-tool-frontend/pull/481), [nord-tool-frontend#494](https://github.com/nord-center-org/nord-tool-frontend/pull/494), [nord-center-infra-agent#485](https://github.com/nord-center-org/nord-center-infra-agent/pull/485) | 2026-12-31 |
+| E035 | Preferências e acessibilidade | frontend | em-andamento | Bento | `feature-spec-41-e035-acessibilidade` | — | 2026-12-31 |
+| E036 | Salvar e retomar | frontend | em-andamento | Bento | `docs-spec-41-e036-slots` | — | 2026-12-31 |
 | E037 | Fim de partida | frontend | planejada | — | — | — | — |
-| E038 | Contrato de sessão | backend, frontend | planejada | — | — | — | — |
+| E038 | Contrato de sessão | backend, frontend | em-andamento | Bento | `feature-spec-41-e038-sessao` | — | 2026-12-31 |
 | E039 | Salas que não somem | backend, frontend | planejada | — | — | — | — |
-| E040 | Entrar por link | backend, frontend | planejada | — | — | — | — |
-| E041 | Lista de salas e amigos | backend, frontend | planejada | — | — | — | — |
-| E042 | Ciclo de vida | backend, frontend | planejada | — | — | — | — |
-| E043 | Turnos e informação privada | backend, frontend | planejada | — | — | — | — |
-| E044 | Tempo real | backend, frontend | planejada | — | — | — | — |
+| E040 | Entrar por link | backend, frontend | em-andamento | Bento | `feature-spec-41-e040-convite` | — | 2026-12-31 |
+| E041 | Lista de salas e amigos | backend, frontend | em-andamento | Bento | `feature-spec-41-e041-lista-salas` | — | 2026-12-31 |
+| E042 | Ciclo de vida | backend, frontend | em-andamento | Bento | `feature-spec-41-e042-ciclo-sala` | — | 2026-12-31 |
+| E043 | Turnos e informação privada | backend, frontend | em-andamento | Bento | `feature-spec-41-e043-turnos-privados` | — | 2026-12-31 |
+| E044 | Tempo real | backend, frontend | em-andamento | Bento | `feature-spec-41-e044-tempo-real` | — | 2026-12-31 |
 | E045 | Conexão entre redes | backend, frontend | planejada | — | — | — | — |
-| E046 | Presença e bots | backend, frontend | planejada | — | — | — | — |
-| E047 | Espectador | backend, frontend | planejada | — | — | — | — |
+| E046 | Presença e bots | backend, frontend | em-andamento | Bento | `feature-spec-41-e046-presenca` | — | 2026-12-31 |
+| E047 | Espectador | backend, frontend | em-andamento | Bento | `feature-spec-41-e047-espectador` | — | 2026-12-31 |
 | E048 | Segurança e economia | backend, frontend | planejada | — | — | — | — |
 | E049 | Piloto de rede | backend, frontend | planejada | — | — | — | — |
 | E050 | Prova comparativa curta | frontend | planejada | — | — | — | — |
-| E051 | Nord Kart Deluxe — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E051 | Nord Kart Deluxe — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e051-kart-base` | — | 2026-12-31 |
 | E052 | Nord Kart Deluxe — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E053 | Nord Kart Deluxe — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E054 | Nord Kart Deluxe — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
@@ -93,8 +93,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E064 | Wilddraw (Arqueiros) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E065 | Wilddraw (Arqueiros) — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
 | E066 | Wilddraw (Arqueiros) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E067 | Four Colors (UNO) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
-| E068 | Four Colors (UNO) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E067 | Four Colors (UNO) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e067-four-colors-base` | [nord-center-infra-agent#489](https://github.com/nord-center-org/nord-center-infra-agent/pull/489), [nord-tool-frontend#376](https://github.com/nord-center-org/nord-tool-frontend/pull/376), [nord-tool-frontend#407](https://github.com/nord-center-org/nord-tool-frontend/pull/407) | 2026-12-31 |
+| E068 | Four Colors (UNO) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e068-four-colors-luz` | — | 2026-12-31 |
 | E069 | Four Colors (UNO) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E070 | Four Colors (UNO) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E071 | Four Colors (UNO) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
@@ -103,14 +103,14 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E074 | Four Colors (UNO) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E075 | Teste de festa | frontend | planejada | — | — | — | — |
 | E076 | Fechar o piloto | frontend | planejada | — | — | — | — |
-| E077 | Biblioteca e navegação | frontend | planejada | — | — | — | — |
-| E078 | Home com destaques | frontend | planejada | — | — | — | — |
-| E079 | Jogar agora e Jogar com amigos | frontend | planejada | — | — | — | — |
-| E080 | Saguão em grupo | frontend | planejada | — | — | — | — |
-| E081 | Tutorial de 15 segundos | frontend | planejada | — | — | — | — |
-| E082 | Perfil e avatar | frontend | planejada | — | — | — | — |
-| E083 | Progresso | backend, frontend | planejada | — | — | — | — |
-| E084 | Copa e torneio | backend, frontend | planejada | — | — | — | — |
+| E077 | Biblioteca e navegação | frontend | em-andamento | Bento | `feature-spec-41-e077-biblioteca` | — | 2026-12-31 |
+| E078 | Home com destaques | frontend | em-andamento | Bento | `feature-spec-41-e078-destaques` | — | 2026-12-31 |
+| E079 | Jogar agora e Jogar com amigos | frontend | em-andamento | Bento | `feature-spec-41-e079-jogar-amigos` | — | 2026-12-31 |
+| E080 | Saguão em grupo | frontend | em-andamento | Bento | `feature-spec-41-e080-saguao-grupo` | — | 2026-12-31 |
+| E081 | Tutorial de 15 segundos | frontend | em-andamento | Bento | `feature-spec-41-e081-tutorial` | — | 2026-12-31 |
+| E082 | Perfil e avatar | frontend | em-andamento | Bento | `feature-spec-41-e082-perfil-avatar` | — | 2026-12-31 |
+| E083 | Progresso | backend, frontend | em-andamento | Bento | `feature-spec-41-e083-progresso` | — | 2026-12-31 |
+| E084 | Copa e torneio | backend, frontend | em-andamento | Bento | `feature-spec-41-e084-copa-torneio` | — | 2026-12-31 |
 | E085 | Ranking, missões e Diário | backend, frontend | planejada | — | — | — | — |
 | E086 | Teste de primeira vez | frontend | planejada | — | — | — | — |
 | E087 | Fast and Furious — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
