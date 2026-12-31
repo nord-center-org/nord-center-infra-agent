@@ -5,7 +5,7 @@ Decisão do Nicolas (24/12/2026): os jogos do NordTool são feitos **com estas f
 ## Onde ficam
 
 - Prepare a máquina com [`scripts/preparar-ferramentas-jogos.ps1`](../scripts/preparar-ferramentas-jogos.ps1). Ele clona cada repositório no commit fixado em [`ferramentas-jogos.lock.json`](../scripts/ferramentas-jogos.lock.json) e confere as ferramentas de build.
-- A pasta padrão é `D:\GameDev` (ou a variável `NORD_GAMEDEV`). Nunca dentro do OneDrive nem dentro de um repositório do NordTool.
+- SPEC-41 E002, decisão P13: a pasta local é `GameDev/` na raiz de um checkout da infra fora do OneDrive, ignorada pelo Git. No Lugia, use o checkout de ferramentas no disco D; `D:\GameDev` permanece alias de compatibilidade. Em máquina diferente ou skill copiada, defina `NORD_GAMEDEV` para a pasta local fora do OneDrive. Use `-ConferirPasta` para validar o caminho sem baixar ou instalar nada.
 - Os repositórios são fonte, documentação e exemplos de consulta. Eles **não** são copiados para dentro do `nord-tool-frontend`: o que entra no app vem pelo `package.json`/lockfile, numa versão fixada, ou como código próprio gerado a partir da ferramenta.
 
 ## Tabela

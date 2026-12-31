@@ -1,15 +1,28 @@
-﻿[CmdletBinding()]
+[CmdletBinding()]
 param(
-  [string]$Pasta = $(if ($env:NORD_GAMEDEV) { $env:NORD_GAMEDEV } else { 'D:\GameDev' })
+  [string]$Pasta = $env:NORD_GAMEDEV,
+  [switch]$ConferirPasta
 )
 # Clona as ferramentas obrigatórias de jogos nos commits fixados e confere o ambiente de build.
 # Ver references/ferramentas-obrigatorias.md.
 $ErrorActionPreference = 'Stop'
 $lock = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ferramentas-jogos.lock.json') -Raw | ConvertFrom-Json
-$Pasta = [IO.Path]::GetFullPath($Pasta)
 $repo = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '../../../..')).TrimEnd('\', '/')
+$raizInfra = (Test-Path -LiteralPath (Join-Path $repo '.git')) -and (Test-Path -LiteralPath (Join-Path $repo 'policies/specs.md'))
+$localInfra = Join-Path $repo 'GameDev'
+if ([string]::IsNullOrWhiteSpace($Pasta)) {
+  # Em uma skill copiada ou clone dentro do OneDrive, conserva o alias local legado.
+  $Pasta = if ($raizInfra -and $repo -notmatch '\\OneDrive(\\|$)') { $localInfra } else { 'D:\GameDev' }
+}
+$Pasta = [IO.Path]::GetFullPath($Pasta).TrimEnd('\', '/')
 if ($Pasta -match '\\OneDrive(\\|$)') { throw 'Use uma pasta fora do OneDrive.' }
-if ($Pasta.StartsWith($repo, [StringComparison]::OrdinalIgnoreCase)) { throw 'Use uma pasta fora do repositório.' }
+$comparacao = [StringComparison]::OrdinalIgnoreCase
+if ($Pasta.Equals($repo, $comparacao) -or $Pasta.StartsWith($repo + [IO.Path]::DirectorySeparatorChar, $comparacao)) {
+  if (-not $raizInfra -or -not $Pasta.Equals($localInfra, $comparacao)) { throw 'Dentro da infra, use somente a pasta GameDev ignorada pelo Git.' }
+  git -C $repo check-ignore -q -- GameDev/
+  if ($LASTEXITCODE) { throw 'GameDev precisa estar no gitignore antes de preparar ferramentas.' }
+}
+if ($ConferirPasta) { Write-Output $Pasta; return }
 [IO.Directory]::CreateDirectory($Pasta) | Out-Null
 
 foreach ($r in $lock.repositorios) {
