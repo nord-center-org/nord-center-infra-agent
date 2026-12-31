@@ -9,3 +9,9 @@ E111 concluída por #567 e registro #571. P2 preserva a Develop. Base FE ad3921a
 - Nenhuma mudança executável em outros jogos. Não representa aceite físico, rede ou publicação. Ainda serão conferidos CI, revisão, smoke e registro oficial.
 
 Rollback: revert isolado deste PR, sem alteração de dados.
+
+## Regressão e alcance
+
+Frontend #560, head 95b03b42b458d6b82d2c05cabb5863e8ee290759: suite completa com TZ=UTC (como CI), 1817/1817; TypeScript e ESLint dos dois arquivos sem erros. A primeira execução no fuso BRT encontrou expectativa de data UTC já existente, repetição em UTC passou. Sem alteração em testes alheios.
+
+A ficha propõe defesa cooperativa, campanha nova, respawn, especial e mira manual/segundo analógico; são divergências da Develop e permanecem propostas conforme P2, não são implementação escondida desta etapa. O aceite de entrada/8 vagas e a apresentação de câmera, HUD e modelo são tratados nas unidades próprias. Aguardando CI, revisão e publicação do #560.
