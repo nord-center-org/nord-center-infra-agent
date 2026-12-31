@@ -113,20 +113,20 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E084 | Copa e torneio | backend, frontend | em-andamento | Bento | `feature-spec-41-e084-copa-torneio` | — | 2026-12-31 |
 | E085 | Ranking, missões e Diário | backend, frontend | planejada | — | — | — | — |
 | E086 | Teste de primeira vez | frontend | planejada | — | — | — | — |
-| E087 | Fast and Furious — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
-| E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
-| E089 | Fast and Furious — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
-| E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
-| E091 | Fast and Furious — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
-| E092 | Fast and Furious — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
-| E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
-| E094 | Fast and Furious — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E095 | Fórmula 1 (Nord Grand Prix) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
-| E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
-| E097 | Fórmula 1 (Nord Grand Prix) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
-| E098 | Fórmula 1 (Nord Grand Prix) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
-| E099 | Fórmula 1 (Nord Grand Prix) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
-| E100 | Fórmula 1 (Nord Grand Prix) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E087 | Fast and Furious — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e087-caos-base` | [nord-center-infra-agent#501](https://github.com/nord-center-org/nord-center-infra-agent/pull/501) | 2026-12-31 |
+| E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e088-caos-jogabilidade` | — | 2026-12-31 |
+| E089 | Fast and Furious — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e089-caos-luz-clima` | — | 2026-12-31 |
+| E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e090-caos-modelagem` | — | 2026-12-31 |
+| E091 | Fast and Furious — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e091-caos-camera` | — | 2026-12-31 |
+| E092 | Fast and Furious — Unidade 5: Efeitos e som | frontend | em-andamento | Bento | `feature-spec-41-e092-caos-efeitos` | — | 2026-12-31 |
+| E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e093-caos-entrada` | — | 2026-12-31 |
+| E094 | Fast and Furious — Unidade 7: Prova | frontend | em-andamento | Bento | `feature-spec-41-e094-caos-prova` | — | 2026-12-31 |
+| E095 | Fórmula 1 (Nord Grand Prix) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e095-micro-base` | [nord-center-infra-agent#511](https://github.com/nord-center-org/nord-center-infra-agent/pull/511) | 2026-12-31 |
+| E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e096-micro-jogabilidade` | — | 2026-12-31 |
+| E097 | Fórmula 1 (Nord Grand Prix) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e097-micro-luz` | — | 2026-12-31 |
+| E098 | Fórmula 1 (Nord Grand Prix) — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e098-micro-modelos` | — | 2026-12-31 |
+| E099 | Fórmula 1 (Nord Grand Prix) — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e099-micro-camera` | — | 2026-12-31 |
+| E100 | Fórmula 1 (Nord Grand Prix) — Unidade 5: Efeitos e som | frontend | em-andamento | Bento | `feature-spec-41-e100-micro-efeitos` | — | 2026-12-31 |
 | E101 | Fórmula 1 (Nord Grand Prix) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E102 | Fórmula 1 (Nord Grand Prix) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E103 | Space Run — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |

@@ -130,9 +130,12 @@ Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Wi
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** `src-tauri/` no frontend (P2), com o mesmo build do Web embutido no exe. O login volta pelo token do aparelho, como no app Android (`/auth/aparelho/entrar`), e o token fica no Gerenciador de Credenciais do Windows pelos comandos `cofre_ler`, `cofre_gravar` e `cofre_apagar`. A senha nunca vai para o cofre. Sair da conta desconecta o aparelho e limpa o cofre.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** no Railway, serviço do backend, acrescentar `http://tauri.localhost` (a origem da tela dentro do exe no Windows) à variável `NORD_CORS_ORIGINS`, separada por vírgula, sem apagar as outras. Conferir: no exe, a tela de login entra sem erro de rede. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -277,7 +280,7 @@ Criar o job de CI no Windows, com máquina virtual descartável para testar as a
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
-**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas. O job gera o exe da E001 como artefato, e no PC do Nicolas ele abre, entra, fecha e abre de novo já logado (o login depende do passo 👤 do CORS da E001).
 
 ## E013 — Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe
 
