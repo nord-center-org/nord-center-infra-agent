@@ -338,7 +338,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
-| 2026-12-31 | `fix-games-navegacao-rolagem-kart-20261231` | Biblioteca do NordGames ocupa área disponível; marca e abas fixas, grade/lista rolam internamente em PC, retrato e paisagem; mantém espaço para avisos e botões flutuantes. Kart: GP apenas com bots estende o prazo para chegadas reais, mantendo encerramento humano de 15s e física do jogador. | [frontend#505 (lote original)](https://github.com/nord-center-org/nord-tool-frontend/pull/505) |
+| 2026-12-31 | `fix-games-navegacao-rolagem-kart-20261231` | Biblioteca do NordGames ocupa área disponível; marca e abas fixas, grade/lista rolam internamente em PC, retrato e paisagem; mantém espaço para avisos e botões flutuantes. Kart: GP apenas com bots estende o prazo para chegadas reais, mantendo encerramento humano de 15s e física do jogador. | [frontend#507](https://github.com/nord-center-org/nord-tool-frontend/pull/507) (substitui #505) |
 
 ## Dependências e impactos
 
