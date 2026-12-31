@@ -231,6 +231,16 @@ Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** `scripts/licencas.mjs` no frontend classifica a licença de cada dependência de produção do `package-lock.json` e, com `--cargo`, dos crates do `src-tauri`. A classificação tem três níveis:
+
+- **Permitida:** MIT, Apache, BSD e similares.
+- **A revisar:** LGPL, MPL e pacotes sem licença declarada. Passam só com o motivo registrado em `licencas-excecoes.json`.
+- **Proibida:** GPL, AGPL e SSPL. Reprovam sempre.
+
+O passo "Licenças das dependências" roda no job de vulnerabilidades do pipeline e no `scripts/verificar.sh`. O build grava `creditos.json`, que a tela **Configurações → Sobre → Créditos e licenças** (`/creditos`) mostra com busca e contagem por licença no Web, no Apk e no Exe.
+
+Ainda não há motor externo integrado. Cada motor entra pelo contrato da E011, que exige o nome, a versão, a licença e o hash. O inventário da pasta de referências do Nicolas fica para quando a pasta estiver no Remote Control do PC Lugia.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).

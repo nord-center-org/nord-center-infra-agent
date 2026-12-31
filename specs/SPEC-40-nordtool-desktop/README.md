@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 1%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 2%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -31,7 +31,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | planejada | — | — | — | — |
 | E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | planejada | — | — | — | — |
 | E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | planejada | — | — | — | — |
-| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | em-andamento | zzNICK | `feature-spec-40-e009-licencas` | — | 2026-12-31 |
+| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | concluida | zzNICK | `feature-spec-40-e009-licencas` | [nord-tool-frontend#499](https://github.com/nord-center-org/nord-tool-frontend/pull/499) | 2026-12-31 |
 | E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | concluida | zzNICK | `docs-spec-40-e010-clean-room` | [nord-center-infra-agent#455](https://github.com/nord-center-org/nord-center-infra-agent/pull/455) | 2026-12-31 |
 | E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | em-andamento | zzNICK | `feature-spec-40-e011-contrato-motores` | — | 2026-12-31 |
 | E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | em-andamento | zzNICK | `ci-spec-40-e012-windows` | — | 2026-12-31 |
