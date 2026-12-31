@@ -110,7 +110,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E081 | Tutorial de 15 segundos | frontend | em-andamento | Bento | `feature-spec-41-e081-tutorial` | — | 2026-12-31 |
 | E082 | Perfil e avatar | frontend | em-andamento | Bento | `feature-spec-41-e082-perfil-avatar` | — | 2026-12-31 |
 | E083 | Progresso | backend, frontend | em-andamento | Bento | `feature-spec-41-e083-progresso` | — | 2026-12-31 |
-| E084 | Copa e torneio | backend, frontend | planejada | — | — | — | — |
+| E084 | Copa e torneio | backend, frontend | em-andamento | Bento | `feature-spec-41-e084-copa-torneio` | — | 2026-12-31 |
 | E085 | Ranking, missões e Diário | backend, frontend | planejada | — | — | — | — |
 | E086 | Teste de primeira vez | frontend | planejada | — | — | — | — |
 | E087 | Fast and Furious — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
