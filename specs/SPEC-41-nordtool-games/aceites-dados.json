@@ -1,4 +1,6 @@
 {
+  "versao": 1,
+  "registradoEm": "31/12/2026 01h29 BRT",
   "etapas": {
     "E001": {"dependencia":"Wilddraw integral 120/120 e backup/restore SPEC-11; correções da Copa em PRs separados","evidencia":"Kart #494 e doc infra #472 mesclados; Wilddraw 120/120 local, não no Develop; Truco #496 verde aguarda merge humano","teste":"Kart 1741 testes e CI/CD verdes; HTTP 200, partida autenticada e controle físico pendentes","rollback":"Previsto: reverter releases isoladas na ordem inversa segura, preservar slots/dados; sem DDL real antes de backup/restore"},
     "E002": {"evidencia":"#459 entregue e #461 conclusão oficial","teste":"Seis checks do caminho GameDev e preservação da junção local","rollback":"Previsto: preservar ferramenta e junção; reverter somente configuração/documentação, validar caminho alternativo sem excluir arquivos"},
