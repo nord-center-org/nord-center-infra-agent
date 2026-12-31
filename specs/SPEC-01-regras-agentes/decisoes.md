@@ -18,6 +18,8 @@ Decisões já tomadas no plano de origem, decisões do agente ao montar o plano 
 - **Alternativas descartadas:** manter o merge automático da `git-workflow.md`.
 - **Decidido por:** zzNICK.
 
+- **Complemento de 31/12/2026 — nível 3:** Nicolas autorizou permanentemente o merge de PRs de trabalho em Develop após CI e revisão no SHA atual. Os quatro projetos atuais passam ao nível 3 por PR de governança, sem modificar as proteções de main/master, a ordem de dependências, a trava de banco/backup, nem a exigência de merge humano para mudanças de autonomia. Novos projetos continuam no nível 0.
+
 ### D3 — Lugia pelo MCP na SPEC-02; até lá, regras nativas
 
 - **Decisão:** o modo agente da Lugia passa a operar pelo MCP na SPEC-02. Até lá, segue com o token do GitHub, contido pelos rulesets da E02.

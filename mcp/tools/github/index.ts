@@ -12,6 +12,7 @@ import { execucoesVigentes } from "../../server/execucoes.js";
 import { validarDescricaoPr } from "../../server/descricao-pr.js";
 import { encodePath, githubJson, githubRequest, repoPath } from "./client.js";
 import { exigirCaminhos } from "../../server/papeis.js";
+import { exigirRevisaoAtual } from "./revisao.js";
 
 const protectedBranches = new Set(["main", "master", "develop"]);
 const isProtectedBranch = (branch: string) => protectedBranches.has(branch) || /^(main|master|develop)\//.test(branch);
@@ -163,7 +164,15 @@ export function registerGitHubTools(server: McpServer, config: ServerConfig): vo
         throw new Error(`Merge bloqueado: execuções do GitHub Actions pendentes ou reprovadas: ${descriptions.slice(0, 10).join("; ")}`);
       }
 
-      const merged = await githubJson<{ sha: string; merged: boolean; message: string }>(config, repoPath(project, `/pulls/${number}/merge`), "PUT", { merge_method: method });
+      if (autonomia.nivel === 3) {
+        if (method !== "squash") throw new Error("Nível 3 exige squash pelo PR.");
+        await exigirRevisaoAtual(config, project, number, pr.head.sha);
+      }
+      const refreshed = await githubRequest<PullRequest>(config, repoPath(project, `/pulls/${number}`));
+      if (refreshed.head.sha !== pr.head.sha || refreshed.base.ref !== pr.base.ref || refreshed.state !== "open" || refreshed.draft || refreshed.mergeable !== true) throw new Error("Merge bloqueado: PR mudou durante a verificação; reavalie.");
+      const atual = podeMesclar(carregarAutonomia(), project, refreshed.base.ref, refreshed.head.ref);
+      if (!atual.permitido || atual.nivel !== autonomia.nivel) throw new Error("Merge bloqueado: autonomia mudou durante a verificação; reavalie o PR.");
+      const merged = await githubJson<{ sha: string; merged: boolean; message: string }>(config, repoPath(project, `/pulls/${number}/merge`), "PUT", { merge_method: method, sha: pr.head.sha });
       if (!merged.merged) throw new Error(`GitHub não confirmou o merge: ${merged.message}`);
       return text({ project, number, base: pr.base.ref, merged: true, sha: merged.sha, method });
     } catch (error) { return failure(error); }

@@ -13,6 +13,7 @@ import { verificarDocumentacao } from "./documentacao.js";
 import { execucoesVigentes } from "../../server/execucoes.js";
 import { validarDescricaoPr } from "../../server/descricao-pr.js";
 import { exigirCaminhos } from "../../server/papeis.js";
+import { exigirRevisaoAtual } from "./revisao.js";
 
 const branchSchema = z.string().refine(isWorkBranch, WORK_BRANCH_RULE);
 const inputSchema = {
@@ -170,7 +171,13 @@ async function waitAndMerge(config: ServerConfig, project: ProjectName, number: 
     if (matching.length > 0 && !pending && hasSuccess) {
       const refreshed = await githubRequest<PullRequest>(config, repoPath(project, `/pulls/${number}`));
       if (refreshed.head.sha !== headSha) continue;
+      if (refreshed.base.ref !== "develop" || refreshed.state !== "open" || refreshed.draft) throw new Error("Merge bloqueado: o PR mudou de destino ou estado durante a verificação.");
       if (refreshed.mergeable !== true) throw new Error(`CI passou, mas o GitHub ainda não confirma mergeable=true para o PR #${number}. Nenhum merge foi feito.`);
+      const autonomia = podeMesclar(carregarAutonomia(), project, refreshed.base.ref, refreshed.head.ref);
+      if (!autonomia.permitido) throw new Error("Merge bloqueado: autonomia mudou durante a verificação; reavalie o PR.");
+      if (autonomia.nivel === 3) await exigirRevisaoAtual(config, project, number, headSha);
+      const atual = podeMesclar(carregarAutonomia(), project, refreshed.base.ref, refreshed.head.ref);
+      if (!atual.permitido || atual.nivel !== autonomia.nivel) throw new Error("Merge bloqueado: autonomia mudou durante a verificação; reavalie o PR.");
       const result = await githubJson<{ sha: string; merged: boolean; message: string }>(config, repoPath(project, `/pulls/${number}/merge`), "PUT", { merge_method: "squash", sha: headSha });
       if (!result.merged) throw new Error(`GitHub não confirmou o merge do PR #${number}: ${result.message}`);
       return { merged: true, sha: result.sha, alreadyMerged: false };
