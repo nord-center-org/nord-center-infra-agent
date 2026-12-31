@@ -9,6 +9,7 @@ O agente ganha liberdade para mesclar aos poucos, com histórico. Todo projeto c
 | **0** | nada: abre o PR e para; uma pessoa revisa e mescla |
 | **1** | só as partes (`<mãe>-001`, `<mãe>-002`…) na própria branch mãe; a mãe para `develop` continua com uma pessoa |
 | **2** | o do nível 1 e, em `develop`, as branches `docs-`, `test-` e `chore-` |
+| **3** | o do nível 2 e, em `develop`, também as branches `feature-`, `fix-` e `refactor-` (mesclagem automática) |
 
 Em nenhum nível o agente mescla em `master` ou `main`. Todo merge permitido é squash pelo PR, depois de o CI e as proteções exigidas passarem.
 

@@ -1,11 +1,11 @@
 {
-  "$comentario": "Níveis de autonomia do agente por projeto (policies/autonomia.md). 0: nunca mescla; 1: mescla partes na branch mãe; 2: também docs-, test- e chore- em develop. master e main nunca. Mudança de nível entra no histórico, com data, motivo e PRs.",
+  "$comentario": "Níveis de autonomia do agente por projeto (policies/autonomia.md). 0: nunca mescla; 1: mescla partes na branch mãe; 2: também docs-, test- e chore- em develop; 3: também feature-, fix- e refactor- em develop (mesclagem automática). master e main nunca. Mudança de nível entra no histórico, com data, motivo e PRs.",
   "padrao": 0,
   "projetos": {
-    "nord-tool-backend": 2,
-    "nord-tool-frontend": 2,
-    "nord-tool-scripts-sql": 2,
-    "nord-center-infra-agent": 2
+    "nord-tool-backend": 3,
+    "nord-tool-frontend": 3,
+    "nord-tool-scripts-sql": 3,
+    "nord-center-infra-agent": 3
   },
   "historico": [
     {
@@ -22,6 +22,14 @@
       "de": 0,
       "para": 2,
       "motivo": "Decisão do Nicolas no chat (29/12/2026): subir ao nível 2 para o agente mesclar sozinho, com o CI verde, as branches docs-, test- e chore- em develop e as partes na branch mãe. Pula os critérios de contagem da seção 3 de policies/autonomia.md por escolha do responsável. feature-, fix- e refactor- em develop continuam com uma pessoa.",
+      "prs": []
+    },
+    {
+      "data": "2026-12-31",
+      "projeto": "todos",
+      "de": 2,
+      "para": 3,
+      "motivo": "Decisão do Nicolas no chat (31/12/2026): \"altera sua permissão pra mesclagem automática permanente\". O agente passa a mesclar sozinho em develop também as branches feature-, fix- e refactor-, sempre por squash no PR, com o CI e as proteções exigidas aprovados. master e main continuam fora. Pula os critérios de contagem da seção 3 por escolha do responsável.",
       "prs": []
     }
   ]
