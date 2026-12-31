@@ -206,6 +206,16 @@ Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** a casca do exe ganhou a bandeja, o início com o Windows e o atalho global (frontend `src-tauri/src/bandeja.rs`), com uma seção em Configurações → Sobre que só aparece no exe.
+
+- **Bandeja:** fechar a janela deixa o NordTool na bandeja. Um clique no ícone traz a janela de volta. O menu tem "Abrir o NordTool", "Iniciar com o Windows" e "Sair do NordTool". Abrir o exe de novo só traz a janela que já está aberta (uma instância só).
+- **Início com o Windows:** vem desligado. Ligado pela bandeja ou pelas Configurações, o Windows abre o NordTool escondido na bandeja (`--bandeja`). Usa o plugin oficial de autostart do Tauri, que grava só na chave de inicialização do próprio usuário (permissão `sistema.alterar`, desfeita ao desligar).
+- **Atalho global:** Ctrl+Alt+N mostra e esconde a janela. Pode ser trocado apertando a combinação nas Configurações, desligado ou voltado ao padrão (permissão `atalho`, trocável e desligável). Fica em `preferencias.json` na pasta de configuração do NordTool.
+  - Exige Ctrl, Alt, Shift ou Win junto com a tecla.
+  - Recusa Alt+Espaço, que fica para a paleta da E016.
+  - Se outro programa já usa a combinação, o atalho anterior volta e a tela avisa.
+- **Comandos novos:** `exe_preferencias`, `exe_inicio` e `exe_atalho`, cada um com a sua permissão na capability da janela principal.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
