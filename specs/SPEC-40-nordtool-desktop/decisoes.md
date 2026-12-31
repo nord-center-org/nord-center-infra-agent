@@ -62,7 +62,7 @@
 - **Contexto:** sem certificado, o Windows avisa ao instalar e a atualização automática não tem assinatura reconhecida. O certificado tem custo anual.
 - **Recomendação:** começar sem certificado, com atualização assinada pela chave própria do Tauri, e comprar o certificado antes de distribuir para fora da equipe.
 - **Decidir em:** E005
-- **Resposta:** pendente
+- **Resposta:** pela recomendação: seguir sem certificado por enquanto, com a atualização assinada pela chave própria do Tauri e zero custo até a primeira venda; o certificado (a assinatura do nosso Exe, não a dos programas de terceiros) é comprado antes de distribuir para fora da equipe. O Nicolas autorizou usar as recomendações e continuar (rodada de 31/12, 12:45) (2026-12-31, zzNICK)
 
 ### P4 — Custo de armazenamento da nuvem e do sync
 

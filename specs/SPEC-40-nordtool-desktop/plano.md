@@ -194,7 +194,7 @@ Criar o instalador com atualização automática assinada, canais de desenvolvim
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P3 (certificado de assinatura de código) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P3 (certificado de assinatura de código) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** guardar o certificado e a senha de assinatura nos secrets do repositório. Conferir: o job de release assina o instalador. **Confirmado:** pendente
 
