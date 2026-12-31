@@ -252,6 +252,15 @@ Definir o contrato comum dos motores externos (entrada, progresso, cancelar, err
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o contrato v1 está em `scripts/motores/contrato.mjs` no frontend.
+
+- **Manifesto `motor.json`:** id, nome, versão, licença SPDX, fonte https oficial, sha256 do executável, executável relativo, permissões da lista da E002 e tempo máximo.
+- **Processo separado:** o motor roda numa pasta temporária só da tarefa (`NORDTOOL_TEMP`), apagada sempre, e recebe só o `PATH` e essa pasta no ambiente.
+- **Entrada e cancelamento:** uma linha JSON no stdin. O motor tem 5 s para sair depois do pedido de cancelar e, se não sair, é morto. O mesmo vale ao passar do tempo máximo.
+- **Saída:** eventos JSON por linha no stdout (progresso, aviso, resultado e erro, com códigos fechados). Qualquer outra coisa é erro `CONTRATO`.
+- **Executor de referência:** `scripts/motores/executar.mjs`.
+- **Testes obrigatórios:** `tests/motores-contrato.test.mjs`, com o motor falso. Todo motor novo passa por eles, e o anfitrião em Rust do exe, que entra com o primeiro motor do Windows, segue os mesmos casos.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
