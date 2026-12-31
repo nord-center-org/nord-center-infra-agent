@@ -198,6 +198,8 @@ Criar o instalador com atualização automática assinada, canais de desenvolvim
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** guardar o certificado e a senha de assinatura nos secrets do repositório. Conferir: o job de release assina o instalador. **Confirmado:** pendente
 
+**Entrega, parte 1 (31/12, zzNICK):** frontend #557, na branch `feature-spec-40-e005-botao-download`, pedido do Nicolas em 31/12: o canal de desenvolvimento. O job "Exe Windows" publica o instalador do develop na pré-release fixa `exe-develop` do repositório público do frontend, com nome fixo, sem custo; no menu, ao lado da Lugia, um botão de download oferece o Exe (Windows) e o Apk (Android), no lugar da linha "Baixar app Android". Seguem para as próximas partes a atualização automática assinada pela chave do Tauri (P3), o canal de produção e a volta de versão; o passo 3 (certificado) fica para antes de distribuir fora da equipe.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E006 — Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global
