@@ -475,6 +475,10 @@ Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega, parte 1 (31/12, zzNICK):** frontend #NUM, na branch `feature-spec-40-e020-compactados`. No explorador da E019, um clique num ZIP, 7z, RAR, TAR (e gz, bz2, xz, cab) mostra o conteúdo, até 2.000 nomes, e Extrair cria uma pasta nova ao lado, sem sobrescrever nada (módulo `compactados` da ponte, `arq.ler` e `arq.escrever`). Desfazer manda a pasta extraída para a lixeira. Segue a parte 2: a entrada no menu de contexto do Windows 11 (`sistema.alterar`).
+
+**Acréscimo (decisão da Helena, 31/12):** o extrator é o `tar.exe` que já vem no Windows (libarchive; o Windows 11 atual abre também 7z e RAR), chamado pelo caminho completo em System32. Assim nada é baixado, não há custo nem licença nova, e a permissão `motor` não é usada nesta etapa. Um Windows mais antigo que não abra 7z ou RAR mostra uma mensagem clara. Se o Nicolas preferir o 7-Zip como motor da camada 2, ele entra pelo contrato da E011 numa etapa própria.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E021 — Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade
