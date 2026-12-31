@@ -942,8 +942,10 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P5 (custo do servidor TURN) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P5 (custo do servidor TURN) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
+
+**Ajuste (31/12, zzNICK):** pela P5, sem servidor TURN e sem custo novo: STUN público e gratuito para a conexão direta e, quando ela não abrir, as jogadas passam pelo WebSocket do backend atual. O teste do aceite mede quantas partidas usam esse caminho.
 
 **Aceite:** partida entre duas redes que não abria.
 

@@ -167,3 +167,5 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 | E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | Fase 0 | Web e Apk | `navegador` |
 
 **Acréscimo (31/12, zzNICK):** a E016 ganhou a permissão `processos`, porque abrir um programa do menu Iniciar pela paleta é abrir um programa. Ela só abre atalhos `.lnk` de dentro do menu Iniciar, e cada abertura entra no registro da ponte (E007). Frontend #538.
+
+**Ajuste (31/12, zzNICK):** pela P10 (resposta do Nicolas ao questionário de pendências), o cuidado da permissão `entrada` deixa de desligar quando um jogo abre; o Parar continua sempre visível.
