@@ -461,6 +461,8 @@ Explorador de arquivos com abas, painel duplo e pré-visualização.
 
 **Entrega, parte 2 (31/12, zzNICK):** frontend #565, na branch `feature-spec-40-e019-explorador-002`. Um clique num arquivo mostra embaixo a pré-visualização: imagem até 8 MB ou o começo do texto até 64 KB, com tamanho e data (comando `explorador_previa`, `arq.ler`, só dentro das pastas da pessoa). SVG, PDF, páginas e os demais tipos não são lidos. O botão Pré-visualização liga e desliga.
 
+**Entrega, parte 3 (31/12, zzNICK):** frontend #NUM, na branch `feature-spec-40-e019-explorador-003`. Com um item selecionado, F5 copia e F6 move para a pasta do outro painel, F2 renomeia e Delete manda para a Lixeira do Windows (comandos `explorador_copiar`, `explorador_mover`, `explorador_renomear` com `arq.escrever` e `explorador_lixeira` com `arq.lixeira`). Tudo fica dentro das pastas da pessoa, nada é sobrescrito (nome repetido ganha número) e as pastas principais e os atalhos simbólicos não são mexidos. Cada ação entra no registro da ponte (E007): copiar, mover e renomear se desfazem pelo registro, com Ctrl+Z ou o botão Desfazer (a cópia desfeita vai para a lixeira), e o que foi para a lixeira volta pela Lixeira do Windows. **Acréscimo:** dois tipos novos de desfazer na ponte, `mover` e `copia`.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E020 — Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11
