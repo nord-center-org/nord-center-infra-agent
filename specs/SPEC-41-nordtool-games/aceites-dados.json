@@ -1,13 +1,13 @@
 {
   "versao": 1,
-  "registradoEm": "31/12/2026 02h29 BRT",
+  "registradoEm": "31/12/2026 03h12 BRT",
   "etapas": {
     "E026": {"dependencia":"E013-E025 kit e prova real no aparelho; nao finalizar com modulos isolados"},
     "E022": {"evidencia":"Candidato 205e6e1, 1743 testes; 54 quadros de transicao, sem preto/NaN, FOV em faixa; revisao aprovada, nao publicado","dependencia":"Fila FE #496, merge humano"},
     "E021": {"evidencia":"Candidato 109f974, 1744 testes; Great Colossus real em Chromium, musica original e mix por estado, pausa/desmudo/contas 7 e 8; nao publicado","dependencia":"Fila FE #496, merge humano"},
     "E020": {"evidencia":"Candidato db3dddf, 1746 testes; sete efeitos Effekseer originais, fallback 56 CPU, hash e cancelamento validado; nao publicado","dependencia":"E005/ativa RN-01, fila FE #496; hardware fisico separado"},
     "E018": {"evidencia":"Candidato f8de815, 1746 testes; FastNoiseLite e colisao independente do material, raycast limitado; revisao aprovada, nao publicado","dependencia":"Fila FE #496, merge humano"},
-    "E016": {"evidencia":"Sete grafos originais Material Maker, 21 canais, exportacao reproduzida SHA igual, duas seeds desktop/mobile software e limpeza; ainda em gate"},
+    "E016": {"evidencia":"Candidato 377cdebb: sete grafos autorais Material Maker, 21 canais, SHA de exportacao reproduzido, sampler GPU/CPU e duas seeds desktop/mobile software; revisao aprovada; 1743 testes","dependencia":"Fila FE #496; E005 e gate de artefatos gerados antes da publicacao"},
     "E024": {"evidencia":"[Medidor integrado FE #481, prova WebGL software](contexto/e024-medidor-desempenho.md): overlay visivel 54 quadros desktop/mobile simulado, limpeza e ausencia de pageerror","dependencia":"Aparelho fisico e kit/piloto publicado, nao afirmar 60 FPS do POCO"},
     "E001": {"dependencia":"Wilddraw integral 120/120 e backup/restore SPEC-11; correções da Copa em PRs separados","evidencia":"Kart #494 e doc infra #472 mesclados; Wilddraw 120/120 local, não no Develop; Truco #496 verde aguarda merge humano","teste":"Kart 1741 testes e CI/CD verdes; HTTP 200, partida autenticada e controle físico pendentes","rollback":"Previsto: reverter releases isoladas na ordem inversa segura, preservar slots/dados; sem DDL real antes de backup/restore"},
     "E002": {"evidencia":"#459 entregue e #461 conclusão oficial","teste":"Seis checks do caminho GameDev e preservação da junção local","rollback":"Previsto: preservar ferramenta e junção; reverter somente configuração/documentação, validar caminho alternativo sem excluir arquivos"},
@@ -24,7 +24,18 @@
     "E013": {"dependencia":"Validar descida automática no celular real; simulação não substitui hardware, diagnóstico sintético de 40ms manteve os quatro objetos e desativou sombras"},
     "E014": {"evidencia":"Candidato 969654a, 1744 testes e oito ciclos WebGL estaveis; recuperacao Bokeh restaurou framebuffer e pixel apos excecao; revisao aprovada, nao publicado","dependencia":"Fila FE #496, SSAO e 60 FPS no POCO fisico pendentes"},
     "E015": {"evidencia":"Candidato e545508 preservado, 1743 testes; cinco presets desktop/mobile simulado, quatro texturas estaveis e noite legivel; revisao tecnica aprovada; nao publicado","dependencia":"Fila FE #496; merge humano da correcao"},
-    "E045": {"dependencia":"P5 TURN/custo pendente, não contratar"}
+    "E045": {"dependencia":"P5 TURN/custo pendente, não contratar"},
+    "E017": {"evidencia":"[Candidato ceb66dc](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e017-modelos-prep): 3 LODs autorais Meshopt 2040/1080/600 tris, KTX2 UASTC real, cache, fallback, SHA e descarte diferido; 1743 testes, revisao aprovada","dependencia":"Fila FE #496, E005, merge humano; nao publicado"},
+    "E019": {"evidencia":"[Candidato 92fcbbe](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e019-personagens-prep): rig original GPU, cinco poses em desktop/mobile simulado, raiz externa preservada, prop animada, 1743 testes e revisao aprovada","dependencia":"Fila FE #496; piloto e LOD/desempenho fisico separados; nao publicado"},
+    "E025": {"evidencia":"[Candidato 395ca25](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e025-prints-prep): 10 capturas reais iguais (0%), regressao intencional detectada 10/10, teste de hash exato, workflow fixado, npm ci dry-run; revisao aprovada","dependencia":"Fila FE #496; CI Linux real ainda nao executada; nao publicado"},
+    "E027": {"evidencia":"[Candidato 4b4fbf2](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e027-nordinput-prep): Bombardeio real com teclado, toque Chromium, HID e pacotes de celular simulados por vaga, neutro apos timeout, toque rapido digital legado; 1745 testes, revisao aprovada","dependencia":"Fila FE #496; aparelho fisico e merge humano separados; nao publicado"},
+    "E028": {"evidencia":"Prova real Bombardeio Chromium: dois HID simulados trocam indices sem trocar vagas; controle substituto nao sequestra outra vaga, reassociacao explicita, curva e haptics por origem, perfil salvo, 15 focais, gate/re-revisao em andamento","dependencia":"E027 preparada; fila FE #496; controle fisico separado"},
+    "E030": {"evidencia":"RTT via canal WebSocket existente por vaga, sem alterar backend; 11 focais, aviso 50 ms e painel de rede/pausa em candidata local","dependencia":"Prova com clientes/relay QA e gate em andamento; sem TURN contratado"},
+    "E036": {"evidencia":"[Candidato ecfd199](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e036-slots-prep): Bombardeio real, IndexedDB offline, reentrada e reload com estado exato, versao invalida recusada, contas de QA isoladas, aviso offline reativo; 1741 testes, revisao aprovada","dependencia":"Fila FE #496, merge humano; local neste navegador, sem promessa de nuvem"},
+    "E029": {"dependencia":"Canal direto local com recurso existente; TURN entre redes/custo P5 continua pendente; nao contratar"},
+    "E032": {"dependencia":"Medir no aparelho fisico o APK #427, nao mexer na assinatura/SPEC-40"},
+    "E033": {"evidencia":"E027/E028 provas desktop/mobile software, ainda nao publicados","dependencia":"Kit fisico de 4 gamepads e 2 celulares; simulado nao substitui"},
+    "E037": {"dependencia":"Pilotos incluindo Wilddraw integral e fila FE #496; nao concluir por overlay isolado"}
   },
   "jogos": {}
 }
