@@ -129,7 +129,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E100 | Fórmula 1 (Nord Grand Prix) — Unidade 5: Efeitos e som | frontend | em-andamento | Bento | `feature-spec-41-e100-micro-efeitos` | — | 2026-12-31 |
 | E101 | Fórmula 1 (Nord Grand Prix) — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e101-micro-entrada` | — | 2026-12-31 |
 | E102 | Fórmula 1 (Nord Grand Prix) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E103 | Space Run — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E103 | Space Run — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e103-espacial-base` | — | 2026-12-31 |
 | E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E105 | Space Run — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E106 | Space Run — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
