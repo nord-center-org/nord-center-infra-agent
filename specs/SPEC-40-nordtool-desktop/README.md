@@ -31,10 +31,10 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | planejada | — | — | — | — |
 | E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | planejada | — | — | — | — |
 | E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | planejada | — | — | — | — |
-| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | planejada | — | — | — | — |
+| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | em-andamento | zzNICK | `feature-spec-40-e009-licencas` | — | 2026-12-31 |
 | E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | concluida | zzNICK | `docs-spec-40-e010-clean-room` | [nord-center-infra-agent#455](https://github.com/nord-center-org/nord-center-infra-agent/pull/455) | 2026-12-31 |
-| E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | planejada | — | — | — | — |
-| E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | planejada | — | — | — | — |
+| E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | em-andamento | zzNICK | `feature-spec-40-e011-contrato-motores` | — | 2026-12-31 |
+| E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | em-andamento | zzNICK | `ci-spec-40-e012-windows` | — | 2026-12-31 |
 | E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | planejada | — | — | — | — |
 | E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | planejada | — | — | — | — |
 | E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | frontend | planejada | — | — | — | — |
