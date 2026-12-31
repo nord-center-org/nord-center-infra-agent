@@ -409,6 +409,8 @@ Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e c
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega, parte 1 (31/12, zzNICK):** frontend #536, na branch `feature-spec-40-e016-paleta`. A paleta abre com Ctrl+K no Web e no Apk e com Alt+Espaço global no Exe, pela ponte da E007 (módulo `paleta`, permissões `atalho` e `sistema.ler`, as da E016 na E002). Ela abre as telas que a pessoa pode ver, faz contas sem `eval` e converte comprimento, área, volume, massa e temperatura. A paleta também vale no Web e no Apk porque não depende do Windows. Falta a parte 2: os programas instalados no Windows dentro da paleta (`sistema.ler`).
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E017 — Busca instantânea de arquivos por nome dentro da paleta
