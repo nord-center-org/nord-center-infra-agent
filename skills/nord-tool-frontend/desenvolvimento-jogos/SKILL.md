@@ -7,7 +7,7 @@ metadata:
 
 # Desenvolvimento de jogos
 
-Em toda tarefa de jogo, siga [o fluxo obrigatório](references/tecnicas-obrigatorias.md) antes do código.
+Em toda tarefa de jogo, siga [o fluxo obrigatório](references/tecnicas-obrigatorias.md) antes do código. A RN-01 revisada exige a política de ativos da infra (policies/ativos-jogos.md) para qualquer exceção de mídia: material próprio, origem, licença, hash, orçamento, cache e fallback.
 
 Leia somente as referências que mudam a decisão:
 - [Design, protótipo e vertical slice](references/design-e-vertical-slice.md): experiência, dificuldade, conteúdo, exemplo inteiro de uma entrega.
