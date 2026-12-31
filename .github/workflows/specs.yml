@@ -37,7 +37,7 @@ jobs:
           node-version: 24
 
       - name: Testes do registro de specs
-        run: node --test scripts/specs/lib.test.mjs
+        run: node --test scripts/specs/lib.test.mjs scripts/specs/games-aceites.test.mjs
 
       - name: Testes dos rulesets (SPEC-01 E02)
         run: node --test scripts/rulesets/gerar.test.mjs
