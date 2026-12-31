@@ -30,7 +30,7 @@ test("o modelo do script tem os mesmos padrões da configuração, na mesma orde
 
 test("naoConta: sem barra compara o nome; com barra, o caminho desde a raiz", () => {
   const p = padroesNaoContam(config);
-  for (const f of ["package-lock.json", "web/package-lock.json", "README.md", "docs/x/y.md", "src/test/java/a/BTest.java", "src/a/b.test.ts", "DML/01.x_dml.sql", "dist/assets/a.js", "dados/a.csv"]) assert.equal(naoConta(f, p), true, f);
+  for (const f of ["package-lock.json", "web/package-lock.json", "src-tauri/Cargo.lock", "README.md", "docs/x/y.md", "src/test/java/a/BTest.java", "src/a/b.test.ts", "DML/01.x_dml.sql", "dist/assets/a.js", "dados/a.csv"]) assert.equal(naoConta(f, p), true, f);
   for (const f of ["src/main/java/A.java", "src/a/b.ts", "DDL/01.x_ddl.sql", "MIGRACAO/caixinha/01.staging.sql", "a/dist/b.js", "testes.ts", "a.md.ts"]) assert.equal(naoConta(f, p), false, f);
 });
 
