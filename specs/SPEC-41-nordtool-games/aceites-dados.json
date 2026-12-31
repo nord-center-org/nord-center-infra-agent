@@ -1,0 +1,18 @@
+{
+  "versao": 1,
+  "registradoEm": "31/12/2026 01h39 BRT",
+  "etapas": {
+    "E001": {"dependencia":"Wilddraw integral 120/120 e backup/restore SPEC-11; correções da Copa em PRs separados","evidencia":"Kart #494 e doc infra #472 mesclados; Wilddraw 120/120 local, não no Develop; Truco #496 verde aguarda merge humano","teste":"Kart 1741 testes e CI/CD verdes; HTTP 200, partida autenticada e controle físico pendentes","rollback":"Previsto: reverter releases isoladas na ordem inversa segura, preservar slots/dados; sem DDL real antes de backup/restore"},
+    "E002": {"evidencia":"#459 entregue e #461 conclusão oficial","teste":"Seis checks do caminho GameDev e preservação da junção local","rollback":"Previsto: preservar ferramenta e junção; reverter somente configuração/documentação, validar caminho alternativo sem excluir arquivos"},
+    "E003": {"evidencia":"#463 RN-01 entregue e #464 conclusão oficial","teste":"Validadores specs/features, regra 8M/jogo e 2M/etapa em bytes, gate anterior preservado"},
+    "E004": {"dependencia":"Fila frontend #496, merge humano de feature","evidencia":"Candidato fb293a4, quatro nomes aprovados; não publicado","teste":"1742/1742 local, lint/build/orçamento, revisão técnica","rollback":"Previsto: reverter somente rótulos da E004; IDs/saves intocados"},
+    "E005": {"evidencia":"#470 diagnóstico mesclado; 34 blobs canônicos e 46 artefatos distribuídos auditados; gate em candidato, não ativado","teste":"Hashes e tamanhos conferidos; não atribui licença aos JPEGs sem origem","rollback":"Previsto: reverter isoladamente mudanças de código/arte apenas para ativos elegíveis, mantendo RN-01 e histórico"},
+    "E006": {"dependencia":"APK realmente instalado, aparelho físico; sem alterar keystore/escopo SPEC-40","evidencia":"Bluetooth #427 integrado; versão declarada 1.2.0.1/23, delay físico não medido"},
+    "E007": {"evidencia":"#443 e #474 matriz mesclados, #475 conclusão oficial; 33 IDs, 31 visíveis, 2 ocultos, revalidados em 73c8d93","teste":"Catálogo e registro importados por Node, 3 divergências de modos declaradas"},
+    "E008": {"dependencia":"P6 aprovada; coletar modelo/ambiente real no ensaio físico","evidencia":"#476 seleção de aparelhos mesclada, #477 conclusão oficial; não é medição física","teste":"Lista PC Lugia, POCO X7 Pro, tablet e Android mais antigo; inventário de PC"},
+    "E009": {"dependencia":"E008 e acesso aos aparelhos físicos; cinco capturas por jogo e métricas"},
+    "E010": {"evidencia":"Painel gerado de ficha, plano, matriz e dados de prova; nenhum número físico inventado"},
+    "E045": {"dependencia":"P5 TURN/custo pendente, não contratar"}
+  },
+  "jogos": {}
+}

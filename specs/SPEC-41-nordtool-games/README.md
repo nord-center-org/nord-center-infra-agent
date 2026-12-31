@@ -19,6 +19,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 
 **Inventário de referência (E007):** [matriz dos 33 jogos e emuladores](../../features/games/inventario-33-jogos.md), com a revalidação de Develop de 31/12.
 
+**Painel de aceites E010:** [etapas, dependências, evidências, testes, rollback e métricas](aceites.md). Gerado da ficha e dos dados versionados; não editar à mão.
+
 ## Etapas
 
 <!-- Status: planejada, bloqueada, em-andamento, concluida ou descartada. Use — nas células vazias. Reserve com scripts/specs/specs.mjs pegar. -->
