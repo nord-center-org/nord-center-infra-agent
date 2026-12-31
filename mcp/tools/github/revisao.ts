@@ -21,9 +21,12 @@ export function revisaoValida(head: string, comments: Comment[], reviews: Review
     if (!marker) return false;
     const state = JSON.parse(marker[1]) as { code_review?: Status; security_review?: Status };
     const completed = (r?: Status) => r?.commit_sha === head && r.status === "completed" && r.has_unresolved_findings === false;
-    if (!completed(state.code_review)) return false;
     if ((state.security_review?.commit_sha || state.security_review?.status) && !completed(state.security_review)) return false;
-    return true;
+    if (state.code_review?.commit_sha !== head) {
+      // Resumo antigo limpo não substitui revisão atual, mas não invalida aprovação nativa do SHA atual.
+      return human && state.code_review?.status === "completed" && state.code_review.has_unresolved_findings === false;
+    }
+    return completed(state.code_review);
   } catch { return false; }
 }
 
