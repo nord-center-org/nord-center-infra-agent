@@ -443,6 +443,8 @@ Ranking por uso, favoritos e temas.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega (31/12, zzNICK):** frontend #559, na branch `feature-spec-40-e018-ranking-favoritos`. A paleta reordena pelo uso (cada uso pesa metade a cada 14 dias; conta e conversão seguem no topo), marca até 20 favoritos pela estrela ou por Ctrl+D (aparecem com a busca vazia) e troca a cor e a densidade das linhas pelo rodapé; o claro e o escuro seguem o tema do NordTool. Tudo fica no aparelho, igual no Web, no Apk e no Exe, sem permissão nova.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E019 — Explorador de arquivos com abas, painel duplo e pré-visualização
