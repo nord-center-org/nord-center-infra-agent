@@ -467,8 +467,10 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** colocar os segredos da keystore nos secrets do repositório do frontend, ou gerar o APK fora do GitHub. Conferir: o job do APK assina sem erro. **Confirmado:** pendente
+1. 👤 **Nicolas:** colocar os segredos da keystore nos secrets do repositório do frontend, ou gerar o APK fora do GitHub. Conferir: o job do APK assina sem erro. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
+
+**Conferido (31/12, zzNICK):** os segredos `NORDTOOL_KEYSTORE_BASE64` e `NORDTOOL_KEYSTORE_SENHA` já estão no frontend desde a troca de chave de 28/12: o job "APK assinado" rodou com sucesso na branch `feature-controle-bluetooth-v4` em 28/12, com a conferência do certificado passando. Falta só o aceite: medir o delay em ms no aparelho.
 
 **Aceite:** delay medido em ms; nenhum APK antigo com rótulo novo.
 
@@ -942,8 +944,10 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P5 (custo do servidor TURN) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P5 (custo do servidor TURN) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
+
+**Ajuste (31/12, zzNICK):** pela P5, sem servidor TURN e sem custo novo: STUN público e gratuito para a conexão direta e, quando ela não abrir, as jogadas passam pelo WebSocket do backend atual. O teste do aceite mede quantas partidas usam esse caminho.
 
 **Aceite:** partida entre duas redes que não abria.
 

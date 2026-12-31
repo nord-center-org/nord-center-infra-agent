@@ -135,7 +135,7 @@ Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Wi
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
-2. 👤 **Nicolas:** no Railway, serviço do backend, acrescentar `http://tauri.localhost` (a origem da tela dentro do exe no Windows) à variável `NORD_CORS_ORIGINS`, separada por vírgula, sem apagar as outras. Conferir: no exe, a tela de login entra sem erro de rede. **Confirmado:** pendente
+2. 👤 **Nicolas:** no Railway, serviço do backend, acrescentar `http://tauri.localhost` (a origem da tela dentro do exe no Windows) à variável `NORD_CORS_ORIGINS`, separada por vírgula, sem apagar as outras. Conferir: no exe, a tela de login entra sem erro de rede. **Confirmado:** sim (2026-12-31, zzNICK)
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -397,6 +397,8 @@ Fazer o inventário dos programas instalados no PC do Nicolas, cada um classific
 
 **Entrega, parte 1 (31/12, zzNICK):** o inventário em [contexto/inventario-programas.md](contexto/inventario-programas.md), levantado numa sessão de Remote Control no Lugia, só leitura: 91 pastas, cada programa com versão, licença e a classificação em integração, clean-room ou atalho, com a etapa em que entra. Falta conferir as licenças na fonte oficial (E009), o Nicolas responder os itens "a confirmar" e a rodada no PC (passo 3).
 
+**Respostas (31/12, zzNICK):** o Nicolas respondeu os itens "A confirmar" no questionário de pendências; ficam em [contexto/inventario-programas.md](contexto/inventario-programas.md), seção "Respostas do Nicolas (31/12)", e nas decisões D6 a D9. Falta o passo 3, a rodada no PC.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E016 — Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões
@@ -531,8 +533,10 @@ Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Ajuste (31/12, zzNICK):** pela P4, os arquivos ficam no OneDrive do Nicolas, usado como servidor de arquivos e acessado com a conta dele; a nuvem do NordTool guarda só o índice e as preferências, sem custo novo.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -544,8 +548,10 @@ Link de compartilhamento de arquivo ou pasta com prazo.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Ajuste (31/12, zzNICK):** pela P4, os arquivos ficam no OneDrive do Nicolas, usado como servidor de arquivos e acessado com a conta dele; a nuvem do NordTool guarda só o índice e as preferências, sem custo novo.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -974,6 +980,8 @@ Gravador de macros de mouse e teclado, com edição e repetição.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Ajuste (31/12, zzNICK):** pela P10, o gravador junta as funções dos programas de automação do inventário (TinyTask, Macro Recorder e afins): gravar, editar a macro e os pontos de clique, repetir e reconhecer uma imagem na tela para decidir a ação; os robôs da pasta são arquivos desse formato. É o mesmo programa do auto click da E114, adaptado ao Windows.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E063 — Atalhos globais e ações visuais sem código, com agendamento
@@ -1256,6 +1264,8 @@ Gerenciar APKs e arquivos do celular: instalar, listar e transferir.
 
 1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Ajuste (31/12, zzNICK):** pela D9, os APKs da pasta ficam para depois e entram pela mesma regra do Windows: as funções vão para o Apk do NordTool, no nicho Desktop/Apk.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
@@ -1591,6 +1601,8 @@ Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da c
 1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Ajuste (31/12, zzNICK):** pelas respostas do questionário, a E112 trata o Nexus Bridge (D7: executável separado, localhost e acesso remoto por VPN, sem servidor novo) e o cálculo estrutural do Strap e do Ftool no nicho de obras (D8, clean-room). Cada um pode virar uma etapa própria quando começar.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E113 — Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê…
@@ -1614,10 +1626,12 @@ Auto click no app Android: gestos, script, variação aleatória, Parar sempre v
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P10 (auto click do Apk em jogos online) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P10 (auto click do Apk em jogos online) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 🤖 Gerar o APK novo assinado pelo CI, como em toda mudança do app.
 4. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Ajuste (31/12, zzNICK):** pela P10, o auto click funciona em qualquer tela, sem desligar quando um jogo abre, e serve também para automações; o Parar continua sempre visível. Junta as funções da E062 (gravar, editar, repetir e reconhecer imagem) num programa só para o Apk e o Exe.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -1651,6 +1665,7 @@ Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com
 - Programa proprietário do inventário: vira atalho ou função refeita pelo procedimento clean-room da E010, sem copiar código, ícone ou arquivo.
 - Ação que pode estragar o PC: testada antes na máquina virtual do CI (E012).
 - Auto click e macros em jogo online: desligados quando um jogo abre, até a resposta da P10.
+- Auto click e macros em jogo online, depois da P10 (31/12): ligados em qualquer tela, por decisão do Nicolas; o risco de um jogo online bloquear a conta fica com ele.
 
 ## Perguntas ao responsável
 
