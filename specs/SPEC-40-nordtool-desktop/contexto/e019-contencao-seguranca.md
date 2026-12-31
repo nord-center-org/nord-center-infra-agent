@@ -8,3 +8,9 @@ Em 31/12, revisão cruzada #566 (comentário 8266807833) apontou seleção antig
 - Ação preventiva: não há evidência de perda de dados. Usuário orientado a não usar ações afetadas na versão anterior até atualização. Nenhum teste realiza ação sobre arquivos reais.
 
 Rollback do hotfix somente depois da correção completa comprovada. Provas em andamento.
+
+## Contenção candidata
+
+8 arquivos, 73 inserções e 16 remoções. A página vincula a resposta de pasta à chave da aba/caminho/versão; as ações de escrita e atalhos não chamam a ponte, registro não oferece desfazer mover/cópia, e o Exe recusa a escrita/undo antes de acessar qualquer caminho; capability de ações removida. Outras funções de desfazer (atalho/início) ficam disponíveis. 11/11 testes focais.
+
+Chromium + página real + ponte Tauri simulada: Docs→Fotos com atraso 5 s, item antigo some durante a troca, Delete/F2/F5/F6 não invocam escrita, histórico não mostra desfazer arquivo, atalho continua disponível, item novo abre após resposta. Zero pageerror e zero comandos de mutação; não tocou arquivos reais. CI/revisão e instalador Windows pendentes, sem declarar contenção já publicada.
