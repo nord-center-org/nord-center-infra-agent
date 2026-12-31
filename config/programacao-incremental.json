@@ -4,7 +4,7 @@
   "repositorios": ["nord-tool-backend", "nord-tool-frontend", "nord-tool-scripts-sql"],
   "rotuloMecanico": "mecanico",
   "naoContam": {
-    "lockfiles": ["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml"],
+    "lockfiles": ["package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "Cargo.lock"],
     "gerados": ["dist/*", "build/*", "target/*", "*.min.js", "*.min.css"],
     "testes": ["src/test/*", "*.test.ts", "*.test.tsx", "*.test.js", "*.test.mjs", "*.spec.ts", "*.spec.tsx"],
     "cargasSql": ["DML/*", "*.csv"],
