@@ -248,6 +248,7 @@ Uma etapa só está pronta quando cumpre tudo isto:
 - [ ] 8. **Aparelhos de referência** — PC Lugia, POCO X7 Pro, Android fraco, tablet; iOS só se houver suporte. Aceite: lista fechada (Nicolas confirma o Android fraco) (era a 8)
 - [ ] 9. **Linha de base** — 5 capturas por jogo na mesma semente; benchmark de render, RAM, tamanho, rede, temperatura e tempo até jogar. Aceite: pasta 'antes' completa (era a 9)
 - [ ] 10. **Painel de aceite x/320** — Painel versionado com dono, dependência, evidência, teste, rollback e os três números por jogo. Aceite: 0/320 publicado (era a 10)
+  - **Revisão — Contador:** com a lista única, o contador vigente do painel é x/353 (ficha da SPEC-41). O x/320 do texto acima é a numeração de origem, mantida para rastrear o plano das 320.
 
 ### Fase 1 — Kit visual comum, NordRender (etapas 11 a 26) — agora etapas 11 a 26
 

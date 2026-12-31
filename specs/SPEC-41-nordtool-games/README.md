@@ -32,7 +32,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E007 | Inventário dos 33 jogos e emuladores | frontend | planejada | — | — | — | — |
 | E008 | Aparelhos de referência | frontend | planejada | — | — | — | — |
 | E009 | Linha de base | frontend | planejada | — | — | — | — |
-| E010 | Painel de aceite x/320 | infra | planejada | — | — | — | — |
+| E010 | Painel de aceite x/320 (vigente: x/353) | infra | planejada | — | — | — | — |
 | E011 | Direção de arte por família | frontend | planejada | — | — | — | — |
 | E012 | Renderizador comum | frontend | planejada | — | — | — | — |
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |

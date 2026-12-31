@@ -15,7 +15,7 @@
 | E007 Inventário dos 33 jogos e emuladores | 7 | Fase 0 | plataforma | frontend | — |
 | E008 Aparelhos de referência | 8 | Fase 0 | plataforma | frontend | P6 |
 | E009 Linha de base | 9 | Fase 0 | plataforma | frontend | — |
-| E010 Painel de aceite x/320 | 10 | Fase 0 | plataforma | infra | — |
+| E010 Painel de aceite x/320 (vigente: x/353) | 10 | Fase 0 | plataforma | infra | — |
 | E011 Direção de arte por família | 11 | Fase 1 | plataforma | frontend | — |
 | E012 Renderizador comum | 12 | Fase 1 | plataforma | frontend | — |
 | E013 Qualidade em 4 níveis | 13 | Fase 1 | plataforma | frontend | — |
@@ -362,36 +362,38 @@
 
 **Ordem e paralelismo:** as fases andam em ordem, mas a Fase 7 (emulação) pode correr como frente compartilhada a partir da Fase 2, e a Fase 9 só abre se a etapa 349 provar a necessidade. Dentro de cada jogo, as etapas andam em sequência; no máximo duas frentes de jogos e uma compartilhada ao mesmo tempo. Divisão do trabalho: Bento nos jogos e no Wilddraw, Helena na plataforma e nas specs ([divisao-do-trabalho.md](../plano-unificado/divisao-do-trabalho.md)).
 
-**Código que já está na develop (30/12/2026):** estas etapas têm código integrado e são marcadas como concluídas depois da aprovação do plano, com os PRs, quando o Nicolas confirmar no ar:
+**Código que já está na develop (30/12/2026):** estas etapas têm código integrado. Código presente não basta para marcar: depois da aprovação do plano, cada uma é conferida contra o conteúdo da etapa e só é marcada como concluída quando o Nicolas confirmar no ar. Os PRs de frontend foram fechados sem merge individual e entraram pela consolidação frontend #481 (merge a2fa7c3); o PR que conta como mesclado é o #481, e o PR-fonte fica junto para rastrear. O Kart e o Wilddraw integrais seguem por partes e não contam como entregues só pela parte que está no #481.
 
-- E007 Inventário dos 33 jogos e emuladores: infra #443.
-- E012 Renderizador comum: frontend #453.
-- E013 Qualidade em 4 níveis: frontend #454.
-- E014 Pós-processamento: frontend #455.
-- E015 Luz e céu: frontend #456.
-- E016 Materiais procedurais: frontend #475.
-- E017 Modelos: frontend #476.
-- E018 Terreno, estruturas e física: frontend #472.
-- E019 Personagens e animação: frontend #474.
-- E020 Partículas e efeitos: frontend #473.
-- E021 Som original: frontend #459.
-- E022 Rig de câmera: frontend #457.
-- E024 Medidor de desempenho: frontend #458.
-- E026 Kit empacotado: frontend #477.
-- E027 NordInput: frontend #478.
-- E028 Hub de dispositivos: frontend #460.
-- E029 Canal direto: frontend #462.
-- E030 Diagnóstico de latência: frontend #461.
-- E035 Preferências e acessibilidade: frontend #463.
-- E038 Contrato de sessão: infra #445 (contrato v1).
-- E040 Entrar por link: frontend #464.
-- E044 Tempo real: frontend #465.
-- E047 Espectador: backend #274 e infra #447.
-- E339 Telemetria com consentimento: frontend #467.
-- E340 Peso e carga: frontend #468.
-- E341 Teste de carga das salas: backend #275.
-- E342 QA automatizado: frontend #470.
-- E346 Release seguro: frontend #471.
+- E007 Inventário dos 33 jogos e emuladores: mesclado: infra #443.
+- E012 Renderizador comum: mesclado pelo frontend #481 (PR-fonte: frontend #453).
+- E013 Qualidade em 4 níveis: mesclado pelo frontend #481 (PR-fonte: frontend #454).
+- E014 Pós-processamento: mesclado pelo frontend #481 (PR-fonte: frontend #455).
+- E015 Luz e céu: mesclado pelo frontend #481 (PR-fonte: frontend #456).
+- E016 Materiais procedurais: mesclado pelo frontend #481 (PR-fonte: frontend #475).
+- E017 Modelos: mesclado pelo frontend #481 (PR-fonte: frontend #476).
+- E018 Terreno, estruturas e física: mesclado pelo frontend #481 (PR-fonte: frontend #472).
+- E019 Personagens e animação: mesclado pelo frontend #481 (PR-fonte: frontend #474).
+- E020 Partículas e efeitos: mesclado pelo frontend #481 (PR-fonte: frontend #473).
+- E021 Som original: mesclado pelo frontend #481 (PR-fonte: frontend #459).
+- E022 Rig de câmera: mesclado pelo frontend #481 (PR-fonte: frontend #457).
+- E024 Medidor de desempenho: mesclado pelo frontend #481 (PR-fonte: frontend #458).
+- E026 Kit empacotado: mesclado pelo frontend #481 (PR-fonte: frontend #477).
+- E027 NordInput: mesclado pelo frontend #481 (PR-fonte: frontend #478).
+- E028 Hub de dispositivos: mesclado pelo frontend #481 (PR-fonte: frontend #460).
+- E029 Canal direto: mesclado pelo frontend #481 (PR-fonte: frontend #462).
+- E030 Diagnóstico de latência: mesclado pelo frontend #481 (PR-fonte: frontend #461).
+- E035 Preferências e acessibilidade: mesclado pelo frontend #481 (PR-fonte: frontend #463).
+- E038 Contrato de sessão: mesclado: infra #445 (contrato v1).
+- E040 Entrar por link: mesclado pelo frontend #481 (PR-fonte: frontend #464).
+- E044 Tempo real: mesclado pelo frontend #481 (PR-fonte: frontend #465).
+- E047 Espectador: mesclado: backend #274 e infra #447.
+- E339 Telemetria com consentimento: mesclado pelo frontend #481 (PR-fonte: frontend #467).
+- E340 Peso e carga: mesclado pelo frontend #481 (PR-fonte: frontend #468).
+- E341 Teste de carga das salas: mesclado: backend #275.
+- E342 QA automatizado: mesclado pelo frontend #481 (PR-fonte: frontend #470).
+- E346 Release seguro: mesclado pelo frontend #481 (PR-fonte: frontend #471).
+
+**Backend na develop (30/12/2026):** os backend #274 e #275 foram mesclados, mas o pipeline da develop falhou depois do #277 (consultas do Marketing fora do CQRS). O hotfix backend #278 está aberto. Até ele entrar e o deploy passar, nada do backend está no ar.
 
 ## E001 — Congelar e publicar a base
 
@@ -507,7 +509,7 @@
 
 **Aceite:** pasta 'antes' completa.
 
-## E010 — Painel de aceite x/320
+## E010 — Painel de aceite x/320 (vigente: x/353)
 
 **Painel de aceite x/320** — Painel versionado com dono, dependência, evidência, teste, rollback e os três números por jogo. Aceite: 0/320 publicado
 
@@ -517,7 +519,7 @@
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
-**Aceite:** 0/320 publicado.
+**Aceite:** 0/320 publicado. O contador vigente é x/353; o 0/320 é a numeração de origem.
 
 ## E011 — Direção de arte por família
 
