@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 2%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 3%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -77,7 +77,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E048 | Segurança e economia | backend, frontend | planejada | — | — | — | — |
 | E049 | Piloto de rede | backend, frontend | planejada | — | — | — | — |
 | E050 | Prova comparativa curta | frontend | planejada | — | — | — | — |
-| E051 | Nord Kart Deluxe — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e051-kart-base` | — | 2026-12-31 |
+| E051 | Nord Kart Deluxe — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e051-kart-base` | [nord-tool-frontend#507](https://github.com/nord-center-org/nord-tool-frontend/pull/507), [nord-center-infra-agent#525](https://github.com/nord-center-org/nord-center-infra-agent/pull/525) | 2026-12-31 |
 | E052 | Nord Kart Deluxe — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E053 | Nord Kart Deluxe — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E054 | Nord Kart Deluxe — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
@@ -129,7 +129,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E100 | Fórmula 1 (Nord Grand Prix) — Unidade 5: Efeitos e som | frontend | em-andamento | Bento | `feature-spec-41-e100-micro-efeitos` | — | 2026-12-31 |
 | E101 | Fórmula 1 (Nord Grand Prix) — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e101-micro-entrada` | — | 2026-12-31 |
 | E102 | Fórmula 1 (Nord Grand Prix) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E103 | Space Run — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E103 | Space Run — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e103-espacial-base` | — | 2026-12-31 |
 | E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E105 | Space Run — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E106 | Space Run — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |

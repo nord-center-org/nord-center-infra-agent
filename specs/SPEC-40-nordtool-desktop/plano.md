@@ -253,6 +253,16 @@ Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o auxiliar fica em `src-tauri/src/admin.rs` no frontend.
+
+- **Sem privilégio por padrão:** o exe continua rodando sem privilégio. Uma ação de administrador abre o próprio exe de novo com `--auxiliar-admin`, pelo verbo `runas`, e o Windows mostra a confirmação (UAC).
+- **Depois do "Sim":** o auxiliar roda sem janela, faz só aquela ação e sai. O exe espera pelo código de saída; o "Não" na confirmação vira a mensagem "você não confirmou no Windows".
+- **Lista fechada:** as ações são um tipo fechado (`Acao`), e o lado elevado confere o pedido de novo, porque ele chega pela linha de comando. O pedido vai como JSON em hexadecimal, recusado se mal formado ou se passar de 4 KB. Cada etapa com `admin` acrescenta a sua ação por PR.
+  - A primeira ação é o ponto de restauração do Windows, que as E033, E064 e E107 vão usar antes de mudar o sistema.
+  - A descrição aceita até 60 letras, números e pontuação simples, para nunca quebrar o comando.
+- **Pela ponte (E007):** o módulo `auxiliar` tem a permissão `admin`. Desligada nas Configurações, nenhuma ação de administrador roda. Cada ação feita entra no registro.
+- **Tela:** em Configurações → NordTool para Windows, o botão "Criar agora" pede um ponto de restauração, o que serve para conferir o auxiliar no PC.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
@@ -349,6 +359,8 @@ Fazer o app Android companheiro: login, notificação nativa e controle das fun�
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Entrega, parte 1 (31/12, zzNICK):** frontend #515, na branch `feature-spec-40-e013-apk-companheiro`. O Exe manda o sinal de presença da E014 a cada minuto com a pessoa logada (id fixo do computador, nome que ela escolhe, versão do Tauri), e a tela Meu computador ganha "Renomear" dentro do Exe. O login e os avisos nativos do Apk já existiam antes da SPEC-40 (ponte `NordAndroid` e a tarefa de 15 minutos). Falta a parte 2: o Apk mandar comandos para o computador, que depende da ponte segura da E007.
+
+**Entrega, parte 2 (31/12, zzNICK):** backend #291 e frontend #518. Em Meu computador, outro computador online ganha "Trazer para a frente": o pedido fica no backend (lista fechada, hoje só `MOSTRAR_NORDTOOL`; só para computador da própria pessoa e online; descartado em 2 minutos) e volta ao Exe na resposta do próximo sinal. O Exe roda `companheiro_mostrar`, que passa pela ponte da E007 no módulo `companheiro` com a permissão `nuvem` (a registrada para a E013 na E002), pode ser desligado nas Configurações e entra no registro. Comando novo entra junto no backend, no `COMANDOS_EXE` da tela e na ponte. Com as duas partes, a etapa fica pronta para concluir depois dos merges e da rodada no Windows.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
