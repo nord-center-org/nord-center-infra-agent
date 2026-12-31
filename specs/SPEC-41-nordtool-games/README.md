@@ -103,7 +103,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E074 | Four Colors (UNO) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E075 | Teste de festa | frontend | planejada | — | — | — | — |
 | E076 | Fechar o piloto | frontend | planejada | — | — | — | — |
-| E077 | Biblioteca e navegação | frontend | planejada | — | — | — | — |
+| E077 | Biblioteca e navegação | frontend | em-andamento | Bento | `feature-spec-41-e077-biblioteca` | — | 2026-12-31 |
 | E078 | Home com destaques | frontend | planejada | — | — | — | — |
 | E079 | Jogar agora e Jogar com amigos | frontend | planejada | — | — | — | — |
 | E080 | Saguão em grupo | frontend | planejada | — | — | — | — |
