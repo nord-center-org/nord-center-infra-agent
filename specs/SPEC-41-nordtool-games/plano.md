@@ -472,6 +472,8 @@
 
 **Aceite:** delay medido em ms; nenhum APK antigo com rótulo novo.
 
+> **Bloqueio E006, conferido em 31/12:** o frontend Develop `73c8d93` declara `versionName 1.2.0.1` e `versionCode 23` em `android/app/build.gradle`, posteriores ao rótulo original 1.1.0.2. Não fabricar rótulo antigo nem mexer no keystore/APK de Desktop (SPEC-40). Bluetooth #427 foi integrado; medir latência em ms no aparelho físico com o APK assinado efetivamente instalado e registrar a versão real. Aceite não comprovado; seguir as independentes.
+
 ## E007 — Inventário dos 33 jogos e emuladores
 
 **Inventário dos 33 jogos e emuladores** — Matriz de modos, vagas, bots, entradas, câmera, rede, 2D ou 3D real; ocultos marcados. Aceite: matriz no painel; nomes como Apex Run ligados ao ID certo
@@ -508,6 +510,8 @@
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** pasta 'antes' completa.
+
+> **Limite E009:** a pasta antes só fecha com as 5 capturas por jogo e as medições previstas, incluindo aparelho real/temperatura/rede. A preparação no PC e os perfis simulados não substituem POCO, tablet e Android antigo. Não marcar concluída antes disso; E010 é independente.
 
 ## E010 — Painel de aceite x/320 (vigente: x/353)
 
