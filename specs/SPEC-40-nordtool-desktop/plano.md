@@ -391,9 +391,11 @@ Fazer o inventário dos programas instalados no PC do Nicolas, cada um classific
 
 **Execução:**
 
-1. 👤 **Nicolas:** deixar o PC Lugia conectado ao Remote Control com a pasta `C:\Users\nickg\OneDrive\Documents\13 - Programas` entre as pastas da sessão. Conferir: a pasta aparece na lista do Remote Control. **Confirmado:** pendente
+1. 👤 **Nicolas:** deixar o PC Lugia conectado ao Remote Control com a pasta `C:\Users\nickg\OneDrive\Documents\13 - Programas` entre as pastas da sessão. Conferir: a pasta aparece na lista do Remote Control. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Entrega, parte 1 (31/12, zzNICK):** o inventário em [contexto/inventario-programas.md](contexto/inventario-programas.md), levantado numa sessão de Remote Control no Lugia, só leitura: 91 pastas, cada programa com versão, licença e a classificação em integração, clean-room ou atalho, com a etapa em que entra. Falta conferir as licenças na fonte oficial (E009), o Nicolas responder os itens "a confirmar" e a rodada no PC (passo 3).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
