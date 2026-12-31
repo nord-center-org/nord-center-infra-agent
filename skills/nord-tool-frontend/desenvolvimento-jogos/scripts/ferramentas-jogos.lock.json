@@ -1,6 +1,7 @@
 {
   "registrado": "2026-12-24",
-  "pastaPadrao": "D:\\GameDev",
+  "pastaPadrao": "GameDev",
+  "pastaLegadaWindows": "D:\\GameDev",
   "repositorios": [
     { "nome": "JoltPhysics", "repo": "jrouwe/JoltPhysics", "commit": "f1b2b0a1291ab81529ebe2d1cb1e5783036a4475", "licenca": "MIT", "submodulos": [] },
     { "nome": "Terrain3D", "repo": "TokisanGames/Terrain3D", "commit": "ea9067bfcecf8f91d2db0cf96697b4ff7010f5a7", "licenca": "MIT", "submodulos": ["*"] },

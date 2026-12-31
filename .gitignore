@@ -6,3 +6,6 @@ mcp/.env.*
 !mcp/.env.example
 
 # Vigia de issue: segredos e estado local
+
+# Ferramentas locais de jogos (SPEC-41 E002); nunca versionar clones, caches ou binarios.
+/GameDev/
