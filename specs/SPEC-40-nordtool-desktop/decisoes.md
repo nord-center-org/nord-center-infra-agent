@@ -48,14 +48,14 @@
 - **Contexto:** o guia veio do cruzamento aprovado em 29/12 e ganhou as etapas 114 e 115 em 30/12. A ficha lista todas como planejadas.
 - **Recomendação:** aprovar como está; a E003 é marcada como concluída logo depois, porque o código já está na develop.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P2 — Onde fica o código do Exe?
 
 - **Contexto:** a casca em Tauri 2 precisa de uma pasta própria (`src-tauri`) e de um job de CI no Windows (E012).
 - **Recomendação:** dentro do repositório do frontend, para o Exe usar o mesmo build do Web; um repositório novo só se o build do Windows atrasar o CI do Web.
 - **Decidir em:** E001
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P3 — Certificado de assinatura de código
 
@@ -76,35 +76,35 @@
 - **Contexto:** sensores (52), teste de disco (56) e segundo monitor (86) ficam mais completos com driver de terceiros.
 - **Recomendação:** ficar no que o Windows expõe e abrir exceção caso a caso.
 - **Decidir em:** E052
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P6 — PC principal e ramal SIP
 
 - **Contexto:** a energia (57) e a telefonia (93) dependem do aparelho e do uso de ramal.
 - **Recomendação:** confirmar o Acer Nitro como PC principal e só fazer a E093 se houver ramal em uso.
 - **Decidir em:** E057
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P7 — Programas cujo uso precisa de confirmação
 
 - **Contexto:** Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs aparecem no inventário, mas o uso não foi confirmado.
 - **Recomendação:** confirmar pelo inventário da E015 antes de cada etapa.
 - **Decidir em:** E066
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P8 — Licença de leitura de DWG e do editor Office
 
 - **Contexto:** ler DWG (69) e editar Office (78) além de visualizar pode exigir biblioteca paga.
 - **Recomendação:** ficar no visualizar, medir e anotar com bibliotecas de licença aberta.
 - **Decidir em:** E069
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P9 — Servidor do controle remoto
 
 - **Contexto:** o acesso remoto (87 a 89) pode passar pela estrutura atual ou ficar só na rede local e no Tailscale.
 - **Recomendação:** só rede local e Tailscale no começo, sem servidor novo.
 - **Decidir em:** E087
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P10 — Auto click do Apk em jogos online
 

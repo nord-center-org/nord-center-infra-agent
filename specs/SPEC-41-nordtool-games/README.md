@@ -7,7 +7,7 @@
 | ID | SPEC-41 |
 | Tipo | implementacao |
 | Prioridade | P1 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-31 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | SPEC-37 (nomes dos jogos e acesso por idade), SPEC-20 (telemetria com consentimento), SPEC-11 (backup comprovado antes das etapas que mexem no banco), SPEC-01 (partes de até 500 linhas). |

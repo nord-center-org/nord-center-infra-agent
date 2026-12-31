@@ -1,6 +1,6 @@
 # SPEC-40 — Plano de implementação
 
-**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)). O guia completo, com módulos, princípios e critério de pronto, está no [spec.md](spec.md).
+**Situação do plano:** aprovado em 2026-12-31 por zzNICK, pelas recomendações (campo `Plano` da [ficha](README.md)). Ficam com o Nicolas as perguntas de custo e do auto click em jogos online: P3, P4 e P10. O guia completo, com módulos, princípios e critério de pronto, está no [spec.md](spec.md).
 
 ## Visão geral
 
@@ -753,7 +753,7 @@ Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na band
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
@@ -802,7 +802,7 @@ Sobreposição de desempenho e alertas de temperatura.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
@@ -815,7 +815,7 @@ Energia: planos, limite de bateria, “não dormir” e brilho por monitor.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P6 (PC principal (Acer Nitro) e ramal SIP) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P6 (PC principal (Acer Nitro) e ramal SIP) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
@@ -925,7 +925,7 @@ Painel de periféricos de mouse, teclado e headset.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
@@ -963,7 +963,7 @@ Visualizador de DOCX, XLSX e PPTX dentro do NordTool.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P8 (licença de leitura de DWG e do editor Office) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P8 (licença de leitura de DWG e do editor Office) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
@@ -1073,7 +1073,7 @@ Leitura de DWG no mesmo visualizador.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P8 (licença de leitura de DWG e do editor Office) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P8 (licença de leitura de DWG e do editor Office) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
@@ -1159,7 +1159,7 @@ Gerenciar APKs e arquivos do celular: instalar, listar e transferir.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
@@ -1172,7 +1172,7 @@ Usar tablet ou celular como segundo monitor pela rede.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
@@ -1185,7 +1185,7 @@ Controle remoto de outro PC com consentimento e registro.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
@@ -1198,7 +1198,7 @@ Acesso aos PCs do Nicolas sem ninguém do outro lado, só com aparelhos pareados
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
@@ -1211,7 +1211,7 @@ Transferência de arquivos e chat dentro da sessão remota.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
@@ -1260,7 +1260,7 @@ Telefonia SIP embutida.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P6 (PC principal (Acer Nitro) e ramal SIP) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P6 (PC principal (Acer Nitro) e ramal SIP) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
@@ -1371,7 +1371,7 @@ Catálogo local de ISOs com verificação de hash.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
@@ -1493,7 +1493,7 @@ Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da c
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.

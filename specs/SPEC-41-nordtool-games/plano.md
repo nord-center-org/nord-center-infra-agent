@@ -1,6 +1,6 @@
 # SPEC-41 — Plano de implementação
 
-**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)). A lista completa, com a especificação de cada jogo junto das etapas, está no [spec.md](spec.md).
+**Situação do plano:** aprovado em 2026-12-31 por zzNICK, pelas recomendações (campo `Plano` da [ficha](README.md)). Ficam com o Nicolas as perguntas de custo e de backup: P5 (servidor TURN) e P7 (estado das salas). A lista completa, com a especificação de cada jogo junto das etapas, está no [spec.md](spec.md).
 
 ## Visão geral
 
@@ -403,7 +403,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P12 (Copa de Natal e base congelada) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P12 (Copa de Natal e base congelada) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** nada importante só no localhost; testes verdes; status real de #407, #427 e PRs do Bluetooth anotado.
@@ -416,7 +416,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P13 (local da skill e da pasta GameDev) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P13 (local da skill e da pasta GameDev) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** skill no develop; pasta movida (decisão do Nicolas sobre #381 e o local D).
@@ -429,7 +429,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P3 (RN-01 e orçamento de peso) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P3 (RN-01 e orçamento de peso) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** decisão registrada na policy (decisão do Nicolas).
@@ -442,7 +442,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P4 (nomes da SPEC-37) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P4 (nomes da SPEC-37) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** nomes no catálogo (decisão do Nicolas).
@@ -492,7 +492,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P6 (Android fraco de referência) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P6 (Android fraco de referência) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lista fechada (Nicolas confirma o Android fraco).
@@ -1023,7 +1023,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -1461,7 +1461,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -1559,7 +1559,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -1657,7 +1657,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -1755,7 +1755,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -1853,7 +1853,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -1964,7 +1964,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2062,7 +2062,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2160,7 +2160,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2368,7 +2368,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2466,7 +2466,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2564,7 +2564,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2662,7 +2662,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2760,7 +2760,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2858,7 +2858,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -2969,7 +2969,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3067,7 +3067,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3165,7 +3165,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3263,7 +3263,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3361,7 +3361,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3569,7 +3569,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3667,7 +3667,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3765,7 +3765,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3863,7 +3863,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -3961,7 +3961,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -4059,7 +4059,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -4157,7 +4157,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -4268,7 +4268,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -4366,7 +4366,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P2 (qual versão vale quando a ficha diverge da develop) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2).
@@ -4452,7 +4452,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P8 (mostrar os dois jogos ocultos na vitrine) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P8 (mostrar os dois jogos ocultos na vitrine) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md).
@@ -4610,7 +4610,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P11 (revisão de marcas) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P11 (revisão de marcas) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** catálogo sem risco de marca (decisão do Nicolas).
@@ -4635,7 +4635,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P10 (demo e o que é pronto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P10 (demo e o que é pronto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** demo no ar (decisão do Nicolas sobre pronto).
@@ -4660,7 +4660,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P9 (jogo âncora em Godot) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P9 (jogo âncora em Godot) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** relatório com números (decisão do Nicolas).
@@ -4709,7 +4709,7 @@
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P9 (jogo âncora em Godot) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P9 (jogo âncora em Godot) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** decisão registrada (decisão do Nicolas).
