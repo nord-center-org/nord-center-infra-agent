@@ -1,8 +1,8 @@
 {
   "versao": 1,
-  "registradoEm": "31/12/2026 04h38 BRT",
+  "registradoEm": "31/12/2026 04h46 BRT",
   "etapas": {
-    "E067": {"dependencia":"Reserva antes do diagnóstico; preservar regras existentes e Copa"},
+    "E067": {"dependencia":"-","evidencia":"[Ficha, regras congeladas e diagnóstico](contexto/e067-four-colors-base.md), infra #489 mesclado; base frontend #376/#407 integradas, sem mudança das regras","teste":"32 focais cartas/animação/Copa e seis cenários Chromium (3 modos x 2 viewports), 24 quadros de abertura; sem aceite físico nem autoridade servidor (E072-E074)","rollback":"Reverter isoladamente a documentação; nenhuma mudança de código, jogo, saves ou dados nesta unidade."},
     "E059": {"dependencia":"Wilddraw integral 120/120, backup/restore #130 e gates de publicação; não ativar parcial"},
     "E051": {"dependencia":"Fila FE #496 e aprovação/CI do PR de correção; teste físico separado","evidencia":"Matriz local 72 GPs (8 pistas, 3 dificuldades, 3 sementes), 576/576 cruzamentos reais; hashes Natal preservados, revisão técnica aprovada. Candidato em validação integral."},
     "E047": {"dependencia":"E038–E046 antes de publicação; sem espelho em jogos privados, demais jogos aguardam vaga","evidencia":"[BE 3a6f74b](https://github.com/nord-center-org/nord-tool-backend/tree/test-spec-41-e047-espectador-back-prep), [FE 36abf30](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e047-espectador-web-prep): 1427/1763 testes, espectador Bombardeio/Kart, promoção/reconexão e sem entrada ou prêmio; Chromium desktop/mobile Bombardeio, revisão aprovada."},

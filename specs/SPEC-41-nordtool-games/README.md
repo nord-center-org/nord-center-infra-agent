@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 1%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 2%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -93,7 +93,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E064 | Wilddraw (Arqueiros) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E065 | Wilddraw (Arqueiros) — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
 | E066 | Wilddraw (Arqueiros) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E067 | Four Colors (UNO) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e067-four-colors-base` | — | 2026-12-31 |
+| E067 | Four Colors (UNO) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e067-four-colors-base` | [nord-center-infra-agent#489](https://github.com/nord-center-org/nord-center-infra-agent/pull/489), [nord-tool-frontend#376](https://github.com/nord-center-org/nord-tool-frontend/pull/376), [nord-tool-frontend#407](https://github.com/nord-center-org/nord-tool-frontend/pull/407) | 2026-12-31 |
 | E068 | Four Colors (UNO) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E069 | Four Colors (UNO) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E070 | Four Colors (UNO) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
