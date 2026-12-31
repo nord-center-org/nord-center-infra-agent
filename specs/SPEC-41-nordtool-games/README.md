@@ -94,7 +94,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E065 | Wilddraw (Arqueiros) — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
 | E066 | Wilddraw (Arqueiros) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E067 | Four Colors (UNO) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e067-four-colors-base` | [nord-center-infra-agent#489](https://github.com/nord-center-org/nord-center-infra-agent/pull/489), [nord-tool-frontend#376](https://github.com/nord-center-org/nord-tool-frontend/pull/376), [nord-tool-frontend#407](https://github.com/nord-center-org/nord-tool-frontend/pull/407) | 2026-12-31 |
-| E068 | Four Colors (UNO) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E068 | Four Colors (UNO) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e068-four-colors-luz` | — | 2026-12-31 |
 | E069 | Four Colors (UNO) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E070 | Four Colors (UNO) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E071 | Four Colors (UNO) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
