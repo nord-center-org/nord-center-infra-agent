@@ -32,7 +32,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | planejada | — | — | — | — |
 | E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | planejada | — | — | — | — |
 | E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | planejada | — | — | — | — |
-| E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | planejada | — | — | — | — |
+| E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | em-andamento | zzNICK | `docs-spec-40-e010-clean-room` | — | 2026-12-31 |
 | E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | planejada | — | — | — | — |
 | E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | planejada | — | — | — | — |
 | E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | planejada | — | — | — | — |
