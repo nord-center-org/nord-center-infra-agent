@@ -1,0 +1,16 @@
+# E090 - Caos: materiais e modelos, preparação
+
+Reserva infra #505. Stack FE E089 f9f37a55eaaa3a8ffe3bf5bc177786509f78e12a. Reutiliza exatamente o runtime, licença Material Maker e testes E016 377cdeb em commit local 53b8522; grafos .ptex e fontes já estão preservados na branch E016. Candidato preservado em test-spec-41-e090-caos-modelos-prep, head 26ba74e29128881dcd2a59f66d2ed26d381e855c. Aceite e integração E016/E089 anteriores à publicação deste consumidor.
+
+## Procedência e escopo
+
+- Veículos autorais rua, polícia e sucata: malha loft indexada com seções próprias de capô, para-lama, cabine; pneus, aros, faróis e lanternas compartilhados. 956 triângulos carro rua, 944 polícia/sucata, seis malhas por carro; nenhum arquivo externo/veículo de marca. Avatar original do sistema sentado na seção local x=-.18/y=.94, sem billboard flutuante; resultado mostra campeão.
+- Fachadas chanfradas em três formas, terraços de cobertura, conjuntos instanciados por forma/cor; seed 93 Centro 69 edifícios, 13 draw calls de corpo/coberturas (3.864 triângulos). Janelas/molduras seguem faixa plana do chanfro, painéis internos com deslocamento .006 m e dimensões menores para evitar z-fighting; descarte de instâncias/recursos compartilhados na rodada/saída.
+- Árvores autorais de perfis lathe com tronco e copa sobrepostos/aterrados; praças permanecem abertas. Materiais biblioteca E016 pedra/metal/vidro por fallback CPU, mapas pequenos compartilhados. Concreto em placas 64² procedural original, normal da pedra em intensidade .10; asfalto microgrão gerado e UV de mundo repetido a cada 4 m; sem copiar ativos.
+- Física, quatro modos, mapa em grade, hitboxes e pontuação intactos. Não alterar assets/mídia de terceiros; sem pacote binário ou custo. Câmera, roteiros e animações ainda precisam E091/E092. Atribuição/fonte do Material Maker no E016; novíssimo código e texturas de concreto/asfalto autorais nesta branch.
+
+## Qualidade e provas
+
+- Revisão independente identificou janela sem apoio parcial em 517 casos no chanfro, piloto acima da cabine e UV local divergente nos cruzamentos. Corrigidos: span plano compartilhado, piloto ancorado com vértices dentro da cabine (y.76–1.12), UV de mundo idêntico em 64 cruzamentos ×5 pontos. Molduras e recursos re-revisados. Focal 27/27 Caos/Copa/luz/modelos, inclui disposições, determinismo e acabamento.
+- Browser final após correção UV: 6/6 cidade×perfil (Centro/Porto/Noite, alta desktop 960×540 e baixa mobile 390×844), seed 93 Fuga, ticks135/270, placares 176 s e 45 pts, sem pageerror, + close-up 45 frames sem avançar partida. Captura de câmera estabilizada mostra carroceria, rodas, superfícies e janelas apoiadas; câmera ainda evolui no próximo lote. SHA-256 close-up 6509CD2FA4308D74FFE390EF7A48AAFE391873A25D78475BB96F59185CAA6F2A; noite alta 798B6F6EBE383904DBA32C2F638D43E9F094344ACFC37E8AF6D1C60BE331E2E1. Revisor re-executou 10/10 modelos/luz após UV, aprovou sem P1/P2.
+- Gate final 1.760/1.760, lint sem erros (10 avisos), build/orçamento games verdes, Gitleaks 0; 371 linhas do diff E090, 115 linhas de runtime E016 em commit separado. Aceite físico pendente. Não concluir E090 nem publicar enquanto fila FE e dependências anteriores estiverem abertas.
