@@ -29,7 +29,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | concluida | zzNICK | `feature-spec-40-e004-peso-modulos` | [nord-tool-frontend#502](https://github.com/nord-center-org/nord-tool-frontend/pull/502) | 2026-12-31 |
 | E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
 | E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | concluida | zzNICK | `feature-spec-40-e006-bandeja` | [nord-tool-frontend#508](https://github.com/nord-center-org/nord-tool-frontend/pull/508) | 2026-12-31 |
-| E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | planejada | — | — | — | — |
+| E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | em-andamento | zzNICK | `feature-spec-40-e007-ponte` | — | 2026-12-31 |
 | E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | planejada | — | — | — | — |
 | E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | concluida | zzNICK | `feature-spec-40-e009-licencas` | [nord-tool-frontend#499](https://github.com/nord-center-org/nord-tool-frontend/pull/499) | 2026-12-31 |
 | E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | concluida | zzNICK | `docs-spec-40-e010-clean-room` | [nord-center-infra-agent#455](https://github.com/nord-center-org/nord-center-infra-agent/pull/455) | 2026-12-31 |
