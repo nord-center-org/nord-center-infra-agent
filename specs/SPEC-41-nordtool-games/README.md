@@ -40,7 +40,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E011 | Direção de arte por família | frontend | em-andamento | Bento | `docs-spec-41-e011-direcao-arte` | — | 2026-12-31 |
 | E012 | Renderizador comum | frontend | em-andamento | Bento | `docs-spec-41-e012-renderizador` | — | 2026-12-31 |
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
-| E014 | Pós-processamento | frontend | planejada | — | — | — | — |
+| E014 | Pós-processamento | frontend | em-andamento | Bento | `fix-spec-41-e014-pos-recursos` | — | 2026-12-31 |
 | E015 | Luz e céu | frontend | em-andamento | Bento | `fix-spec-41-e015-luz` | — | 2026-12-31 |
 | E016 | Materiais procedurais | frontend | planejada | — | — | — | — |
 | E017 | Modelos | frontend | planejada | — | — | — | — |
