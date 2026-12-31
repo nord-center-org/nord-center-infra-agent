@@ -1,7 +1,8 @@
 {
   "versao": 1,
-  "registradoEm": "31/12/2026 04h46 BRT",
+  "registradoEm": "31/12/2026 04h49 BRT",
   "etapas": {
+    "E068": {"dependencia":"Validação física nos 3 aparelhos após integrar candidato; fila frontend #496 e merge humano para mudança funcional","evidencia":"Baseline do motor real com semente QA93, 3 mesas x 3 viewports simulados, 9/9, p95 RAF ~16,8ms no computador; não mede aparelho físico."},
     "E067": {"dependencia":"-","evidencia":"[Ficha, regras congeladas e diagnóstico](contexto/e067-four-colors-base.md), infra #489 mesclado; base frontend #376/#407 integradas, sem mudança das regras","teste":"32 focais cartas/animação/Copa e seis cenários Chromium (3 modos x 2 viewports), 24 quadros de abertura; sem aceite físico nem autoridade servidor (E072-E074)","rollback":"Reverter isoladamente a documentação; nenhuma mudança de código, jogo, saves ou dados nesta unidade."},
     "E059": {"dependencia":"Wilddraw integral 120/120, backup/restore #130 e gates de publicação; não ativar parcial"},
     "E051": {"dependencia":"Fila FE #496 e aprovação/CI do PR de correção; teste físico separado","evidencia":"Matriz local 72 GPs (8 pistas, 3 dificuldades, 3 sementes), 576/576 cruzamentos reais; hashes Natal preservados, revisão técnica aprovada. Candidato em validação integral."},
