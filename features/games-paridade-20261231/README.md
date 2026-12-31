@@ -28,7 +28,7 @@ Registra a recuperação integral da implementação local de Wilddraw e a prese
 
 | Versão | Data | Resumo | Branch | PRs |
 |---|---|---|---|---|
-| [v1](v1.md) | 2026-12-31 | Recuperação integral e validação de paridade; ainda não publicada | `feature-games-paridade-20261231` | [SQL #143](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/143), [backend #314](https://github.com/nord-center-org/nord-tool-backend/pull/314), frontend aguardando abertura |
+| [v1](v1.md) | 2026-12-31 | Recuperação integral e validação de paridade; ainda não publicada | `feature-games-paridade-20261231` | [SQL #143](https://github.com/nord-center-org/nord-tool-scripts-sql/pull/143), [backend #314](https://github.com/nord-center-org/nord-tool-backend/pull/314), [frontend #556](https://github.com/nord-center-org/nord-tool-frontend/pull/556) |
 
 ## Correções
 
