@@ -1,11 +1,11 @@
 {
-  "$comentario": "Níveis de autonomia do agente por projeto (policies/autonomia.md). 0: nunca mescla; 1: mescla partes na branch mãe; 2: também docs-, test- e chore- em develop. master e main nunca. Mudança de nível entra no histórico, com data, motivo e PRs.",
+  "$comentario": "Níveis de autonomia por projeto (policies/autonomia.md). 0: não mescla; 1: partes na mãe; 2: também docs/test/chore em develop; 3: qualquer branch de trabalho válida em develop após CI e revisão. main/master nunca. Novos projetos começam no nível 0.",
   "padrao": 0,
   "projetos": {
-    "nord-tool-backend": 2,
-    "nord-tool-frontend": 2,
-    "nord-tool-scripts-sql": 2,
-    "nord-center-infra-agent": 2
+    "nord-tool-backend": 3,
+    "nord-tool-frontend": 3,
+    "nord-tool-scripts-sql": 3,
+    "nord-center-infra-agent": 3
   },
   "historico": [
     {
@@ -23,6 +23,20 @@
       "para": 2,
       "motivo": "Decisão do Nicolas no chat (29/12/2026): subir ao nível 2 para o agente mesclar sozinho, com o CI verde, as branches docs-, test- e chore- em develop e as partes na branch mãe. Pula os critérios de contagem da seção 3 de policies/autonomia.md por escolha do responsável. feature-, fix- e refactor- em develop continuam com uma pessoa.",
       "prs": []
+    },
+    {
+      "data": "2026-12-31",
+      "projeto": "todos",
+      "de": 2,
+      "para": 3,
+      "motivo": "Decisão expressa de Nicolas em 31/12/2026 às 15:18 BRT: “Pode mudar o seu nivel permanentemente, todo PR que subir pode mesclar”. Para os quatro projetos atuais, permite merge via PR em develop após CI, revisão, proteção e dependências; produção e banco protegido continuam fora do escopo. Exceção pontual anterior, às 15:17, para cinco PRs, sem alterar a aprovação desta mudança de governança.",
+      "prs": [
+        "nord-center-infra-agent#561",
+        "nord-tool-backend#313",
+        "nord-tool-frontend#555",
+        "nord-tool-frontend#552",
+        "nord-center-infra-agent#558"
+      ]
     }
   ]
 }

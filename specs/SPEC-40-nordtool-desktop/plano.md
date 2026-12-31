@@ -130,9 +130,12 @@ Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Wi
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** `src-tauri/` no frontend (P2), com o mesmo build do Web embutido no exe. O login volta pelo token do aparelho, como no app Android (`/auth/aparelho/entrar`), e o token fica no Gerenciador de Credenciais do Windows pelos comandos `cofre_ler`, `cofre_gravar` e `cofre_apagar`. A senha nunca vai para o cofre. Sair da conta desconecta o aparelho e limpa o cofre.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** no Railway, serviço do backend, acrescentar `http://tauri.localhost` (a origem da tela dentro do exe no Windows) à variável `NORD_CORS_ORIGINS`, separada por vírgula, sem apagar as outras. Conferir: no exe, a tela de login entra sem erro de rede. **Confirmado:** sim (2026-12-31, zzNICK)
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -166,6 +169,17 @@ Medir no CI o peso e o consumo de cada módulo em todo PR.
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o peso foi resolvido nesta etapa, e o consumo do exe ficou para depois.
+
+- **Peso:** `scripts/peso-modulos.mjs` no frontend mede em todo PR, pelo manifesto do build, o JS e o CSS gzip da base da app e o que cada página sob demanda acrescenta a ela. A tabela vai para o resumo do job "Lint, Build & Testes".
+- **Orçamento:** fica em `scripts/orcamento-modulos.json`:
+  - base até 330 kB (313,7 kB em 31/12);
+  - módulo até 200 kB;
+  - 10 exceções nomeadas com o peso de 31/12 mais 5%.
+
+  Por enquanto o orçamento só avisa, como o dos games. O `--estrito` o torna bloqueante.
+- **Consumo do exe:** a memória e a CPU com o hub parado e o tempo de abrir (princípio 9) ficam para o job do Windows (E012), depois que o exe da E001 entrar no develop.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
@@ -180,9 +194,11 @@ Criar o instalador com atualização automática assinada, canais de desenvolvim
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P3 (certificado de assinatura de código) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P3 (certificado de assinatura de código) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** guardar o certificado e a senha de assinatura nos secrets do repositório. Conferir: o job de release assina o instalador. **Confirmado:** pendente
+
+**Entrega, parte 1 (31/12, zzNICK):** frontend #557, na branch `feature-spec-40-e005-botao-download`, pedido do Nicolas em 31/12: o canal de desenvolvimento. O job "Exe Windows" publica o instalador do develop na pré-release fixa `exe-develop` do repositório público do frontend, com nome fixo, sem custo; no menu, ao lado da Lugia, um botão de download oferece o Exe (Windows) e o Apk (Android), no lugar da linha "Baixar app Android". Seguem para as próximas partes a atualização automática assinada pela chave do Tauri (P3), o canal de produção e a volta de versão; o passo 3 (certificado) fica para antes de distribuir fora da equipe.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -191,6 +207,16 @@ Criar o instalador com atualização automática assinada, canais de desenvolvim
 Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global.
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Como ficou:** a casca do exe ganhou a bandeja, o início com o Windows e o atalho global (frontend `src-tauri/src/bandeja.rs`), com uma seção em Configurações → Sobre que só aparece no exe.
+
+- **Bandeja:** fechar a janela deixa o NordTool na bandeja. Um clique no ícone traz a janela de volta. O menu tem "Abrir o NordTool", "Iniciar com o Windows" e "Sair do NordTool". Abrir o exe de novo só traz a janela que já está aberta (uma instância só).
+- **Início com o Windows:** vem desligado. Ligado pela bandeja ou pelas Configurações, o Windows abre o NordTool escondido na bandeja (`--bandeja`). Usa o plugin oficial de autostart do Tauri, que grava só na chave de inicialização do próprio usuário (permissão `sistema.alterar`, desfeita ao desligar).
+- **Atalho global:** Ctrl+Alt+N mostra e esconde a janela. Pode ser trocado apertando a combinação nas Configurações, desligado ou voltado ao padrão (permissão `atalho`, trocável e desligável). Fica em `preferencias.json` na pasta de configuração do NordTool.
+  - Exige Ctrl, Alt, Shift ou Win junto com a tecla.
+  - Recusa Alt+Espaço, que fica para a paleta da E016.
+  - Se outro programa já usa a combinação, o atalho anterior volta e a tela avisa.
+- **Comandos novos:** `exe_preferencias`, `exe_inicio` e `exe_atalho`, cada um com a sua permissão na capability da janela principal.
 
 **Execução:**
 
@@ -204,6 +230,19 @@ Criar a ponte segura entre a tela e o sistema: permissão por função, lista fe
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** a ponte fica em `src-tauri/src/ponte.rs` no frontend, em duas partes pela branch mãe: o lado nativo e a tela.
+
+- **Permissão por função:** `src-tauri/ponte.json` lista cada módulo do exe com a sua etapa e as permissões registradas para ela em [embalagem-e-permissoes.md](embalagem-e-permissoes.md).
+  - A ponte recusa permissão que não está registrada para o módulo e permissão que a pessoa desligou.
+  - Por padrão, as registradas vêm ligadas. O cuidado de cada uma (prévia, aviso visível, Parar) fica na própria etapa, para não pedir confirmação duas vezes.
+  - O exe confere o `ponte.json` ao abrir, e um teste confere que ele só usa permissões da lista de 24.
+  - Hoje só o módulo `exe` (E006) está na ponte. O cofre da E001 fica fora, porque sem ele o login não volta.
+- **Lista fechada de motores:** um motor só roda se estiver no `ponte.json`, com o executável dentro da pasta dele e o sha256 conferido antes (contrato da E011). A lista começa vazia; cada etapa que traz um motor o acrescenta por PR.
+- **Registro e desfazer:** cada ação entra em `registro.jsonl`, na pasta de configuração do NordTool. O registro guarda as últimas 500 ações; linha estragada é ignorada.
+  - O jeito de desfazer é uma lista fechada de tipos. Por enquanto são dois: o atalho anterior e o início com o Windows anterior, que vieram da E006.
+  - Desfazer só vale uma vez e também passa pela permissão.
+- **Tela:** em Configurações → Sobre → NordTool para Windows → "Permissões e registro", liga e desliga cada permissão por módulo e mostra o que o NordTool fez no PC, com Desfazer no que tem volta.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
@@ -216,6 +255,16 @@ Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o auxiliar fica em `src-tauri/src/admin.rs` no frontend.
+
+- **Sem privilégio por padrão:** o exe continua rodando sem privilégio. Uma ação de administrador abre o próprio exe de novo com `--auxiliar-admin`, pelo verbo `runas`, e o Windows mostra a confirmação (UAC).
+- **Depois do "Sim":** o auxiliar roda sem janela, faz só aquela ação e sai. O exe espera pelo código de saída; o "Não" na confirmação vira a mensagem "você não confirmou no Windows".
+- **Lista fechada:** as ações são um tipo fechado (`Acao`), e o lado elevado confere o pedido de novo, porque ele chega pela linha de comando. O pedido vai como JSON em hexadecimal, recusado se mal formado ou se passar de 4 KB. Cada etapa com `admin` acrescenta a sua ação por PR.
+  - A primeira ação é o ponto de restauração do Windows, que as E033, E064 e E107 vão usar antes de mudar o sistema.
+  - A descrição aceita até 60 letras, números e pontuação simples, para nunca quebrar o comando.
+- **Pela ponte (E007):** o módulo `auxiliar` tem a permissão `admin`. Desligada nas Configurações, nenhuma ação de administrador roda. Cada ação feita entra no registro.
+- **Tela:** em Configurações → NordTool para Windows, o botão "Criar agora" pede um ponto de restauração, o que serve para conferir o auxiliar no PC.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
@@ -227,6 +276,16 @@ Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que
 Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos.
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Como ficou:** `scripts/licencas.mjs` no frontend classifica a licença de cada dependência de produção do `package-lock.json` e, com `--cargo`, dos crates do `src-tauri`. A classificação tem três níveis:
+
+- **Permitida:** MIT, Apache, BSD e similares.
+- **A revisar:** LGPL, MPL e pacotes sem licença declarada. Passam só com o motivo registrado em `licencas-excecoes.json`.
+- **Proibida:** GPL, AGPL e SSPL. Reprovam sempre.
+
+O passo "Licenças das dependências" roda no job de vulnerabilidades do pipeline e no `scripts/verificar.sh`. O build grava `creditos.json`, que a tela **Configurações → Sobre → Créditos e licenças** (`/creditos`) mostra com busca e contagem por licença no Web, no Apk e no Exe.
+
+Ainda não há motor externo integrado. Cada motor entra pelo contrato da E011, que exige o nome, a versão, a licença e o hash. O inventário da pasta de referências do Nicolas fica para quando a pasta estiver no Remote Control do PC Lugia.
 
 **Execução:**
 
@@ -252,6 +311,15 @@ Definir o contrato comum dos motores externos (entrada, progresso, cancelar, err
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o contrato v1 está em `scripts/motores/contrato.mjs` no frontend.
+
+- **Manifesto `motor.json`:** id, nome, versão, licença SPDX, fonte https oficial, sha256 do executável, executável relativo, permissões da lista da E002 e tempo máximo.
+- **Processo separado:** o motor roda numa pasta temporária só da tarefa (`NORDTOOL_TEMP`), apagada sempre, e recebe só o `PATH` e essa pasta no ambiente.
+- **Entrada e cancelamento:** uma linha JSON no stdin. O motor tem 5 s para sair depois do pedido de cancelar e, se não sair, é morto. O mesmo vale ao passar do tempo máximo.
+- **Saída:** eventos JSON por linha no stdout (progresso, aviso, resultado e erro, com códigos fechados). Qualquer outra coisa é erro `CONTRATO`.
+- **Executor de referência:** `scripts/motores/executar.mjs`.
+- **Testes obrigatórios:** `tests/motores-contrato.test.mjs`, com o motor falso. Todo motor novo passa por eles, e o anfitrião em Rust do exe, que entra com o primeiro motor do Windows, segue os mesmos casos.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
@@ -264,11 +332,23 @@ Criar o job de CI no Windows, com máquina virtual descartável para testar as a
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o job "Exe Windows" (`.github/workflows/exe-windows.yml` no frontend) roda num runner Windows descartável do GitHub, que começa limpo e some no fim.
+
+- **Testes:** roda os testes de contrato dos motores e o `cargo test` do exe com `--include-ignored`. Teste em Rust que mexe no sistema leva `#[ignore]` e só roda ali.
+- **Instalador:** gera o instalador NSIS e o publica como artefato `nordtool-windows`.
+- **Prova:** passou em 9 min, com instalador de 18 MB, no rascunho #501, que juntou E001, E011 e o job.
+- **Consumo do exe:** o passo "Consumo do exe parado" (`scripts/consumo-exe.ps1`, frontend #504) mede o tempo até a janela, e a memória e a CPU do exe mais o WebView2 em 15 s parado. Por enquanto só avisa.
+  - **Primeira medida (31/12, VM sem GPU):** a janela abriu em 0,25 s; parado, o exe usou 509 MB de memória e 66 % de CPU.
+  - **Leitura:** memória e CPU passam do princípio 9 (300 MB e quase nada de CPU parado). A tela de login tem animações (cena da obra e mascote), que na VM sem GPU rodam no processador.
+  - **Próximo passo:** a etapa que cuidar do desempenho do exe confere os números no PC do Nicolas e pausa a animação com a janela escondida ou minimizada.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** no GitHub do frontend, em Settings → Secrets and variables → Actions → **Variables**, criar `NORDTOOL_API_URL` com a URL pública da API, a mesma do `VITE_API_BASE_URL` do Railway. Não é segredo. Conferir: o job "Exe Windows" do develop gera o instalador, e o login funciona nele. **Confirmado:** pendente
+3. 🤖 Medir no job o tempo de abrir e a memória e a CPU do exe parado, contra o princípio 9.
 
-**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas. O job gera o exe da E001 como artefato, e no PC do Nicolas ele abre, entra, fecha e abre de novo já logado (o login depende do passo 👤 do CORS da E001).
 
 ## E013 — Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe
 
@@ -279,6 +359,10 @@ Fazer o app Android companheiro: login, notificação nativa e controle das fun�
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Entrega, parte 1 (31/12, zzNICK):** frontend #515, na branch `feature-spec-40-e013-apk-companheiro`. O Exe manda o sinal de presença da E014 a cada minuto com a pessoa logada (id fixo do computador, nome que ela escolhe, versão do Tauri), e a tela Meu computador ganha "Renomear" dentro do Exe. O login e os avisos nativos do Apk já existiam antes da SPEC-40 (ponte `NordAndroid` e a tarefa de 15 minutos). Falta a parte 2: o Apk mandar comandos para o computador, que depende da ponte segura da E007.
+
+**Entrega, parte 2 (31/12, zzNICK):** backend #291 e frontend #518. Em Meu computador, outro computador online ganha "Trazer para a frente": o pedido fica no backend (lista fechada, hoje só `MOSTRAR_NORDTOOL`; só para computador da própria pessoa e online; descartado em 2 minutos) e volta ao Exe na resposta do próximo sinal. O Exe roda `companheiro_mostrar`, que passa pela ponte da E007 no módulo `companheiro` com a permissão `nuvem` (a registrada para a E013 na E002), pode ser desligado nas Configurações e entra no registro. Comando novo entra junto no backend, no `COMANDOS_EXE` da tela e na ponte. Com as duas partes, a etapa fica pronta para concluir depois dos merges e da rodada no Windows.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -292,6 +376,13 @@ Criar o painel “Meu computador” no site e no app, com presença, versão e a
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega (31/12, zzNICK):** parte 1 no backend #281 e parte 2 no frontend #506, na branch `feature-spec-40-e014-meu-computador`.
+
+- **Backend:** o Exe manda `POST /api/v1/nord-tool/computadores/presenca` a cada minuto (aparelho, nome, versão 1.2.3, plataforma `exe`), e o site e o Apk leem `GET /api/v1/nord-tool/computadores`. Online é sinal nos últimos 2 minutos; sem sinal por 30 dias o computador sai da lista; no máximo 10 por pessoa. A presença fica na memória do backend, sem tabela nova, porque vale por minutos e o deploy de SQL da develop está segurado.
+- **Versão mínima:** vem da variável `NORD_EXE_VERSAO_MINIMA` do backend no Railway. O padrão `0.0.0` não bloqueia ninguém, então não há passo 👤 para a etapa entrar; o Nicolas sobe o valor quando quiser obrigar a atualização.
+- **Frontend:** tela Meu computador em Configurações (`/conta/computadores`), no Web e no Apk, com selo Online, Offline ou "Precisa atualizar o NordTool".
+- **Ligação com o Exe:** o envio do sinal fica no lado do Exe (E001, frontend #498). Quando os dois estiverem na develop, ele entra num PR pequeno desta etapa ou da E006.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E015 — Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como…
@@ -302,9 +393,13 @@ Fazer o inventário dos programas instalados no PC do Nicolas, cada um classific
 
 **Execução:**
 
-1. 👤 **Nicolas:** deixar o PC Lugia conectado ao Remote Control com a pasta `C:\Users\nickg\OneDrive\Documents\13 - Programas` entre as pastas da sessão. Conferir: a pasta aparece na lista do Remote Control. **Confirmado:** pendente
+1. 👤 **Nicolas:** deixar o PC Lugia conectado ao Remote Control com a pasta `C:\Users\nickg\OneDrive\Documents\13 - Programas` entre as pastas da sessão. Conferir: a pasta aparece na lista do Remote Control. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Entrega, parte 1 (31/12, zzNICK):** o inventário em [contexto/inventario-programas.md](contexto/inventario-programas.md), levantado numa sessão de Remote Control no Lugia, só leitura: 91 pastas, cada programa com versão, licença e a classificação em integração, clean-room ou atalho, com a etapa em que entra. Falta conferir as licenças na fonte oficial (E009), o Nicolas responder os itens "a confirmar" e a rodada no PC (passo 3).
+
+**Respostas (31/12, zzNICK):** o Nicolas respondeu os itens "A confirmar" no questionário de pendências; ficam em [contexto/inventario-programas.md](contexto/inventario-programas.md), seção "Respostas do Nicolas (31/12)", e nas decisões D6 a D9. Falta o passo 3, a rodada no PC.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -318,6 +413,10 @@ Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e c
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega, parte 1 (31/12, zzNICK):** frontend #536, na branch `feature-spec-40-e016-paleta`. A paleta abre com Ctrl+K no Web e no Apk e com Alt+Espaço global no Exe, pela ponte da E007 (módulo `paleta`, permissões `atalho` e `sistema.ler`, as da E016 na E002). Ela abre as telas que a pessoa pode ver, faz contas sem `eval` e converte comprimento, área, volume, massa e temperatura. A paleta também vale no Web e no Apk porque não depende do Windows. Falta a parte 2: os programas instalados no Windows dentro da paleta (`sistema.ler`).
+
+**Entrega, parte 2 (31/12, zzNICK):** frontend #538, na branch `feature-spec-40-e016-paleta-002`. No Exe, a paleta lista os programas do menu Iniciar (`sistema.ler`) e abre o escolhido (`processos`, acrescentada à E016 na E002), só atalhos `.lnk` de dentro do menu Iniciar e com registro na ponte. Com as duas partes, a etapa fica pronta para concluir depois dos merges.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E017 — Busca instantânea de arquivos por nome dentro da paleta
@@ -330,6 +429,8 @@ Busca instantânea de arquivos por nome dentro da paleta.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega (31/12, zzNICK):** frontend #552, na branch `feature-spec-40-e017-busca-arquivos`. No Exe, a paleta acha arquivos pelo nome, sem acento, nas pastas da pessoa, com um índice só na memória refeito a cada 5 minutos (módulo `arquivos` da ponte, `arq.ler`). Enter abre o arquivo e Ctrl+Enter mostra na pasta (`processos`, acrescentada à E017 em [embalagem-e-permissoes.md](embalagem-e-permissoes.md)); só abre direto os tipos de uma lista positiva por extensão (documentos, desenhos, imagens, áudio e vídeo; formatos legados e ODF ficam de fora; não inspeciona o conteúdo); qualquer outro tipo só é mostrado na pasta.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E018 — Ranking por uso, favoritos e temas
@@ -341,6 +442,8 @@ Ranking por uso, favoritos e temas.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Entrega (31/12, zzNICK):** frontend #559, na branch `feature-spec-40-e018-ranking-favoritos`. A paleta reordena pelo uso (cada uso pesa metade a cada 14 dias; conta e conversão seguem no topo), marca até 20 favoritos pela estrela ou por Ctrl+D (aparecem com a busca vazia) e troca a cor e a densidade das linhas pelo rodapé; o claro e o escuro seguem o tema do NordTool. Tudo fica no aparelho, igual no Web, no Apk e no Exe, sem permissão nova.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -436,8 +539,10 @@ Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Ajuste (31/12, zzNICK):** pela P4, os arquivos ficam no OneDrive do Nicolas, usado como servidor de arquivos e acessado com a conta dele; a nuvem do NordTool guarda só o índice e as preferências, sem custo novo.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -449,8 +554,10 @@ Link de compartilhamento de arquivo ou pasta com prazo.
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Ajuste (31/12, zzNICK):** pela P4, os arquivos ficam no OneDrive do Nicolas, usado como servidor de arquivos e acessado com a conta dele; a nuvem do NordTool guarda só o índice e as preferências, sem custo novo.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -879,6 +986,8 @@ Gravador de macros de mouse e teclado, com edição e repetição.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Ajuste (31/12, zzNICK):** pela P10, o gravador junta as funções dos programas de automação do inventário (TinyTask, Macro Recorder e afins): gravar, editar a macro e os pontos de clique, repetir e reconhecer uma imagem na tela para decidir a ação; os robôs da pasta são arquivos desse formato. É o mesmo programa do auto click da E114, adaptado ao Windows.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E063 — Atalhos globais e ações visuais sem código, com agendamento
@@ -1161,6 +1270,8 @@ Gerenciar APKs e arquivos do celular: instalar, listar e transferir.
 
 1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Ajuste (31/12, zzNICK):** pela D9, os APKs da pasta ficam para depois e entram pela mesma regra do Windows: as funções vão para o Apk do NordTool, no nicho Desktop/Apk.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
@@ -1496,6 +1607,8 @@ Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da c
 1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Ajuste (31/12, zzNICK):** pelas respostas do questionário, a E112 trata o Nexus Bridge (D7: executável separado, localhost e acesso remoto por VPN, sem servidor novo) e o cálculo estrutural do Strap e do Ftool no nicho de obras (D8, clean-room). Cada um pode virar uma etapa própria quando começar.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E113 — Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê…
@@ -1519,10 +1632,12 @@ Auto click no app Android: gestos, script, variação aleatória, Parar sempre v
 
 **Execução:**
 
-1. 👤 **Nicolas:** responder a P10 (auto click do Apk em jogos online) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+1. 👤 **Nicolas:** responder a P10 (auto click do Apk em jogos online) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 🤖 Gerar o APK novo assinado pelo CI, como em toda mudança do app.
 4. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Ajuste (31/12, zzNICK):** pela P10, o auto click funciona em qualquer tela, sem desligar quando um jogo abre, e serve também para automações; o Parar continua sempre visível. Junta as funções da E062 (gravar, editar, repetir e reconhecer imagem) num programa só para o Apk e o Exe.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -1556,6 +1671,7 @@ Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com
 - Programa proprietário do inventário: vira atalho ou função refeita pelo procedimento clean-room da E010, sem copiar código, ícone ou arquivo.
 - Ação que pode estragar o PC: testada antes na máquina virtual do CI (E012).
 - Auto click e macros em jogo online: desligados quando um jogo abre, até a resposta da P10.
+- Auto click e macros em jogo online, depois da P10 (31/12): ligados em qualquer tela, por decisão do Nicolas; o risco de um jogo online bloquear a conta fica com ele.
 
 ## Perguntas ao responsável
 

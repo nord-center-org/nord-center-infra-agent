@@ -269,6 +269,7 @@ Uma etapa só está pronta quando cumpre tudo isto:
 - Ação que pode estragar o PC testada antes na máquina virtual do CI.
 - Função que o NordTool já tem é ligada ao que existe, sem reescrever.
 - Macro, auto-clique e sobreposição se desligam sozinhos quando um jogo abre.
+  - **Ajuste (31/12, zzNICK):** pela P10, o auto-clique e a macro não se desligam mais quando um jogo abre; o Parar continua sempre visível. A sobreposição segue a regra acima.
 - Ao fim de cada fase, uma rodada no PC do Nicolas com os arquivos reais e a telemetria de consumo, com consentimento.
 
 ## Decisões que destravam etapas

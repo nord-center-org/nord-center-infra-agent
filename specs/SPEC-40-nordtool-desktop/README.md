@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 1%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 12%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -25,23 +25,23 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 |---|---|---|---|---|---|---|---|
 | E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | frontend | em-andamento | zzNICK | `feature-spec-40-e001-casca-exe` | — | 2026-12-31 |
 | E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | concluida | zzNICK | `docs-spec-40-e002-embalagem` | [nord-center-infra-agent#453](https://github.com/nord-center-org/nord-center-infra-agent/pull/453) | 2026-12-31 |
-| E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | planejada | — | — | — | — |
-| E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | em-andamento | zzNICK | `feature-spec-40-e004-peso-modulos` | — | 2026-12-31 |
-| E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
-| E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | planejada | — | — | — | — |
-| E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | planejada | — | — | — | — |
-| E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | planejada | — | — | — | — |
-| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | em-andamento | zzNICK | `feature-spec-40-e009-licencas` | — | 2026-12-31 |
+| E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | concluida | zzNICK | `docs-spec-40-e003-conclusao-e014-reserva` | [nord-tool-frontend#481](https://github.com/nord-center-org/nord-tool-frontend/pull/481), [nord-tool-frontend#469](https://github.com/nord-center-org/nord-tool-frontend/pull/469) | 2026-12-31 |
+| E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | concluida | zzNICK | `feature-spec-40-e004-peso-modulos` | [nord-tool-frontend#502](https://github.com/nord-center-org/nord-tool-frontend/pull/502) | 2026-12-31 |
+| E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | em-andamento | zzNICK | `feature-spec-40-e005-botao-download` | — | 2026-12-31 |
+| E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | concluida | zzNICK | `feature-spec-40-e006-bandeja` | [nord-tool-frontend#508](https://github.com/nord-center-org/nord-tool-frontend/pull/508) | 2026-12-31 |
+| E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | concluida | zzNICK | `feature-spec-40-e007-ponte` | [nord-tool-frontend#514](https://github.com/nord-center-org/nord-tool-frontend/pull/514) | 2026-12-31 |
+| E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | concluida | zzNICK | `feature-spec-40-e008-auxiliar-admin` | [nord-tool-frontend#519](https://github.com/nord-center-org/nord-tool-frontend/pull/519) | 2026-12-31 |
+| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | concluida | zzNICK | `feature-spec-40-e009-licencas` | [nord-tool-frontend#499](https://github.com/nord-center-org/nord-tool-frontend/pull/499) | 2026-12-31 |
 | E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | concluida | zzNICK | `docs-spec-40-e010-clean-room` | [nord-center-infra-agent#455](https://github.com/nord-center-org/nord-center-infra-agent/pull/455) | 2026-12-31 |
-| E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | em-andamento | zzNICK | `feature-spec-40-e011-contrato-motores` | — | 2026-12-31 |
+| E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | concluida | zzNICK | `feature-spec-40-e011-contrato-motores` | [nord-tool-frontend#500](https://github.com/nord-center-org/nord-tool-frontend/pull/500) | 2026-12-31 |
 | E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | em-andamento | zzNICK | `ci-spec-40-e012-windows` | — | 2026-12-31 |
-| E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | planejada | — | — | — | — |
-| E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | planejada | — | — | — | — |
-| E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | frontend | planejada | — | — | — | — |
-| E016 | Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | frontend | planejada | — | — | — | — |
-| E017 | Busca instantânea de arquivos por nome dentro da paleta | frontend | planejada | — | — | — | — |
-| E018 | Ranking por uso, favoritos e temas | frontend | planejada | — | — | — | — |
-| E019 | Explorador de arquivos com abas, painel duplo e pré-visualização | frontend | planejada | — | — | — | — |
+| E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | concluida | zzNICK | `feature-spec-40-e013-apk-companheiro` | [nord-tool-frontend#515](https://github.com/nord-center-org/nord-tool-frontend/pull/515), [nord-tool-backend#291](https://github.com/nord-center-org/nord-tool-backend/pull/291), [nord-tool-frontend#518](https://github.com/nord-center-org/nord-tool-frontend/pull/518), [nord-center-infra-agent#528](https://github.com/nord-center-org/nord-center-infra-agent/pull/528), [nord-center-infra-agent#531](https://github.com/nord-center-org/nord-center-infra-agent/pull/531) | 2026-12-31 |
+| E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | concluida | zzNICK | `feature-spec-40-e014-meu-computador` | [nord-tool-backend#281](https://github.com/nord-center-org/nord-tool-backend/pull/281), [nord-tool-frontend#506](https://github.com/nord-center-org/nord-tool-frontend/pull/506), [nord-center-infra-agent#522](https://github.com/nord-center-org/nord-center-infra-agent/pull/522) | 2026-12-31 |
+| E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | frontend | em-andamento | zzNICK | `docs-spec-40-e015-inventario` | — | 2026-12-31 |
+| E016 | Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | frontend | concluida | zzNICK | `feature-spec-40-e016-paleta` | [nord-tool-frontend#536](https://github.com/nord-center-org/nord-tool-frontend/pull/536), [nord-tool-frontend#538](https://github.com/nord-center-org/nord-tool-frontend/pull/538), [nord-center-infra-agent#544](https://github.com/nord-center-org/nord-center-infra-agent/pull/544), [nord-center-infra-agent#546](https://github.com/nord-center-org/nord-center-infra-agent/pull/546) | 2026-12-31 |
+| E017 | Busca instantânea de arquivos por nome dentro da paleta | frontend | concluida | zzNICK | `feature-spec-40-e017-busca-arquivos` | [nord-tool-frontend#552](https://github.com/nord-center-org/nord-tool-frontend/pull/552), [nord-center-infra-agent#558](https://github.com/nord-center-org/nord-center-infra-agent/pull/558) | 2026-12-31 |
+| E018 | Ranking por uso, favoritos e temas | frontend | concluida | zzNICK | `feature-spec-40-e018-ranking-favoritos` | [nord-tool-frontend#559](https://github.com/nord-center-org/nord-tool-frontend/pull/559), [nord-center-infra-agent#569](https://github.com/nord-center-org/nord-center-infra-agent/pull/569) | 2026-12-31 |
+| E019 | Explorador de arquivos com abas, painel duplo e pré-visualização | frontend | em-andamento | zzNICK | `feature-spec-40-e019-explorador` | — | 2026-12-31 |
 | E020 | Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11 | frontend | planejada | — | — | — | — |
 | E021 | Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade | frontend | planejada | — | — | — | — |
 | E022 | Renomear em lote com prévia e desfazer | frontend | planejada | — | — | — | — |

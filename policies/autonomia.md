@@ -9,8 +9,9 @@ O agente ganha liberdade para mesclar aos poucos, com histórico. Todo projeto c
 | **0** | nada: abre o PR e para; uma pessoa revisa e mescla |
 | **1** | só as partes (`<mãe>-001`, `<mãe>-002`…) na própria branch mãe; a mãe para `develop` continua com uma pessoa |
 | **2** | o do nível 1 e, em `develop`, as branches `docs-`, `test-` e `chore-` |
+| **3** | o do nível 2 e qualquer branch de trabalho válida para `develop`, inclusive feature/fix/refactor/ci, com CI verde e revisão independente no SHA atual |
 
-Em nenhum nível o agente mescla em `master` ou `main`. Todo merge permitido é squash pelo PR, depois de o CI e as proteções exigidas passarem.
+Em nenhum nível o agente mescla em `master` ou `main`. Todo merge permitido é squash pelo PR, depois de o CI, a revisão e as proteções exigidas passarem. Em nível 3, não há clique humano por PR de trabalho; revisão no SHA atual, segurança, dependências entre repositórios, backup/restauração e demais políticas continuam obrigatórios. A promoção para produção, mudanças de autonomia, segredos, pagamentos e ações reservadas ao dono não entram nessa autorização.
 
 ## 2. Onde fica
 
@@ -23,6 +24,7 @@ Em nenhum nível o agente mescla em `master` ou `main`. Todo merge permitido é 
 
 - **0 → 1:** 10 partes seguidas mescladas sem revert nem correção logo depois do merge.
 - **1 → 2:** mais 20 partes nas mesmas condições.
+- **2 → 3:** decisão expressa do responsável, registrada em PR revisado. Os quatro projetos atuais recebem nível 3 pela decisão de Nicolas em 31/12/2026 às 15:18 BRT; o padrão de novos projetos fica 0.
 - A subida é decidida pelo responsável pelo projeto, num PR que muda `config/autonomia.json` e acrescenta ao `historico` a data, o motivo e os PRs que justificam. O agente pode preparar esse PR, mas nunca o mescla.
 
 ## 4. Como desce

@@ -41,6 +41,8 @@ Nos repositórios de código (backend, frontend e SQL), cada PR muda **até 500 
 - Mudança feita por ferramenta (formatação, renomeação em massa, código gerado) leva o rótulo `mecanico` e a linha `Comando: <comando>` na descrição, sem alteração manual junto; com isso passa do limite.
 - O job `Limite de linhas` do CI e as ferramentas `create_pr` e `apply_changes_and_merge` do MCP aplicam a mesma conta (`scripts/limite-linhas.sh` em cada repositório).
 
+**Exceção extraordinária e não reutilizável — 31/12/2026:** o responsável autorizou a migração integral do Wilddraw/Nord Kart, somente nos commits, repositórios e tetos expressos no [registro de decisão](references/entrega-integral-games-20261231.md). O padrão de 500 linhas permanece; o CI só reconhece a exceção quando o registro exato já está integrado à base protegida. Mudança de SHA ou destino invalida a exceção. Nunca usar o rótulo mecânico para esta entrega. Todos os demais gates, revisão, merge humano e ordem SQL→backend→frontend→infra permanecem. Remover o mecanismo excepcional após a entrega.
+
 ## 3. A mesma branch em todos os repositórios da entrega
 
 Uma feature costuma atravessar mais de um repositório. Use **o mesmo nome de branch** em cada repositório alterado (SQL, backend, frontend) e também neste repositório de infra, onde fica a documentação. Cada repositório tem seu próprio PR para `develop`, conforme o [fluxo Git global](git-workflow.md), e cada PR cita os demais e o caminho da documentação. Quando um repositório usa branch mãe, o nome comum da entrega é o da mãe; as partes `-001`, `-002`… existem só nele.
