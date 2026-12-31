@@ -23,8 +23,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | frontend | planejada | — | — | — | — |
-| E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | planejada | — | — | — | — |
+| E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | frontend | em-andamento | zzNICK | `feature-spec-40-e001-casca-exe` | — | 2026-12-31 |
+| E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | em-andamento | zzNICK | `docs-spec-40-e002-embalagem` | — | 2026-12-31 |
 | E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | planejada | — | — | — | — |
 | E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | planejada | — | — | — | — |
 | E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
