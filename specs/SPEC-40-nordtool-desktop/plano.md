@@ -334,6 +334,13 @@ Criar o painel “Meu computador” no site e no app, com presença, versão e a
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega (31/12, zzNICK):** parte 1 no backend #281 e parte 2 no frontend #506, na branch `feature-spec-40-e014-meu-computador`.
+
+- **Backend:** o Exe manda `POST /api/v1/nord-tool/computadores/presenca` a cada minuto (aparelho, nome, versão 1.2.3, plataforma `exe`), e o site e o Apk leem `GET /api/v1/nord-tool/computadores`. Online é sinal nos últimos 2 minutos; sem sinal por 30 dias o computador sai da lista; no máximo 10 por pessoa. A presença fica na memória do backend, sem tabela nova, porque vale por minutos e o deploy de SQL da develop está segurado.
+- **Versão mínima:** vem da variável `NORD_EXE_VERSAO_MINIMA` do backend no Railway. O padrão `0.0.0` não bloqueia ninguém, então não há passo 👤 para a etapa entrar; o Nicolas sobe o valor quando quiser obrigar a atualização.
+- **Frontend:** tela Meu computador em Configurações (`/conta/computadores`), no Web e no Apk, com selo Online, Offline ou "Precisa atualizar o NordTool".
+- **Ligação com o Exe:** o envio do sinal fica no lado do Exe (E001, frontend #498). Quando os dois estiverem na develop, ele entra num PR pequeno desta etapa ou da E006.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E015 — Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como…
