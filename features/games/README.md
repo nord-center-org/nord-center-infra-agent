@@ -336,7 +336,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
-| 2026-12-31 | ix-spec-41-e001-truco-copa | Truco: a terceira vaza recebe todas as cartas sem permitir quarta; teste reproduziu o travamento, 11 focais e 1.742 gerais verdes. SPEC-41 E001 em andamento; publicação pendente. | [frontend #496](https://github.com/nord-center-org/nord-tool-frontend/pull/496) |
+| 2026-12-31 | fix-spec-41-e001-truco-copa | Truco: a terceira vaza recebe todas as cartas sem permitir quarta; teste reproduziu o travamento, 11 focais e 1.742 gerais verdes. SPEC-41 E001 em andamento; publicação pendente. | [frontend #496](https://github.com/nord-center-org/nord-tool-frontend/pull/496) |
 
 ## Dependências e impactos
 
