@@ -26,7 +26,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | frontend | em-andamento | zzNICK | `feature-spec-40-e001-casca-exe` | — | 2026-12-31 |
 | E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | concluida | zzNICK | `docs-spec-40-e002-embalagem` | [nord-center-infra-agent#453](https://github.com/nord-center-org/nord-center-infra-agent/pull/453) | 2026-12-31 |
 | E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | planejada | — | — | — | — |
-| E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | planejada | — | — | — | — |
+| E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | em-andamento | zzNICK | `feature-spec-40-e004-peso-modulos` | — | 2026-12-31 |
 | E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
 | E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | planejada | — | — | — | — |
 | E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | planejada | — | — | — | — |
