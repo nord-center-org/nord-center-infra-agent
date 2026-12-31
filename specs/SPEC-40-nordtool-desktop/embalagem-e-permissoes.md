@@ -66,7 +66,7 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 | E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | Fase 0 | Web e Apk | `nuvem` |
 | E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | Fase 0 | Exe | `sistema.ler`, `arq.ler` |
 | E016 | Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | Fase 1 | Exe | `atalho`, `sistema.ler`, `processos` |
-| E017 | Busca instantânea de arquivos por nome dentro da paleta | Fase 1 | Exe | `arq.ler` |
+| E017 | Busca instantânea de arquivos por nome dentro da paleta | Fase 1 | Exe | `arq.ler`, `processos` |
 | E018 | Ranking por uso, favoritos e temas | Fase 1 | Exe | só tela |
 | E019 | Explorador de arquivos com abas, painel duplo e pré-visualização | Fase 1 | Exe | `arq.ler`, `arq.escrever`, `arq.lixeira` |
 | E020 | Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11 | Fase 1 | Exe | `arq.ler`, `arq.escrever`, `sistema.alterar`, `motor` |
@@ -167,3 +167,5 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 | E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | Fase 0 | Web e Apk | `navegador` |
 
 **Acréscimo (31/12, zzNICK):** a E016 ganhou a permissão `processos`, porque abrir um programa do menu Iniciar pela paleta é abrir um programa. Ela só abre atalhos `.lnk` de dentro do menu Iniciar, e cada abertura entra no registro da ponte (E007). Frontend #538.
+
+**Acréscimo (31/12, zzNICK):** a E017 ganhou a permissão `processos`, porque abrir um arquivo achado no programa padrão, ou mostrá-lo na pasta, é abrir um programa. Ela só aceita arquivos de dentro das pastas da pessoa (Área de Trabalho, Documentos, Downloads, Imagens, Vídeos, Músicas e OneDrive), nunca abre direto um arquivo que roda código (só mostra na pasta), e cada abertura entra no registro da ponte (E007). Frontend #552.
