@@ -348,6 +348,8 @@ Fazer o app Android companheiro: login, notificação nativa e controle das fun�
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega, parte 1 (31/12, zzNICK):** frontend #515, na branch `feature-spec-40-e013-apk-companheiro`. O Exe manda o sinal de presença da E014 a cada minuto com a pessoa logada (id fixo do computador, nome que ela escolhe, versão do Tauri), e a tela Meu computador ganha "Renomear" dentro do Exe. O login e os avisos nativos do Apk já existiam antes da SPEC-40 (ponte `NordAndroid` e a tarefa de 15 minutos). Falta a parte 2: o Apk mandar comandos para o computador, que depende da ponte segura da E007.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E014 — Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão…
