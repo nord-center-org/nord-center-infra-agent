@@ -29,10 +29,10 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E004 | Nomes SPEC-37 | infra | em-andamento | Bento | `feature-spec-41-e004-nomes-games` | — | 2026-12-31 |
 | E005 | Origem e licença dos ativos | infra | em-andamento | Bento | `docs-spec-41-e005-origem-ativos` | — | 2026-12-31 |
 | E006 | APK 1.1.0.2 do controle Bluetooth | frontend (Apk), GitHub | planejada | — | — | — | — |
-| E007 | Inventário dos 33 jogos e emuladores | frontend | planejada | — | — | — | — |
-| E008 | Aparelhos de referência | frontend | planejada | — | — | — | — |
+| E007 | Inventário dos 33 jogos e emuladores | frontend | em-andamento | Bento | `docs-spec-41-e007-inventario` | — | 2026-12-31 |
+| E008 | Aparelhos de referência | frontend | em-andamento | Bento | `docs-spec-41-e008-aparelhos` | — | 2026-12-31 |
 | E009 | Linha de base | frontend | planejada | — | — | — | — |
-| E010 | Painel de aceite x/320 (vigente: x/353) | infra | planejada | — | — | — | — |
+| E010 | Painel de aceite x/320 (vigente: x/353) | infra | em-andamento | Bento | `docs-spec-41-e010-aceites` | — | 2026-12-31 |
 | E011 | Direção de arte por família | frontend | planejada | — | — | — | — |
 | E012 | Renderizador comum | frontend | planejada | — | — | — | — |
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
