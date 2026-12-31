@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 3%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 4%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -122,7 +122,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e093-caos-entrada` | — | 2026-12-31 |
 | E094 | Fast and Furious — Unidade 7: Prova | frontend | em-andamento | Bento | `feature-spec-41-e094-caos-prova` | — | 2026-12-31 |
 | E095 | Fórmula 1 (Nord Grand Prix) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e095-micro-base` | [nord-center-infra-agent#511](https://github.com/nord-center-org/nord-center-infra-agent/pull/511) | 2026-12-31 |
-| E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e096-micro-jogabilidade` | — | 2026-12-31 |
+| E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e096-micro-jogabilidade` | [nord-tool-frontend#561](https://github.com/nord-center-org/nord-tool-frontend/pull/561) | 2026-12-31 |
 | E097 | Fórmula 1 (Nord Grand Prix) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e097-micro-luz` | — | 2026-12-31 |
 | E098 | Fórmula 1 (Nord Grand Prix) — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e098-micro-modelos` | — | 2026-12-31 |
 | E099 | Fórmula 1 (Nord Grand Prix) — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e099-micro-camera` | — | 2026-12-31 |
