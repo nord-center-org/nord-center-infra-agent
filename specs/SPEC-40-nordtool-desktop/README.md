@@ -44,7 +44,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E019 | Explorador de arquivos com abas, painel duplo e pré-visualização | frontend | concluida | zzNICK | `feature-spec-40-e019-explorador` | [nord-tool-frontend#562](https://github.com/nord-center-org/nord-tool-frontend/pull/562), [nord-tool-frontend#565](https://github.com/nord-center-org/nord-tool-frontend/pull/565), [nord-tool-frontend#566](https://github.com/nord-center-org/nord-tool-frontend/pull/566) | 2026-12-31 |
 | E020 | Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11 | frontend | concluida | zzNICK | `feature-spec-40-e020-compactados` | [nord-tool-frontend#568](https://github.com/nord-center-org/nord-tool-frontend/pull/568), [nord-tool-frontend#570](https://github.com/nord-center-org/nord-tool-frontend/pull/570) | 2026-12-31 |
 | E021 | Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade | frontend | em-andamento | zzNICK | `feature-spec-40-e021-compactar` | — | 2026-12-31 |
-| E022 | Renomear em lote com prévia e desfazer | frontend | planejada | — | — | — | — |
+| E022 | Renomear em lote com prévia e desfazer | frontend | em-andamento | zzNICK | `feature-spec-40-e022-renomear-lote` | — | 2026-12-31 |
 | E023 | Achar duplicados por hash e mandar para a lixeira com seleção segura | frontend | planejada | — | — | — | — |
 | E024 | Analisador de disco visual com mapa e maiores arquivos | frontend | planejada | — | — | — | — |
 | E025 | Cliente FTP e SFTP com fila, retomada e favoritos | frontend | planejada | — | — | — | — |
