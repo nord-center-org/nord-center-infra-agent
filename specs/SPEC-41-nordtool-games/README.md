@@ -137,7 +137,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E108 | Space Run — Unidade 5: Efeitos e som | frontend | em-andamento | Bento | `feature-spec-41-e108-espacial-efeitos` | — | 2026-12-31 |
 | E109 | Space Run — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e109-espacial-entrada` | — | 2026-12-31 |
 | E110 | Space Run — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E111 | Tank war — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E111 | Tank war — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e111-tanques-base` | — | 2026-12-31 |
 | E112 | Tank war — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E113 | Tank war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E114 | Tank war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
