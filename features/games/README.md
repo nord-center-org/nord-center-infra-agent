@@ -338,7 +338,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
-| 2026-12-31 | `fix-games-copa-natal-residual` | Recupera lobby de controles, sorteio e vinheta de Copa do local 4c3d16e; mantém P1 normalizado, congela elenco/ordem, bloqueia incompatibilidade e ocupa tela inteira, sem substituir os motores do Kart. Validação local 17/17 + Chromium 3/3 (API sintética). | [frontend#516](https://github.com/nord-center-org/nord-tool-frontend/pull/516) (CI verde, merge 80da99f; deploy em validação) |
+| 2026-12-31 | `fix-games-copa-natal-residual` | Recupera lobby de controles, sorteio e vinheta de Copa do local 4c3d16e; mantém P1 normalizado, congela elenco/ordem, bloqueia incompatibilidade e ocupa tela inteira, sem substituir os motores do Kart. Validação local 17/17 + Chromium 3/3 (API sintética). | [frontend#516](https://github.com/nord-center-org/nord-tool-frontend/pull/516) (merge 80da99f; [CD verde](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/52981221366) 11h36 BRT; HTTP 200) |
 | 2026-12-31 | `fix-games-navegacao-rolagem-kart-20261231` | Biblioteca do NordGames ocupa área disponível; marca e abas fixas, grade/lista rolam internamente em PC, retrato e paisagem; mantém espaço para avisos e botões flutuantes. Kart: GP apenas com bots estende o prazo para chegadas reais, mantendo encerramento humano de 15s e física do jogador. | [frontend#507](https://github.com/nord-center-org/nord-tool-frontend/pull/507) (substitui #505) |
 
 ## Dependências e impactos
