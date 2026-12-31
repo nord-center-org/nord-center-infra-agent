@@ -1,0 +1,11 @@
+# E080 — Saguão em grupo (núcleo parcial)
+
+Reserva #495 integrada. Candidato frontend f826686d578c146f60537817495152eeaa00eb4c, branch test-spec-41-e080-saguao-prep, base canônica 73c8d93023fd3e17d6553ad85a02884641c6c6c0. Sem ligação ao protocolo ativo.
+
+## Verificado
+- Núcleo puro para votação por identidade autenticada, uma escolha por humano, desempate pela escolha do anfitrião ou ordem estável de catálogo. Opções filtradas por capacidade e catálogo nativo visível/jogável; Wilddraw excluído até aceite integral.
+- Apenas titular conectado da vaga 0 fecha votação/inicia contagem; roster não pode substituí-lo sem contrato futuro de transferência. Desconexão antes de começar reinicia época e votos/prontos; mensagens de época, revisão ou sequência antigas não alteram estado. Pronto individual, contagem de 3 s sob relógio do coordenador, times automáticos diferença máxima um congelados durante partida; nova rodada conserva o grupo.
+- 10/10 focais, inclusive 2–8 jogadores, repetição, empate, ausência/retorno do titular, vaga reutilizada, catálogo oculto, troca de rodada. 1751/1751 regressão completa, lint 0 erros/10 avisos, build/orçamento/Gitleaks0; review independente aprovou após corrigir titularidade da vaga zero.
+
+## Bloqueio real e próximo passo
+Backend GameSalaServiceImpl.Sala mantém jogo como campo final. O protocolo nativo atual repassa entradas/avisos mas não tem comando autorizado de troca de jogo no mesmo código: não simular a troca alterando só a tela ou expondo estado incoerente a convidados que reentram. E038 (backend #279) aguarda integração humana. Após contrato canônico, versionar extensão com validação de remetente/roster e jogos no servidor, autorização do anfitrião, atualização atômica do jogo e dos ingressos/estado de reentrada, sem tocar protocolo SNES/PS2. Então ligar UI anfitrião/convidado, times dos motores e contagem à mudança real, validar turma 2/4/8 mudando jogos sem retornar ao menu, inclusive reconexão e clientes antigos. Só concluir após merge e aceite; sem custo novo ou produção.
