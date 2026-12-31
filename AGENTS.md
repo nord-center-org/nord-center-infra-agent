@@ -46,6 +46,10 @@ Trabalho de uma spec do plano de evolução (SPEC-01 a SPEC-24) começa pelo pai
 
 Regras em `policies/specs.md`; o workflow `Specs` recusa reservas duplicadas e mudanças em etapas concluídas.
 
+## Clean-room
+
+Ao refazer no NordTool a função de outro programa, parta só do comportamento observado: código, ícone, arte, texto e arquivos do programa original nunca entram. Veja `policies/clean-room.md`.
+
 ## Só o NordTool
 
 Tudo o que o Nicolas pedir é entregue usando somente o NordTool. Se faltar a função, a equipe a desenvolve; nada de página externa ou ferramenta de fora. Veja `policies/so-nordtool.md`.

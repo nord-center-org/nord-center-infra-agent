@@ -13,7 +13,7 @@
 | Depende de | SPEC-01 (partes de até 500 linhas e autonomia), SPEC-20 (dados pessoais do inventário e da telemetria), SPEC-24 (documentação). Vem depois da fila das 320 etapas dos Games (SPEC-41), como o Nicolas pediu em 29/12. |
 | Origem | Pedido do Nicolas (29/12/2026), plano cruzado com a Lívia e o parecer da Helena; nomes Web, Apk e Exe e uso offline pedidos em 30/12/2026 |
 
-O NordTool Desktop junta num só produto, com o Web (site), o Apk (app Android) e o Exe (Windows), as funções dos programas que o Nicolas usa no dia a dia: 115 etapas em 12 fases, das funções de uso diário às mais sensíveis. Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md) e [contexto/](contexto/).
+O NordTool Desktop junta num só produto, com o Web (site), o Apk (app Android) e o Exe (Windows), as funções dos programas que o Nicolas usa no dia a dia: 115 etapas em 12 fases, das funções de uso diário às mais sensíveis. Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md), [clean-room](../../policies/clean-room.md) e [contexto/](contexto/).
 
 O título mostra o progresso em porcentagem (etapas concluídas sobre o total, sem as descartadas). Quem atualiza é o `node scripts/specs/specs.mjs catalogo`, que roda também no `pegar` e no `concluir`.
 
