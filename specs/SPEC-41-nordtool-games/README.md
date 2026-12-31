@@ -26,8 +26,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E001 | Congelar e publicar a base | infra | em-andamento | Bento | `feature-spec-41-e001-base` | — | 2026-12-31 |
 | E002 | Skill de jogos no develop | infra | concluida | Bento | `docs-spec-41-e002-skill-games` | [nord-center-infra-agent#459](https://github.com/nord-center-org/nord-center-infra-agent/pull/459) | 2026-12-31 |
 | E003 | RN-01 e orçamento de peso | infra | concluida | Bento | `docs-spec-41-e003-rn01` | [nord-center-infra-agent#463](https://github.com/nord-center-org/nord-center-infra-agent/pull/463) | 2026-12-31 |
-| E004 | Nomes SPEC-37 | infra | planejada | — | — | — | — |
-| E005 | Origem e licença dos ativos | infra | planejada | — | — | — | — |
+| E004 | Nomes SPEC-37 | infra | em-andamento | Bento | `feature-spec-41-e004-nomes-games` | — | 2026-12-31 |
+| E005 | Origem e licença dos ativos | infra | em-andamento | Bento | `docs-spec-41-e005-origem-ativos` | — | 2026-12-31 |
 | E006 | APK 1.1.0.2 do controle Bluetooth | frontend (Apk), GitHub | planejada | — | — | — | — |
 | E007 | Inventário dos 33 jogos e emuladores | frontend | planejada | — | — | — | — |
 | E008 | Aparelhos de referência | frontend | planejada | — | — | — | — |
