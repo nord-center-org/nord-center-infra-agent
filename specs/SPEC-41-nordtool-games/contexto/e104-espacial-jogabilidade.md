@@ -18,3 +18,5 @@ Nao e teste fisico, de ranking ou de ambiente publicado. Reverter somente o pequ
 ## Retomada 31/12 18h49 BRT
 
 Com nível 3 ativo, reaplicação exata do candidato 39a766a sobre Develop FE 2c2515c6 (após E112 e E096), dois blobs idênticos, sem conflitos nem alteração de outros jogos; 8/8 focais repetidos. Aguardando suíte geral/CI/revisão e publicação antes do aceite oficial. Nenhuma reimplementação ou mudança de modo.
+
+FE #563, head 454c861cd3a24ff16ec716f56ad261758eefec95. Instalação pelo lockfile na nuvem falhou uma vez por timeout transitório do proxy do onnxruntime-node; repetição sem alterar dependências passou. Suite atual TZ=UTC 1824/1824, zero falhas. Codex sem apontamentos no head exato; aguardando CI e publicação. Não confundir com infra #563 (paridade integral).
