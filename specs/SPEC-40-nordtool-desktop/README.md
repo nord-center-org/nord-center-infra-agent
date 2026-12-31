@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 6%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 7%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -29,14 +29,14 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | concluida | zzNICK | `feature-spec-40-e004-peso-modulos` | [nord-tool-frontend#502](https://github.com/nord-center-org/nord-tool-frontend/pull/502) | 2026-12-31 |
 | E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
 | E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | frontend | concluida | zzNICK | `feature-spec-40-e006-bandeja` | [nord-tool-frontend#508](https://github.com/nord-center-org/nord-tool-frontend/pull/508) | 2026-12-31 |
-| E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | em-andamento | zzNICK | `feature-spec-40-e007-ponte` | — | 2026-12-31 |
-| E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | planejada | — | — | — | — |
+| E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | frontend | concluida | zzNICK | `feature-spec-40-e007-ponte` | [nord-tool-frontend#514](https://github.com/nord-center-org/nord-tool-frontend/pull/514) | 2026-12-31 |
+| E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | frontend | em-andamento | zzNICK | `feature-spec-40-e008-auxiliar-admin` | — | 2026-12-31 |
 | E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | infra | concluida | zzNICK | `feature-spec-40-e009-licencas` | [nord-tool-frontend#499](https://github.com/nord-center-org/nord-tool-frontend/pull/499) | 2026-12-31 |
 | E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | infra | concluida | zzNICK | `docs-spec-40-e010-clean-room` | [nord-center-infra-agent#455](https://github.com/nord-center-org/nord-center-infra-agent/pull/455) | 2026-12-31 |
 | E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | frontend | concluida | zzNICK | `feature-spec-40-e011-contrato-motores` | [nord-tool-frontend#500](https://github.com/nord-center-org/nord-tool-frontend/pull/500) | 2026-12-31 |
 | E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | infra | em-andamento | zzNICK | `ci-spec-40-e012-windows` | — | 2026-12-31 |
-| E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | planejada | — | — | — | — |
-| E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | em-andamento | zzNICK | `feature-spec-40-e014-meu-computador` | — | 2026-12-31 |
+| E013 | Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | frontend (Apk) | em-andamento | zzNICK | `feature-spec-40-e013-apk-companheiro` | — | 2026-12-31 |
+| E014 | Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | backend, frontend | concluida | zzNICK | `feature-spec-40-e014-meu-computador` | [nord-tool-backend#281](https://github.com/nord-center-org/nord-tool-backend/pull/281), [nord-tool-frontend#506](https://github.com/nord-center-org/nord-tool-frontend/pull/506), [nord-center-infra-agent#522](https://github.com/nord-center-org/nord-center-infra-agent/pull/522) | 2026-12-31 |
 | E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | frontend | planejada | — | — | — | — |
 | E016 | Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | frontend | planejada | — | — | — | — |
 | E017 | Busca instantânea de arquivos por nome dentro da paleta | frontend | planejada | — | — | — | — |
