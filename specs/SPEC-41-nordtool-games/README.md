@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 0%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 1%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -32,7 +32,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E005 | Origem e licença dos ativos | infra | em-andamento | Bento | `docs-spec-41-e005-origem-ativos` | — | 2026-12-31 |
 | E006 | APK 1.1.0.2 do controle Bluetooth | frontend (Apk), GitHub | planejada | — | — | — | — |
 | E007 | Inventário dos 33 jogos e emuladores | frontend | concluida | Bento | `docs-spec-41-e007-inventario` | [nord-center-infra-agent#443](https://github.com/nord-center-org/nord-center-infra-agent/pull/443), [nord-center-infra-agent#474](https://github.com/nord-center-org/nord-center-infra-agent/pull/474) | 2026-12-31 |
-| E008 | Aparelhos de referência | frontend | em-andamento | Bento | `docs-spec-41-e008-aparelhos` | — | 2026-12-31 |
+| E008 | Aparelhos de referência | frontend | concluida | Bento | `docs-spec-41-e008-aparelhos` | [nord-center-infra-agent#476](https://github.com/nord-center-org/nord-center-infra-agent/pull/476) | 2026-12-31 |
 | E009 | Linha de base | frontend | planejada | — | — | — | — |
 | E010 | Painel de aceite x/320 (vigente: x/353) | infra | em-andamento | Bento | `docs-spec-41-e010-aceites` | — | 2026-12-31 |
 | E011 | Direção de arte por família | frontend | planejada | — | — | — | — |
