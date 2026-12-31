@@ -6,6 +6,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as lib from "./lib.mjs";
+import { ARQUIVO_ACEITES_GAMES, gravarPainelGames, validarPainelGames } from "./games-aceites.mjs";
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const DONO = process.env.SPECS_GITHUB_DONO || "nord-center-org";
@@ -163,6 +164,7 @@ function gravarCatalogo() {
   const local = lerEstadoLocal();
   const { calculados, resumo } = lib.validarCatalogo(local.catalogo, local.fichas);
   const novo = lib.catalogoAtualizado(local.catalogoTexto, local.catalogo, calculados, resumo);
+  mudou = gravarPainelGames(RAIZ) || mudou;
   if (novo === local.catalogoTexto) return mudou;
   writeFileSync(path.join(RAIZ, lib.ARQUIVO_CATALOGO), novo);
   return true;
@@ -264,7 +266,7 @@ async function pegar([spec, etapaArg], opcoes) {
   console.log(`${idSpec} ${idEtapa} reservada para ${responsavel} na branch ${branch}.
 
 Próximos passos:
-  git add ${lib.ARQUIVO_CATALOGO} specs/${pasta}/README.md
+  git add ${lib.ARQUIVO_CATALOGO} specs/${pasta}/README.md${idSpec === "SPEC-41" ? ` ${ARQUIVO_ACEITES_GAMES}` : ""}
   git commit -m "docs(specs): reserva da ${idSpec} ${idEtapa}"
   git push -u origin ${atual}
   Abra o PR para develop e só comece o código depois que ele for integrado.`);
@@ -334,7 +336,7 @@ function concluir([spec, etapaArg], opcoes) {
   if (pendentes.length) return falhar(`${idSpec} ${idEtapa} tem ação humana sem confirmação (passo ${pendentes.map(p => p.numero).join(", ")}). Confirme com "confirmar" antes de concluir.`);
   const prs = [...new Set([...etapa.prs, ...novos])];
   gravarEtapa(pasta, etapa, { status: "concluida", responsavel: etapa.responsavel, branch: etapa.branch, prs, desde: lib.hoje() });
-  console.log(`${idSpec} ${idEtapa} marcada como concluída (${lib.verboEntregue(ficha.tipo)}) com ${prs.length} PR(s). Inclua ${lib.ARQUIVO_CATALOGO} e specs/${pasta}/README.md no PR da infra da etapa.`);
+  console.log(`${idSpec} ${idEtapa} marcada como concluída (${lib.verboEntregue(ficha.tipo)}) com ${prs.length} PR(s). Inclua ${lib.ARQUIVO_CATALOGO} e specs/${pasta}/README.md${idSpec === "SPEC-41" ? ` e ${ARQUIVO_ACEITES_GAMES}` : ""} no PR da infra da etapa.`);
 }
 
 function passosDaEtapa(spec, etapaArg) {
@@ -381,7 +383,7 @@ function catalogo() {
 
 async function validar(opcoes) {
   const local = lerEstadoLocal();
-  const erros = [...local.errosFicha, ...lib.validarCatalogo(local.catalogo, local.fichas).erros];
+  const erros = [...local.errosFicha, ...lib.validarCatalogo(local.catalogo, local.fichas).erros, ...validarPainelGames(RAIZ)];
   const avisos = [];
   if (opcoes.base) {
     const base = lerEstadoRef(opcoes.base);
