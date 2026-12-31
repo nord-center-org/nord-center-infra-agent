@@ -264,9 +264,18 @@ Criar o job de CI no Windows, com máquina virtual descartável para testar as a
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o job "Exe Windows" (`.github/workflows/exe-windows.yml` no frontend) roda num runner Windows descartável do GitHub, que começa limpo e some no fim.
+
+- **Testes:** roda os testes de contrato dos motores e o `cargo test` do exe com `--include-ignored`. Teste em Rust que mexe no sistema leva `#[ignore]` e só roda ali.
+- **Instalador:** gera o instalador NSIS e o publica como artefato `nordtool-windows`.
+- **Prova:** passou em 9 min, com instalador de 18 MB, no rascunho #501, que juntou E001, E011 e o job.
+- **Consumo do exe:** a memória e a CPU com o hub parado e o tempo de abrir, que vieram da E004, entram neste job numa parte seguinte.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** no GitHub do frontend, em Settings → Secrets and variables → Actions → **Variables**, criar `NORDTOOL_API_URL` com a URL pública da API, a mesma do `VITE_API_BASE_URL` do Railway. Não é segredo. Conferir: o job "Exe Windows" do develop gera o instalador, e o login funciona nele. **Confirmado:** pendente
+3. 🤖 Medir no job o tempo de abrir e a memória e a CPU do exe parado, contra o princípio 9.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
