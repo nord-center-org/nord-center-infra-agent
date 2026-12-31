@@ -253,6 +253,16 @@ Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o auxiliar fica em `src-tauri/src/admin.rs` no frontend.
+
+- **Sem privilégio por padrão:** o exe continua rodando sem privilégio. Uma ação de administrador abre o próprio exe de novo com `--auxiliar-admin`, pelo verbo `runas`, e o Windows mostra a confirmação (UAC).
+- **Depois do "Sim":** o auxiliar roda sem janela, faz só aquela ação e sai. O exe espera pelo código de saída; o "Não" na confirmação vira a mensagem "você não confirmou no Windows".
+- **Lista fechada:** as ações são um tipo fechado (`Acao`), e o lado elevado confere o pedido de novo, porque ele chega pela linha de comando. O pedido vai como JSON em hexadecimal, recusado se mal formado ou se passar de 4 KB. Cada etapa com `admin` acrescenta a sua ação por PR.
+  - A primeira ação é o ponto de restauração do Windows, que as E033, E064 e E107 vão usar antes de mudar o sistema.
+  - A descrição aceita até 60 letras, números e pontuação simples, para nunca quebrar o comando.
+- **Pela ponte (E007):** o módulo `auxiliar` tem a permissão `admin`. Desligada nas Configurações, nenhuma ação de administrador roda. Cada ação feita entra no registro.
+- **Tela:** em Configurações → NordTool para Windows, o botão "Criar agora" pede um ponto de restauração, o que serve para conferir o auxiliar no PC.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
