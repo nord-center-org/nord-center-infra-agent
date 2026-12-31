@@ -30,6 +30,7 @@ Antes de começar qualquer pedido, procure aqui se a funcionalidade já existe. 
 | Gestão financeira | [`gestao-financeira`](gestao-financeira/README.md) | [v2](gestao-financeira/v2.md) | scripts-sql, backend, frontend | ativa |
 | Menu principal | [`menu-principal`](menu-principal/README.md) | [v2](menu-principal/v2.md) | frontend | ativa |
 | Games | [`games`](games/README.md) | [v64](games/v64.md) | scripts-sql, backend, frontend | ativa |
+| Paridade da entrega integral Games (registro excepcional) | [`games-paridade-20261231`](games-paridade-20261231/README.md) | [v1](games-paridade-20261231/v1.md) | scripts-sql, backend, frontend | em integração |
 | Lugia | [`lugia`](lugia/README.md) | [v8](lugia/v8.md) | scripts-sql, backend, frontend | ativa |
 | Marketing | [`marketing`](marketing/README.md) | [v1](marketing/v1.md) | scripts-sql, backend, frontend | ativa |
 | Meus dados | [`meus-dados`](meus-dados/README.md) | [v1](meus-dados/v1.md) | backend, frontend | ativa |
