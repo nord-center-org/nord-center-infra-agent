@@ -302,7 +302,10 @@ Criar o job de CI no Windows, com máquina virtual descartável para testar as a
 - **Testes:** roda os testes de contrato dos motores e o `cargo test` do exe com `--include-ignored`. Teste em Rust que mexe no sistema leva `#[ignore]` e só roda ali.
 - **Instalador:** gera o instalador NSIS e o publica como artefato `nordtool-windows`.
 - **Prova:** passou em 9 min, com instalador de 18 MB, no rascunho #501, que juntou E001, E011 e o job.
-- **Consumo do exe:** a memória e a CPU com o hub parado e o tempo de abrir, que vieram da E004, entram neste job numa parte seguinte.
+- **Consumo do exe:** o passo "Consumo do exe parado" (`scripts/consumo-exe.ps1`, frontend #504) mede o tempo até a janela, e a memória e a CPU do exe mais o WebView2 em 15 s parado. Por enquanto só avisa.
+  - **Primeira medida (31/12, VM sem GPU):** a janela abriu em 0,25 s; parado, o exe usou 509 MB de memória e 66 % de CPU.
+  - **Leitura:** memória e CPU passam do princípio 9 (300 MB e quase nada de CPU parado). A tela de login tem animações (cena da obra e mascote), que na VM sem GPU rodam no processador.
+  - **Próximo passo:** a etapa que cuidar do desempenho do exe confere os números no PC do Nicolas e pausa a animação com a janela escondida ou minimizada.
 
 **Execução:**
 
