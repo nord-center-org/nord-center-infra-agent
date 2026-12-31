@@ -88,6 +88,9 @@ test("nível 3 exige revisão independente do SHA atual, sem achados pendentes",
   });
   assert.ok(revisaoValida(head, [summary(head, "completed", false)], []));
   assert.equal(revisaoValida(head, [summary("antigo", "completed", false)], []), false);
+  const aprovacaoAtual = [{ state: "APPROVED", commit_id: head, user: { id: 123 } }];
+  assert.ok(revisaoValida(head, [summary("antigo", "completed", false)], aprovacaoAtual));
+  assert.equal(revisaoValida(head, [summary("antigo", "completed", true)], aprovacaoAtual), false);
   assert.equal(revisaoValida(head, [summary(head, "running", false)], []), false);
   assert.equal(revisaoValida(head, [summary(head, "completed", true)], []), false);
   assert.equal(revisaoValida(head, [{...summary(head, "completed", false), user: { ...bot, id: 123 }}], []), false);
