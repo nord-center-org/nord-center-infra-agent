@@ -23,7 +23,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
-| E001 | Congelar e publicar a base | infra | planejada | — | — | — | — |
+| E001 | Congelar e publicar a base | infra | em-andamento | Bento | `feature-spec-41-e001-base` | — | 2026-12-31 |
 | E002 | Skill de jogos no develop | infra | planejada | — | — | — | — |
 | E003 | RN-01 e orçamento de peso | infra | planejada | — | — | — | — |
 | E004 | Nomes SPEC-37 | infra | planejada | — | — | — | — |
