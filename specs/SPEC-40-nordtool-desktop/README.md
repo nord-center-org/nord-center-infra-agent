@@ -7,7 +7,7 @@
 | ID | SPEC-40 |
 | Tipo | implementacao |
 | Prioridade | P2 |
-| Plano | pendente |
+| Plano | aprovado 2026-12-31 por zzNICK |
 | Responsável pela spec | zzNICK |
 | Bloqueada por | — |
 | Depende de | SPEC-01 (partes de até 500 linhas e autonomia), SPEC-20 (dados pessoais do inventário e da telemetria), SPEC-24 (documentação). Vem depois da fila das 320 etapas dos Games (SPEC-41), como o Nicolas pediu em 29/12. |

@@ -48,28 +48,28 @@
 - **Contexto:** A lista junta as 320 etapas do parecer de 27/12 com as fichas revisadas em 30/12, que trouxeram 33 etapas novas. A ficha lista todas como planejadas, e 28 etapas já têm código na develop.
 - **Recomendação:** Aprovar como está; depois, marcar como concluídas as etapas com código na develop à medida que o Nicolas confirmar no ar.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P2 — Quando a ficha diverge da develop, vale a develop?
 
 - **Contexto:** Stray Bullet, Usurper, New Business, Nord Grand Prix, Pixel Shot, Splef Paf, Last Horde, Great Colossus, Hot Potato, Tower Defense, Worms e Space Run têm na ficha regras ou modos diferentes do que a develop já tem; o Parkour diverge só na câmera. Cada etapa de jogabilidade depende desta resposta.
 - **Recomendação:** Vale a develop e o Preservar, porque a unidade 1 congela regras e modos; o que a ficha propõe de diferente fica como proposta para depois.
 - **Decidir em:** antes da aprovação
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P3 — RN-01 e orçamento de peso
 
 - **Contexto:** A etapa 3 decide se a regra de ativos fica como está ou ganha uma revisão estreita.
 - **Recomendação:** Revisão estreita: ativo gerado pela equipe, com orçamento de até 8 MB por jogo e 2 MB novos por etapa, licença, cache e fallback.
 - **Decidir em:** E003
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P4 — Nomes da SPEC-37
 
 - **Contexto:** Redline, Gridlock, Trench com subtítulo e a troca do Arka-Nord esperam a aprovação.
 - **Recomendação:** Aprovar os nomes da SPEC-37 sem trocar os IDs.
 - **Decidir em:** E004
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P5 — Servidor TURN
 
@@ -83,7 +83,7 @@
 - **Contexto:** A lista de aparelhos tem o PC Lugia, o POCO X7 Pro e um tablet; falta confirmar o Android fraco.
 - **Recomendação:** Usar o Android mais antigo que a família já tem em casa.
 - **Decidir em:** E008
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P7 — Onde guardar o estado das salas
 
@@ -97,39 +97,39 @@
 - **Contexto:** Duelo ao Meio-Dia e Relíquias do Vórtice estão ocultos.
 - **Recomendação:** Mostrar depois do fechamento do lote 6, se a prova passar.
 - **Decidir em:** E332
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P9 — Jogo âncora em Godot
 
 - **Contexto:** A Fase 9 só abre se a etapa 349 provar que o navegador não dá conta.
 - **Recomendação:** Decidir com o relatório dessa etapa; distribuição no navegador primeiro.
 - **Decidir em:** E349
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P10 — Demo e o que é pronto
 
 - **Contexto:** A etapa 347 lança a demo grátis no nicho Games.
 - **Recomendação:** Lançar a demo só com os pilotos aprovados no ar.
 - **Decidir em:** E347
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P11 — Revisão de marcas
 
 - **Contexto:** A etapa 345 confere no INPI os nomes que ainda lembram marcas de terceiros.
 - **Recomendação:** Trocar tudo o que ainda lembrar marca antes da demo.
 - **Decidir em:** E345
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P12 — Copa de Natal e base congelada
 
 - **Contexto:** A etapa 1 publica o trabalho da Copa de Natal que ainda está só no localhost.
 - **Recomendação:** Publicar por jogo corrigido, um PR por jogo.
 - **Decidir em:** E001
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
 
 ### P13 — Skill de jogos e pasta GameDev
 
 - **Contexto:** A etapa 2 concilia o #381 com o #379 e move a pasta GameDev.
 - **Recomendação:** Manter a skill na develop e mover a pasta para dentro do repositório da infra.
 - **Decidir em:** E002
-- **Resposta:** pendente
+- **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
