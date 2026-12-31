@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 0%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 1%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -17,6 +17,10 @@ O NordTool Games leva os 33 jogos do nicho Games a um visual comum, entrada por 
 
 O título mostra o progresso em porcentagem (etapas concluídas sobre o total, sem as descartadas). Quem atualiza é o `node scripts/specs/specs.mjs catalogo`, que roda também no `pegar` e no `concluir`.
 
+**Inventário de referência (E007):** [matriz dos 33 jogos e emuladores](../../features/games/inventario-33-jogos.md), com a revalidação de Develop de 31/12.
+
+**Painel de aceites E010:** [etapas, dependências, evidências, testes, rollback e métricas](aceites.md). Gerado da ficha e dos dados versionados; não editar à mão.
+
 ## Etapas
 
 <!-- Status: planejada, bloqueada, em-andamento, concluida ou descartada. Use — nas células vazias. Reserve com scripts/specs/specs.mjs pegar. -->
@@ -25,28 +29,28 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 |---|---|---|---|---|---|---|---|
 | E001 | Congelar e publicar a base | infra | em-andamento | Bento | `feature-spec-41-e001-base` | — | 2026-12-31 |
 | E002 | Skill de jogos no develop | infra | concluida | Bento | `docs-spec-41-e002-skill-games` | [nord-center-infra-agent#459](https://github.com/nord-center-org/nord-center-infra-agent/pull/459) | 2026-12-31 |
-| E003 | RN-01 e orçamento de peso | infra | em-andamento | Bento | `docs-spec-41-e003-rn01` | — | 2026-12-31 |
-| E004 | Nomes SPEC-37 | infra | planejada | — | — | — | — |
-| E005 | Origem e licença dos ativos | infra | planejada | — | — | — | — |
+| E003 | RN-01 e orçamento de peso | infra | concluida | Bento | `docs-spec-41-e003-rn01` | [nord-center-infra-agent#463](https://github.com/nord-center-org/nord-center-infra-agent/pull/463) | 2026-12-31 |
+| E004 | Nomes SPEC-37 | infra | em-andamento | Bento | `feature-spec-41-e004-nomes-games` | — | 2026-12-31 |
+| E005 | Origem e licença dos ativos | infra | em-andamento | Bento | `docs-spec-41-e005-origem-ativos` | — | 2026-12-31 |
 | E006 | APK 1.1.0.2 do controle Bluetooth | frontend (Apk), GitHub | planejada | — | — | — | — |
-| E007 | Inventário dos 33 jogos e emuladores | frontend | planejada | — | — | — | — |
-| E008 | Aparelhos de referência | frontend | planejada | — | — | — | — |
+| E007 | Inventário dos 33 jogos e emuladores | frontend | concluida | Bento | `docs-spec-41-e007-inventario` | [nord-center-infra-agent#443](https://github.com/nord-center-org/nord-center-infra-agent/pull/443), [nord-center-infra-agent#474](https://github.com/nord-center-org/nord-center-infra-agent/pull/474) | 2026-12-31 |
+| E008 | Aparelhos de referência | frontend | concluida | Bento | `docs-spec-41-e008-aparelhos` | [nord-center-infra-agent#476](https://github.com/nord-center-org/nord-center-infra-agent/pull/476) | 2026-12-31 |
 | E009 | Linha de base | frontend | planejada | — | — | — | — |
-| E010 | Painel de aceite x/320 (vigente: x/353) | infra | planejada | — | — | — | — |
-| E011 | Direção de arte por família | frontend | planejada | — | — | — | — |
-| E012 | Renderizador comum | frontend | planejada | — | — | — | — |
+| E010 | Painel de aceite x/320 (vigente: x/353) | infra | concluida | Bento | `docs-spec-41-e010-aceites` | [nord-center-infra-agent#478](https://github.com/nord-center-org/nord-center-infra-agent/pull/478) | 2026-12-31 |
+| E011 | Direção de arte por família | frontend | em-andamento | Bento | `docs-spec-41-e011-direcao-arte` | — | 2026-12-31 |
+| E012 | Renderizador comum | frontend | concluida | Bento | `docs-spec-41-e012-renderizador` | [nord-tool-frontend#481](https://github.com/nord-center-org/nord-tool-frontend/pull/481), [nord-center-infra-agent#480](https://github.com/nord-center-org/nord-center-infra-agent/pull/480) | 2026-12-31 |
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
-| E014 | Pós-processamento | frontend | planejada | — | — | — | — |
-| E015 | Luz e céu | frontend | planejada | — | — | — | — |
-| E016 | Materiais procedurais | frontend | planejada | — | — | — | — |
-| E017 | Modelos | frontend | planejada | — | — | — | — |
-| E018 | Terreno, estruturas e física | frontend | planejada | — | — | — | — |
-| E019 | Personagens e animação | frontend | planejada | — | — | — | — |
-| E020 | Partículas e efeitos | frontend | planejada | — | — | — | — |
-| E021 | Som original | frontend | planejada | — | — | — | — |
-| E022 | Rig de câmera | frontend | planejada | — | — | — | — |
+| E014 | Pós-processamento | frontend | em-andamento | Bento | `fix-spec-41-e014-pos-recursos` | — | 2026-12-31 |
+| E015 | Luz e céu | frontend | em-andamento | Bento | `fix-spec-41-e015-luz` | — | 2026-12-31 |
+| E016 | Materiais procedurais | frontend | em-andamento | Bento | `feature-spec-41-e016-materiais` | — | 2026-12-31 |
+| E017 | Modelos | frontend | em-andamento | Bento | `feature-spec-41-e017-modelos` | — | 2026-12-31 |
+| E018 | Terreno, estruturas e física | frontend | em-andamento | Bento | `docs-spec-41-e018-terreno` | — | 2026-12-31 |
+| E019 | Personagens e animação | frontend | em-andamento | Bento | `feature-spec-41-e019-personagens` | — | 2026-12-31 |
+| E020 | Partículas e efeitos | frontend | em-andamento | Bento | `docs-spec-41-e020-particulas` | — | 2026-12-31 |
+| E021 | Som original | frontend | em-andamento | Bento | `feature-spec-41-e021-som` | — | 2026-12-31 |
+| E022 | Rig de câmera | frontend | em-andamento | Bento | `docs-spec-41-e022-camera` | — | 2026-12-31 |
 | E023 | HUD e UI padrão | frontend | planejada | — | — | — | — |
-| E024 | Medidor de desempenho | frontend | planejada | — | — | — | — |
+| E024 | Medidor de desempenho | frontend | em-andamento | Bento | `docs-spec-41-e024-desempenho` | — | 2026-12-31 |
 | E025 | Prints automáticos | frontend | planejada | — | — | — | — |
 | E026 | Kit empacotado | frontend | planejada | — | — | — | — |
 | E027 | NordInput | frontend | planejada | — | — | — | — |
