@@ -338,6 +338,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-31 | `fix-games-controles-natal` | Restabelece cartão de controles da Copa/central e navegação por gamepad P1, restrita à central, sem capturar analógico direito, sem invadir partida/menu próprio e respeitando diálogo controlado. Testes 9/9 e Chromium com gamepads sintéticos 3/3, incluindo retrato/paisagem, oito controles, botão B e ações simultâneas. | frontend branch `fix-games-controles-natal` (aguarda CI e merge) |
 | 2026-12-31 | `fix-games-navegacao-rolagem-kart-20261231` | Biblioteca do NordGames ocupa área disponível; marca e abas fixas, grade/lista rolam internamente em PC, retrato e paisagem; mantém espaço para avisos e botões flutuantes. Kart: GP apenas com bots estende o prazo para chegadas reais, mantendo encerramento humano de 15s e física do jogador. | [frontend#507](https://github.com/nord-center-org/nord-tool-frontend/pull/507) (substitui #505) |
 
 ## Dependências e impactos
