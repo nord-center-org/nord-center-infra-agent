@@ -17,6 +17,8 @@ O NordTool Games leva os 33 jogos do nicho Games a um visual comum, entrada por 
 
 O título mostra o progresso em porcentagem (etapas concluídas sobre o total, sem as descartadas). Quem atualiza é o `node scripts/specs/specs.mjs catalogo`, que roda também no `pegar` e no `concluir`.
 
+**Inventário de referência (E007):** [matriz dos 33 jogos e emuladores](../../features/games/inventario-33-jogos.md), com a revalidação de Develop de 31/12.
+
 ## Etapas
 
 <!-- Status: planejada, bloqueada, em-andamento, concluida ou descartada. Use — nas células vazias. Reserve com scripts/specs/specs.mjs pegar. -->
