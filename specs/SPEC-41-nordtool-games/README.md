@@ -107,7 +107,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E078 | Home com destaques | frontend | em-andamento | Bento | `feature-spec-41-e078-destaques` | — | 2026-12-31 |
 | E079 | Jogar agora e Jogar com amigos | frontend | em-andamento | Bento | `feature-spec-41-e079-jogar-amigos` | — | 2026-12-31 |
 | E080 | Saguão em grupo | frontend | em-andamento | Bento | `feature-spec-41-e080-saguao-grupo` | — | 2026-12-31 |
-| E081 | Tutorial de 15 segundos | frontend | planejada | — | — | — | — |
+| E081 | Tutorial de 15 segundos | frontend | em-andamento | Bento | `feature-spec-41-e081-tutorial` | — | 2026-12-31 |
 | E082 | Perfil e avatar | frontend | planejada | — | — | — | — |
 | E083 | Progresso | backend, frontend | planejada | — | — | — | — |
 | E084 | Copa e torneio | backend, frontend | planejada | — | — | — | — |
