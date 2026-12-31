@@ -1,0 +1,16 @@
+# E108 — Space Run: efeitos e som
+
+Reserva #555, squash fffd394. Candidato frontend 24ee4b98822d04b6f3f07cdf2cdafdd76cbf7b6f, branch test-spec-41-e108-espacial-efeitos-prep, sobre E107 92ee35b. Evidência parcial, não publicada.
+
+## Alteração
+- Seis efeitos próprios por evento de jogo: pulso de tiro, explosão, atordoamento, anel, fragmento de rocha e cristal. Reaproveita SistemaParticulas (memória fixa, 150–2500 partículas conforme perfil; máximo 24 halos), sem gravidade, fade, pausa e descarte de efeitos ao restaurar/reiniciar. Desenha antes dos nomes/HUD, sem alterar hitbox, câmera, regras, estado ou placar.
+- SFX eletrônicos originais de pulso/impacto via sintetizador existente, barramento efeitos (não interface), proteção contra repetição simultânea por tipo/tick, mute respeitado. Sem amostra externa, música nova ou custo.
+- 6 arquivos, 111 inserções/21 remoções.
+
+## Validação
+- 3/3 focais: seis presets, carga e redução de qualidade, limite de halos, descarte, pausa/fade, proteção sonora/reset. Suite 1803/1803 UTC, lint 0 erros/10 avisos anteriores, TSC/Vite build, Gitleaks0; Space Run 653/223 KiB gzip (limite 1200/300).
+- Chromium motor real isolado 4/4, semente 93, hash Corrida 3D/2D 9f89f335429f5a979667c8ac1c578cf0756fdfdaa9e9cbd0e3a766d886d6a025 igual E107 e demais modos iguais; HUD preservado, nomes, bordas, sem erros ou canvas residual.
+- Prova adicional 2/2 desktop/mobile: disparo real da partida produz evento tiro e duas fontes WebAudio; mudo encerra ambas e impede som novo; os cinco eventos de espelho aplicados em seguida produzem halos de cores próprias no mesmo quadro sem alterar estado. [Desktop após 8 quadros](provas-e108-efeitos/efeitos-desktop.png), [Mobile](provas-e108-efeitos/efeitos-mobile.png). Capturas conferidas; efeitos não cobrem HUD. Áudio validado pelo WebAudio, não por escuta física.
+- [Corrida 3D](provas-e108-efeitos/desktop-corrida.png), [fallback](provas-e108-efeitos/desktop-corrida-2d.png), [Asteroides](provas-e108-efeitos/landscape-asteroides.png). Perfis 5/5: [Baixa](provas-e108-efeitos/perfil-baixa.png) 81.748/520.000, Média 507.300/850.000, Alta 1.129.349/1.130.000, [Ultra](provas-e108-efeitos/perfil-ultra.png) 2.397.465/2.400.000, automático baixa 93.203/520.000 pixels; hash igual e gl.getError=0. Não equivale ao benchmark físico.
+
+Aceite depende de E104–E107, revisão/merge autorizado, Develop e validação física. Não contabilizar como concluída ou publicada.
