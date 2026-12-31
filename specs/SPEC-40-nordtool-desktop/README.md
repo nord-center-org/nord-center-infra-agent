@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 0%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 1%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -13,7 +13,7 @@
 | Depende de | SPEC-01 (partes de até 500 linhas e autonomia), SPEC-20 (dados pessoais do inventário e da telemetria), SPEC-24 (documentação). Vem depois da fila das 320 etapas dos Games (SPEC-41), como o Nicolas pediu em 29/12. |
 | Origem | Pedido do Nicolas (29/12/2026), plano cruzado com a Lívia e o parecer da Helena; nomes Web, Apk e Exe e uso offline pedidos em 30/12/2026 |
 
-O NordTool Desktop junta num só produto, com o Web (site), o Apk (app Android) e o Exe (Windows), as funções dos programas que o Nicolas usa no dia a dia: 115 etapas em 12 fases, das funções de uso diário às mais sensíveis. Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md), [clean-room](../../policies/clean-room.md) e [contexto/](contexto/).
+O NordTool Desktop junta num só produto, com o Web (site), o Apk (app Android) e o Exe (Windows), as funções dos programas que o Nicolas usa no dia a dia: 115 etapas em 12 fases, das funções de uso diário às mais sensíveis. Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md), [clean-room](../../policies/clean-room.md), [embalagem-e-permissoes.md](embalagem-e-permissoes.md) e [contexto/](contexto/).
 
 O título mostra o progresso em porcentagem (etapas concluídas sobre o total, sem as descartadas). Quem atualiza é o `node scripts/specs/specs.mjs catalogo`, que roda também no `pegar` e no `concluir`.
 
@@ -24,7 +24,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
 |---|---|---|---|---|---|---|---|
 | E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | frontend | em-andamento | zzNICK | `feature-spec-40-e001-casca-exe` | — | 2026-12-31 |
-| E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | em-andamento | zzNICK | `docs-spec-40-e002-embalagem` | — | 2026-12-31 |
+| E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | infra | concluida | zzNICK | `docs-spec-40-e002-embalagem` | [nord-center-infra-agent#453](https://github.com/nord-center-org/nord-center-infra-agent/pull/453) | 2026-12-31 |
 | E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | frontend | planejada | — | — | — | — |
 | E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | infra | planejada | — | — | — | — |
 | E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | frontend | planejada | — | — | — | — |
