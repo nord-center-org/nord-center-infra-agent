@@ -228,6 +228,19 @@ Criar a ponte segura entre a tela e o sistema: permissão por função, lista fe
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** a ponte fica em `src-tauri/src/ponte.rs` no frontend, em duas partes pela branch mãe: o lado nativo e a tela.
+
+- **Permissão por função:** `src-tauri/ponte.json` lista cada módulo do exe com a sua etapa e as permissões registradas para ela em [embalagem-e-permissoes.md](embalagem-e-permissoes.md).
+  - A ponte recusa permissão que não está registrada para o módulo e permissão que a pessoa desligou.
+  - Por padrão, as registradas vêm ligadas. O cuidado de cada uma (prévia, aviso visível, Parar) fica na própria etapa, para não pedir confirmação duas vezes.
+  - O exe confere o `ponte.json` ao abrir, e um teste confere que ele só usa permissões da lista de 24.
+  - Hoje só o módulo `exe` (E006) está na ponte. O cofre da E001 fica fora, porque sem ele o login não volta.
+- **Lista fechada de motores:** um motor só roda se estiver no `ponte.json`, com o executável dentro da pasta dele e o sha256 conferido antes (contrato da E011). A lista começa vazia; cada etapa que traz um motor o acrescenta por PR.
+- **Registro e desfazer:** cada ação entra em `registro.jsonl`, na pasta de configuração do NordTool. O registro guarda as últimas 500 ações; linha estragada é ignorada.
+  - O jeito de desfazer é uma lista fechada de tipos. Por enquanto são dois: o atalho anterior e o início com o Windows anterior, que vieram da E006.
+  - Desfazer só vale uma vez e também passa pela permissão.
+- **Tela:** em Configurações → Sobre → NordTool para Windows → "Permissões e registro", liga e desliga cada permissão por módulo e mostra o que o NordTool fez no PC, com Desfazer no que tem volta.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
