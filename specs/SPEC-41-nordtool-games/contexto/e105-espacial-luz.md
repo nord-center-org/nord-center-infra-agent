@@ -1,0 +1,16 @@
+# E105 — Space Run: luz, clima e atmosfera
+
+Reserva #549, squash 252c682. Candidato frontend a049e04f75e186a3785f99988d19f55d2b2eb062, branch test-spec-41-e105-espacial-luz-prep, sobre E104 39a766a. Evidência parcial, não publicada.
+
+## Alteração visual
+- Cenário em espaço profundo: três nebulosas procedurais distintas por setor (FBM com sementes de arte 17/43/71), luz e recorte próprios, atmosfera suave no limbo dos planetas, sem imagem externa. A luz direcional e sombra dos planetas são visuais; colisões, raio físico e gravidade não mudam.
+- NordRender com orçamento adaptativo, quatro perfis por aparelho, pós discreto e bloom nas qualidades altas; menor detalhe de gás e pós desligado na baixa. Preserva todos os objetos, percurso, HUD, simulação e fallback Canvas 2D. Contexto perdido oculta o 3D, render direto se o pós falhar; destruição encerra recursos e contexto. Não altera propulsão, rastro existente, regras ou áudio.
+- 1 arquivo, 54 inserções/28 remoções. Não mexe no checkout ativo, não aciona serviços externos.
+
+## Validação
+- Suite integral 1796/1796, TZ UTC; lint 0 erros/10 avisos existentes; TSC e build Vite verdes; orçamento Space Run 648/219 KiB gzip (limites 1200/300); Gitleaks 0.
+- Chromium/SwiftShader motor real isolado, semente 93, 140 ticks, 4/4 vistas e modos: hash Corrida 3D e 2D 9f89f335429f5a979667c8ac1c578cf0756fdfdaa9e9cbd0e3a766d886d6a025 igual à E104. Coleta e Asteroides preservados, teste de impacto simultâneo 20/50 passou. Sem pageerror/erros shader, arena inteira, zero canvas após destruir.
+- Comparação mesma semente: [antes](provas-e104-jogabilidade/desktop-corrida.png) / [depois](provas-e105-luz/desktop-corrida.png), [Coleta retrato](provas-e105-luz/mobile-coleta.png), [Asteroides paisagem](provas-e105-luz/landscape-asteroides.png), [fallback 2D](provas-e105-luz/desktop-corrida-2d.png). Visuais conferidos.
+- Perfis independentes (4 jogadores, mesma semente): [Baixa](provas-e105-luz/perfil-baixa.png) 81.748/520.000 pixels; Média 507.300/850.000; Alta 1.129.349/1.130.000; [Ultra](provas-e105-luz/perfil-ultra.png) 2.397.465/2.400.000; automático com 75 quadros sintéticos 45 ms reduziu para Baixa 93.203/520.000. Hash igual nos cinco, 3d ativo, gl.getError=0; nenhuma perda de elementos. Tempos locais de submissão do desenho não equivalem a FPS em aparelho físico.
+
+Aceite formal mantém pendências: E104 integrada/publicada, revisão do código, validação Develop e FPS nos três aparelhos físicos. Sem DDL, conta ou custo. Não contabilizar E105 como concluída por prova simulada. Próximo candidato E106 pode encadear sobre este sem publicar antes das dependências.
