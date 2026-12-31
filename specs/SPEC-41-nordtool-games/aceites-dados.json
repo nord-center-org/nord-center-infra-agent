@@ -1,10 +1,11 @@
 {
   "versao": 1,
-  "registradoEm": "31/12/2026 04h56 BRT",
+  "registradoEm": "31/12/2026 05h11 BRT",
   "etapas": {
+    "E078": {"dependencia":"Capturas reais dos jogos e orçamento RN-01, Wilddraw integral antes de seu vídeo; fila FE #496; sem publicação parcial ou mídia protegida","evidencia":"Inventário catálogo 31 jogos visíveis + 2 ocultos; destaques atuais têm capas estáticas. FFmpeg local e motores nativos disponíveis para capturas autorais, silenciosas."},
     "E075": {"dependencia":"Wilddraw integral e quatro controles/dois celulares físicos; teste de festa real pendente"},
     "E076": {"dependencia":"Pilotos publicados e provas físicas/aprovação visual do Nicolas, sem liberar lotes falsamente"},
-    "E077": {"dependencia":"Fila FE #496, aceite nos três aparelhos/formatos; sem invadir trabalho Desktop","evidencia":"Diagnóstico: catálogo já possui categoria/jogadores/favoritos/recentes; falta filtro por conexão e favoritos locais isolados por conta, validar sem overflow."},
+    "E077": {"dependencia":"Fila FE #496, merge humano e prova nos aparelhos; PUT mesma conta concorrente entre aparelhos ainda sem CAS","evidencia":"Favoritos por conta e serialização da sessão, filtros conexão/recentes, Continuar abre menu; 17 focais, tsc, 3/3 GamesPage real desktop/mobile/tablet simulados (troca conta, PUT, filtro composto, abrir jogo e Continuar, sem overflow). Gate integral em execução, review aprovado."},
     "E068": {"dependencia":"Validar 3 aparelhos físicos após integração; fila frontend #496 e merge humano","evidencia":"Antes/depois QA93 no motor real: 9/9 três mesas e três tamanhos simulados, p95 RAF 16,7–16,8ms antes e 16,8ms depois no PC; cinco perfis incluindo auto, estado idêntico e preferência manual intacta; 35 focais; review aprovado, gate integral em execução."},
     "E067": {"dependencia":"-","evidencia":"[Ficha, regras congeladas e diagnóstico](contexto/e067-four-colors-base.md), infra #489 mesclado; base frontend #376/#407 integradas, sem mudança das regras","teste":"32 focais cartas/animação/Copa e seis cenários Chromium (3 modos x 2 viewports), 24 quadros de abertura; sem aceite físico nem autoridade servidor (E072-E074)","rollback":"Reverter isoladamente a documentação; nenhuma mudança de código, jogo, saves ou dados nesta unidade."},
     "E059": {"dependencia":"Wilddraw integral 120/120, backup/restore #130 e gates de publicação; não ativar parcial"},

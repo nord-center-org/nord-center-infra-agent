@@ -104,7 +104,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E075 | Teste de festa | frontend | planejada | — | — | — | — |
 | E076 | Fechar o piloto | frontend | planejada | — | — | — | — |
 | E077 | Biblioteca e navegação | frontend | em-andamento | Bento | `feature-spec-41-e077-biblioteca` | — | 2026-12-31 |
-| E078 | Home com destaques | frontend | planejada | — | — | — | — |
+| E078 | Home com destaques | frontend | em-andamento | Bento | `feature-spec-41-e078-destaques` | — | 2026-12-31 |
 | E079 | Jogar agora e Jogar com amigos | frontend | planejada | — | — | — | — |
 | E080 | Saguão em grupo | frontend | planejada | — | — | — | — |
 | E081 | Tutorial de 15 segundos | frontend | planejada | — | — | — | — |
