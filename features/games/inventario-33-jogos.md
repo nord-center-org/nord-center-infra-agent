@@ -85,3 +85,30 @@ O ID `run` fica na pasta `runGun`; os outros 32 ficam na pasta com o mesmo nome 
 - Nada foi jogado nem medido: fps, memória, peso e tempo até jogar são da etapa 9 (Linha de base), que depende dos aparelhos da etapa 8.
 - Não conferi a qualidade dos bots, a câmera em movimento nem a sala online de cada jogo na prática.
 - O questionário do Wilddraw e o placar dele seguem separados, como o plano manda.
+
+## Revalidação SPEC-41 E007 — 31/12/2026
+
+A matriz acima permanece uma fotografia histórica do commit `23d99ce`: não substituir os números de linhas ou as provas anteriores. O [PR #443](https://github.com/nord-center-org/nord-center-infra-agent/pull/443) entregou essa matriz em Develop (`27f272f`). Reexecutamos a leitura de `JOGOS`, `JOGOS_DA_VITRINE`, `JOGAVEIS` e `MODOS_COPA_RAPIDA` no frontend Develop `73c8d93`, que inclui a publicação do Kart #494 e a consolidação parcial #481:
+
+- 33 IDs distintos, exatamente os 33 da matriz, 33 no registro de jogos jogáveis, nenhum sem entrada; 31 na vitrine e `duelo`/`reliquia` ocultos. Todos declaram 1 a 8 vagas. Não é teste de 8 pessoas físicas.
+- Os três desacordos de modo continuam: `torres` (2 no catálogo/1 no registro), `cozinha` (3/2) e `ritmo` (3/2). A diferença não vira modo funcional por mera documentação.
+- Alterações nas pastas dos jogos desde `23d99ce`: somente `kart` (14 caminhos) e `limiar` (10). O kit comum também recebeu módulos de entrada, preferências, recursos, partículas, etc.; sua presença não prova adoção por todos os motores. Os nomes da matriz continuam os exibidos em `73c8d93`, com as decisões abaixo ainda aguardando a E004.
+
+| ID | Nome publicado em 73c8d93 | P4 aprovada, preparar E004 |
+|---|---|---|
+| `caos` | Fast and Furious | Redline (Apex Run foi candidato anterior, nunca novo ID) |
+| `encaixe` | Tetris | Gridlock |
+| `torres` | Worms | Trench com subtítulo (Trench: Artillery Tactics na candidata) |
+| `arkanoid` | Arkanoid | Quebra-Tijolos (alternativa a Arka-Nord) |
+
+IDs, salas, slots, rankings e favoritos permanecem estáveis. Isto não é liberação jurídica de marcas; a verificação posterior é E345. O frontend da E004 ainda não está mesclado nesta fotografia.
+
+| Jogo | Delta efetivo desde a matriz anterior |
+|---|---|
+| `kart` | #494 publicado no Develop: câmera em perspectiva, oito pistas do registro (`verde`, `deserto`, `neon`, `praia`, `neve`, `vulcao`, `doces`, `espaco`) e opção `aleatoria`; Copa usa `gp`, Grande Prêmio e Arena de Balões continuam modos. Atualizada a configuração, espelho privado e slot `natal-v2`, que não converte nem apaga o legado. A [v63](v63.md) registra CI/CD e QA em Chromium; não é prova de aparelho físico. |
+| `limiar` | #481 adicionou parcialmente arte original do kit, avatar pintado e ajustes de cena/motor. Os quatro modos registrados da matriz permanecem. Isso NÃO publica o Wilddraw integral 120/120: candidato preservado fora de Develop, dependências de banco/ativos e E001 ainda abertas. O atlas fonte pinado não prova que todo kit está no bundle. |
+| Demais 31 | Pastas específicas dos motores sem alteração desde a fotografia anterior; o kit comum e a preparação de sessão podem ter mudado, por isso manter limitações de espelho/mão privada, render e quantidade de jogadores como evidência de código, nunca como teste de hardware/rede. |
+
+Emuladores: permanecem SNES e PS2, com núcleos/licenças próprios; nenhuma evidência nova de PS1, multitap físico ou ROM comercial autorizada. Os dois ocultos continuam fora da vitrine até aceite próprio. Linha de base E009 e pilotos de rede/controle são verificações distintas.
+
+Aceite de inventário E007: IDs, catálogo/registro, ocultos, modos, técnicas/câmeras, bot/entrada, espelho/mão privada e saves na matriz; divergências registradas, delta de Kart e Wilddraw explicitado e nomenclatura P4 vinculada por ID. O painel de aceites E010 deve referenciar este documento; não contabilizar pilotos ou aprimoramentos por esta auditoria.
