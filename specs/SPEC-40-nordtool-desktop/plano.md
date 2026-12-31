@@ -481,7 +481,7 @@ Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11.
 
 **Entrega, parte 2 (31/12, zzNICK):** frontend #570, na branch `feature-spec-40-e020-compactados-002`. O botão Menu do Windows, no explorador, põe "Abrir com o NordTool" no clique com o botão direito dos arquivos compactados, só na conta da pessoa (HKCU, sem administrador). No Windows 11 a entrada fica em "Mostrar mais opções", porque o menu novo só aceita apps empacotados. O exe recebe `--compactado <arquivo>`, também quando já está aberto, e abre o explorador na pasta com o arquivo selecionado. Nada é extraído sem a pessoa apertar Extrair, e um arquivo fora das pastas da pessoa mostra o aviso do explorador. Ligar e desligar usa `sistema.alterar` e se desfaz pelo registro da ponte. **Acréscimo:** tipo novo de desfazer `menu`.
 
-**Acréscimo (01/01, correção 2 da contenção):** frontend #NUM, em rascunho para a revisão do Bento. Todo uso do tar passa por `tar_seguro.rs`:
+**Acréscimo (01/01, correção 2 da contenção):** frontend #574, em rascunho para a revisão do Bento. Todo uso do tar passa por `tar_seguro.rs`:
 - saída lida aos poucos até um teto, tempo máximo e parada a pedido;
 - na extração, todos os nomes conferidos antes, depois a extração numa pasta temporária própria vigiada (20 GB, 20.000 itens e 1 GB livre no disco), a recusa de atalhos e ligações e a publicação sem sobrescrever;
 - na compactação (E021), um arquivo temporário próprio publicado sem sobrescrever.
