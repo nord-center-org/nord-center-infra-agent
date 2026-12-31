@@ -11,6 +11,8 @@
 
 **Kart de Natal publicado em Develop:** [v63 - resgate do Kart de Natal](v63.md). Partes 001-013 integradas; [PR #494](https://github.com/nord-center-org/nord-tool-frontend/pull/494) mesclado, CD Railway verde; aceite autenticado/físico pendente.
 
+**Entrega integral em validação, ainda não publicada:** [registro de paridade de 31/12/2026](../games-paridade-20261231/README.md), com escopo, hashes, testes e bloqueio do backup. Não altera a versão ativa até o aceite da publicação.
+
 ## O que faz
 
 A Central de Jogos do NordTool, no estilo launcher. O Início mostra um carrossel manual com destaques editoriais; a Biblioteca lista o catálogo inteiro com busca, filtros, favoritos e detalhes, e também importa ROMs e ISOs privadas. Na v32, administradores do Nord Games podem publicar cartuchos de Super Nintendo autorizados no catálogo compartilhado. Partidas solo, Modo Tela e celulares como controle usam os fluxos existentes.
