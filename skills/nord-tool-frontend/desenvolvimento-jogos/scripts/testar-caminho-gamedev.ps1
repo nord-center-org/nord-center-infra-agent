@@ -15,14 +15,15 @@ function Esperar-Bloqueio([string]$alvo) {
 }
 try {
   $env:NORD_GAMEDEV = ''
-  $esperado = if ($repo -match '\\OneDrive(\\|$)') { $legado } else { Join-Path $repo 'GameDev' }
+  $esperado = if ($repo -match '\\OneDrive(?: - [^\\]+)?(?:\\|$)') { $legado } else { Join-Path $repo 'GameDev' }
   Esperar-Igual (& $preparar -ConferirPasta) $esperado
   Esperar-Igual (& $preparar -Pasta $legado -ConferirPasta) $legado
   $env:NORD_GAMEDEV = 'D:\GameDev'
   Esperar-Igual (& $preparar -ConferirPasta) $legado
   Esperar-Bloqueio (Join-Path $repo 'outra-pasta')
   Esperar-Bloqueio 'C:\OneDrive\GameDev'
-  Write-Output '5/5 verificações de caminho passaram.'
+  Esperar-Bloqueio 'C:\OneDrive - Empresa\GameDev'
+  Write-Output '6/6 verificações de caminho passaram.'
 } finally {
   $env:NORD_GAMEDEV = $envAntes
 }

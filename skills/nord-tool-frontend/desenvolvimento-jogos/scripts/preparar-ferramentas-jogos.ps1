@@ -12,10 +12,10 @@ $raizInfra = (Test-Path -LiteralPath (Join-Path $repo '.git')) -and (Test-Path -
 $localInfra = Join-Path $repo 'GameDev'
 if ([string]::IsNullOrWhiteSpace($Pasta)) {
   # Em uma skill copiada ou clone dentro do OneDrive, conserva o alias local legado.
-  $Pasta = if ($raizInfra -and $repo -notmatch '\\OneDrive(\\|$)') { $localInfra } else { 'D:\GameDev' }
+  $Pasta = if ($raizInfra -and $repo -notmatch '\\OneDrive(?: - [^\\]+)?(?:\\|$)') { $localInfra } else { 'D:\GameDev' }
 }
 $Pasta = [IO.Path]::GetFullPath($Pasta).TrimEnd('\', '/')
-if ($Pasta -match '\\OneDrive(\\|$)') { throw 'Use uma pasta fora do OneDrive.' }
+if ($Pasta -match '\\OneDrive(?: - [^\\]+)?(?:\\|$)') { throw 'Use uma pasta fora do OneDrive.' }
 $comparacao = [StringComparison]::OrdinalIgnoreCase
 if ($Pasta.Equals($repo, $comparacao) -or $Pasta.StartsWith($repo + [IO.Path]::DirectorySeparatorChar, $comparacao)) {
   if (-not $raizInfra -or -not $Pasta.Equals($localInfra, $comparacao)) { throw 'Dentro da infra, use somente a pasta GameDev ignorada pelo Git.' }
