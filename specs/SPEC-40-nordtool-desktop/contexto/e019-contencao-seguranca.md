@@ -1,0 +1,10 @@
+# E019 — Contenção temporária de segurança
+
+Em 31/12, revisão cruzada #566 (comentário 8266807833) apontou seleção antiga acionável durante troca de pasta, cópia com verificação não atômica e desfazer por caminho sem a autorização de lixeira/identidade. O #566 foi mesclado no head original 6e17540, sem esses ajustes. A E019 foi registrada como concluída no #579; isto **não representa aceite da escrita** enquanto a correção está pendente. Contenção reversível isolada: não altera arquivos do usuário, não executa lixeira, não altera configuração do banco ou serviços.
+
+- Manter leitura, abas, prévia e abertura permitida via lista positiva; vincular resposta da pasta à aba/caminho/versão para impedir conteúdo antigo acionável durante carregamento.
+- Pausar copiar/mover/renomear/lixeira e desfazer de arquivos na UI e no comando nativo; retirar temporariamente capability de ações; manter outros comandos de desfazer do Exe.
+- A correção definitiva (Helena) deve implementar reserva atômica de destino, limpeza somente dos itens próprios, identidade do alvo, autorização específica de lixeira, serialização/seleção e regressão do painel sob resposta atrasada. Reativar escrita somente após revisão e CI/Windows verdes; E020 não deve ser promovida antes disso.
+- Ação preventiva: não há evidência de perda de dados. Usuário orientado a não usar ações afetadas na versão anterior até atualização. Nenhum teste realiza ação sobre arquivos reais.
+
+Rollback do hotfix somente depois da correção completa comprovada. Provas em andamento.
