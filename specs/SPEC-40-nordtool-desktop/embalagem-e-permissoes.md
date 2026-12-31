@@ -9,12 +9,13 @@ Etapa 2 da SPEC-40. Registra, para cada uma das 115 etapas, em que embalagem a f
 | **Exe** | programa do Windows, em Tauri 2 | roda de verdade |
 | **Web** | o site | aparece como painel, com o estado do PC e o aviso "só no programa do Windows" |
 | **Apk** | o app Android | igual ao Web, e com as funções próprias do celular (E013, E114) |
+| **Exe, Web e Apk** | as três, completas | a função não depende do Windows (camada 1 do spec) |
 
 Na tabela, "Exe" quer dizer que a função roda no Exe e aparece como painel no Web e no Apk, como manda o princípio 1 do [spec.md](spec.md).
 
 ## Permissões
 
-Lista fechada. Uma permissão nova só entra por PR que muda este arquivo, com o motivo.
+Lista fechada, com 24 permissões. Uma permissão nova só entra por PR que muda este arquivo, com o motivo.
 
 | Permissão | O que libera | Cuidado |
 |---|---|---|
@@ -40,22 +41,24 @@ Lista fechada. Uma permissão nova só entra por PR que muda este arquivo, com o
 | `navegador` | guardar dados no navegador (service worker e IndexedDB) | por conta; sai ao sair da conta |
 | `android.notificacao` | notificação do app Android | a pessoa pode desligar |
 | `android.acessibilidade` | despachar gestos pelo serviço de acessibilidade | a pessoa liga à mão; não lê a tela |
+| `android.sobrepor` | mostrar o botão flutuante e os marcadores sobre outros apps | Parar sempre visível |
+| `android.servico` | serviço em primeiro plano, com notificação visível enquanto roda | a notificação leva o Parar |
 
 ## Por etapa
 
 Cada PR de etapa confere a linha dela e, se a implementação pedir outra permissão, muda a linha no mesmo PR.
 
-| Etapa | Fase | Embalagem | Permissões |
-|---|---|---|---|
+| Etapa | Título | Fase | Embalagem | Permissões |
+|---|---|---|---|---|
 | E001 | Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | Fase 0 | Exe | `cofre`, `nuvem` |
 | E002 | Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | Fase 0 | Exe | só registro |
-| E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | Fase 0 | Exe | só tela |
+| E003 | Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | Fase 0 | Exe, Web e Apk | só tela |
 | E004 | Medir no CI o peso e o consumo de cada módulo em todo PR | Fase 0 | Exe | só CI |
 | E005 | Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | Fase 0 | Exe | `rede`, `arq.escrever` |
 | E006 | Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | Fase 0 | Exe | `atalho`, `sistema.alterar` |
 | E007 | Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | Fase 0 | Exe | é a própria ponte |
 | E008 | Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | Fase 0 | Exe | `admin` |
-| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | Fase 0 | Exe | só registro |
+| E009 | Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | Fase 0 | Exe, Web e Apk | só registro |
 | E010 | Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | Fase 0 | Exe | só registro |
 | E011 | Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | Fase 0 | Exe | `motor`, `arq.escrever` |
 | E012 | Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | Fase 0 | Exe | só CI |
@@ -75,13 +78,13 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 | E026 | Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga | Fase 1 | Exe | `nuvem`, `arq.ler`, `arq.escrever`, `arq.lixeira` |
 | E027 | Link de compartilhamento de arquivo ou pasta com prazo | Fase 1 | Exe | `nuvem`, `arq.ler` |
 | E028 | Pular para uma pasta recente nas janelas Abrir e Salvar (opcional) | Fase 1 | Exe | `janelas`, `entrada` |
-| E029 | Limpeza de cache e temporários com prévia item a item e registro | Fase 2 | Exe | `arq.ler`, `arq.lixeira` |
+| E029 | Limpeza de cache e temporários com prévia item a item e registro | Fase 2 | Exe | `arq.ler`, `arq.lixeira`, `admin` |
 | E030 | Desinstalador com busca de resíduos revisável e em lote | Fase 2 | Exe | `sistema.ler`, `arq.lixeira`, `admin` |
-| E031 | Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | Fase 2 | Exe | `sistema.ler`, `sistema.alterar` |
+| E031 | Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | Fase 2 | Exe | `sistema.ler`, `sistema.alterar`, `admin` |
 | E032 | Atualizador de programas sobre o WinGet, com prévia | Fase 2 | Exe | `motor`, `rede`, `admin` |
 | E033 | Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | Fase 2 | Exe | `sistema.alterar`, `admin` |
 | E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | Fase 2 | Exe | `sistema.ler` |
-| E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | Fase 3 | Exe | `processos` |
+| E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | Fase 3 | Exe | `processos`, `admin` |
 | E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | Fase 3 | Exe | `clip`, `arq.escrever` |
 | E037 | Colar limpo ou formatado e atalhos de texto | Fase 3 | Exe | `clip`, `entrada` |
 | E038 | OCR de tela para o clipboard ou uma nota, sem internet | Fase 3 | Exe | `tela`, `clip` |
@@ -113,22 +116,22 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 | E064 | Remapear o teclado com backup e desfazer | Fase 5 | Exe | `sistema.alterar`, `admin` |
 | E065 | Botões do mouse por programa, com camadas e macros | Fase 5 | Exe | `entrada`, `processos` |
 | E066 | Painel de periféricos de mouse, teclado e headset | Fase 5 | Exe | `usb`, `sistema.ler` |
-| E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | Fase 6 | Exe | `arq.ler`, `arq.escrever`, `motor` |
-| E068 | OCR de PDF sem internet e assinatura simples | Fase 6 | Exe | `arq.ler`, `arq.escrever`, `motor` |
-| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | Fase 6 | Exe | `arq.ler` |
-| E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | Fase 6 | Exe | `arq.escrever` |
+| E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | Fase 6 | Exe, Web e Apk | `arq.ler`, `arq.escrever`, `motor` |
+| E068 | OCR de PDF sem internet e assinatura simples | Fase 6 | Exe, Web e Apk | `arq.ler`, `arq.escrever`, `motor` |
+| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | Fase 6 | Exe, Web e Apk | `arq.ler` |
+| E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | Fase 6 | Exe, Web e Apk | `arq.escrever` |
 | E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | Fase 6 | Exe | `arq.ler`, `arq.escrever` |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | Fase 6 | Exe | `arq.ler`, `motor` |
 | E073 | Conversor de mídia com predefinições e fila | Fase 6 | Exe | `arq.ler`, `arq.escrever`, `motor` |
-| E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | Fase 6 | Exe | `arq.ler`, `arq.escrever` |
+| E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | Fase 6 | Exe, Web e Apk | `arq.ler`, `arq.escrever` |
 | E075 | Gravador de tela, webcam e microfone, com cenas básicas e replay | Fase 6 | Exe | `tela`, `midia`, `arq.escrever`, `motor` |
 | E076 | Integração com o OBS instalado para o uso avançado | Fase 6 | Exe | `processos`, `rede.local` |
-| E077 | Visualizador DXF com camadas, zoom e medição de distância e área | Fase 7 | Exe | `arq.ler` |
-| E078 | Leitura de DWG no mesmo visualizador | Fase 7 | Exe | `arq.ler`, `motor` |
-| E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | Fase 7 | Exe | `arq.ler`, `arq.escrever`, `nuvem` |
-| E080 | Visualizador IFC com as propriedades dos elementos | Fase 7 | Exe | `arq.ler` |
-| E081 | Comparar revisões de planta, sobrepondo versões e destacando a diferença | Fase 7 | Exe | `arq.ler` |
-| E082 | Croqui 2D leve sobre a planta, para medição | Fase 7 | Exe | `arq.escrever` |
+| E077 | Visualizador DXF com camadas, zoom e medição de distância e área | Fase 7 | Exe, Web e Apk | `arq.ler` |
+| E078 | Leitura de DWG no mesmo visualizador | Fase 7 | Exe, Web e Apk | `arq.ler`, `motor` |
+| E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | Fase 7 | Exe, Web e Apk | `arq.ler`, `arq.escrever`, `nuvem` |
+| E080 | Visualizador IFC com as propriedades dos elementos | Fase 7 | Exe, Web e Apk | `arq.ler` |
+| E081 | Comparar revisões de planta, sobrepondo versões e destacando a diferença | Fase 7 | Exe, Web e Apk | `arq.ler` |
+| E082 | Croqui 2D leve sobre a planta, para medição | Fase 7 | Exe, Web e Apk | `arq.escrever` |
 | E083 | Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões | Fase 7 | Exe | `processos`, `arq.ler`, `arq.escrever` |
 | E084 | Espelhar e controlar o Android no PC, com áudio e gravação | Fase 8 | Exe | `usb`, `motor`, `arq.escrever` |
 | E085 | Gerenciar APKs e arquivos do celular: instalar, listar e transferir | Fase 8 | Exe | `usb`, `motor`, `arq.ler`, `arq.escrever` |
@@ -138,7 +141,7 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 | E089 | Transferência de arquivos e chat dentro da sessão remota | Fase 8 | Exe | `rede.local`, `arq.ler`, `arq.escrever` |
 | E090 | Clientes OpenVPN e WireGuard com perfis importados e painel do Tailscale | Fase 8 | Exe | `motor`, `rede`, `admin` |
 | E091 | Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação | Fase 8 | Exe | `sistema.ler` |
-| E092 | Teste de rede com ping, velocidade, histórico e diagnóstico guiado | Fase 8 | Exe | `rede` |
+| E092 | Teste de rede com ping, velocidade, histórico e diagnóstico guiado | Fase 8 | Exe, Web e Apk | `rede` |
 | E093 | Telefonia SIP embutida | Fase 8 | Exe | `rede`, `midia` |
 | E094 | Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar | Fase 9 | Exe | `rede` |
 | E095 | Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL | Fase 9 | Exe | `rede`, `arq.ler`, `arq.escrever` |
@@ -154,11 +157,11 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 | E105 | Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada | Fase 10 | Exe | `usb`, `arq.ler`, `arq.escrever`, `admin` |
 | E106 | Painel de monitor seguro: resolução, escala, frequência e perfis por monitor | Fase 10 | Exe | `sistema.alterar` |
 | E107 | Resolução personalizada, com backup e restauração | Fase 10 | Exe | `sistema.alterar`, `admin` |
-| E108 | Voz e vídeo no chat da equipe do NordTool | Fase 11 | Exe | `midia`, `nuvem` |
+| E108 | Voz e vídeo no chat da equipe do NordTool | Fase 11 | Exe, Web e Apk | `midia`, `nuvem` |
 | E109 | Compartilhar a tela em reunião da equipe a partir do exe | Fase 11 | Exe | `tela`, `nuvem` |
 | E110 | IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso | Fase 11 | Exe | `arq.ler`, `motor` |
 | E111 | Painéis de integração: Defender, cofre de senhas e contas conectadas | Fase 11 | Exe | `sistema.ler`, `nuvem` |
 | E112 | Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | Fase 11 | Exe | definidas na E015, programa por programa (P7) |
 | E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | Fase 11 | Exe | só registro |
-| E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | Fase 5 | Apk | `android.acessibilidade`, `android.notificacao` |
+| E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | Fase 5 | Apk | `android.acessibilidade`, `android.sobrepor`, `android.servico` |
 | E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | Fase 0 | Web e Apk | `navegador` |
