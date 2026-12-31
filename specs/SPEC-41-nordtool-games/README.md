@@ -66,18 +66,18 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E037 | Fim de partida | frontend | planejada | — | — | — | — |
 | E038 | Contrato de sessão | backend, frontend | em-andamento | Bento | `feature-spec-41-e038-sessao` | — | 2026-12-31 |
 | E039 | Salas que não somem | backend, frontend | planejada | — | — | — | — |
-| E040 | Entrar por link | backend, frontend | planejada | — | — | — | — |
-| E041 | Lista de salas e amigos | backend, frontend | planejada | — | — | — | — |
-| E042 | Ciclo de vida | backend, frontend | planejada | — | — | — | — |
-| E043 | Turnos e informação privada | backend, frontend | planejada | — | — | — | — |
-| E044 | Tempo real | backend, frontend | planejada | — | — | — | — |
+| E040 | Entrar por link | backend, frontend | em-andamento | Bento | `feature-spec-41-e040-convite` | — | 2026-12-31 |
+| E041 | Lista de salas e amigos | backend, frontend | em-andamento | Bento | `feature-spec-41-e041-lista-salas` | — | 2026-12-31 |
+| E042 | Ciclo de vida | backend, frontend | em-andamento | Bento | `feature-spec-41-e042-ciclo-sala` | — | 2026-12-31 |
+| E043 | Turnos e informação privada | backend, frontend | em-andamento | Bento | `feature-spec-41-e043-turnos-privados` | — | 2026-12-31 |
+| E044 | Tempo real | backend, frontend | em-andamento | Bento | `feature-spec-41-e044-tempo-real` | — | 2026-12-31 |
 | E045 | Conexão entre redes | backend, frontend | planejada | — | — | — | — |
-| E046 | Presença e bots | backend, frontend | planejada | — | — | — | — |
-| E047 | Espectador | backend, frontend | planejada | — | — | — | — |
+| E046 | Presença e bots | backend, frontend | em-andamento | Bento | `feature-spec-41-e046-presenca` | — | 2026-12-31 |
+| E047 | Espectador | backend, frontend | em-andamento | Bento | `feature-spec-41-e047-espectador` | — | 2026-12-31 |
 | E048 | Segurança e economia | backend, frontend | planejada | — | — | — | — |
 | E049 | Piloto de rede | backend, frontend | planejada | — | — | — | — |
 | E050 | Prova comparativa curta | frontend | planejada | — | — | — | — |
-| E051 | Nord Kart Deluxe — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E051 | Nord Kart Deluxe — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e051-kart-base` | — | 2026-12-31 |
 | E052 | Nord Kart Deluxe — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E053 | Nord Kart Deluxe — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E054 | Nord Kart Deluxe — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
