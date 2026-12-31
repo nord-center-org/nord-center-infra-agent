@@ -9,7 +9,7 @@
 | Repositórios | nord-tool-scripts-sql, nord-tool-backend, nord-tool-frontend |
 | Onde no app | Individual > Games (`/gestao/games`) |
 
-**Entrega em andamento:** [v63 - resgate do Kart de Natal](v63.md). Partes 001–013 integradas na sequência de entrega; o [PR #494](https://github.com/nord-center-org/nord-tool-frontend/pull/494) está verde e aguarda merge humano e validação em Develop.
+**Kart de Natal publicado em Develop:** [v63 - resgate do Kart de Natal](v63.md). Partes 001-013 integradas; [PR #494](https://github.com/nord-center-org/nord-tool-frontend/pull/494) mesclado, CD Railway verde; aceite autenticado/físico pendente.
 
 ## O que faz
 
