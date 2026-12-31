@@ -1,10 +1,10 @@
 # E005 — Inventário de procedência dos ativos (diagnóstico)
 
-Base efetivamente inspecionada: frontend `develop` `73c8d93`, 31/12/2026. Os hashes abaixo são do arquivo versionado, não de uma imagem de referência nem de cache. Este registro **não libera** arquivos pendentes, **não é conclusão da E005** e não altera o Deploy atual. A aprovação de uma capa visual não prova autoria ou licença de distribuição. O inventário anterior da SPEC-37 confirma a lacuna.
+Base efetivamente inspecionada: frontend `develop` `73c8d93`, 31/12/2026. Os hashes abaixo são dos blobs Git versionados (SHA-256 dos bytes, sem conversão CRLF), não de uma imagem de referência nem de cache. Total auditado: 3.299.702 bytes. Este registro **não libera** arquivos pendentes, **não é conclusão da E005** e não altera o Deploy atual. A aprovação de uma capa visual não prova autoria ou licença de distribuição. O inventário anterior da SPEC-37 confirma a lacuna.
 
 | ID estável | Caminho relativo | Bytes | SHA-256 | Último commit na base | Situação de procedência |
 |---|---|---:|---|---|---|
-| `run` | `public/games-player/capas/1945-esquadrao.svg` | 4993 | `41900a1528820c624461d82f3d2c263e99b28b1ee70c905b3e3ece4b6eb802b7` | `8e85bd0` | Autoral declarado no #372; verificar associação/licença/cache |
+| `run` | `public/games-player/capas/1945-esquadrao.svg` | 4956 | `f99bc522f00b3a778328a9a293ab9eedc7d402ab29de953a20ce23156300871f` | `8e85bd0` | Autoral declarado no #372; verificar associação/licença/cache |
 | `arkanoid` | `public/games-player/capas/arkanoid.jpg` | 121355 | `453210599b284849b341aa492c8936af8801c3096146eb76d7c7fe63ac530f1a` | `23eb087` | Origem/licença não demonstradas; substituir ou comprovar antes do aceite |
 | `batata` | `public/games-player/capas/batata.jpg` | 36903 | `5fe17ddc9980aca69b0cb8d7d562d731a053da635a46a3032608fb2acf736835` | `23eb087` | Origem/licença não demonstradas; substituir ou comprovar antes do aceite |
 | `bombas` | `public/games-player/capas/bombas.jpg` | 132887 | `723279f50b71c32ab0e489cfa91e7f4d2d0ff98bcbce0dc196d671a51d70db17` | `23eb087` | Origem/licença não demonstradas; substituir ou comprovar antes do aceite |
