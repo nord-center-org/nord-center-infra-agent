@@ -130,9 +130,12 @@ Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Wi
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** `src-tauri/` no frontend (P2), com o mesmo build do Web embutido no exe. O login volta pelo token do aparelho, como no app Android (`/auth/aparelho/entrar`), e o token fica no Gerenciador de Credenciais do Windows pelos comandos `cofre_ler`, `cofre_gravar` e `cofre_apagar`. A senha nunca vai para o cofre. Sair da conta desconecta o aparelho e limpa o cofre.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** no Railway, serviço do backend, acrescentar `http://tauri.localhost` (a origem da tela dentro do exe no Windows) à variável `NORD_CORS_ORIGINS`, separada por vírgula, sem apagar as outras. Conferir: no exe, a tela de login entra sem erro de rede. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -165,6 +168,17 @@ Dividir o arquivo principal do NordTool para cada tela carregar só quando for a
 Medir no CI o peso e o consumo de cada módulo em todo PR.
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Como ficou:** o peso foi resolvido nesta etapa, e o consumo do exe ficou para depois.
+
+- **Peso:** `scripts/peso-modulos.mjs` no frontend mede em todo PR, pelo manifesto do build, o JS e o CSS gzip da base da app e o que cada página sob demanda acrescenta a ela. A tabela vai para o resumo do job "Lint, Build & Testes".
+- **Orçamento:** fica em `scripts/orcamento-modulos.json`:
+  - base até 330 kB (313,7 kB em 31/12);
+  - módulo até 200 kB;
+  - 10 exceções nomeadas com o peso de 31/12 mais 5%.
+
+  Por enquanto o orçamento só avisa, como o dos games. O `--estrito` o torna bloqueante.
+- **Consumo do exe:** a memória e a CPU com o hub parado e o tempo de abrir (princípio 9) ficam para o job do Windows (E012), depois que o exe da E001 entrar no develop.
 
 **Execução:**
 
@@ -228,6 +242,16 @@ Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** `scripts/licencas.mjs` no frontend classifica a licença de cada dependência de produção do `package-lock.json` e, com `--cargo`, dos crates do `src-tauri`. A classificação tem três níveis:
+
+- **Permitida:** MIT, Apache, BSD e similares.
+- **A revisar:** LGPL, MPL e pacotes sem licença declarada. Passam só com o motivo registrado em `licencas-excecoes.json`.
+- **Proibida:** GPL, AGPL e SSPL. Reprovam sempre.
+
+O passo "Licenças das dependências" roda no job de vulnerabilidades do pipeline e no `scripts/verificar.sh`. O build grava `creditos.json`, que a tela **Configurações → Sobre → Créditos e licenças** (`/creditos`) mostra com busca e contagem por licença no Web, no Apk e no Exe.
+
+Ainda não há motor externo integrado. Cada motor entra pelo contrato da E011, que exige o nome, a versão, a licença e o hash. O inventário da pasta de referências do Nicolas fica para quando a pasta estiver no Remote Control do PC Lugia.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
@@ -252,6 +276,15 @@ Definir o contrato comum dos motores externos (entrada, progresso, cancelar, err
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o contrato v1 está em `scripts/motores/contrato.mjs` no frontend.
+
+- **Manifesto `motor.json`:** id, nome, versão, licença SPDX, fonte https oficial, sha256 do executável, executável relativo, permissões da lista da E002 e tempo máximo.
+- **Processo separado:** o motor roda numa pasta temporária só da tarefa (`NORDTOOL_TEMP`), apagada sempre, e recebe só o `PATH` e essa pasta no ambiente.
+- **Entrada e cancelamento:** uma linha JSON no stdin. O motor tem 5 s para sair depois do pedido de cancelar e, se não sair, é morto. O mesmo vale ao passar do tempo máximo.
+- **Saída:** eventos JSON por linha no stdout (progresso, aviso, resultado e erro, com códigos fechados). Qualquer outra coisa é erro `CONTRATO`.
+- **Executor de referência:** `scripts/motores/executar.mjs`.
+- **Testes obrigatórios:** `tests/motores-contrato.test.mjs`, com o motor falso. Todo motor novo passa por eles, e o anfitrião em Rust do exe, que entra com o primeiro motor do Windows, segue os mesmos casos.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
@@ -264,11 +297,20 @@ Criar o job de CI no Windows, com máquina virtual descartável para testar as a
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o job "Exe Windows" (`.github/workflows/exe-windows.yml` no frontend) roda num runner Windows descartável do GitHub, que começa limpo e some no fim.
+
+- **Testes:** roda os testes de contrato dos motores e o `cargo test` do exe com `--include-ignored`. Teste em Rust que mexe no sistema leva `#[ignore]` e só roda ali.
+- **Instalador:** gera o instalador NSIS e o publica como artefato `nordtool-windows`.
+- **Prova:** passou em 9 min, com instalador de 18 MB, no rascunho #501, que juntou E001, E011 e o job.
+- **Consumo do exe:** a memória e a CPU com o hub parado e o tempo de abrir, que vieram da E004, entram neste job numa parte seguinte.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** no GitHub do frontend, em Settings → Secrets and variables → Actions → **Variables**, criar `NORDTOOL_API_URL` com a URL pública da API, a mesma do `VITE_API_BASE_URL` do Railway. Não é segredo. Conferir: o job "Exe Windows" do develop gera o instalador, e o login funciona nele. **Confirmado:** pendente
+3. 🤖 Medir no job o tempo de abrir e a memória e a CPU do exe parado, contra o princípio 9.
 
-**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas. O job gera o exe da E001 como artefato, e no PC do Nicolas ele abre, entra, fecha e abre de novo já logado (o login depende do passo 👤 do CORS da E001).
 
 ## E013 — Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe
 
