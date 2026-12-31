@@ -325,6 +325,7 @@ Arkanoid tem tabuleiros 3D dispostos em grade responsiva, preservando trajetóri
 | [v59](v59.md) | 2026-12-16 | Worms em 3D e lote final | feature-games-release-v59 | Publicado no Develop |
 | [v61](v61.md) | 2026-12-16 | Entrada direta, analógico, UNO, Dominó e capa do 1945 | feature-games-v61 | PRs de frontend e infra |
 | [v62](v62.md) | 2026-12-28 | Wilddraw: combate em movimento (parte 001) | feature-games-v62 | PRs de frontend e infra |
+| [v66](v66.md) | 2026-12-31 | Wilddraw: rodada 2 integral, 120 respostas (preparação, não publicado) | feature-games-v66 | PRs de SQL, backend, frontend e infra em integração |
 | [v65](v65.md) | 2026-12-29 | Espectador nas salas nativas (servidor) | feature-games-v65 | PRs de backend e infra |
 | [v64](v64.md) | 2026-12-29 | Wilddraw: avatar pintado original | feature-games-v64 | PRs de frontend e infra |
 
