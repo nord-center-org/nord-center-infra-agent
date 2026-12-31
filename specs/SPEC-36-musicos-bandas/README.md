@@ -1,4 +1,4 @@
-# SPEC-36 — Músicos: bandas, palco e VS
+# SPEC-36 — Músicos: bandas, palco e VS · 0%
 
 | Campo | Valor |
 |---|---|

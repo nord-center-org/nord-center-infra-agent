@@ -1,4 +1,4 @@
-# SPEC-30 — Obras: pré-obra, viabilidade, orçamento e projetos com fila de liberação
+# SPEC-30 — Obras: pré-obra, viabilidade, orçamento e projetos com fila de liberação · 0%
 
 | Campo | Valor |
 |---|---|

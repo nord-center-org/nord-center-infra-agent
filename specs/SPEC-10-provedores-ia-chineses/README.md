@@ -1,4 +1,4 @@
-# SPEC-10 — Provedores de IA chineses
+# SPEC-10 — Provedores de IA chineses · 60%
 
 | Campo | Valor |
 |---|---|

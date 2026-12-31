@@ -1,12 +1,13 @@
 import { constants } from "node:fs";
 import { lstat, open, readdir, realpath } from "node:fs/promises";
 import path from "node:path";
-import { MAX_CONTEXT_CHARS } from "./contexto.js";
 import { INFRA_ROOT, PROJECT_NAMES, type ProjectName } from "./projects.js";
 
 export const FEATURE_SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const VERSION_FILE = /^v([1-9]\d*)\.md$/;
 const COLLECTION_FILE = /^[a-z0-9]+(?:-[a-z0-9]+)*\.postman_collection\.json$/;
+/** Limite do contexto de uma feature; o do projeto subiu para 120 mil (ADR-021), este fica em 100 mil. */
+const MAX_CONTEXT_CHARS = 100_000;
 const MAX_FILE_BYTES = MAX_CONTEXT_CHARS * 4;
 
 function inside(root: string, file: string) {

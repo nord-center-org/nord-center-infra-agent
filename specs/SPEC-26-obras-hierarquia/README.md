@@ -1,4 +1,4 @@
-# SPEC-26 — Obras: hierarquia cadastrável e Escadinha configurável
+# SPEC-26 — Obras: hierarquia cadastrável e Escadinha configurável · 0%
 
 | Campo | Valor |
 |---|---|

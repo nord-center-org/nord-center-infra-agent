@@ -1,4 +1,4 @@
-# SPEC-03 — Atualização de plataforma e vulnerabilidades bloqueantes
+# SPEC-03 — Atualização de plataforma e vulnerabilidades bloqueantes · 50%
 
 | Campo | Valor |
 |---|---|

@@ -1,4 +1,4 @@
-# SPEC-25 — Modo pessoal (B2C) e troca para empresa
+# SPEC-25 — Modo pessoal (B2C) e troca para empresa · 0%
 
 | Campo | Valor |
 |---|---|

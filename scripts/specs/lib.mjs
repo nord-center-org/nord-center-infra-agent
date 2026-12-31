@@ -15,7 +15,7 @@ const TAMANHO_BARRA = 10;
 
 const VAZIOS = new Set(["", "—", "–", "-"]);
 const RE_ID_SPEC = /^SPEC-\d{2}$/;
-const RE_ID_ETAPA = /^E\d{2}$/;
+const RE_ID_ETAPA = /^E\d{2,3}$/;
 const RE_DATA = /^\d{4}-\d{2}-\d{2}$/;
 const RE_PLANO_APROVADO = /^aprovado (\d{4}-\d{2}-\d{2}) por (\S.*)$/;
 const RE_PR = /https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+/g;
@@ -289,7 +289,7 @@ export function erroBranchEtapa(branch, idSpec, idEtapa) {
 
 /** Etapas (ou outras branches) que citam uma etapa: "x-spec-01-e03-y" → { spec: "SPEC-01", etapa: "E03" }. */
 export function etapaDaBranch(branch) {
-  const m = /(?:^|-)spec-(\d{2})-e(\d{2})(?:-|$)/.exec(branch);
+  const m = /(?:^|-)spec-(\d{2})-e(\d{2,3})(?:-|$)/.exec(branch);
   return m ? { spec: `SPEC-${m[1]}`, etapa: `E${m[2]}` } : null;
 }
 
@@ -344,6 +344,30 @@ export function progressoDaSpec(ficha) {
   return `${"▰".repeat(cheias)}${"▱".repeat(TAMANHO_BARRA - cheias)} ${feitas}/${validas.length}${andando ? ` · ${andando} em andamento` : ""}`;
 }
 
+/** Percentual de etapas concluídas, sem as descartadas, arredondado para baixo (100% só com tudo entregue). null sem plano. */
+export function percentualDaSpec(ficha) {
+  if (!ficha) return null;
+  const validas = ficha.etapas.filter(e => e.status !== "descartada");
+  if (validas.length === 0) return null;
+  return Math.floor((100 * validas.filter(e => e.status === "concluida").length) / validas.length);
+}
+
+const RE_PERCENTUAL_TITULO = /\s·\s\d{1,3}%$/;
+/** Título sem o percentual do fim: "SPEC-40 — Desktop · 12%" → "SPEC-40 — Desktop". */
+export const tituloSemPercentual = titulo => String(titulo ?? "").trim().replace(RE_PERCENTUAL_TITULO, "").trim();
+
+/** Título com o progresso no fim, para ficar visível na ficha e no painel: "SPEC-40 — Desktop · 12%". Sem plano, sem percentual. */
+export function tituloComPercentual(titulo, ficha) {
+  const base = tituloSemPercentual(titulo);
+  const p = percentualDaSpec(ficha);
+  return p === null ? base : `${base} · ${p}%`;
+}
+
+/** Texto da ficha com o título (linha "# …") trocado pelo título com o percentual atual. */
+export function fichaComTitulo(texto, ficha) {
+  return String(texto).replace(/^# (.+)$/m, (linha, titulo) => `# ${tituloComPercentual(titulo, ficha)}`);
+}
+
 /** Linha de resumo do catálogo, contada pelas situações calculadas. */
 export function resumoDoCatalogo(situacoes, fichas) {
   const contar = prefixo => [...situacoes.values()].filter(s => s.startsWith(prefixo)).length;
@@ -361,6 +385,8 @@ export function validarFicha(ficha, pasta) {
   if (!idPasta) erros.push(`${onde}: nome da pasta fora do padrão SPEC-NN-<slug>.`);
   if (ficha.id !== idPasta) erros.push(`${onde}: campo ID "${ficha.id}" diferente da pasta (${idPasta ?? "?"}).`);
   if (!ficha.titulo.startsWith(`${ficha.id} — `)) erros.push(`${onde}: o título deve começar com "${ficha.id} — ".`);
+  const tituloEsperado = tituloComPercentual(ficha.titulo, ficha);
+  if (ficha.titulo !== tituloEsperado) erros.push(`${onde}: o título deve mostrar o progresso: "${tituloEsperado}". Rode: node scripts/specs/specs.mjs catalogo`);
   if (!TIPOS.includes(ficha.tipo)) erros.push(`${onde}: Tipo "${ficha.tipo}" inválido (use ${TIPOS.join(" ou ")}).`);
   if (ficha.plano.bruto !== "pendente" && !ficha.plano.aprovado) erros.push(`${onde}: Plano deve ser "pendente" ou "aprovado AAAA-MM-DD por <login>".`);
   for (const id of ficha.bloqueadaPor) {
@@ -427,10 +453,12 @@ export function validarCatalogo(catalogo, fichas) {
     }
     const situacao = situacaoDaSpec(ficha, concluidas, { incorporada });
     const progresso = incorporada ? "—" : progressoDaSpec(ficha);
-    calculados.set(spec.id, { situacao, progresso });
+    const titulo = ficha ? tituloComPercentual(spec.titulo, ficha) : spec.titulo;
+    calculados.set(spec.id, { situacao, progresso, titulo });
     if (spec.situacao !== situacao || spec.progresso !== progresso) {
       erros.push(`${ref}: o catálogo diz "${spec.situacao}" e "${spec.progresso}", mas as etapas dizem "${situacao}" e "${progresso}". Rode: node scripts/specs/specs.mjs catalogo`);
     }
+    if (spec.titulo !== titulo) erros.push(`${ref}: o nome no catálogo deve mostrar o progresso: "${titulo}". Rode: node scripts/specs/specs.mjs catalogo`);
   }
   for (const pasta of fichas.keys()) if (!pastasCitadas.has(pasta)) erros.push(`specs/${pasta}/: pasta sem linha no catálogo ${ARQUIVO_CATALOGO}.`);
   const resumo = resumoDoCatalogo(new Map([...calculados].map(([id, c]) => [id, c.situacao])), fichas);
@@ -555,8 +583,9 @@ export function catalogoAtualizado(texto, catalogo, calculados, resumo) {
   let novo = texto;
   for (const spec of catalogo.specs) {
     const calculado = calculados.get(spec.id);
-    if (!calculado || (calculado.situacao === spec.situacao && calculado.progresso === spec.progresso)) continue;
+    if (!calculado || (calculado.situacao === spec.situacao && calculado.progresso === spec.progresso && (calculado.titulo ?? spec.titulo) === spec.titulo)) continue;
     const c = [...spec.celulas];
+    if (calculado.titulo) c[1] = calculado.titulo;
     c[5] = calculado.situacao;
     c[6] = calculado.progresso;
     novo = trocarLinha(novo, spec.indice, linhaDeTabela(c));

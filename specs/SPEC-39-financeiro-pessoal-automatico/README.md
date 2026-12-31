@@ -1,4 +1,4 @@
-# SPEC-39 — Gestão financeira pessoal automática
+# SPEC-39 — Gestão financeira pessoal automática · 81%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 

@@ -1,4 +1,4 @@
-# SPEC-20 — Privacidade e LGPD
+# SPEC-20 — Privacidade e LGPD · 33%
 
 | Campo | Valor |
 |---|---|

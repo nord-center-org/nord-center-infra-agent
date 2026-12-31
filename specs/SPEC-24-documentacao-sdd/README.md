@@ -1,4 +1,4 @@
-# SPEC-24 — Documentação das funcionalidades no padrão SDD (na infra)
+# SPEC-24 — Documentação das funcionalidades no padrão SDD (na infra) · 27%
 
 | Campo | Valor |
 |---|---|

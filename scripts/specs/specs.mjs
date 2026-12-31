@@ -25,7 +25,7 @@ const AJUDA = `Registro de specs (policies/specs.md)
   proximo SPEC-NN ENN               mostra os passos da etapa e para no primeiro 👤 sem confirmação (saída 3)
   confirmar SPEC-NN ENN <passo> --por <login>
                                     marca o passo 👤 como feito no plano.md, com data e login
-  catalogo                          recalcula situação (🟢 🟡 🔴), progresso e resumo em todas-as-specs.md
+  catalogo                          recalcula situação (🟢 🟡 🔴), progresso, percentual no título e resumo em todas-as-specs.md e nas fichas
   validar [--base <ref>]            confere formato, catálogo e, com --base, as transições e os outros PRs abertos`;
 
 class ErroDeUso extends Error {}
@@ -130,13 +130,13 @@ async function reservasDeOutrosPrs(base, { excluirPr = 0, repo = process.env.GIT
 // ---------- Comandos ----------
 
 function normalizarIds(spec, etapa) {
-  // Aceita "SPEC-03", "spec-3", "spec03", "03" ou "3"; e "E03", "e3" ou "3".
+  // Aceita "SPEC-03", "spec-3", "spec03", "03" ou "3"; e "E03", "e3" ou "3". Specs com mais de 99 etapas usam três dígitos: "E061".
   const numSpec = /^(?:spec-?)?(\d{1,2})$/i.exec(String(spec ?? "").trim())?.[1];
-  const numEtapa = /^e?(\d{1,2})$/i.exec(String(etapa ?? "").trim())?.[1];
+  const numEtapa = /^e?(\d{1,3})$/i.exec(String(etapa ?? "").trim())?.[1];
   const idSpec = numSpec ? `SPEC-${numSpec.padStart(2, "0")}` : String(spec ?? "").toUpperCase();
   const idEtapa = numEtapa ? `E${numEtapa.padStart(2, "0")}` : String(etapa ?? "").toUpperCase();
   if (!/^SPEC-\d{2}$/.test(idSpec)) throw new ErroDeUso(`ID de spec inválido: "${spec ?? ""}" (ex.: SPEC-01).`);
-  if (etapa !== undefined && !/^E\d{2}$/.test(idEtapa)) throw new ErroDeUso(`ID de etapa inválido: "${etapa}" (ex.: E03).`);
+  if (etapa !== undefined && !/^E\d{2,3}$/.test(idEtapa)) throw new ErroDeUso(`ID de etapa inválido: "${etapa}" (ex.: E03).`);
   return { idSpec, idEtapa };
 }
 
@@ -154,10 +154,16 @@ function gravarEtapa(pasta, etapa, dados) {
 }
 
 function gravarCatalogo() {
+  let mudou = false;
+  for (const [pasta, arquivos] of lerEstadoLocal().textos) {
+    if (arquivos.ficha === null) continue;
+    const novaFicha = lib.fichaComTitulo(arquivos.ficha, lib.lerFicha(arquivos.ficha));
+    if (novaFicha !== arquivos.ficha) { writeFileSync(path.join(RAIZ, "specs", pasta, "README.md"), novaFicha); mudou = true; }
+  }
   const local = lerEstadoLocal();
   const { calculados, resumo } = lib.validarCatalogo(local.catalogo, local.fichas);
   const novo = lib.catalogoAtualizado(local.catalogoTexto, local.catalogo, calculados, resumo);
-  if (novo === local.catalogoTexto) return false;
+  if (novo === local.catalogoTexto) return mudou;
   writeFileSync(path.join(RAIZ, lib.ARQUIVO_CATALOGO), novo);
   return true;
 }
@@ -370,7 +376,7 @@ function confirmar([spec, etapaArg, numeroArg], opcoes) {
 }
 
 function catalogo() {
-  console.log(gravarCatalogo() ? `${lib.ARQUIVO_CATALOGO}: situação, progresso e resumo atualizados.` : `${lib.ARQUIVO_CATALOGO}: já está em dia.`);
+  console.log(gravarCatalogo() ? `${lib.ARQUIVO_CATALOGO}: situação, progresso, percentual no título e resumo atualizados.` : `${lib.ARQUIVO_CATALOGO}: já está em dia.`);
 }
 
 async function validar(opcoes) {

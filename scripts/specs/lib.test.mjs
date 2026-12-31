@@ -3,14 +3,16 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   catalogoAtualizado, celulas, progressoDaSpec, motivoParaNaoPlanejar, roteiroDoPlano, branchDoPlano, situacaoDaSpec, lerPerguntas, validarPlanejamento, validarExecucao, execucaoDoPlano, proximoDaEtapa, confirmarPasso, celulasEtapa, conflitosComOutrosPrs, erroBranchEtapa, etapaDaBranch, hoje, lerCatalogo, lerFicha,
-  linhaDeTabela, motivoParaNaoPegar, reservasDoPr, rotuloPr, statusDaSpec, trocarLinha, validarCatalogo, validarFicha, validarTransicoes,
+  linhaDeTabela, motivoParaNaoPegar, percentualDaSpec, tituloComPercentual, tituloSemPercentual, fichaComTitulo, reservasDoPr, rotuloPr, statusDaSpec, trocarLinha, validarCatalogo, validarFicha, validarTransicoes,
 } from "./lib.mjs";
 
 const PR = "https://github.com/nord-center-org/nord-tool-backend/pull/12";
 
-function ficha({ plano = "aprovado 2026-11-27 por zzNICK", tipo = "implementacao", bloqueada = "—", id = "SPEC-01", etapas }) {
+function ficha({ plano = "aprovado 2026-11-27 por zzNICK", tipo = "implementacao", bloqueada = "—", id = "SPEC-01", etapas, titulo }) {
   const linhas = etapas.map(e => `| ${e.join(" | ")} |`).join("\n");
-  return `# ${id} — Regras
+  const validas = etapas.filter(e => e[3] !== "descartada");
+  const pct = validas.length ? ` · ${Math.floor((100 * validas.filter(e => e[3] === "concluida").length) / validas.length)}%` : "";
+  return `# ${titulo ?? `${id} — Regras${pct}`}
 
 | Campo | Valor |
 |---|---|
@@ -320,4 +322,32 @@ test("planejamento: trecho do modelo esquecido no plano é erro", () => {
   const f = lerFicha(ficha({ plano: "pendente", etapas: [livre()] }));
   const erros = validarPlanejamento(f, "SPEC-01-regras", { plano: "## E01 — <título>\n- <risco e como reduzir>", decisoes: decisoes([["P1", "E01", "pendente"]]) }).join("\n");
   assert.match(erros, /plano\.md: ainda tem trechos do modelo para preencher: <risco e como reduzir>, <título>/);
+});
+test("percentual no título: arredonda para baixo, ignora descartada e some sem plano", () => {
+  const f = etapas => lerFicha(ficha({ etapas }));
+  const descartada = ["E04", "Título", "infra", "descartada", "—", "—", "—", "—"];
+  assert.equal(percentualDaSpec(f([pronta("E01"), livre("E02"), livre("E03"), descartada])), 33);
+  assert.equal(percentualDaSpec(f([])), null);
+  assert.equal(tituloComPercentual("SPEC-01 — Regras · 10%", f([pronta("E01"), pronta("E02")])), "SPEC-01 — Regras · 100%");
+  assert.equal(tituloComPercentual("SPEC-01 — Regras · 10%", f([])), "SPEC-01 — Regras");
+  assert.equal(tituloSemPercentual("SPEC-01 — Regras · 0%"), "SPEC-01 — Regras");
+});
+
+test("percentual no título: ficha e painel desatualizados são erro e o catalogo corrige o painel", () => {
+  const texto = ficha({ etapas: [pronta("E01"), livre("E02")], titulo: "SPEC-01 — Regras" });
+  const lida = lerFicha(texto);
+  assert.match(validarFicha(lida, "SPEC-01-regras").join("\n"), /título deve mostrar o progresso: "SPEC-01 — Regras · 50%"/);
+  assert.equal(fichaComTitulo(texto, lida).split("\n")[0], "# SPEC-01 — Regras · 50%");
+  const cat = catalogo("🟡 Em aberto", undefined, "▰▰▰▰▰▱▱▱▱▱ 1/2");
+  const { erros, calculados, resumo } = validarCatalogo(lerCatalogo(cat), new Map([["SPEC-01-regras", lida]]));
+  assert.match(erros.join("\n"), /nome no catálogo deve mostrar o progresso: "Regras · 50%"/);
+  const corrigido = catalogoAtualizado(cat, lerCatalogo(cat), calculados, resumo);
+  assert.equal(lerCatalogo(corrigido).specs[0].titulo, "Regras · 50%");
+});
+
+test("etapas com três dígitos: ID E100 e branch spec-40-e100", () => {
+  const f = lerFicha(ficha({ id: "SPEC-40", etapas: [["E100", "Título", "infra", "planejada", "—", "—", "—", "—"]] }));
+  assert.deepEqual(validarFicha(f, "SPEC-40-desktop"), []);
+  assert.deepEqual(etapaDaBranch("feature-spec-40-e100-paleta"), { spec: "SPEC-40", etapa: "E100" });
+  assert.equal(erroBranchEtapa("feature-spec-40-e061-auto-clique", "SPEC-40", "E061"), null);
 });

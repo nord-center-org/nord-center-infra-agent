@@ -1,4 +1,4 @@
-# SPEC-34 — Central e nichos pessoais na estrutura nova
+# SPEC-34 — Central e nichos pessoais na estrutura nova · 0%
 
 | Campo | Valor |
 |---|---|

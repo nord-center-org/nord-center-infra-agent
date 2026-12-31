@@ -1,4 +1,4 @@
-# SPEC-06 — Observabilidade
+# SPEC-06 — Observabilidade · 0%
 
 | Campo | Valor |
 |---|---|

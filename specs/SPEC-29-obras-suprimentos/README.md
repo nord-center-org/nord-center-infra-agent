@@ -1,4 +1,4 @@
-# SPEC-29 — Obras: suprimentos e contratações
+# SPEC-29 — Obras: suprimentos e contratações · 0%
 
 | Campo | Valor |
 |---|---|

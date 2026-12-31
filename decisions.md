@@ -140,3 +140,11 @@ O backend continua convertendo entre camadas à mão: fábrica `de(...)` no DTO,
 
 **Alternativas descartadas:** marca por provedor (tiraria o OpenRouter inteiro de toda conversa com anexo); detectar o caderno por módulo (o Bloco de notas não guarda essa informação); só olhar o histórico, sem coluna (o título "Cadernos ·" pode ser renomeado e perderia a marca).
 
+
+## ADR-021: Limite do contexto do projeto em 120 mil caracteres
+
+**Decisão:** o `get_project_context` passa de 100 mil para 120 mil caracteres por projeto (`MAX_CONTEXT_CHARS` em `mcp/server/contexto.ts`). O contexto de uma feature (`get_feature_context`) continua em 100 mil. O que já é sob demanda pela ADR-016 continua sob demanda.
+
+**Por quê:** em 30/12/2026 o contexto do frontend já estava em 99.708 caracteres na develop, e as duas specs novas do painel (SPEC-40 e SPEC-41) passavam do limite. As policies, o `features/README.md` e o `specs/todas-as-specs.md` entram inteiros porque valem para qualquer tarefa. Decisão do Nicolas em 30/12/2026 ("Subir o limite").
+
+**Alternativas descartadas:** passar o painel das specs para o índice sob demanda (o agente deixaria de ver o painel sem pedir); cortar texto das policies.

@@ -1,4 +1,4 @@
-# SPEC-32 — Marketplace de parceiros com split
+# SPEC-32 — Marketplace de parceiros com split · 0%
 
 | Campo | Valor |
 |---|---|

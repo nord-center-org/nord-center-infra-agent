@@ -1,4 +1,4 @@
-# SPEC-11 — Backup e recuperação do banco
+# SPEC-11 — Backup e recuperação do banco · 0%
 
 | Campo | Valor |
 |---|---|

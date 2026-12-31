@@ -1,4 +1,4 @@
-# SPEC-31 — Pós-obra e obras do condomínio
+# SPEC-31 — Pós-obra e obras do condomínio · 0%
 
 | Campo | Valor |
 |---|---|

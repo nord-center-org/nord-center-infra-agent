@@ -1,0 +1,1562 @@
+# SPEC-40 — Plano de implementação
+
+**Situação do plano:** proposta, aguardando aprovação (campo `Plano` da [ficha](README.md)). O guia completo, com módulos, princípios e critério de pronto, está no [spec.md](spec.md).
+
+## Visão geral
+
+| Etapa | Fase | Repositórios | Embalagem | Depende de |
+|---|---|---|---|---|
+| E001 Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e… | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | — |
+| E002 Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa | Fase 0 | infra | Exe (painel no Web e no Apk quando a função só existe no Windows) | — |
+| E003 Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | — |
+| E115 Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | Fase 0 | frontend | Web e Apk | E001 |
+| E004 Medir no CI o peso e o consumo de cada módulo em todo PR | Fase 0 | infra | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E005 Criar o instalador com atualização automática assinada, canais de desenvolvimento e… | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P3 |
+| E006 Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E007 Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de… | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E008 Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de… | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E009 Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos | Fase 0 | infra | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E010 Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar | Fase 0 | infra | Exe (painel no Web e no Apk quando a função só existe no Windows) | — |
+| E011 Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro… | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E012 Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que… | Fase 0 | infra | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E013 Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe | Fase 0 | frontend (Apk) | Apk | E001 |
+| E014 Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão… | Fase 0 | backend, frontend | Web e Apk | E001 |
+| E015 Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | Fase 0 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, E010, E011 |
+| E016 Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E017 Busca instantânea de arquivos por nome dentro da paleta | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E018 Ranking por uso, favoritos e temas | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E019 Explorador de arquivos com abas, painel duplo e pré-visualização | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E020 Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11 | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E021 Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E022 Renomear em lote com prévia e desfazer | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E023 Achar duplicados por hash e mandar para a lixeira com seleção segura | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E024 Analisador de disco visual com mapa e maiores arquivos | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E025 Cliente FTP e SFTP com fila, retomada e favoritos | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E026 Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga | Fase 1 | backend, frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P4 |
+| E027 Link de compartilhamento de arquivo ou pasta com prazo | Fase 1 | backend, frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P4 |
+| E028 Pular para uma pasta recente nas janelas Abrir e Salvar (opcional) | Fase 1 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E029 Limpeza de cache e temporários com prévia item a item e registro | Fase 2 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E030 Desinstalador com busca de resíduos revisável e em lote | Fase 2 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E031 Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | Fase 2 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E032 Atualizador de programas sobre o WinGet, com prévia | Fase 2 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E033 Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | Fase 2 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E034 Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | Fase 2 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E035 Gerenciador de processos em linguagem simples, com prévia ao encerrar | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E036 Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E037 Colar limpo ou formatado e atalhos de texto | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E038 OCR de tela para o clipboard ou uma nota, sem internet | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E039 Captura de região ou janela com anotação | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E040 Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E041 Gravação curta da tela em MP4 ou GIF | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E042 Fixar janela no topo com atalho | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E043 Zonas de janela e áreas de trabalho que abrem um conjunto de apps | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E044 Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows… | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E045 Dock própria e grupos de ícones na área de trabalho | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E046 Papel de parede animado que pausa em jogo e na bateria, em vários monitores | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E047 Widgets na área de trabalho: relógio, clima e monitores | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E048 Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto… | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E049 Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e… | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E050 Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo | Fase 3 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E051 Painel de hardware com CPU, memória, placa e GPU | Fase 4 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E052 Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | Fase 4 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P5 |
+| E053 Saúde SMART dos discos com alerta para fazer backup | Fase 4 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E054 Teste de velocidade do disco com perfis | Fase 4 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E055 Inventário completo exportável em HTML e CSV | Fase 4 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E056 Sobreposição de desempenho e alertas de temperatura | Fase 4 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P5 |
+| E057 Energia: planos, limite de bateria, “não dormir” e brilho por monitor | Fase 4 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P6 |
+| E058 Backup versionado e cifrado para HD externo ou NAS, com restauração testada | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E059 Sincronização contínua entre os PCs do Nicolas, sem nuvem central | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E060 Transferência local entre PC e celular, sem conta e sem cabo | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E061 Auto-clique com atalho para ligar e desligar | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E114 Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | Fase 5 | frontend (Apk) | Apk | E001, P10, E013, E010 |
+| E062 Gravador de macros de mouse e teclado, com edição e repetição | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E063 Atalhos globais e ações visuais sem código, com agendamento | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E064 Remapear o teclado com backup e desfazer | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E065 Botões do mouse por programa, com camadas e macros | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E066 Painel de periféricos de mouse, teclado e headset | Fase 5 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P7 |
+| E067 Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E068 OCR de PDF sem internet e assinatura simples | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E069 Visualizador de DOCX, XLSX e PPTX dentro do NordTool | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P8 |
+| E070 Exportar relatórios e planilhas em XLSX e PDF com acabamento | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E071 Editor de imagem com camadas, para anotar foto de obra e fazer capas | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E072 Player de qualquer formato de mídia, com legendas e velocidade | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E073 Conversor de mídia com predefinições e fila | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E074 Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E075 Gravador de tela, webcam e microfone, com cenas básicas e replay | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E076 Integração com o OBS instalado para o uso avançado | Fase 6 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E077 Visualizador DXF com camadas, zoom e medição de distância e área | Fase 7 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E078 Leitura de DWG no mesmo visualizador | Fase 7 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P8 |
+| E079 Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | Fase 7 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E080 Visualizador IFC com as propriedades dos elementos | Fase 7 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E081 Comparar revisões de planta, sobrepondo versões e destacando a diferença | Fase 7 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E082 Croqui 2D leve sobre a planta, para medição | Fase 7 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E083 Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões | Fase 7 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E084 Espelhar e controlar o Android no PC, com áudio e gravação | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E085 Gerenciar APKs e arquivos do celular: instalar, listar e transferir | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P7 |
+| E086 Usar tablet ou celular como segundo monitor pela rede | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P5 |
+| E087 Controle remoto de outro PC com consentimento e registro | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P9 |
+| E088 Acesso aos PCs do Nicolas sem ninguém do outro lado, só com aparelhos pareados, dois… | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P9 |
+| E089 Transferência de arquivos e chat dentro da sessão remota | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P9 |
+| E090 Clientes OpenVPN e WireGuard com perfis importados e painel do Tailscale | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E091 Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E092 Teste de rede com ping, velocidade, histórico e diagnóstico guiado | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E093 Telefonia SIP embutida | Fase 8 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P6 |
+| E094 Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E095 Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E096 Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E097 Git visual: status, commit, branch, histórico e diferenças | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E098 Terminal com perfis PowerShell e WSL e servidores SSH salvos | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E099 Editor de código leve e abrir o projeto no VS Code | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E100 Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E101 Laboratório em um clique: máquina virtual descartável para testar arquivo ou programa | Fase 9 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E102 Catálogo local de ISOs com verificação de hash | Fase 10 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P7 |
+| E103 Pendrive bootável a partir de ISO, com travas de segurança | Fase 10 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E104 Várias ISOs no mesmo pendrive | Fase 10 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E105 Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada | Fase 10 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E106 Painel de monitor seguro: resolução, escala, frequência e perfis por monitor | Fase 10 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E107 Resolução personalizada, com backup e restauração | Fase 10 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E108 Voz e vídeo no chat da equipe do NordTool | Fase 11 | backend, frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E109 Compartilhar a tela em reunião da equipe a partir do exe | Fase 11 | backend, frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E110 IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso | Fase 11 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E111 Painéis de integração: Defender, cofre de senhas e contas conectadas | Fase 11 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+| E112 Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | Fase 11 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001, P7 |
+| E113 Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | Fase 11 | frontend | Exe (painel no Web e no Apk quando a função só existe no Windows) | E001 |
+
+**Ordem e paralelismo:** as fases andam em ordem (0 a 11). Dentro de uma fase, etapas que não mexem nos mesmos arquivos podem andar juntas, no máximo duas frentes por vez. A E003 (dividir o arquivo principal) já tem código na develop pelo frontend #469, que entrou no #481 em 30/12; ela é marcada como concluída depois da aprovação do plano. Cada etapa sai em partes de até 500 linhas pela branch mãe (SPEC-01 E03), na ordem SQL, backend, frontend e infra.
+
+## E001 — Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e…
+
+Montar a casca do exe em Tauri 2, com o NordTool dentro e o login no cofre do Windows, e abrir o NordTool logado.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E002 — Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa
+
+Registrar, para cada etapa, em que embalagem ela roda e de que permissões precisa.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E003 — Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta
+
+Dividir o arquivo principal do NordTool para cada tela carregar só quando for aberta. Concluída.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E004 — Medir no CI o peso e o consumo de cada módulo em todo PR
+
+Medir no CI o peso e o consumo de cada módulo em todo PR.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E005 — Criar o instalador com atualização automática assinada, canais de desenvolvimento e…
+
+Criar o instalador com atualização automática assinada, canais de desenvolvimento e produção, volta de versão sem perder dados e assinatura de código.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P3 (certificado de assinatura de código) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+3. 👤 **Nicolas:** guardar o certificado e a senha de assinatura nos secrets do repositório. Conferir: o job de release assina o instalador. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E006 — Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global
+
+Ligar a bandeja do sistema, o início com o Windows (opcional) e o atalho global.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E007 — Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de…
+
+Criar a ponte segura entre a tela e o sistema: permissão por função, lista fechada de motores conferidos por hash, registro e desfazer.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E008 — Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de…
+
+Criar o auxiliar de administrador: o exe roda sem privilégio, e cada ação que precisa de administrador pede confirmação do Windows e está numa lista.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E009 — Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos
+
+Gerar o relatório de licenças, conferir cada motor e criar a tela de créditos.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E010 — Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar
+
+Escrever o procedimento clean-room: quem observa, quem escreve e o que não pode entrar.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E011 — Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro…
+
+Definir o contrato comum dos motores externos (entrada, progresso, cancelar, erro, processo separado, pasta temporária), com teste de contrato e de falha obrigatório.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E012 — Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que…
+
+Criar o job de CI no Windows, com máquina virtual descartável para testar as ações que podem estragar o PC.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E013 — Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe
+
+Fazer o app Android companheiro: login, notificação nativa e controle das funções do exe.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Apk.
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E014 — Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão…
+
+Criar o painel “Meu computador” no site e no app, com presença, versão e aviso de versão mínima pelo backend.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Web e Apk.
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E015 — Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como…
+
+Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como integração, clean-room ou atalho. Pasta das referências (Nicolas, 30/12): C:\Users\nickg\OneDrive\Documents\13 - Programas. Alguns itens são pastas com os arquivos do programa. Cada item entra no inventário com nome, versão e licença. Só o que tem licença aberta e compatível pode ser integrado, e mesmo assim como motor separado, pelo contrato da etapa 11, baixado da fonte oficial e conferido por hash. Programa proprietário fica como atalho ou vira função refeita pelo procedimento clean-room da etapa 10, sem copiar arquivo, código ou arte dele. Para a leitura, a pasta precisa estar entre as pastas do Remote Control no PC Lugia.
+
+**Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** deixar o PC Lugia conectado ao Remote Control com a pasta `C:\Users\nickg\OneDrive\Documents\13 - Programas` entre as pastas da sessão. Conferir: a pasta aparece na lista do Remote Control. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E016 — Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões
+
+Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E017 — Busca instantânea de arquivos por nome dentro da paleta
+
+Busca instantânea de arquivos por nome dentro da paleta.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E018 — Ranking por uso, favoritos e temas
+
+Ranking por uso, favoritos e temas.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E019 — Explorador de arquivos com abas, painel duplo e pré-visualização
+
+Explorador de arquivos com abas, painel duplo e pré-visualização.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E020 — Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11
+
+Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E021 — Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade
+
+Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E022 — Renomear em lote com prévia e desfazer
+
+Renomear em lote com prévia e desfazer.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E023 — Achar duplicados por hash e mandar para a lixeira com seleção segura
+
+Achar duplicados por hash e mandar para a lixeira com seleção segura.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E024 — Analisador de disco visual com mapa e maiores arquivos
+
+Analisador de disco visual com mapa e maiores arquivos.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E025 — Cliente FTP e SFTP com fila, retomada e favoritos
+
+Cliente FTP e SFTP com fila, retomada e favoritos.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E026 — Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga
+
+Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E027 — Link de compartilhamento de arquivo ou pasta com prazo
+
+Link de compartilhamento de arquivo ou pasta com prazo.
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P4 (custo de armazenamento da nuvem e do sync) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E028 — Pular para uma pasta recente nas janelas Abrir e Salvar (opcional)
+
+Pular para uma pasta recente nas janelas Abrir e Salvar (opcional).
+
+**Fase:** Fase 1: paleta de comandos e arquivos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E029 — Limpeza de cache e temporários com prévia item a item e registro
+
+Limpeza de cache e temporários com prévia item a item e registro.
+
+**Fase:** Fase 2: manutenção com confiança. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E030 — Desinstalador com busca de resíduos revisável e em lote
+
+Desinstalador com busca de resíduos revisável e em lote.
+
+**Fase:** Fase 2: manutenção com confiança. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E031 — Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer
+
+Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer.
+
+**Fase:** Fase 2: manutenção com confiança. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E032 — Atualizador de programas sobre o WinGet, com prévia
+
+Atualizador de programas sobre o WinGet, com prévia.
+
+**Fase:** Fase 2: manutenção com confiança. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E033 — Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer
+
+Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer.
+
+**Fase:** Fase 2: manutenção com confiança. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E034 — Saúde do PC em uma tela: disco, inicialização, atualizações e Defender
+
+Saúde do PC em uma tela: disco, inicialização, atualizações e Defender.
+
+**Fase:** Fase 2: manutenção com confiança. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E035 — Gerenciador de processos em linguagem simples, com prévia ao encerrar
+
+Gerenciador de processos em linguagem simples, com prévia ao encerrar.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E036 — Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar…
+
+Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar senhas.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E037 — Colar limpo ou formatado e atalhos de texto
+
+Colar limpo ou formatado e atalhos de texto.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E038 — OCR de tela para o clipboard ou uma nota, sem internet
+
+OCR de tela para o clipboard ou uma nota, sem internet.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E039 — Captura de região ou janela com anotação
+
+Captura de região ou janela com anotação.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E040 — Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool
+
+Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E041 — Gravação curta da tela em MP4 ou GIF
+
+Gravação curta da tela em MP4 ou GIF.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E042 — Fixar janela no topo com atalho
+
+Fixar janela no topo com atalho.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E043 — Zonas de janela e áreas de trabalho que abrem um conjunto de apps
+
+Zonas de janela e áreas de trabalho que abrem um conjunto de apps.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E044 — Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows…
+
+Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows mudar.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E045 — Dock própria e grupos de ícones na área de trabalho
+
+Dock própria e grupos de ícones na área de trabalho.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E046 — Papel de parede animado que pausa em jogo e na bateria, em vários monitores
+
+Papel de parede animado que pausa em jogo e na bateria, em vários monitores.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E047 — Widgets na área de trabalho: relógio, clima e monitores
+
+Widgets na área de trabalho: relógio, clima e monitores.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E048 — Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto…
+
+Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto certo, liberam memória e restauram ao sair. Monitor e periféricos entram quando as etapas 66 e 106 estiverem prontas.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E049 — Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e…
+
+Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e imagem.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E050 — Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo
+
+Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo.
+
+**Fase:** Fase 3: clipboard, captura, janelas e perfis. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E051 — Painel de hardware com CPU, memória, placa e GPU
+
+Painel de hardware com CPU, memória, placa e GPU.
+
+**Fase:** Fase 4: monitoramento e diagnóstico. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E052 — Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja
+
+Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja.
+
+**Fase:** Fase 4: monitoramento e diagnóstico. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E053 — Saúde SMART dos discos com alerta para fazer backup
+
+Saúde SMART dos discos com alerta para fazer backup.
+
+**Fase:** Fase 4: monitoramento e diagnóstico. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E054 — Teste de velocidade do disco com perfis
+
+Teste de velocidade do disco com perfis.
+
+**Fase:** Fase 4: monitoramento e diagnóstico. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E055 — Inventário completo exportável em HTML e CSV
+
+Inventário completo exportável em HTML e CSV.
+
+**Fase:** Fase 4: monitoramento e diagnóstico. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E056 — Sobreposição de desempenho e alertas de temperatura
+
+Sobreposição de desempenho e alertas de temperatura.
+
+**Fase:** Fase 4: monitoramento e diagnóstico. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E057 — Energia: planos, limite de bateria, “não dormir” e brilho por monitor
+
+Energia: planos, limite de bateria, “não dormir” e brilho por monitor.
+
+**Fase:** Fase 4: monitoramento e diagnóstico. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P6 (PC principal (Acer Nitro) e ramal SIP) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E058 — Backup versionado e cifrado para HD externo ou NAS, com restauração testada
+
+Backup versionado e cifrado para HD externo ou NAS, com restauração testada.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E059 — Sincronização contínua entre os PCs do Nicolas, sem nuvem central
+
+Sincronização contínua entre os PCs do Nicolas, sem nuvem central.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E060 — Transferência local entre PC e celular, sem conta e sem cabo
+
+Transferência local entre PC e celular, sem conta e sem cabo.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E061 — Auto-clique com atalho para ligar e desligar
+
+Auto-clique com atalho para ligar e desligar.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E062 — Gravador de macros de mouse e teclado, com edição e repetição
+
+Gravador de macros de mouse e teclado, com edição e repetição.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E063 — Atalhos globais e ações visuais sem código, com agendamento
+
+Atalhos globais e ações visuais sem código, com agendamento.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E064 — Remapear o teclado com backup e desfazer
+
+Remapear o teclado com backup e desfazer.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E065 — Botões do mouse por programa, com camadas e macros
+
+Botões do mouse por programa, com camadas e macros.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E066 — Painel de periféricos de mouse, teclado e headset
+
+Painel de periféricos de mouse, teclado e headset.
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E067 — Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote
+
+Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E068 — OCR de PDF sem internet e assinatura simples
+
+OCR de PDF sem internet e assinatura simples.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E069 — Visualizador de DOCX, XLSX e PPTX dentro do NordTool
+
+Visualizador de DOCX, XLSX e PPTX dentro do NordTool.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P8 (licença de leitura de DWG e do editor Office) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E070 — Exportar relatórios e planilhas em XLSX e PDF com acabamento
+
+Exportar relatórios e planilhas em XLSX e PDF com acabamento.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E071 — Editor de imagem com camadas, para anotar foto de obra e fazer capas
+
+Editor de imagem com camadas, para anotar foto de obra e fazer capas.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E072 — Player de qualquer formato de mídia, com legendas e velocidade
+
+Player de qualquer formato de mídia, com legendas e velocidade.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E073 — Conversor de mídia com predefinições e fila
+
+Conversor de mídia com predefinições e fila.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E074 — Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro
+
+Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E075 — Gravador de tela, webcam e microfone, com cenas básicas e replay
+
+Gravador de tela, webcam e microfone, com cenas básicas e replay.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E076 — Integração com o OBS instalado para o uso avançado
+
+Integração com o OBS instalado para o uso avançado.
+
+**Fase:** Fase 6: documentos e mídia. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E077 — Visualizador DXF com camadas, zoom e medição de distância e área
+
+Visualizador DXF com camadas, zoom e medição de distância e área.
+
+**Fase:** Fase 7: obras, CAD e BIM. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E078 — Leitura de DWG no mesmo visualizador
+
+Leitura de DWG no mesmo visualizador.
+
+**Fase:** Fase 7: obras, CAD e BIM. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P8 (licença de leitura de DWG e do editor Office) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E079 — Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra
+
+Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra.
+
+**Fase:** Fase 7: obras, CAD e BIM. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E080 — Visualizador IFC com as propriedades dos elementos
+
+Visualizador IFC com as propriedades dos elementos.
+
+**Fase:** Fase 7: obras, CAD e BIM. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E081 — Comparar revisões de planta, sobrepondo versões e destacando a diferença
+
+Comparar revisões de planta, sobrepondo versões e destacando a diferença.
+
+**Fase:** Fase 7: obras, CAD e BIM. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E082 — Croqui 2D leve sobre a planta, para medição
+
+Croqui 2D leve sobre a planta, para medição.
+
+**Fase:** Fase 7: obras, CAD e BIM. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E083 — Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões
+
+Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões.
+
+**Fase:** Fase 7: obras, CAD e BIM. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E084 — Espelhar e controlar o Android no PC, com áudio e gravação
+
+Espelhar e controlar o Android no PC, com áudio e gravação.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E085 — Gerenciar APKs e arquivos do celular: instalar, listar e transferir
+
+Gerenciar APKs e arquivos do celular: instalar, listar e transferir.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E086 — Usar tablet ou celular como segundo monitor pela rede
+
+Usar tablet ou celular como segundo monitor pela rede.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P5 (driver assinado de terceiros) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E087 — Controle remoto de outro PC com consentimento e registro
+
+Controle remoto de outro PC com consentimento e registro.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E088 — Acesso aos PCs do Nicolas sem ninguém do outro lado, só com aparelhos pareados, dois…
+
+Acesso aos PCs do Nicolas sem ninguém do outro lado, só com aparelhos pareados, dois fatores e sessão registrada e visível.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E089 — Transferência de arquivos e chat dentro da sessão remota
+
+Transferência de arquivos e chat dentro da sessão remota.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P9 (servidor do controle remoto) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E090 — Clientes OpenVPN e WireGuard com perfis importados e painel do Tailscale
+
+Clientes OpenVPN e WireGuard com perfis importados e painel do Tailscale.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E091 — Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação
+
+Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E092 — Teste de rede com ping, velocidade, histórico e diagnóstico guiado
+
+Teste de rede com ping, velocidade, histórico e diagnóstico guiado.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E093 — Telefonia SIP embutida
+
+Telefonia SIP embutida.
+
+**Fase:** Fase 8: dispositivos, remoto e rede. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P6 (PC principal (Acer Nitro) e ramal SIP) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E094 — Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar
+
+Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E095 — Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL
+
+Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E096 — Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar
+
+Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E097 — Git visual: status, commit, branch, histórico e diferenças
+
+Git visual: status, commit, branch, histórico e diferenças.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E098 — Terminal com perfis PowerShell e WSL e servidores SSH salvos
+
+Terminal com perfis PowerShell e WSL e servidores SSH salvos.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E099 — Editor de código leve e abrir o projeto no VS Code
+
+Editor de código leve e abrir o projeto no VS Code.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E100 — Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL
+
+Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E101 — Laboratório em um clique: máquina virtual descartável para testar arquivo ou programa
+
+Laboratório em um clique: máquina virtual descartável para testar arquivo ou programa.
+
+**Fase:** Fase 9: dados e desenvolvimento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+## E102 — Catálogo local de ISOs com verificação de hash
+
+Catálogo local de ISOs com verificação de hash.
+
+**Fase:** Fase 10: instalação e recuperação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E103 — Pendrive bootável a partir de ISO, com travas de segurança
+
+Pendrive bootável a partir de ISO, com travas de segurança.
+
+**Fase:** Fase 10: instalação e recuperação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E104 — Várias ISOs no mesmo pendrive
+
+Várias ISOs no mesmo pendrive.
+
+**Fase:** Fase 10: instalação e recuperação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E105 — Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada
+
+Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada.
+
+**Fase:** Fase 10: instalação e recuperação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E106 — Painel de monitor seguro: resolução, escala, frequência e perfis por monitor
+
+Painel de monitor seguro: resolução, escala, frequência e perfis por monitor.
+
+**Fase:** Fase 10: instalação e recuperação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E107 — Resolução personalizada, com backup e restauração
+
+Resolução personalizada, com backup e restauração.
+
+**Fase:** Fase 10: instalação e recuperação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E108 — Voz e vídeo no chat da equipe do NordTool
+
+Voz e vídeo no chat da equipe do NordTool.
+
+**Fase:** Fase 11: equipe, IA e fechamento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E109 — Compartilhar a tela em reunião da equipe a partir do exe
+
+Compartilhar a tela em reunião da equipe a partir do exe.
+
+**Fase:** Fase 11: equipe, IA e fechamento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E110 — IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso
+
+IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso.
+
+**Fase:** Fase 11: equipe, IA e fechamento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E111 — Painéis de integração: Defender, cofre de senhas e contas conectadas
+
+Painéis de integração: Defender, cofre de senhas e contas conectadas.
+
+**Fase:** Fase 11: equipe, IA e fechamento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E112 — Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação…
+
+Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação do uso.
+
+**Fase:** Fase 11: equipe, IA e fechamento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E113 — Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê…
+
+Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê, com o Nicolas decidindo o que aposentar.
+
+**Fase:** Fase 11: equipe, IA e fechamento. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E114 — Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e…
+
+Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e serviço de acessibilidade só para gestos
+
+**Fase:** Fase 5: backup, automação e periféricos. **Embalagem:** Apk.
+
+**Execução:**
+
+1. 👤 **Nicolas:** responder a P10 (auto click do Apk em jogos online) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** pendente
+2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+3. 🤖 Gerar o APK novo assinado pelo CI, como em toda mudança do app.
+4. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## E115 — Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e…
+
+Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e aviso na tela
+
+**Fase:** Fase 0: fundação. **Embalagem:** Web e Apk.
+
+**Execução:**
+
+1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+## Branches sugeridas
+
+| Etapa | Branch |
+|---|---|
+| E001 | `feature-spec-40-e001-<resumo>` |
+| E002 | `feature-spec-40-e002-<resumo>` |
+| E003 | `feature-spec-40-e003-<resumo>` |
+| E115 | `feature-spec-40-e115-<resumo>` |
+| E004 | `feature-spec-40-e004-<resumo>` |
+| demais | `<tipo>-spec-40-eNNN-<resumo>`, com o número da etapa em três dígitos |
+
+## Riscos
+
+- Função do Windows que não existe no Web ou no Apk: aparece como painel, nunca fingindo funcionar (princípio 1).
+- Motor externo com licença GPL ou AGPL: roda como programa separado, pela lista fechada conferida por hash (princípios 6 e 8).
+- Programa proprietário do inventário: vira atalho ou função refeita pelo procedimento clean-room da E010, sem copiar código, ícone ou arquivo.
+- Ação que pode estragar o PC: testada antes na máquina virtual do CI (E012).
+- Auto click e macros em jogo online: desligados quando um jogo abre, até a resposta da P10.
+
+## Perguntas ao responsável
+
+As decisões e dúvidas que não cabem a quem planejou estão em [decisoes.md](decisoes.md), seção "Perguntas ao responsável", cada uma com recomendação e prazo de resposta.

@@ -1,0 +1,378 @@
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 0%
+
+<!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
+
+| Campo | Valor |
+|---|---|
+| ID | SPEC-41 |
+| Tipo | implementacao |
+| Prioridade | P1 |
+| Plano | pendente |
+| Responsável pela spec | zzNICK |
+| Bloqueada por | — |
+| Depende de | SPEC-37 (nomes dos jogos e acesso por idade), SPEC-20 (telemetria com consentimento), SPEC-11 (backup comprovado antes das etapas que mexem no banco), SPEC-01 (partes de até 500 linhas). |
+| Origem | Plano das 320 etapas (parecer cruzado da Helena, 27/12/2026) e Plano de Implementação NordGames com fichas por jogo, revisado pela Helena e juntado numa lista única em 30/12/2026, a pedido do Nicolas |
+
+O NordTool Games leva os 33 jogos do nicho Games a um visual comum, entrada por controle, celular e teclado, multitap local e salas online: 353 etapas em 10 fases, numa lista única com a especificação de cada jogo junto das etapas dele. Detalhes em [spec.md](spec.md), [plano.md](plano.md), [decisoes.md](decisoes.md) e [contexto/](contexto/).
+
+O título mostra o progresso em porcentagem (etapas concluídas sobre o total, sem as descartadas). Quem atualiza é o `node scripts/specs/specs.mjs catalogo`, que roda também no `pegar` e no `concluir`.
+
+## Etapas
+
+<!-- Status: planejada, bloqueada, em-andamento, concluida ou descartada. Use — nas células vazias. Reserve com scripts/specs/specs.mjs pegar. -->
+
+| Etapa | Título | Repositórios | Status | Responsável | Branch | PRs | Desde |
+|---|---|---|---|---|---|---|---|
+| E001 | Congelar e publicar a base | infra | planejada | — | — | — | — |
+| E002 | Skill de jogos no develop | infra | planejada | — | — | — | — |
+| E003 | RN-01 e orçamento de peso | infra | planejada | — | — | — | — |
+| E004 | Nomes SPEC-37 | infra | planejada | — | — | — | — |
+| E005 | Origem e licença dos ativos | infra | planejada | — | — | — | — |
+| E006 | APK 1.1.0.2 do controle Bluetooth | frontend (Apk), GitHub | planejada | — | — | — | — |
+| E007 | Inventário dos 33 jogos e emuladores | frontend | planejada | — | — | — | — |
+| E008 | Aparelhos de referência | frontend | planejada | — | — | — | — |
+| E009 | Linha de base | frontend | planejada | — | — | — | — |
+| E010 | Painel de aceite x/320 (vigente: x/353) | infra | planejada | — | — | — | — |
+| E011 | Direção de arte por família | frontend | planejada | — | — | — | — |
+| E012 | Renderizador comum | frontend | planejada | — | — | — | — |
+| E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
+| E014 | Pós-processamento | frontend | planejada | — | — | — | — |
+| E015 | Luz e céu | frontend | planejada | — | — | — | — |
+| E016 | Materiais procedurais | frontend | planejada | — | — | — | — |
+| E017 | Modelos | frontend | planejada | — | — | — | — |
+| E018 | Terreno, estruturas e física | frontend | planejada | — | — | — | — |
+| E019 | Personagens e animação | frontend | planejada | — | — | — | — |
+| E020 | Partículas e efeitos | frontend | planejada | — | — | — | — |
+| E021 | Som original | frontend | planejada | — | — | — | — |
+| E022 | Rig de câmera | frontend | planejada | — | — | — | — |
+| E023 | HUD e UI padrão | frontend | planejada | — | — | — | — |
+| E024 | Medidor de desempenho | frontend | planejada | — | — | — | — |
+| E025 | Prints automáticos | frontend | planejada | — | — | — | — |
+| E026 | Kit empacotado | frontend | planejada | — | — | — | — |
+| E027 | NordInput | frontend | planejada | — | — | — | — |
+| E028 | Hub de dispositivos | frontend | planejada | — | — | — | — |
+| E029 | Canal direto | frontend | planejada | — | — | — | — |
+| E030 | Diagnóstico de latência | frontend | planejada | — | — | — | — |
+| E031 | Celular por QR | frontend | planejada | — | — | — | — |
+| E032 | App Android como controle Bluetooth | frontend | planejada | — | — | — | — |
+| E033 | Multitap local | frontend | planejada | — | — | — | — |
+| E034 | Telas | frontend | planejada | — | — | — | — |
+| E035 | Preferências e acessibilidade | frontend | planejada | — | — | — | — |
+| E036 | Salvar e retomar | frontend | planejada | — | — | — | — |
+| E037 | Fim de partida | frontend | planejada | — | — | — | — |
+| E038 | Contrato de sessão | backend, frontend | planejada | — | — | — | — |
+| E039 | Salas que não somem | backend, frontend | planejada | — | — | — | — |
+| E040 | Entrar por link | backend, frontend | planejada | — | — | — | — |
+| E041 | Lista de salas e amigos | backend, frontend | planejada | — | — | — | — |
+| E042 | Ciclo de vida | backend, frontend | planejada | — | — | — | — |
+| E043 | Turnos e informação privada | backend, frontend | planejada | — | — | — | — |
+| E044 | Tempo real | backend, frontend | planejada | — | — | — | — |
+| E045 | Conexão entre redes | backend, frontend | planejada | — | — | — | — |
+| E046 | Presença e bots | backend, frontend | planejada | — | — | — | — |
+| E047 | Espectador | backend, frontend | planejada | — | — | — | — |
+| E048 | Segurança e economia | backend, frontend | planejada | — | — | — | — |
+| E049 | Piloto de rede | backend, frontend | planejada | — | — | — | — |
+| E050 | Prova comparativa curta | frontend | planejada | — | — | — | — |
+| E051 | Nord Kart Deluxe — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E052 | Nord Kart Deluxe — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E053 | Nord Kart Deluxe — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E054 | Nord Kart Deluxe — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E055 | Nord Kart Deluxe — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E056 | Nord Kart Deluxe — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E057 | Nord Kart Deluxe — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E058 | Nord Kart Deluxe — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E059 | Wilddraw (Arqueiros) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E060 | Wilddraw (Arqueiros) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E061 | Wilddraw (Arqueiros) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E062 | Wilddraw (Arqueiros) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E063 | Wilddraw (Arqueiros) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E064 | Wilddraw (Arqueiros) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E065 | Wilddraw (Arqueiros) — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
+| E066 | Wilddraw (Arqueiros) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E067 | Four Colors (UNO) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E068 | Four Colors (UNO) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E069 | Four Colors (UNO) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E070 | Four Colors (UNO) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E071 | Four Colors (UNO) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E072 | Four Colors (UNO) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E073 | Four Colors (UNO) — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
+| E074 | Four Colors (UNO) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E075 | Teste de festa | frontend | planejada | — | — | — | — |
+| E076 | Fechar o piloto | frontend | planejada | — | — | — | — |
+| E077 | Biblioteca e navegação | frontend | planejada | — | — | — | — |
+| E078 | Home com destaques | frontend | planejada | — | — | — | — |
+| E079 | Jogar agora e Jogar com amigos | frontend | planejada | — | — | — | — |
+| E080 | Saguão em grupo | frontend | planejada | — | — | — | — |
+| E081 | Tutorial de 15 segundos | frontend | planejada | — | — | — | — |
+| E082 | Perfil e avatar | frontend | planejada | — | — | — | — |
+| E083 | Progresso | backend, frontend | planejada | — | — | — | — |
+| E084 | Copa e torneio | backend, frontend | planejada | — | — | — | — |
+| E085 | Ranking, missões e Diário | backend, frontend | planejada | — | — | — | — |
+| E086 | Teste de primeira vez | frontend | planejada | — | — | — | — |
+| E087 | Fast and Furious — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E089 | Fast and Furious — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E091 | Fast and Furious — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E092 | Fast and Furious — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E094 | Fast and Furious — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E095 | Fórmula 1 (Nord Grand Prix) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E097 | Fórmula 1 (Nord Grand Prix) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E098 | Fórmula 1 (Nord Grand Prix) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E099 | Fórmula 1 (Nord Grand Prix) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E100 | Fórmula 1 (Nord Grand Prix) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E101 | Fórmula 1 (Nord Grand Prix) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E102 | Fórmula 1 (Nord Grand Prix) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E103 | Space Run — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E105 | Space Run — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E106 | Space Run — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E107 | Space Run — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E108 | Space Run — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E109 | Space Run — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E110 | Space Run — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E111 | Tank war — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E112 | Tank war — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E113 | Tank war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E114 | Tank war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E115 | Tank war — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E116 | Tank war — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E117 | Tank war — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E118 | Tank war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E119 | 1945 — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E120 | 1945 — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E121 | 1945 — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E122 | 1945 — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E123 | 1945 — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E124 | 1945 — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E125 | 1945 — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E126 | 1945 — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E127 | Fechar lote 1 | frontend | planejada | — | — | — | — |
+| E128 | Call of zombie (Last Horde) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E129 | Call of zombie (Last Horde) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E130 | Call of zombie (Last Horde) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E131 | Call of zombie (Last Horde) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E132 | Call of zombie (Last Horde) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E133 | Call of zombie (Last Horde) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E134 | Call of zombie (Last Horde) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E135 | Call of zombie (Last Horde) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E136 | Krunker (Pixel Shot) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E137 | Krunker (Pixel Shot) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E138 | Krunker (Pixel Shot) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E139 | Krunker (Pixel Shot) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E140 | Krunker (Pixel Shot) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E141 | Krunker (Pixel Shot) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E142 | Krunker (Pixel Shot) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E143 | Krunker (Pixel Shot) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E144 | Big Boss (Great Colossus) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E145 | Big Boss (Great Colossus) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E146 | Big Boss (Great Colossus) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E147 | Big Boss (Great Colossus) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E148 | Big Boss (Great Colossus) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E149 | Big Boss (Great Colossus) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E150 | Big Boss (Great Colossus) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E151 | Big Boss (Great Colossus) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E152 | Fechar lote 2 | frontend | planejada | — | — | — | — |
+| E153 | Bombas (Bombardeio) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E154 | Bombas (Bombardeio) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E155 | Bombas (Bombardeio) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E156 | Bombas (Bombardeio) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E157 | Bombas (Bombardeio) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E158 | Bombas (Bombardeio) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E159 | Bombas (Bombardeio) — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
+| E160 | Bombas (Bombardeio) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E161 | Splef (Splef Paf) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E162 | Splef (Splef Paf) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E163 | Splef (Splef Paf) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E164 | Splef (Splef Paf) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E165 | Splef (Splef Paf) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E166 | Splef (Splef Paf) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E167 | Splef (Splef Paf) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E168 | Splef (Splef Paf) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E169 | Usurper — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E170 | Usurper — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E171 | Usurper — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E172 | Usurper — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E173 | Usurper — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E174 | Usurper — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E175 | Usurper — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E176 | Usurper — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E177 | Hot Potato — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E178 | Hot Potato — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E179 | Hot Potato — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E180 | Hot Potato — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E181 | Hot Potato — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E182 | Hot Potato — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E183 | Hot Potato — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E184 | Hot Potato — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E185 | Parkour — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E186 | Parkour — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E187 | Parkour — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E188 | Parkour — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E189 | Parkour — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E190 | Parkour — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E191 | Parkour — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E192 | Parkour — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E193 | Fifa Street (Street Soccer) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E194 | Fifa Street (Street Soccer) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E195 | Fifa Street (Street Soccer) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E196 | Fifa Street (Street Soccer) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E197 | Fifa Street (Street Soccer) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E198 | Fifa Street (Street Soccer) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E199 | Fifa Street (Street Soccer) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E200 | Fifa Street (Street Soccer) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E201 | Metal Slug (Stray Bullet) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E202 | Metal Slug (Stray Bullet) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E203 | Metal Slug (Stray Bullet) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E204 | Metal Slug (Stray Bullet) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E205 | Metal Slug (Stray Bullet) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E206 | Metal Slug (Stray Bullet) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E207 | Metal Slug (Stray Bullet) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E208 | Metal Slug (Stray Bullet) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E209 | Fechar lote 3 | frontend | planejada | — | — | — | — |
+| E210 | Dungeon Knight — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E211 | Dungeon Knight — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E212 | Dungeon Knight — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E213 | Dungeon Knight — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E214 | Dungeon Knight — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E215 | Dungeon Knight — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E216 | Dungeon Knight — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E217 | Dungeon Knight — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E218 | Tower Defense — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E219 | Tower Defense — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E220 | Tower Defense — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E221 | Tower Defense — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E222 | Tower Defense — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E223 | Tower Defense — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E224 | Tower Defense — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E225 | Tower Defense — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E226 | Deep fishing — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E227 | Deep fishing — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E228 | Deep fishing — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E229 | Deep fishing — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E230 | Deep fishing — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E231 | Deep fishing — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E232 | Deep fishing — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E233 | Deep fishing — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E234 | Dynamike Rush (Dinamite Rush) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E235 | Dynamike Rush (Dinamite Rush) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E236 | Dynamike Rush (Dinamite Rush) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E237 | Dynamike Rush (Dinamite Rush) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E238 | Dynamike Rush (Dinamite Rush) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E239 | Dynamike Rush (Dinamite Rush) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E240 | Dynamike Rush (Dinamite Rush) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E241 | Dynamike Rush (Dinamite Rush) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E242 | Overcooked (Chaotic Kitchen) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E243 | Overcooked (Chaotic Kitchen) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E244 | Overcooked (Chaotic Kitchen) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E245 | Overcooked (Chaotic Kitchen) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E246 | Overcooked (Chaotic Kitchen) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E247 | Overcooked (Chaotic Kitchen) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E248 | Overcooked (Chaotic Kitchen) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E249 | Overcooked (Chaotic Kitchen) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E250 | Fechar lote 4 | frontend | planejada | — | — | — | — |
+| E251 | Truco — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E252 | Truco — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E253 | Truco — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E254 | Truco — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E255 | Truco — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E256 | Truco — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E257 | Truco — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
+| E258 | Truco — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E259 | Dominó — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E260 | Dominó — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E261 | Dominó — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E262 | Dominó — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E263 | Dominó — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E264 | Dominó — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E265 | Dominó — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E266 | Dominó — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E267 | Banco imobiliário (New Business) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E268 | Banco imobiliário (New Business) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E269 | Banco imobiliário (New Business) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E270 | Banco imobiliário (New Business) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E271 | Banco imobiliário (New Business) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E272 | Banco imobiliário (New Business) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E273 | Banco imobiliário (New Business) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E274 | Banco imobiliário (New Business) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E275 | Naval war — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E277 | Naval war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E278 | Naval war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E279 | Naval war — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E280 | Naval war — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E281 | Naval war — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E282 | Naval war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E283 | Worms (Artilharia por turnos) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E284 | Worms (Artilharia por turnos) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E285 | Worms (Artilharia por turnos) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E286 | Worms (Artilharia por turnos) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E287 | Worms (Artilharia por turnos) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E288 | Worms (Artilharia por turnos) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E289 | Worms (Artilharia por turnos) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E290 | Worms (Artilharia por turnos) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E292 | Tetris (Puzzle de encaixe) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E293 | Tetris (Puzzle de encaixe) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E294 | Tetris (Puzzle de encaixe) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E295 | Tetris (Puzzle de encaixe) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E296 | Tetris (Puzzle de encaixe) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E297 | Tetris (Puzzle de encaixe) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E298 | Tetris (Puzzle de encaixe) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E299 | Arkanoid (Quebra-blocos) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E300 | Arkanoid (Quebra-blocos) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E301 | Arkanoid (Quebra-blocos) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E302 | Arkanoid (Quebra-blocos) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E303 | Arkanoid (Quebra-blocos) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E304 | Arkanoid (Quebra-blocos) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E305 | Arkanoid (Quebra-blocos) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E306 | Arkanoid (Quebra-blocos) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E307 | Guitar hero (Fire Pick) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E308 | Guitar hero (Fire Pick) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E309 | Guitar hero (Fire Pick) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E310 | Guitar hero (Fire Pick) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E311 | Guitar hero (Fire Pick) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E312 | Guitar hero (Fire Pick) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E313 | Guitar hero (Fire Pick) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E314 | Guitar hero (Fire Pick) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E315 | Fechar lote 5 | frontend | planejada | — | — | — | — |
+| E316 | Duelo ao Meio-Dia — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E317 | Duelo ao Meio-Dia — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E318 | Duelo ao Meio-Dia — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E319 | Duelo ao Meio-Dia — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E320 | Duelo ao Meio-Dia — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E321 | Duelo ao Meio-Dia — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E322 | Duelo ao Meio-Dia — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E323 | Duelo ao Meio-Dia — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E324 | Relíquias do Vórtice — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E326 | Relíquias do Vórtice — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E327 | Relíquias do Vórtice — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
+| E328 | Relíquias do Vórtice — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E329 | Relíquias do Vórtice — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
+| E330 | Relíquias do Vórtice — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
+| E331 | Relíquias do Vórtice — Unidade 7: Prova | frontend | planejada | — | — | — | — |
+| E332 | Fechar lote 6 | frontend | planejada | — | — | — | — |
+| E333 | Inventário e interface comum (emulação) | frontend | planejada | — | — | — | — |
+| E334 | SNES | frontend | planejada | — | — | — | — |
+| E335 | PS2 | frontend | planejada | — | — | — | — |
+| E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
+| E337 | Coop e online na emulação | frontend | planejada | — | — | — | — |
+| E338 | Aceite de emulação | frontend | planejada | — | — | — | — |
+| E339 | Telemetria com consentimento | backend, frontend | planejada | — | — | — | — |
+| E340 | Peso e carga | frontend | planejada | — | — | — | — |
+| E341 | Teste de carga das salas | backend, frontend | planejada | — | — | — | — |
+| E342 | QA automatizado | frontend | planejada | — | — | — | — |
+| E343 | Playtest físico | frontend | planejada | — | — | — | — |
+| E344 | Validação visual e acessibilidade | frontend | planejada | — | — | — | — |
+| E345 | Revisão de marcas | infra | planejada | — | — | — | — |
+| E346 | Release seguro | frontend, infra | planejada | — | — | — | — |
+| E347 | Lançamento da demo | frontend | planejada | — | — | — | — |
+| E348 | Operação contínua | frontend | planejada | — | — | — | — |
+| E349 | Prova de necessidade e escolha (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
+| E350 | Protótipo no PC Lugia (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
+| E351 | Ponte com a sala (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
+| E352 | Linha de produção de modelos (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
+| E353 | Distribuição (Godot) | Godot (novo), frontend | planejada | — | — | — | — |

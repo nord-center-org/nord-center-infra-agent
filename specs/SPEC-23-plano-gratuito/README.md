@@ -1,4 +1,4 @@
-# SPEC-23 — Plano gratuito: 15 minutos de uso por dia
+# SPEC-23 — Plano gratuito: 15 minutos de uso por dia · 0%
 
 | Campo | Valor |
 |---|---|
