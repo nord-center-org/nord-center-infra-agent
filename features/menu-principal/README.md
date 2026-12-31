@@ -39,6 +39,7 @@ Organiza as telas do NordTool em grupos, numa lista só que alimenta o menu late
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-31 | `fix-games-navegacao-rolagem-kart-20261231` | Restaura grupos por uso da v2 solicitados por Nicolas (Pessoal com Treinos e Games; Estúdio e divulgação com Estúdio e Marketing; etapas da obra), sem divisão por nichos. Preserva 36 destinos, rotas, permissões, favoritos e logo atual. | [frontend#505 (lote original)](https://github.com/nord-center-org/nord-tool-frontend/pull/505) |
 | 2026-12-19 | `fix-menu-principal-estado-obras` | No menu lateral, carregamento, falha de consulta com nova tentativa e lista vazia com link para Ajuda são estados distintos. O seletor continua único e as permissões não mudam. | [frontend#409](https://github.com/nord-center-org/nord-tool-frontend/pull/409) |
 
 ## Dependências e impactos
