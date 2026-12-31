@@ -459,7 +459,7 @@ Explorador de arquivos com abas, painel duplo e pré-visualização.
 
 **Entrega, parte 1 (31/12, zzNICK):** frontend #562, na branch `feature-spec-40-e019-explorador`. No Exe, Ferramentas → Explorador de arquivos abre as pastas da pessoa (as mesmas da E017) em abas e em dois painéis, com caminho clicável, filtro sem acento, tamanho e data (módulo `explorador` da ponte, só `arq.ler` nesta parte). Abrir um arquivo usa o comando da E017, com a mesma lista positiva. No Web e no Apk a tela explica que é do Exe e oferece o download. Seguem a pré-visualização (parte 2) e copiar, mover, renomear e mandar para a lixeira (parte 3, `arq.escrever` e `arq.lixeira`).
 
-**Entrega, parte 2 (31/12, zzNICK):** frontend #NUM, na branch `feature-spec-40-e019-explorador-002`. Um clique num arquivo mostra embaixo a pré-visualização: imagem até 8 MB ou o começo do texto até 64 KB, com tamanho e data (comando `explorador_previa`, `arq.ler`, só dentro das pastas da pessoa). SVG, PDF, páginas e os demais tipos não são lidos. O botão Pré-visualização liga e desliga.
+**Entrega, parte 2 (31/12, zzNICK):** frontend #565, na branch `feature-spec-40-e019-explorador-002`. Um clique num arquivo mostra embaixo a pré-visualização: imagem até 8 MB ou o começo do texto até 64 KB, com tamanho e data (comando `explorador_previa`, `arq.ler`, só dentro das pastas da pessoa). SVG, PDF, páginas e os demais tipos não são lidos. O botão Pré-visualização liga e desliga.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
