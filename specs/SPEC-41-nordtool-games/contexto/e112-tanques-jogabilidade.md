@@ -19,3 +19,7 @@ A ficha propõe defesa cooperativa, campanha nova, respawn, especial e mira manu
 ### Motor real em navegador
 
 Vite + Chromium WebGL headless, motor Tank war real via harness isolado, duas vagas humanas sobrepostas junto à borda, um tick e renderização. Desktop 1280×800, celular retrato 390×844, paisagem 800×390: 3/3 distância 1,5 após o tick, placar 2 vagas/180 s, sem overflow ou pageerror, zero canvas após destruir. A prova injeta estado sintético para reproduzir a falha e não usa API/sala real, não mede FPS físico. Capturas locais revisáveis; o diagnóstico visual anterior permanece em E111.
+
+## Integração e publicação
+
+Frontend #560 mesclado em `e1f572b1ee7dbe1a14ca86bba98f34c2eb660202`. Pipeline de push [53040955430](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53040955430) completo verde, CD registrou checkout exato e Deploy complete às 18h32 BRT. Smoke público 18h47: rota de jogos, app principal, Games e chunk `motorTanques-BrBqDVF7.js` responderam HTTP 200; JavaScript entregue contém a separação coincidente determinística (eixos, teste de espaço e fallback) introduzida no #560, confirmando a alteração publicada. Não é teste autenticado ou rede física. Aceite E112 diz respeito à jogabilidade compatível da ficha, não à aceitação física E117/E118.
