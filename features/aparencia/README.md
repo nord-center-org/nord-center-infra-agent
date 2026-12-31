@@ -33,6 +33,7 @@ Deixa cada pessoa escolher como o app aparece no aparelho dela: tema claro, escu
 
 | Data | Branch | O que foi corrigido | PRs |
 |---|---|---|---|
+| 2026-12-31 | `fix-aparencia-remove-fundo-obra-2d-20261231` | Login e Inicio nao usam o cenario legado de obra 2D durante falha de WebGL; o canteiro 3D tenta novamente com intervalo progressivo limitado, sem recarregar a pagina ou apagar o formulario. | Pendente |
 
 ## Dependências e impactos
 
