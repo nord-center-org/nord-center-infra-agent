@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 11%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 12%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -40,8 +40,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E015 | Fazer o inventário dos programas instalados no PC do Nicolas, cada um classificado como… | frontend | em-andamento | zzNICK | `docs-spec-40-e015-inventario` | — | 2026-12-31 |
 | E016 | Paleta de comandos (Alt+Espaço) com apps, comandos do NordTool, calculadora e conversões | frontend | concluida | zzNICK | `feature-spec-40-e016-paleta` | [nord-tool-frontend#536](https://github.com/nord-center-org/nord-tool-frontend/pull/536), [nord-tool-frontend#538](https://github.com/nord-center-org/nord-tool-frontend/pull/538), [nord-center-infra-agent#544](https://github.com/nord-center-org/nord-center-infra-agent/pull/544), [nord-center-infra-agent#546](https://github.com/nord-center-org/nord-center-infra-agent/pull/546) | 2026-12-31 |
 | E017 | Busca instantânea de arquivos por nome dentro da paleta | frontend | concluida | zzNICK | `feature-spec-40-e017-busca-arquivos` | [nord-tool-frontend#552](https://github.com/nord-center-org/nord-tool-frontend/pull/552), [nord-center-infra-agent#558](https://github.com/nord-center-org/nord-center-infra-agent/pull/558) | 2026-12-31 |
-| E018 | Ranking por uso, favoritos e temas | frontend | em-andamento | zzNICK | `feature-spec-40-e018-ranking-favoritos` | — | 2026-12-31 |
-| E019 | Explorador de arquivos com abas, painel duplo e pré-visualização | frontend | planejada | — | — | — | — |
+| E018 | Ranking por uso, favoritos e temas | frontend | concluida | zzNICK | `feature-spec-40-e018-ranking-favoritos` | [nord-tool-frontend#559](https://github.com/nord-center-org/nord-tool-frontend/pull/559), [nord-center-infra-agent#569](https://github.com/nord-center-org/nord-center-infra-agent/pull/569) | 2026-12-31 |
+| E019 | Explorador de arquivos com abas, painel duplo e pré-visualização | frontend | em-andamento | zzNICK | `feature-spec-40-e019-explorador` | — | 2026-12-31 |
 | E020 | Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11 | frontend | planejada | — | — | — | — |
 | E021 | Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade | frontend | planejada | — | — | — | — |
 | E022 | Renomear em lote com prévia e desfazer | frontend | planejada | — | — | — | — |
