@@ -133,7 +133,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E104 | Space Run — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e104-espacial-jogabilidade` | — | 2026-12-31 |
 | E105 | Space Run — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e105-espacial-luz` | — | 2026-12-31 |
 | E106 | Space Run — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e106-espacial-modelos` | — | 2026-12-31 |
-| E107 | Space Run — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E107 | Space Run — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e107-espacial-movimento` | — | 2026-12-31 |
 | E108 | Space Run — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E109 | Space Run — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E110 | Space Run — Unidade 7: Prova | frontend | planejada | — | — | — | — |
