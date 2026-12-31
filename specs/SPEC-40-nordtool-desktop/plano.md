@@ -493,6 +493,10 @@ Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega, parte 1 (31/12, zzNICK):** frontend #571, na branch `feature-spec-40-e021-compactar`. No explorador, com um arquivo ou pasta selecionado, os botões ZIP e 7z criam um compactado novo ao lado, sem senha e sem sobrescrever nada. Testar lê o compactado inteiro e diz se está íntegro, sem gravar nada (módulo `compactados`, `arq.escrever` e `arq.ler`, com o mesmo `tar.exe` do Windows da E020). Desfazer manda o compactado novo para a lixeira.
+
+**Pendente com o Nicolas (31/12):** o `tar.exe` do Windows não põe senha AES-256 nem divide em volumes. Para a parte 2 a Helena propôs o 7-Zip (gratuito, LGPL) como primeiro motor da camada 2, baixado só quando a função é ligada e conferido por hash, pelo contrato da E011. A parte 2 espera a resposta dele.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E022 — Renomear em lote com prévia e desfazer
