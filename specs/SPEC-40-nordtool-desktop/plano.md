@@ -166,6 +166,17 @@ Medir no CI o peso e o consumo de cada módulo em todo PR.
 
 **Fase:** Fase 0: fundação. **Embalagem:** Exe (painel no Web e no Apk quando a função só existe no Windows).
 
+**Como ficou:** o peso foi resolvido nesta etapa, e o consumo do exe ficou para depois.
+
+- **Peso:** `scripts/peso-modulos.mjs` no frontend mede em todo PR, pelo manifesto do build, o JS e o CSS gzip da base da app e o que cada página sob demanda acrescenta a ela. A tabela vai para o resumo do job "Lint, Build & Testes".
+- **Orçamento:** fica em `scripts/orcamento-modulos.json`:
+  - base até 330 kB (313,7 kB em 31/12);
+  - módulo até 200 kB;
+  - 10 exceções nomeadas com o peso de 31/12 mais 5%.
+
+  Por enquanto o orçamento só avisa, como o dos games. O `--estrito` o torna bloqueante.
+- **Consumo do exe:** a memória e a CPU com o hub parado e o tempo de abrir (princípio 9) ficam para o job do Windows (E012), depois que o exe da E001 entrar no develop.
+
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
