@@ -117,7 +117,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e088-caos-jogabilidade` | — | 2026-12-31 |
 | E089 | Fast and Furious — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e089-caos-luz-clima` | — | 2026-12-31 |
 | E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e090-caos-modelagem` | — | 2026-12-31 |
-| E091 | Fast and Furious — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
+| E091 | Fast and Furious — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e091-caos-camera` | — | 2026-12-31 |
 | E092 | Fast and Furious — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E094 | Fast and Furious — Unidade 7: Prova | frontend | planejada | — | — | — | — |
