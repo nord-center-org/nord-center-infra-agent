@@ -76,7 +76,7 @@
 - **Contexto:** A etapa 45 só entra se o teste mostrar partidas entre redes que não abrem; o servidor TURN tem custo.
 - **Recomendação:** Medir primeiro e decidir só com o número; até lá, sem servidor novo.
 - **Decidir em:** E045
-- **Resposta:** pendente
+- **Resposta:** sem servidor TURN pago e sem nenhum custo novo. A conexão direta usa STUN público e gratuito; quando a partida entre redes não abrir direto, as mensagens do jogo passam pelo WebSocket do backend que já existe, só com as jogadas (poucos bytes), e o teste da E045 mede quantas partidas caem nesse caminho. Resposta do Nicolas ao questionário de pendências em 31/12: "não vamos usar nada que gere algum gasto adicional. Tente contornar isso para não gerar nenhum custo" (2026-12-31, zzNICK)
 
 ### P6 — Android fraco de referência
 

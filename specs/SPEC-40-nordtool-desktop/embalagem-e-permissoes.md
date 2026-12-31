@@ -169,3 +169,5 @@ Cada PR de etapa confere a linha dela e, se a implementação pedir outra permis
 **Acréscimo (31/12, zzNICK):** a E016 ganhou a permissão `processos`, porque abrir um programa do menu Iniciar pela paleta é abrir um programa. Ela só abre atalhos `.lnk` de dentro do menu Iniciar, e cada abertura entra no registro da ponte (E007). Frontend #538.
 
 **Acréscimo (31/12, zzNICK):** a E017 ganhou a permissão `processos`, porque abrir um arquivo achado no programa padrão, ou mostrá-lo na pasta, é abrir um programa. Ela só aceita arquivos de dentro das pastas da pessoa (Área de Trabalho, Documentos, Downloads, Imagens, Vídeos, Músicas e OneDrive), nunca abre direto um arquivo que roda código (só mostra na pasta), e cada abertura entra no registro da ponte (E007). Frontend #552.
+
+**Ajuste (31/12, zzNICK):** pela P10 (resposta do Nicolas ao questionário de pendências), o cuidado da permissão `entrada` deixa de desligar quando um jogo abre; o Parar continua sempre visível.

@@ -96,6 +96,18 @@ A lista completa dos proprietários tem cerca de 55 itens. Os que não aparecem 
 | Drivers (FL2000, ADB, TL-WN821N, Synaptics) | ficam fora do NordTool; a E105 só faz backup dos drivers instalados |
 | Opera GX, Strap e uma pasta de robô de extração | as pastas estão vazias; a E112 do Strap não tem arquivo de referência |
 
+## Respostas do Nicolas (31/12)
+
+Respostas ao questionário de pendências; os itens da tabela acima ficam como estavam, e estas valem por cima deles.
+
+| Item | Resposta |
+|---|---|
+| DeskPins, SharpKeys, WinSplit e YUMI | recriar todas as funções de cada um em função própria do NordTool, no nicho Desktop/Apk (D6), pelo clean-room da E010; nenhum é integrado nem redistribuído, por isso a licença deles não trava as etapas |
+| Lugia Nexus (v7) | é o Nexus Bridge: executável separado que vai junto com o NordTool, liga o servidor do localhost e dá acesso remoto por VPN (D7, E112) |
+| Programas internos e robôs de automação | são os arquivos que a automação de auto click e macro gera para repetir o que foi gravado: entram como formato da E062 e da E114, não como programa à parte (P10) |
+| Aplicativos Android (APKs) | ficam para depois, com a mesma regra do Windows: as funções entram no Apk, no nicho Desktop/Apk (D9, E085) |
+| Strap e Ftool | análise estrutural refeita no nicho de obras, clean-room (D8, E112) |
+
 ## Cuidados
 
 - Itens que não são cópia oficial do fabricante ficam como **atalho para a cópia oficial**, sem integrar, imitar ou redistribuir. A lista desses itens fica só com o Nicolas, fora deste repositório.
