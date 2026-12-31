@@ -121,7 +121,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E092 | Fast and Furious — Unidade 5: Efeitos e som | frontend | em-andamento | Bento | `feature-spec-41-e092-caos-efeitos` | — | 2026-12-31 |
 | E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e093-caos-entrada` | — | 2026-12-31 |
 | E094 | Fast and Furious — Unidade 7: Prova | frontend | em-andamento | Bento | `feature-spec-41-e094-caos-prova` | — | 2026-12-31 |
-| E095 | Fórmula 1 (Nord Grand Prix) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E095 | Fórmula 1 (Nord Grand Prix) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e095-micro-base` | — | 2026-12-31 |
 | E096 | Fórmula 1 (Nord Grand Prix) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E097 | Fórmula 1 (Nord Grand Prix) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E098 | Fórmula 1 (Nord Grand Prix) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
