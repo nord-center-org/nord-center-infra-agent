@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {novaPartidaEncaixe,passoEncaixe,cabe,TIPOS,type ModoEncaixe,type EstadoEncaixe} from './src/react-app/utils/games/encaixe.ts';
+import {codificarEstadoNativo,decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo.ts';
+const hash=(x:string)=>createHash('sha256').update(x).digest('hex');
+const config=(modo:ModoEncaixe,n:number,seed:number,dif:'facil'|'medio'|'dificil')=>({modo,semente:seed,jogadores:Array.from({length:n},()=>({bot:dif}))});
+let inicial=0,partidas=0,passos=0,naturais=0,limite=0;
+for(const modo of ['sprint','maratona','versus'] as const)for(const n of [1,2,4,8])for(let seed=1;seed<=30;seed++){
+ const e=novaPartidaEncaixe(config(modo,n,seed,'dificil'));const seq=[e.tabuleiros[0].peca!.tipo,...e.tabuleiros[0].fila.slice(0,6)];
+ assert.deepEqual([...seq].sort(),[...TIPOS].sort());
+ for(const t of e.tabuleiros){assert.deepEqual([t.peca!.tipo,...t.fila.slice(0,6)],seq);assert.equal(t.grade.length,22);assert.ok(t.grade.every(r=>r.length===10&&r.every(v=>v===0)));assert.ok(cabe(t.grade,t.peca!.tipo,t.peca!.rot,t.peca!.x,t.peca!.y))}
+ inicial++;
+}
+for(const [modo,n] of [['maratona',1],['sprint',2],['versus',8]] as const)for(const seed of [7,93,2026])for(const dif of ['facil','medio','dificil'] as const){
+ const e=novaPartidaEncaixe(config(modo,n,seed,dif));let replay:EstadoEncaixe|null=null,checkpoint=0;for(let j=0;j<600&&!e.terminado;j++)passoEncaixe(e,[]);
+ const encoded=codificarEstadoNativo(e);replay=decodificarEstadoNativo(encoded) as EstadoEncaixe;assert.equal(codificarEstadoNativo(replay),encoded);checkpoint=e.passo;
+ while(!e.terminado&&e.passo<18000){passoEncaixe(e,[]);passoEncaixe(replay,[]);if(e.passo%300===0){assert.equal(codificarEstadoNativo(replay),codificarEstadoNativo(e));for(const t of e.tabuleiros){assert.ok(t.grade.every(r=>r.length===10&&r.every(v=>Number.isInteger(v)&&v>=0&&v<=8)));if(t.peca&&t.vivo)assert.ok(cabe(t.grade,t.peca.tipo,t.peca.rot,t.peca.x,t.peca.y));}}}
+ const end=codificarEstadoNativo(e);assert.equal(codificarEstadoNativo(replay),end);partidas++;passos+=e.passo;e.terminado?naturais++:limite++;
+ console.log(JSON.stringify({modo,n,seed,dif,checkpoint,passos:e.passo,terminou:e.terminado,vencedor:e.vencedor,linhas:e.tabuleiros.map(t=>t.linhas),hash:hash(end)}))
+}
+console.log(JSON.stringify({inicial,partidas,passos,naturais,limite,slots:partidas,replays:partidas}));
