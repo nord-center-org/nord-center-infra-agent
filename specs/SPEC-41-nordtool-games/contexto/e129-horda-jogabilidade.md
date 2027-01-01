@@ -1,0 +1,11 @@
+# E129 — Last Horde: regra FPS independente da apresentação
+
+Reserva #624 integrada `3e698dbf1ff57fefada3058e88be6aeb95afbc8a`. Candidato FE `4bc186d52ac69c4b99eb448c4c71e2836340fb83`, base Develop `e5d07cf2f2a9bf8dec84c3cc900ed97dcdb79261` (árvore idêntica à prévia E121). Três arquivos, 49+/9-, sem alterar lista de testes, base dos três blobs igual ao pin.
+
+**Correção:** a sessão nova escolhe explicitamente o contrato FPS vigente, não a presença de GPU. Suprimentos inicializados pelo estado, não renderer. Tático/fallback mostra os mesmos suprimentos e energia, controles de toque para correr/recarregar quando disponíveis; mapa não oferece câmera inexistente. Identidade de exibição sanitizada nas faixas, espectador e nomes do mapa. O argumento opcional da fábrica mantém os testes e saves legados sem opção; não migrar saves existentes. Não alterar regra de ondas/vida/colosso/barricada, não criar modo novo. 
+
+**P2:** cenário, 4 modos, 1–8 vagas, coop revive, economia e objetivo/vitória/derrota permanecem Develop; proposta de defesa de núcleo isométrico, noites/treino/desafio, suprimento de espectador e alterações de balanceamento ficam como propostas. Tático/FPS compartilham o estado novo, controles adaptam representação. Materiais, visibilidade/legibilidade dos nomes agrupados e enquadramento do mapa de retrato ficam E130–132 (captura mostra o mapa legado pequeno e jogadores agrupados). Rede e aparelho físico pendentes E134–135.
+
+**Provas locais:** 15/15 focais, 1895/1895 UTC, tsc -b/lint verdes. Chromium 390×844 touch simulado, motor real 8 QA, seed fixa, estado de início e 120 ticks neutros idênticos com GPU e sem WebGL forçado. Toggle mapa preserva estado; três suprimentos sintéticos visíveis no desenho, nomes homônimos e fallback seguro (e-mail de teste recusado), botões de toque antes do snapshot, teardown zero pageerror. Duas capturas táticas byte a byte idênticas SHA256 `25b6be85d6e03602e63705e45be04ce6734fdbe603e9dd2cb22fe403bcf6df1d` (32868 bytes), [arquivo](provas-e129-hud/horda-mapa.png). Não prova movimentos ativos equivalentes, rede, física ou layout final.
+
+Pendente confirmar blobs exatos remotos, revisão/CI/CD. Revisar legibilidade no retrato na unidade de movimento/câmera. Não marcar etapa até aceite/documentação integrada.
