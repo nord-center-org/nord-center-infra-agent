@@ -1,0 +1,5 @@
+PASS PS2: 5 slots isolados, retrocesso real do contador no EE sem reiniciar, CSP sem eval JS. {"antes":70,"depois":406,"voltou":107} {
+  depoisDeReabrir: 442,
+  quinto: 469,
+  slots: { preenchidos: 5, total: 5, sextoRecusado: true, outro: true }
+}

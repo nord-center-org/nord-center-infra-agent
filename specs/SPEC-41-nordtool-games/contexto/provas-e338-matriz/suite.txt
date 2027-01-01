@@ -1,0 +1,35 @@
+Develop
+ℹ suites 3
+ℹ pass 2219
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40551.598451
+
+Paridade: cinco blocos
+ℹ tests 2047
+ℹ pass 2047
+ℹ fail 0
+ℹ tests 187
+ℹ pass 187
+ℹ fail 0
+ℹ tests 494
+ℹ pass 494
+ℹ fail 0
+ℹ tests 927
+ℹ pass 927
+ℹ fail 0
+ℹ tests 24
+ℹ pass 24
+ℹ fail 0
+
+Exit status app/node/lint (Develop e paridade)
+e338-app-status: 0
+e338-node-status: 0
+e338-lint-status: 0
+e338-parity-app-status: 0
+e338-parity-node-status: 0
+e338-parity-lint-status: 0
+
+Pipeline #693 53215376008: 6/6 sucesso, Railway 164795144975 sucesso.

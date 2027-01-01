@@ -1,0 +1,19 @@
+✔ WASM distribuído não importa funções do host (11.184949ms)
+✔ ROM detecta Multitap e lê cinco controles distintos mais a soltura (133.665828ms)
+✔ leitura automática passa P1/P2/P3 e não avança a leitura manual P4/P5 (99.163365ms)
+✔ modo padrão mantém P1/P2 e não finge um Multitap (82.775139ms)
+✔ reprodução online entrega P3/P4/P5, rejeita fila inválida e solta ao encerrar (1.26392ms)
+✔ duas instâncias reais produzem as mesmas leituras com quadros da sala (165.004714ms)
+✔ estado nativo restaura dois núcleos e continua a emulação de modo idêntico (184.526172ms)
+✔ cada um dos 12 botões de cada porta funciona sem vazar entre jogadores (341.577357ms)
+✔ P1/P2 leem as mesmas máscaras com ou sem Multitap e rejeitam índices inválidos (73.43244ms)
+✔ save de duas portas não é confundido com estado de cinco portas (166.19388ms)
+✔ matriz E338: 1, 2, 4 e 5 vagas ativas no cartucho sintético, soltura após desconectar (316.214613ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1702.311036

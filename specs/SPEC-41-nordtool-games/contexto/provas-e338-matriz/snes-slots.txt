@@ -1,0 +1,12 @@
+PASS SNES: 5 estados distintos, reload, restauração byte exata, sexto recusado, conta/cartucho separados; matriz desktop/mobile. {
+  restaurados: [
+    '227975e1eca2a6760e2f90a9748e9109e806fc45b013c94aab0aee49bceab34d',
+    'f31015bf8ac6575500f517ed00fc577f6bd910427e4c833c6caa932b3b835713',
+    '7dcb13da8141016005e4f92f3c8be70eee0a619f4994bcee34e854c559d3bd38',
+    '8367f950890555324feb50b446e94cd8d622612e524e58b668ff4e49038c563f',
+    'b6e66c873fcae899e7dd8eeb47025257d7d042b4441760acd5557d3f205d6f92'
+  ],
+  sextoRecusado: true,
+  outraConta: true,
+  outroCartucho: true
+}
