@@ -248,3 +248,12 @@ Reserva #716, FE #627 integrada `263a828a7efe68d65a36ad93fbcc8d41c38ff372`, CD53
 ## Registro de execução E226 — Deep Fishing base e direção (01/01/2027, 06h25 BRT)
 
 Reserva #722, diagnóstico #725 integrado `9e4e6dac4ae3afbe879ad5a1b2ca166317452a98`. P2 Pescaria/Mergulho 180s, linha/tensão, oxigênio/arpão e fundo. 5 focais,500 seeds por modo,54 naturais/replays e seis pares Chromium com 12 slots; 3.448 amostras de vínculo incompleto na fisgada,56 peixes abaixo fundo,127 O₂ negativos, anzol enterrado, impulso mantido, eixos e HUD/retorno GPU reproduzidos. Cinco blobs Develop/pin iguais, nenhum executável alterado. [Provas](contexto/e226-fishing-base.md). Rede/física/propostas próprias.
+
+
+## Reconciliação de evidências E235–E251 (01/01/2027, 14h02 BRT)
+
+Os PRs e documentos de E235, E236 parcial, E242, E243 e E251 já estão no Develop; seus registros factuais estavam ausentes dos dados de aceite apesar das fichas oficiais. Reconciliados com os documentos e PRs efetivos, sem alterar status, dependências ou contar o parcial E236.
+
+## Registro de execução E259 — Dominó base e direção (01/01/2027, 14h02 BRT)
+
+Reserva #794, diagnóstico #797 integrado `94293192d3075598518fce7a3871195142401f62`. P2 preserva duplo-seis, Individual/Duplas/Rápido até 50, equipes atuais e toque em peça/ponta. 11 focais, 400/400 partidas núcleo com ações legais, 46.499 ações, 16.029 layouts, seis Chromium, toque local; três partidas do motor real bloqueadas ao escolher peça incompatível, tema ignorado e divergência Individual registradas. [Provas](contexto/e259-domino-base.md). Não altera o jogo. E260 corrige seleção do bot; arte/rede/física separadas.
