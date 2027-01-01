@@ -547,6 +547,8 @@ Analisador de disco visual com mapa e maiores arquivos.
 
 **Entrega, parte 2 (01/01, zzNICK, em rascunho):** frontend #597, branch `feature-spec-40-e024-analisador-disco-002`. A parte 1 entrou no develop pelo #595 depois do OK do Bento. A parte 2 registra o módulo `analisador` na ponte (só `arq.ler`), a capability e os três comandos, e traz a tela Analisador de disco: escolha da pasta, Analisar e Parar, mapa por tamanho com navegação por pasta e a lista dos maiores arquivos, além do item no menu, na busca, no tutorial e nas novidades. Cada análise da tela tem número que não se repete, sair da tela para só a análise em curso, e resposta antiga não mexe na tela nova. Fica em rascunho até a revisão do Bento.
 
+**Revisão da parte 2 (01/01, zzNICK):** o Bento aprovou o #597 no head `15db973`, depois de três ajustes: número de pedido que não se repete e descarte ao sair da tela, a vez reservada antes de enfileirar o trabalho (Parar logo no início vale) e prazo e sinal também na procura da pasta. A escrita do explorador continua desligada. A E024 só fecha quando a parte 2 estiver no develop.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E025 — Cliente FTP e SFTP com fila, retomada e favoritos
