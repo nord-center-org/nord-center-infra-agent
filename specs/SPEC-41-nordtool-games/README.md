@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 19%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 20%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -351,7 +351,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E322 | Duelo ao Meio-Dia — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E323 | Duelo ao Meio-Dia — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E324 | Relíquias do Vórtice — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e324-reliquias-base` | [nord-center-infra-agent#865](https://github.com/nord-center-org/nord-center-infra-agent/pull/865) | 2027-01-01 |
-| E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e325-reliquias-jogo` | — | 2027-01-01 |
+| E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e325-reliquias-jogo` | [nord-tool-frontend#686](https://github.com/nord-center-org/nord-tool-frontend/pull/686), [nord-center-infra-agent#877](https://github.com/nord-center-org/nord-center-infra-agent/pull/877) | 2027-01-01 |
 | E326 | Relíquias do Vórtice — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E327 | Relíquias do Vórtice — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E328 | Relíquias do Vórtice — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
@@ -359,9 +359,9 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E330 | Relíquias do Vórtice — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E331 | Relíquias do Vórtice — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E332 | Fechar lote 6 | frontend | planejada | — | — | — | — |
-| E333 | Inventário e interface comum (emulação) | frontend | em-andamento | Bento | `feature-spec-41-e333-inventario-emulacao` | — | 2027-01-01 |
-| E334 | SNES | frontend | planejada | — | — | — | — |
-| E335 | PS2 | frontend | planejada | — | — | — | — |
+| E333 | Inventário e interface comum (emulação) | frontend | concluida | Bento | `feature-spec-41-e333-inventario-emulacao` | [nord-tool-frontend#687](https://github.com/nord-center-org/nord-tool-frontend/pull/687), [nord-center-infra-agent#880](https://github.com/nord-center-org/nord-center-infra-agent/pull/880) | 2027-01-01 |
+| E334 | SNES | frontend | em-andamento | Bento | `feature-spec-41-e334-snes` | — | 2027-01-01 |
+| E335 | PS2 | frontend | em-andamento | Bento | `feature-spec-41-e335-ps2` | — | 2027-01-01 |
 | E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
 | E337 | Coop e online na emulação | frontend | planejada | — | — | — | — |
 | E338 | Aceite de emulação | frontend | planejada | — | — | — | — |

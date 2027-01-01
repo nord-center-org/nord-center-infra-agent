@@ -1,0 +1,3 @@
+Paridade isolada 1fbc7caf46f5cb0a9b656c20789ebb759ff8b2a9 árvore eed43c4e4741db674259f9d1957de89a8cfbee4f
+Suite 3650/3650: 2023+183+496+928+20. TSC app/node0. Lint0. 8 Chromium desktop/retrato, filtro recentes/online preservado, SNES/PS2 entrada correta com mocks, zero pageerrors.
+Não promover nem repinar. Três blobs exatos (Ficha, inventário/teste); preservadas diferenças de filtros, diretório e contrato em BibliotecaImportada/SalaSnesOnline/useSessaoSnes e manifesto suite.

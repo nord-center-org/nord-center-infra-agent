@@ -1,0 +1,15 @@
+✔ WASM distribuído não importa funções do host (7.164554ms)
+✔ ROM detecta Multitap e lê cinco controles distintos mais a soltura (170.265203ms)
+✔ leitura automática passa P1/P2/P3 e não avança a leitura manual P4/P5 (87.268614ms)
+✔ modo padrão mantém P1/P2 e não finge um Multitap (89.039198ms)
+✔ reprodução online entrega P3/P4/P5, rejeita fila inválida e solta ao encerrar (1.490021ms)
+✔ duas instâncias reais produzem as mesmas leituras com quadros da sala (155.108752ms)
+✔ estado nativo restaura dois núcleos e continua a emulação de modo idêntico (166.590615ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 819.656747
