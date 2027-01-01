@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 13%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 14%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -46,7 +46,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E021 | Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade | frontend | em-andamento | zzNICK | `feature-spec-40-e021-compactar` | — | 2026-12-31 |
 | E022 | Renomear em lote com prévia e desfazer | frontend | planejada | — | — | — | — |
 | E023 | Achar duplicados por hash e mandar para a lixeira com seleção segura | frontend | planejada | — | — | — | — |
-| E024 | Analisador de disco visual com mapa e maiores arquivos | frontend | em-andamento | zzNICK | `feature-spec-40-e024-analisador-disco` | — | 2027-01-01 |
+| E024 | Analisador de disco visual com mapa e maiores arquivos | frontend | concluida | zzNICK | `feature-spec-40-e024-analisador-disco` | [nord-tool-frontend#595](https://github.com/nord-center-org/nord-tool-frontend/pull/595), [nord-tool-frontend#597](https://github.com/nord-center-org/nord-tool-frontend/pull/597) | 2027-01-01 |
 | E025 | Cliente FTP e SFTP com fila, retomada e favoritos | frontend | planejada | — | — | — | — |
 | E026 | Sincronizar pastas com a nuvem do NordTool, com prévia do que copia e apaga | backend, frontend | planejada | — | — | — | — |
 | E027 | Link de compartilhamento de arquivo ou pasta com prazo | backend, frontend | planejada | — | — | — | — |
