@@ -1,0 +1,94 @@
+import { criarMotor } from '../public/games-player/snes/lake/motor.mjs';
+function cartucho({automatico = false} = {}) {
+  const rom = new Uint8Array(0x8000);
+  const codigo = [];
+  const emitir = (...bytes) => codigo.push(...bytes);
+  const imediato = v => emitir(0xa9, v);                     // LDA #v
+  const escrever = a => emitir(0x8d, a & 255, a >>> 8);      // STA $a
+  const ler = a => emitir(0xad, a & 255, a >>> 8);           // LDA $a
+  const mascarar = b => emitir(0x29, b);                     // AND #b
+  const limpar = a => emitir(0x9c, a & 255, a >>> 8);       // STZ $a
+  const guardar = off => emitir(0x8f, off, 0x00, 0x70);     // STA $70:00xx
+  const voltar = a => emitir(0x4c, a & 255, 0x80 + (a >>> 8)); // JMP no banco 0
+  function enquanto(bit, branch) {
+    // LDA absoluto + AND imediato + BPL/BNE/BEQ no início da instrução LDA.
+    ler(0x4212); mascarar(bit); emitir(branch, 0xf9);
+  }
+  function amostras(reg, mascara, posicao) {
+    for (let i = 0; i < 17; i++) {
+      ler(reg); mascarar(mascara); guardar(posicao + i);
+    }
+  }
+
+  emitir(0x78); // SEI: não aceitar IRQ
+  imediato(0x80); escrever(0x4201); // PP7 alto: P2/P3
+  if (automatico) { imediato(1); escrever(0x4200); }
+  const loop = codigo.length;
+  if (automatico) {
+    enquanto(0x80, 0xd0); // sair do vblank anterior
+    enquanto(0x80, 0xf0); // esperar o próximo vblank
+    enquanto(1, 0xd0); // completar a leitura automática
+    for (let i = 0; i < 8; i++) { ler(0x4218 + i); guardar(i); }
+    ler(0x4017); mascarar(3); guardar(8); // 17º bit dos dois pads conectados
+  } else {
+    imediato(1); escrever(0x4016);
+    ler(0x4017); mascarar(3); guardar(0); // detecção durante latch alto
+    limpar(0x4016);
+    amostras(0x4016, 1, 0x10);
+    amostras(0x4017, 3, 0x30);
+  }
+  limpar(0x4201); // PP7 baixo: deslocamento independente de P4/P5
+  amostras(0x4017, 3, 0x50);
+  imediato(0x80); escrever(0x4201);
+  voltar(loop);
+
+  rom.set(codigo);
+  rom.set(new TextEncoder().encode('NORD MULTITAP PROBE  '), 0x7fc0);
+  rom.set([0x20, 0x02, 5, 1, 1, 1, 0, 0x34, 0x12, 0xcb, 0xed], 0x7fd5);
+  rom.set([0, 0x80], 0x7ffc);
+  return rom;
+}
+
+const amostra = (ram, offset, linha) => ram.subarray(offset, offset + 16)
+  .reduce((mask, bits, i) => mask | (((bits >> linha) & 1) << i), 0);
+const sentidoHardware = mascara => amostra(
+  Uint8Array.from({ length: 16 }, (_, i) => (mascara >> (15 - i)) & 1),
+  0, 0,
+);
+const controles = [0x019, 0x202, 0x044, 0x488, 0x901];
+function aplicar(motor, mascaras) {
+  for (const [pos, mascara] of mascaras.entries()) {
+    for (let b = 0; b < 12; b++) {
+      if (mascara & (1 << b)) motor.setPadButtonPressed(pos + 1, b);
+      else motor.setPadButtonReleased(pos + 1, b);
+    }
+  }
+}
+
+function lerPortas(motor) {
+  const ram = motor.cart.sram;
+  return [amostra(ram, 0x10, 0), amostra(ram, 0x30, 0),
+    amostra(ram, 0x30, 1), amostra(ram, 0x50, 0), amostra(ram, 0x50, 1)];
+}
+
+
+const out=document.getElementById('result');
+const rows=[];
+try {
+  for(const multitap of [false,true]) {
+    const m=await criarMotor(cartucho(),{multitap});
+    try {
+      for(let pad=1;pad<=m.jogadores;pad++) {
+        for(let b=0;b<12;b++) {
+          const expected=Array(5).fill(0); expected[pad-1]=1<<b;
+          m.setPadButtonPressed(pad,b);m.runFrame();
+          if(JSON.stringify(lerPortas(m).slice(0,m.jogadores))!==JSON.stringify(expected.slice(0,m.jogadores)))throw Error('press '+pad+'/'+b);
+          m.setPadButtonReleased(pad,b);m.runFrame();
+          if(lerPortas(m).slice(0,m.jogadores).some(Boolean))throw Error('release '+pad+'/'+b);
+        }
+        rows.push((multitap?'Multitap':'Padrão')+' • P'+pad+' • 12 pressões e 12 solturas independentes');
+      }
+    } finally {m.close()}
+  }
+  out.textContent=rows.join('\n'); document.body.dataset.result='pass';
+} catch(e) {out.textContent=e.stack; document.body.dataset.result='fail';}
