@@ -278,7 +278,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E249 | Overcooked (Chaotic Kitchen) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E250 | Fechar lote 4 | frontend | planejada | — | — | — | — |
 | E251 | Truco — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e251-truco-base` | [nord-center-infra-agent#787](https://github.com/nord-center-org/nord-center-infra-agent/pull/787) | 2027-01-01 |
-| E252 | Truco — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E252 | Truco — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e252-truco-luz` | — | 2027-01-01 |
 | E253 | Truco — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E254 | Truco — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E255 | Truco — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
