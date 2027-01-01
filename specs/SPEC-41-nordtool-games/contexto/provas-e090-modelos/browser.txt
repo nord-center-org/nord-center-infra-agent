@@ -1,0 +1,5 @@
+modelos PASS {'draws': 29, 'triangles': 5038, 'types': 3}
+centro PASS [{'mode': '3d', 'w': 1232, 'h': 689}]
+porto PASS [{'mode': '3d', 'w': 382, 'h': 836}]
+noite PASS [{'mode': '3d', 'w': 836, 'h': 382}]
+overview PASS [{'mode': '3d', 'w': 1232, 'h': 689}]

@@ -1,0 +1,13 @@
+ℹ tests 2240
+ℹ suites 3
+ℹ pass 2240
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38689.802206
+e090-rebase2-app-status: 0
+e090-rebase2-node-status: 0
+e090-rebase2-lint-status: 0
+
+CI e CD pendentes.

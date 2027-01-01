@@ -1,0 +1,19 @@
+✔ janelas da cidade são determinísticas, ficam nas fachadas e não consomem sorteio (73.224206ms)
+✔ presets variam luz e clima sem mexer na grade (2.718197ms)
+✔ fachadas baixas não recebem janela acima do teto; três climas liberam decoração instanciada (1.681983ms)
+✔ molduras chanfradas têm vidro menor e ambos os buffers são descartados (4.684048ms)
+✔ carrocerias originais têm perfis diferentes, normais finitas e dimensões controladas (4.742283ms)
+✔ rodas, carroceria e luzes compartilham malhas e encaixam na carroceria (11.830616ms)
+✔ fachadas chanfradas e terraços instanciados preservam a pegada, sem mexer na cidade (10.957511ms)
+✔ todas as janelas têm suporte na face plana, mesmo com chanfros (21.485341ms)
+✔ piloto no assento fixo respeita seção da cabine, revestimento é determinístico (2.455501ms)
+✔ asfalto mantém escala de microgrão em ruas de comprimentos diferentes (1.648564ms)
+✔ 64 cruzamentos têm UV mundial idêntico para as ruas sobrepostas (2.735232ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 361.805017
