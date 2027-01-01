@@ -29,4 +29,5 @@ Motor real, oito vagas QA, seed1945, 180 ticks; snapshot sintético para expor c
 | Multiplayer, latência, salvamento | Estado de espelho e slot já existem; prova de controle móvel, latência, sala e retomada em E125/E126 (não afirmar rede ou aparelho físico). Pacote de espelho V2 não conserva dono de disparos (visual remoto usa primeiro jogador); avaliar compatibilidade/versão na E125 sem romper clientes. |
 | Onboarding e rejogabilidade | Tutorial novo, setor diário e replay competitivo ficam como propostas, sem inventar modos oficiais. |
 
-Pendente CI/CD/revisão exatos. Aceite E120 somente após integração e evidência; não confundir com conclusão das unidades de arte, rede e hardware.
+## Integração verificada
+Frontend #596 mesclado em Develop (`b4e7803609d6fcbc9f3e728f0449a0d90e3a0787`), CI e Codex exatos verdes, pipeline de push [53077660395](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53077660395) com seis jobs concluídos, inclusive CD Railway. Aceite E120 após integração documental; não confundir com conclusão das unidades de arte, rede e hardware.
