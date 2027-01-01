@@ -180,7 +180,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E151 | Big Boss (Great Colossus) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E152 | Fechar lote 2 | frontend | planejada | — | — | — | — |
 | E153 | Bombas (Bombardeio) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e153-bombardeio-base` | [nord-center-infra-agent#647](https://github.com/nord-center-org/nord-center-infra-agent/pull/647) | 2027-01-01 |
-| E154 | Bombas (Bombardeio) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E154 | Bombas (Bombardeio) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e154-bombardeio-luz` | — | 2027-01-01 |
 | E155 | Bombas (Bombardeio) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E156 | Bombas (Bombardeio) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E157 | Bombas (Bombardeio) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
