@@ -984,6 +984,7 @@ Teste de velocidade do disco com perfis.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodar o teste de velocidade no PC dele, no Rápido e no Padrão, em pelo menos um disco. Conferir: os números aparecem, a pasta `NordTool-teste-velocidade` some do disco no fim e o registro da ponte mostra o teste. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
