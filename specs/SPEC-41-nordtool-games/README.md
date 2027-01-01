@@ -369,7 +369,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E340 | Peso e carga | frontend | planejada | — | — | — | — |
 | E341 | Teste de carga das salas | backend, frontend | concluida | Bento | `feature-spec-41-e341-carga-salas` | [nord-tool-backend#275](https://github.com/nord-center-org/nord-tool-backend/pull/275), [nord-center-infra-agent#890](https://github.com/nord-center-org/nord-center-infra-agent/pull/890) | 2027-01-01 |
 | E342 | QA automatizado | frontend | concluida | Bento | `feature-spec-41-e342-qa-automatizado` | [nord-tool-frontend#688](https://github.com/nord-center-org/nord-tool-frontend/pull/688), [nord-center-infra-agent#883](https://github.com/nord-center-org/nord-center-infra-agent/pull/883) | 2027-01-01 |
-| E343 | Playtest físico | frontend | planejada | — | — | — | — |
+| E343 | Playtest físico | frontend | em-andamento | Bento | `feature-spec-41-e343-playtest-fisico` | — | 2027-01-01 |
 | E344 | Validação visual e acessibilidade | frontend | planejada | — | — | — | — |
 | E345 | Revisão de marcas | infra | planejada | — | — | — | — |
 | E346 | Release seguro | frontend, infra | planejada | — | — | — | — |
