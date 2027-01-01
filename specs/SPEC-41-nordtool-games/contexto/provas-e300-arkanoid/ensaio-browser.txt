@@ -1,0 +1,22 @@
+import {criarMotorArkanoid} from './src/react-app/components/games/jogos/arkanoid/motorArkanoid';
+import {distribuirArk} from './src/react-app/components/games/jogos/arkanoid/CenaArkanoid';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import type {EstadoArk,ModoArkanoid} from './src/react-app/utils/games/arkanoid';
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'duelo') as ModoArkanoid,n=Number(q.get('n')||4);
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:'dificil' as const}));
+const ganchos={morte:()=>{},vibrarLocal:()=>{},privado:()=>{}};
+try {
+const m=criarMotorArkanoid(box,vagas,modo,ganchos,true);m.iniciarRodada();
+const save=()=>m.slot!.salvar() as {corpo:string};
+const state=()=> (decodificarEstadoNativo(save().corpo) as {estado:EstadoArk}).estado;
+const draw=()=>m.desenhar(1,1/60,'jogando',null);
+const canvas=()=>box.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;
+const attrs=()=>{const c=canvas(),r=c.getBoundingClientRect(),paineis=distribuirArk(r.width,r.height,n);return {visual:c.dataset.visual,pistas:c.dataset.pistas,label:c.getAttribute('aria-label'),width:r.width,height:r.height,paineis,semCorte:paineis.every(p=>p.x>=0&&p.y>=0&&p.x+p.w<=r.width+1e-6&&p.y+p.h<=r.height+1e-6)}};
+const passos=(max:number)=>{let fim=null;for(let i=0;i<max&&!fim;i++)fim=m.passo([]);return fim};
+const slot=()=>{const s=save();passos(300);const depois=JSON.stringify(save());const ok=m.slot!.carregar(s);const identico=JSON.stringify(save())===JSON.stringify(s);passos(300);return{ok,identico,replay:JSON.stringify(save())===depois}};
+const play=()=>{const fim=passos(7200),e=state();draw();return{fim,passos:e.passo,terminou:e.terminou,vidas:e.jogadores.map(t=>t.vidas)}};
+const espelho=()=>{const el=document.createElement('div');el.style.cssText='position:absolute;width:320px;height:440px';document.body.append(el);const i=n-1;const v=vagas.map((a,k)=>({...a,privada:k===i}));const outro=criarMotorArkanoid(el,v,modo,ganchos);outro.iniciarRodada();const q=m.quadro!(i);outro.aplicar!(q,[]);outro.desenhar(1,0,'jogando',null);const igual=JSON.stringify(outro.quadro!(i))===JSON.stringify(q);const antes=JSON.stringify(outro.quadro!(i));outro.passo([]);const inerte=JSON.stringify(outro.quadro!(i))===antes;const c=el.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;const pistas=c.dataset.pistas;const slotDisponivel=!!outro.slot;outro.destruir();el.remove();return {igual,pistas,slotDisponivel,inerte}};
+const local=()=>{const el=document.createElement('div');el.style.cssText='position:absolute;width:320px;height:440px';document.body.append(el);const v=[{...vagas[0],bot:null},{...vagas[0],nome:'Jogador Gamepad QA',bot:null,gamepad:1}];const outro=criarMotorArkanoid(el,v,modo,ganchos,false);outro.iniciarRodada();outro.desenhar(1,0,'jogando',null);const c=el.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;const pistas=c.dataset.pistas;outro.destruir();el.remove();return pistas};
+draw();Object.assign(window,{qa:{attrs,slot,play,espelho,local,draw,destroy:()=>m.destruir()}});
+}catch(e){Object.assign(window,{qaErro:String(e)})}
