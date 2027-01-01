@@ -723,6 +723,10 @@ Colar limpo ou formatado e atalhos de texto.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, numa tela em Ferramentas → Colar limpo, que funciona no Exe, no Web e no Apk: colar um texto e copiá-lo limpo (sem espaços a mais, caracteres escondidos e espaço duro, com as linhas cortadas de PDF juntas ou tudo numa linha, aspas simples e maiúsculas ou minúsculas) ou com a formatação que veio, já filtrada; e atalhos de texto (;end vira o endereço guardado) que trocam no texto colado e copiam com um clique, guardados só neste aparelho. Parte 2, só no Exe: o atalho global para colar limpo em qualquer programa e a troca dos atalhos enquanto se digita, que pedem o `entrada` e ficam para depois, com cuidado para não ler o que se digita em campo de senha.
+
+**Entrega da parte 1 (01/01, zzNICK):** frontend #652, mesclado (squash `67dbf89`) com CI e Codex verdes. Ferramentas → Colar limpo mostra o texto colado e como vai sair, com as opções de limpeza, Copiar limpo e Copiar formatado, e os atalhos de texto guardados só neste aparelho. A etapa segue em andamento até a parte 2.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E038 — OCR de tela para o clipboard ou uma nota, sem internet
@@ -747,6 +751,10 @@ Captura de região ou janela com anotação.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Captura anotada pega a tela ou uma janela pelo seletor do próprio sistema (Exe e Web; no Apk, pelo print colado ou por uma imagem aberta), recorta a região com o mouse e anota com seta, retângulo, destaque, texto e números em sequência, em cinco cores, com desfazer e refazer. O resultado sai em PNG baixado, copiado para a área de transferência ou aberto no editor de imagem do NordTool. Nada é enviado: a captura fica no aparelho até você baixar ou copiar. O `arq.escrever` fica só no download de um arquivo novo. A captura com rolagem, o histórico e o envio para a obra ficam na E040.
+
+**Entrega (01/01, zzNICK):** frontend #645, mesclado (squash `9e16d93`) com CI e Codex verdes. Ferramentas → Captura anotada captura a tela ou uma janela pelo seletor do sistema, ou usa um print colado ou uma imagem aberta; recorta a região arrastada e anota com seta, retângulo, destaque, texto e números em sequência, em cinco cores, com Ctrl+Z e Ctrl+Y. Sai em PNG baixado, copiado ou aberto no editor de imagem. O teste da captura no Exe do PC e do print colado no celular segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E040 — Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool
@@ -770,6 +778,10 @@ Gravação curta da tela em MP4 ou GIF.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Gravação de tela grava a tela, uma janela ou uma aba pelo seletor do sistema (Exe e Web; o Android não oferece esse seletor ao app), em vídeo de até 5 minutos, com ou sem o som da tela, ou em GIF de até 20 segundos. O vídeo sai em MP4 onde o navegador grava MP4 e em WebM nos outros; o GIF é montado no próprio aparelho, a 8 quadros por segundo e até 480 de largura, sem biblioteca nem motor externo. Nada é enviado: a gravação fica no aparelho até o download, e o `arq.escrever` fica só nesse arquivo novo. A conversão para MP4 de um WebM e a gravação mais longa, com webcam e cenas, ficam na E073 e na E075.
+
+**Entrega (01/01, zzNICK):** frontend #646, mesclado (squash `1861684`) com CI e Codex verdes. Ferramentas → Gravação de tela grava a tela, uma janela ou uma aba em vídeo de até 5 minutos (MP4 onde o navegador grava MP4, WebM nos outros, com ou sem o som) ou em GIF de até 20 segundos, montado no aparelho a 8 quadros por segundo e até 480 de largura. Para sozinha no limite e quando o compartilhamento termina. O teste de gravação no Exe do PC segue pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -1098,6 +1110,10 @@ Painel de periféricos de mouse, teclado e headset.
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Periféricos, no Exe, pergunta ao Windows (SetupAPI, sem administrador) quais mouses, teclados e saídas e entradas de som estão ligados, com o nome, o fabricante, a ligação (USB, Bluetooth ou interna, pelo aparelho pai) e o estado do Gerenciador de Dispositivos em palavras simples, juntando as entradas repetidas. Só lê, com o `sistema.ler`: o `usb` da embalagem fica sem uso nesta entrega, porque nada é aberto nem mandado aos aparelhos. Bateria, DPI e luzes dependem do programa de cada marca e não entram. No Web e no Apk a tela explica que é do Exe.
+
+**Entrega (01/01, zzNICK):** frontend #651, mesclado (squash `bbf65f9`) com CI, o teste do Exe no Windows e o Codex verdes. Ferramentas → Periféricos lista no Exe os mouses, teclados e aparelhos de som que o Windows vê, com fabricante, ligação e estado, juntando os repetidos; só lê, com o `sistema.ler`. A rodada no PC do Nicolas segue pendente, como pede o passo 3.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E067 — Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote
@@ -1109,6 +1125,10 @@ Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteg
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** em duas partes, numa tela nova, Ferramentas → Caixa de PDF, ao lado do Editor de PDF atual (que segue para reorganizar páginas e assinar). Parte 1: Juntar PDFs na ordem escolhida, Separar páginas por trechos (1-3, 5, 8-) ou uma por arquivo, Imagens em PDF (cada foto numa página, em A4 com margem ou no tamanho dela, já na orientação certa) e PDF em imagens (um PNG por página, até 200 páginas). Vários resultados saem num .zip. Tudo no aparelho com o pdf-lib e o pdf.js que o NordTool já usa, sem motor externo. Parte 2: comprimir, proteger com senha e aplicar a mesma ação a vários arquivos de uma vez, o que pede um motor de PDF (o `motor` da embalagem) e fica para depois de escolher qual.
+
+**Entrega da parte 1 (01/01, zzNICK):** frontend #650, mesclado (squash `f8aa0f8`) com CI e Codex verdes. Ferramentas → Caixa de PDF junta PDFs na ordem da lista, separa páginas por trechos ou uma por arquivo, põe imagens em PDF (A4 com margem ou no tamanho da foto, na orientação certa) e tira um PNG por página, com vários resultados num .zip. PDF com senha avisa em vez de quebrar. A etapa segue em andamento até a parte 2. O teste com PDFs reais de obra segue pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
@@ -1151,6 +1171,8 @@ Exportar relatórios e planilhas em XLSX e PDF com acabamento.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: um formato único para exportar tabelas, reaproveitado por qualquer tela. O PDF sai em A4 deitado com título, subtítulo e data de geração, cabeçalho repetido em cada página, linhas zebradas, números à direita no jeito brasileiro e "página x de y". A planilha sai com o título na primeira linha, filtro no cabeçalho, largura das colunas pelo conteúdo e formato de número, moeda, porcentagem e data. Entra primeiro no Painel de hardware (inventário) e no Catálogo de ISOs, ao lado do CSV que já existia. O Controle de chaves já tinha o seu PDF e a sua planilha e fica como está. Parte 2: levar o mesmo formato às outras telas que hoje só exportam CSV, uma a uma.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E071 — Editor de imagem com camadas, para anotar foto de obra e fazer capas
@@ -1162,6 +1184,10 @@ Editor de imagem com camadas, para anotar foto de obra e fazer capas.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** o Editor de imagem do NordTool (Ferramentas → Editor de imagem, do FUNC-11) já tem camadas, pincel, formas, texto, seleção, ajustes e desfazer, e é o mesmo do relatório fotográfico, das placas e do bloco de notas, então já serve para anotar foto de obra. Falta o começo de uma capa: a entrega acrescenta Começar do zero com a cor de fundo e tamanhos prontos (capa de apresentação 1920×1080, capa de relatório A4 em pé e folha A4 deitada a 150 dpi, post 1080×1080, story 1080×1920 e miniatura de vídeo 1280×720) e um tamanho livre até 4096 px. Tudo no aparelho.
+
+**Entrega (01/01, zzNICK):** frontend #649, mesclado (squash `49d059c`) com CI e Codex verdes. Sem imagem aberta, o Editor de imagem tem Começar do zero com a cor de fundo, os seis tamanhos prontos com a proporção e o uso de cada um, e Outro tamanho até 4096 px. Vale também nas telas que usam o mesmo editor. O teste de uma capa de relatório feita do zero segue pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
@@ -1198,6 +1224,10 @@ Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadr
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Player de estudo abre um vídeo ou áudio do próprio aparelho (Exe, Web e Apk), nos formatos que o navegador toca, sem enviar o arquivo. Tem velocidade fina de 0,25x a 3x em passos de 0,05, repetir um trecho de A até B (sem fim ou um número de vezes), marcadores com nome no ponto atual, que voltam ao reabrir o mesmo arquivo e podem ser baixados em CSV, e a captura do quadro atual em PNG. Atalhos de teclado para tocar, voltar e avançar 5 s e mudar a velocidade. O `arq.escrever` fica só nos downloads de arquivos novos (CSV e PNG); os marcadores ficam guardados só neste aparelho. Formatos que o navegador não toca ficam para o player da E072, que usa motor externo.
+
+**Entrega (01/01, zzNICK):** frontend #643, mesclado (squash `76e51b6`) com CI e Codex verdes. Ferramentas → Player de estudo toca vídeo ou áudio do próprio aparelho sem enviar o arquivo, com velocidade de 0,25x a 3x em passos de 0,05, trecho de A até B repetido sem fim ou um número de vezes, marcadores com nome guardados por arquivo neste aparelho (até 50 arquivos) e baixados em CSV, e captura do quadro atual em PNG. Atalhos: espaço, setas para voltar e avançar 5 s, e colchetes para a velocidade. O teste com vídeos e áudios reais no PC e no celular segue pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
@@ -1265,6 +1295,12 @@ Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à o
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1: no Visualizador DXF, Nota marca pontos numerados da planta com comentário e foto (tirada na hora no celular ou escolhida do aparelho, reduzida a 1280 px), Guardar medida leva a distância ou a área medida para as notas, e Baixar PDF gera a vista da tela numa A4 deitada seguida da lista das notas com as fotos. Tudo no aparelho, sem `nuvem`, e a planta original não muda. Parte 2: ligar o PDF e as notas à obra no NordTool, com o `nuvem`, depois de ver onde a obra guarda arquivos hoje.
+
+**Entrega da parte 1 (01/01, zzNICK):** frontend #647, mesclado (squash `712403b`) com CI e Codex verdes. No Visualizador DXF, Nota marca pontos numerados com comentário e foto, Guardar medida leva a distância ou a área para as notas, e Baixar PDF gera a vista da tela com a lista das notas e as fotos. A etapa segue em andamento até a parte 2. O teste com uma planta e fotos reais de obra segue pendente.
+
+**Entrega da parte 2 (01/01, zzNICK):** frontend #648, mesclado (squash `3fd08d6`) com CI e Codex verdes. A obra guarda fotos no Diário de obra, então o painel Notas ganhou Enviar ao diário de obra de hoje: com uma obra escolhida e permissão de escrita no diário, e depois de uma confirmação, a vista da planta e as fotos das notas viram fotos do dia, com as notas na legenda. Se o dia já está fechado, avisa e não envia, e respeita o limite de 40 fotos por dia. Com as duas partes, a etapa fica concluída. O teste com uma obra real segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E080 — Visualizador IFC com as propriedades dos elementos
@@ -1278,6 +1314,8 @@ Visualizador IFC com as propriedades dos elementos.
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Plano da entrega (01/01, zzNICK):** em duas partes, com leitor próprio do IFC em texto (STEP, ISO 10303-21), sem biblioteca nova. Parte 1: Ferramentas → Visualizador IFC abre o arquivo no próprio aparelho (Exe, Web e Apk) e mostra a árvore do modelo (projeto, terreno, edifício, pavimentos e os elementos de cada um, como paredes, lajes, portas e janelas), com busca, contagem por tipo e, ao escolher um elemento, as propriedades e quantidades dele (Pset e Qto). Parte 2, se for pedida: a vista 3D com o three.js que o NordTool já tem. Só mostra: nada é gravado.
+
+**Entrega (01/01, zzNICK):** frontend #637, mesclado (squash `e4a4f4a`) com CI e Codex verdes. Ferramentas → Visualizador IFC (`/ferramentas/visualizador-ifc`) abre o .ifc no próprio aparelho com o leitor próprio `utils/ifc.ts`: árvore do projeto ao pavimento e aos elementos, busca, contagem por tipo e as propriedades (Pset) e quantidades (Qto) de cada elemento. A etapa fica concluída com a parte 1, pela recomendação da equipe; a vista 3D entra como etapa nova se for pedida, sem reabrir esta. O teste com um modelo real do Revit ou do ArchiCAD segue pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -1539,6 +1577,10 @@ Editor de código leve e abrir o projeto no VS Code.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, em Ferramentas → Editor de código, no Exe, no Web e no Apk: abrir um arquivo de texto ou código de até 5 MB, com números de linha, achar e trocar, recuo com Tab e Shift+Tab, quebra de linha opcional, linha e coluna, e gravar na mesma codificação (UTF-8, UTF-8 com BOM, UTF-16 ou a Windows-1252 dos arquivos antigos) e no mesmo fim de linha em que veio, avisando antes se algum caractere não couber. Grava no próprio arquivo só quando a pessoa manda (o navegador pede a permissão), ou baixa uma cópia. Parte 2, só no Exe: abrir a pasta do projeto no VS Code instalado, com o `processos`.
+
+**Entrega da parte 1 (01/01, zzNICK):** frontend #653, mesclado (squash `752ec8f`) com CI e Codex verdes. Ferramentas → Editor de código abre texto e código de até 5 MB, com números de linha, achar e trocar, recuo e linha e coluna, e grava na mesma codificação e fim de linha, no próprio arquivo quando o aparelho deixa ou numa cópia baixada. A etapa segue em andamento até a parte 2. O teste com um .bat e um .ini antigos do PC segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E100 — Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL
@@ -1576,6 +1618,10 @@ Catálogo local de ISOs com verificação de hash.
 
 1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Catálogo de ISOs confere imagens do próprio aparelho (Exe, Web e Apk) pelo SHA-256, lido em partes para não pedir a ISO inteira na memória, e compara com a soma que o site de origem publica, colada na tela ou lida de um arquivo de somas (SHA256SUMS, .sha256). O catálogo guarda nome, tamanho, soma calculada, soma esperada, resultado e uma nota, só neste aparelho, avisa quando a mesma imagem aparece com nomes diferentes e sai em CSV. Só lê os arquivos: nada é enviado, movido ou apagado; o `arq.escrever` fica só no download do CSV, um arquivo novo. Soma em SHA-1 ou MD5 é reconhecida e explicada, sem conferência. Gravar a ISO em pendrive fica para a E103.
+
+**Entrega (01/01, zzNICK):** frontend #644, mesclado (squash `27020c4`) com CI e Codex verdes. Ferramentas → Catálogo de ISOs calcula o SHA-256 em partes de 8 MB, com avanço e Cancelar, e compara com a soma colada ou com o arquivo de somas (formatos GNU e BSD). O catálogo guarda soma, soma esperada, resultado e nota só neste aparelho, avisa a mesma imagem com nomes diferentes e sai em CSV. O teste com ISOs reais no PC segue pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 

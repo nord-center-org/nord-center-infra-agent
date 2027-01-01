@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 23%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 29%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -59,11 +59,11 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | em-andamento | zzNICK | `feature-spec-40-e034-saude-pc` | — | 2027-01-01 |
 | E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | frontend | planejada | — | — | — | — |
 | E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | frontend | planejada | — | — | — | — |
-| E037 | Colar limpo ou formatado e atalhos de texto | frontend | planejada | — | — | — | — |
+| E037 | Colar limpo ou formatado e atalhos de texto | frontend | em-andamento | zzNICK | `feature-spec-40-e037-colar-limpo` | — | 2027-01-01 |
 | E038 | OCR de tela para o clipboard ou uma nota, sem internet | frontend | planejada | — | — | — | — |
-| E039 | Captura de região ou janela com anotação | frontend | planejada | — | — | — | — |
+| E039 | Captura de região ou janela com anotação | frontend | concluida | zzNICK | `feature-spec-40-e039-captura-anotada` | [nord-tool-frontend#645](https://github.com/nord-center-org/nord-tool-frontend/pull/645) | 2027-01-01 |
 | E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | planejada | — | — | — | — |
-| E041 | Gravação curta da tela em MP4 ou GIF | frontend | planejada | — | — | — | — |
+| E041 | Gravação curta da tela em MP4 ou GIF | frontend | concluida | zzNICK | `feature-spec-40-e041-gravacao-tela` | [nord-tool-frontend#646](https://github.com/nord-center-org/nord-tool-frontend/pull/646) | 2027-01-01 |
 | E042 | Fixar janela no topo com atalho | frontend | concluida | zzNICK | `feature-spec-40-e042-fixar-topo` | [nord-tool-frontend#616](https://github.com/nord-center-org/nord-tool-frontend/pull/616) | 2027-01-01 |
 | E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | planejada | — | — | — | — |
 | E044 | Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows… | frontend | planejada | — | — | — | — |
@@ -88,21 +88,21 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E063 | Atalhos globais e ações visuais sem código, com agendamento | frontend | planejada | — | — | — | — |
 | E064 | Remapear o teclado com backup e desfazer | frontend | planejada | — | — | — | — |
 | E065 | Botões do mouse por programa, com camadas e macros | frontend | planejada | — | — | — | — |
-| E066 | Painel de periféricos de mouse, teclado e headset | frontend | planejada | — | — | — | — |
-| E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | planejada | — | — | — | — |
+| E066 | Painel de periféricos de mouse, teclado e headset | frontend | em-andamento | zzNICK | `feature-spec-40-e066-perifericos` | — | 2027-01-01 |
+| E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | em-andamento | zzNICK | `feature-spec-40-e067-caixa-pdf` | — | 2027-01-01 |
 | E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
 | E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | concluida | zzNICK | `feature-spec-40-e069-visualizador-office` | [nord-tool-frontend#629](https://github.com/nord-center-org/nord-tool-frontend/pull/629) | 2027-01-01 |
-| E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | planejada | — | — | — | — |
-| E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | planejada | — | — | — | — |
+| E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | em-andamento | zzNICK | `feature-spec-40-e070-exportar-acabamento` | — | 2027-01-01 |
+| E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | concluida | zzNICK | `feature-spec-40-e071-capas-imagem` | [nord-tool-frontend#649](https://github.com/nord-center-org/nord-tool-frontend/pull/649) | 2027-01-01 |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
 | E073 | Conversor de mídia com predefinições e fila | frontend | planejada | — | — | — | — |
-| E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | planejada | — | — | — | — |
+| E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | concluida | zzNICK | `feature-spec-40-e074-player-estudo` | [nord-tool-frontend#643](https://github.com/nord-center-org/nord-tool-frontend/pull/643) | 2027-01-01 |
 | E075 | Gravador de tela, webcam e microfone, com cenas básicas e replay | frontend | planejada | — | — | — | — |
 | E076 | Integração com o OBS instalado para o uso avançado | frontend | planejada | — | — | — | — |
 | E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | concluida | zzNICK | `feature-spec-40-e077-visualizador-dxf` | [nord-tool-frontend#631](https://github.com/nord-center-org/nord-tool-frontend/pull/631) | 2027-01-01 |
 | E078 | Leitura de DWG no mesmo visualizador | frontend | planejada | — | — | — | — |
-| E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | frontend | planejada | — | — | — | — |
-| E080 | Visualizador IFC com as propriedades dos elementos | frontend | em-andamento | zzNICK | `feature-spec-40-e080-visualizador-ifc` | — | 2027-01-01 |
+| E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | frontend | concluida | zzNICK | `feature-spec-40-e079-anotar-planta` | [nord-tool-frontend#647](https://github.com/nord-center-org/nord-tool-frontend/pull/647), [nord-tool-frontend#648](https://github.com/nord-center-org/nord-tool-frontend/pull/648) | 2027-01-01 |
+| E080 | Visualizador IFC com as propriedades dos elementos | frontend | concluida | zzNICK | `feature-spec-40-e080-visualizador-ifc` | [nord-tool-frontend#637](https://github.com/nord-center-org/nord-tool-frontend/pull/637) | 2027-01-01 |
 | E081 | Comparar revisões de planta, sobrepondo versões e destacando a diferença | frontend | concluida | zzNICK | `feature-spec-40-e081-comparar-revisoes` | [nord-tool-frontend#633](https://github.com/nord-center-org/nord-tool-frontend/pull/633) | 2027-01-01 |
 | E082 | Croqui 2D leve sobre a planta, para medição | frontend | concluida | zzNICK | `feature-spec-40-e082-croqui` | [nord-tool-frontend#635](https://github.com/nord-center-org/nord-tool-frontend/pull/635) | 2027-01-01 |
 | E083 | Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões | frontend | planejada | — | — | — | — |
@@ -121,10 +121,10 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E096 | Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar | frontend | planejada | — | — | — | — |
 | E097 | Git visual: status, commit, branch, histórico e diferenças | frontend | planejada | — | — | — | — |
 | E098 | Terminal com perfis PowerShell e WSL e servidores SSH salvos | frontend | planejada | — | — | — | — |
-| E099 | Editor de código leve e abrir o projeto no VS Code | frontend | planejada | — | — | — | — |
+| E099 | Editor de código leve e abrir o projeto no VS Code | frontend | em-andamento | zzNICK | `feature-spec-40-e099-editor-codigo` | — | 2027-01-01 |
 | E100 | Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL | frontend | planejada | — | — | — | — |
 | E101 | Laboratório em um clique: máquina virtual descartável para testar arquivo ou programa | frontend | planejada | — | — | — | — |
-| E102 | Catálogo local de ISOs com verificação de hash | frontend | planejada | — | — | — | — |
+| E102 | Catálogo local de ISOs com verificação de hash | frontend | concluida | zzNICK | `feature-spec-40-e102-catalogo-iso` | [nord-tool-frontend#644](https://github.com/nord-center-org/nord-tool-frontend/pull/644) | 2027-01-01 |
 | E103 | Pendrive bootável a partir de ISO, com travas de segurança | frontend | planejada | — | — | — | — |
 | E104 | Várias ISOs no mesmo pendrive | frontend | planejada | — | — | — | — |
 | E105 | Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada | frontend | planejada | — | — | — | — |

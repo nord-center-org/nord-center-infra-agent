@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {AR,CHAO,LW,LH,CARGA_MAX,DINAMITES,DURA,TEMPO,PRATA,OURO,DIAMANTE,VALOR,META_SOLO,bloco,novaPartidaMineracao,passoMineracao,type ModoMineracao,type EstadoMineracao} from "./src/react-app/utils/games/mineracao.ts";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado.ts";
+import {codificarEstadoNativo,decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo.ts";
+import type {Dificuldade} from "./src/react-app/utils/games/bombas.ts";
+const P={direcao:null,a:false,b:false} as const;
+const hash=(e:EstadoMineracao)=>createHash("sha256").update(JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)})).digest("hex");
+const contar=(e:EstadoMineracao,b:number)=>e.blocos.filter(v=>v===b).length;
+const min=(x:number,y:number)=>Math.min(x,y);
+let minPrata=Infinity,minOuro=Infinity,minDiamante=Infinity,semOuro=0,semDiamante=0;
+for(let seed=1;seed<=500;seed++)for(const modo of ["corrida","sobrevivencia"] as const){
+ const o={modo,semente:seed,jogadores:Array.from({length:8},()=>({bot:null}))},e=novaPartidaMineracao(o);
+ assert.equal(e.blocos.length,LW*LH);assert.equal(e.danos.length,LW*LH);assert.equal(hash(e),hash(novaPartidaMineracao(o)));
+ for(let x=0;x<LW;x++){for(let y=0;y<CHAO;y++)assert.equal(bloco(e,x,y),AR);assert.equal(bloco(e,x,LH-1),DURA);}
+ assert.equal(new Set(e.jogadores.map(j=>j.x)).size,8);assert.ok(e.jogadores.every(j=>j.dinamites===DINAMITES&&j.carga.length===0&&j.pontos===0));
+ const p=contar(e,PRATA),o2=contar(e,OURO),d=contar(e,DIAMANTE);
+ minPrata=min(minPrata,p);minOuro=min(minOuro,o2);minDiamante=min(minDiamante,d);if(!o2)semOuro++;if(!d)semDiamante++;
+}
+console.log("GERAÇÃO",1000,"min prata/ouro/diamante",minPrata,minOuro,minDiamante,"sem ouro/diamante",semOuro,semDiamante);
+const cases={seeds:[3,6,42],modes:["corrida","sobrevivencia"] as const,difs:["facil","medio","dificil"] as const,ns:[1,4,8]};
+function sim(modo:ModoMineracao,dif:Dificuldade,n:number,seed:number){
+ const o={modo,semente:seed,jogadores:Array.from({length:n},()=>({bot:dif}))},e=novaPartidaMineracao(o),start=performance.now(),ini=[PRATA,OURO,DIAMANTE].map(x=>contar(e,x));
+ let pts=0,minerios=0,entregas=0,perdidas=0,lavaPerdas=0,ocioso=0,solido=0;const events:Record<string,number>={};const minerioTipo=[0,0,0];
+ for(let k=0;k<TEMPO&&!e.terminado;k++){
+  const antes=e.jogadores.map(j=>({carga:j.carga.length,x:j.x,y:j.y,pontos:j.pontos,entregas:j.entregas})),lava=e.lavaY;
+  passoMineracao(e,[]);
+  const carga=antes.map(j=>j.carga),saldo=antes.map(j=>j.pontos),pEnt=antes.map(j=>j.entregas);
+  for(const ev of e.eventos){
+   events[ev.tipo]=(events[ev.tipo]??0)+1;
+   if(ev.tipo==="minerio"){minerios++;minerioTipo[ev.bloco-PRATA]++;carga[ev.jogador]++;}
+   if(ev.tipo==="entrega"){assert.ok(ev.pecas>0&&ev.valor>=ev.pecas*15&&ev.valor<=ev.pecas*100);pts+=ev.valor;entregas+=ev.pecas;carga[ev.jogador]-=ev.pecas;saldo[ev.jogador]+=ev.valor;pEnt[ev.jogador]+=ev.pecas;}
+   if(ev.tipo==="tonto"){perdidas+=ev.perdeu;carga[ev.jogador]-=ev.perdeu;}
+   if(ev.tipo==="queimou"){lavaPerdas+=carga[ev.jogador];carga[ev.jogador]=0;}
+  }
+  for(const j of e.jogadores){
+   assert.ok([j.x,j.y,j.vx,j.vy].every(Number.isFinite));assert.ok(j.x>=.32-1e-8&&j.x<=LW-.32+1e-8&&j.y>=.42-1e-8&&j.y<LH);assert.ok(j.carga.length<=CARGA_MAX&&j.carga.every(b=>VALOR[b]!==undefined));assert.ok(j.dinamites>=0&&j.dinamites<=DINAMITES);
+   assert.equal(j.carga.length,carga[j.id]);assert.equal(j.pontos,saldo[j.id]);assert.equal(j.entregas,pEnt[j.id]);
+   if(j.foraAte<=e.passo&&e.passo>600&&Math.hypot(j.x-antes[j.id].x,j.y-antes[j.id].y)<1e-8)ocioso++;
+   if(j.foraAte<=e.passo&&[-.318,.318].some(dx=>[-.418,.418].some(dy=>bloco(e,Math.floor(j.x+dx),Math.floor(j.y+dy))!==AR)))solido++;
+  }
+  assert.ok(e.lavaY<=lava&&e.lavaY>=CHAO+3);assert.ok(e.blocos.slice(-LW).every(b=>b===DURA));
+ }
+ assert.equal(e.passo,TEMPO);assert.ok(e.terminado);assert.equal(pts,e.jogadores.reduce((s,j)=>s+j.pontos,0));assert.equal(minerios,entregas+perdidas+lavaPerdas+e.jogadores.reduce((s,j)=>s+j.carga.length,0));assert.deepEqual([PRATA,OURO,DIAMANTE].map((b,i)=>ini[i]-contar(e,b)),minerioTipo);
+ if(n===1)assert.equal(e.vencedor,e.jogadores[0].pontos>=META_SOLO[modo]?0:null);
+ else {const ord=[...e.jogadores].sort((a,b)=>b.pontos-a.pontos||b.entregas-a.entregas);assert.equal(e.vencedor,ord[0].pontos>ord[1].pontos||ord[0].entregas>ord[1].entregas?ord[0].id:null);}
+ const e2=novaPartidaMineracao(o);for(let i=0;i<TEMPO;i++)passoMineracao(e2,[]);assert.equal(hash(e2),hash(e));
+ return {modo,dif,n,seed,pts,minerios,entregas,perdidas,lavaPerdas,ocioso,solido,events,hash:hash(e),ms:Math.round(performance.now()-start),pontos:e.jogadores.map(j=>j.pontos)};
+}
+const result=[];
+for(const seed of cases.seeds)for(const modo of cases.modes)for(const dif of cases.difs)for(const n of cases.ns){const a=sim(modo,dif,n,seed);result.push(a);console.log(JSON.stringify(a));}
+const sum=(k:"pts"|"minerios"|"entregas"|"perdidas"|"lavaPerdas"|"ocioso"|"solido")=>result.reduce((s,a)=>s+a[k],0);
+console.log("TOTAL partidas/replays",result.length,"pontos",sum("pts"),"minérios",sum("minerios"),"entregas peças",sum("entregas"),"perdas tonto/lava",sum("perdidas"),sum("lavaPerdas"),"ticks imóveis",sum("ocioso"),"overlap sólido",sum("solido"));
+for(const modo of cases.modes){const f=novaPartidaMineracao({modo,semente:6,jogadores:[{bot:null}]});const x=f.jogadores[0].x;for(let i=0;i<12;i++)passoMineracao(f,[{...P,eixoX:1,eixoY:0}]);assert.ok(f.jogadores[0].x>x);console.log("eixo contínuo aceito",modo,f.jogadores[0].x-x);}
+const s=novaPartidaMineracao({modo:"sobrevivencia",semente:42,jogadores:Array.from({length:4},()=>({bot:"dificil" as const}))});for(let i=0;i<1200;i++)passoMineracao(s,[]);const q=decodificarEstadoNativo(codificarEstadoNativo(s)) as EstadoMineracao;assert.equal(hash(q),hash(s));for(let i=0;i<240;i++){passoMineracao(q,[]);passoMineracao(s,[]);}assert.equal(hash(q),hash(s));console.log("slot +240 RNG idêntico");

@@ -1,0 +1,12 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ states=[]
+ for level in ['baixa','alta']:
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+  pg=b.new_page(viewport={'width':1920,'height':1080},device_scale_factor=2)
+  pg.add_init_script(f'''(() => {{ let h=2166136261;for(const c of navigator.userAgent+"|"+Math.max(screen.width,screen.height)+"x"+Math.min(screen.width,screen.height)+"@"+devicePixelRatio){{h^=c.charCodeAt(0);h=Math.imul(h,16777619)}};localStorage.setItem("nordgames:qualidade:"+(h>>>0).toString(36),JSON.stringify({{nivel:"{level}",manual:true}}))}})()''')
+  pg.goto('http://127.0.0.1:5187/qa-e228.html?curso=abissal&modo=pescaria&n=8');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None
+  pg.evaluate('qa.step(180);qa.draw()');x=pg.evaluate('qa.attrs()');q=pg.locator('canvas[aria-hidden]').get_attribute('data-qualidade')
+  assert q==level,(q,level); assert x['visual']=='3d' and x['glError']==0 and x['pixels']<= (520000 if level=='baixa' else 1132000) and x['hud']<=2000000,x
+  states.append(pg.evaluate('qa.quadro()'));print(level,x['pixels'],x['hud'],q,flush=True);b.close()
+ assert states[0]==states[1];print('estados iguais, sem FPS físico')

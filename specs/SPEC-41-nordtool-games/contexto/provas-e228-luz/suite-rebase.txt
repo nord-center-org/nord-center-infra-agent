@@ -1,0 +1,40 @@
+✔ audit com saída ilegível reprova (73.091423ms)
+✔ excecoes sem arquivos ou só com modelos passa (145.287112ms)
+✔ excecoes aceita validade de hoje até 30 dias (155.073856ms)
+✔ excecoes reprova validade vencida, longa, ausente ou inválida (377.114783ms)
+✔ excecoes reprova identificador inválido, JSON inválido e lista ausente (208.112ms)
+✔ trivyignore exige justificativa e validade de até 30 dias (375.632514ms)
+✔ uso errado sai com 2 (123.862928ms)
+ℹ tests 2017
+ℹ suites 0
+ℹ pass 2017
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39623.770515
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+100644 blob 141b41e65c625cd8370460434847ba9616969be2	scripts/testar-suite.txt
+100644 blob 4e26f693eaa7ed930e13b1596e9afa5daaf8e5b6	src/react-app/components/games/jogos/pescaria/CenaDeepFishing.ts
+100644 blob 0e8798a566fcc139704ddeb5cdddc2fce21cd76d	src/react-app/components/games/jogos/pescaria/PescariaSubmarino.tsx
+100644 blob 7666e35a03ab850936d64f6506e8e7829c3a5f54	src/react-app/components/games/jogos/pescaria/luzPescaria.test.ts
+100644 blob 339f52f0877fdecf17491056eab0a4a79073a66d	src/react-app/components/games/jogos/pescaria/luzPescaria.ts
+100644 blob c4f6ac7b0e0930c7970dab80ef4bd5aace5e50fd	src/react-app/components/games/jogos/pescaria/motorPescaria.ts
+100644 blob fecfdd8ddd29a23d84d5ae85fcb52fef9a2177c6	src/react-app/components/games/jogos/pescaria/visualPescaria.test.ts
+100644 blob be0408e62895a5d71990b4e50b23609c06994a9f	src/react-app/components/games/jogos/pescaria/visualPescaria.ts
