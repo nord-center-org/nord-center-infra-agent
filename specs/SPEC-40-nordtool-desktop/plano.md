@@ -714,6 +714,7 @@ Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e s
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** na parte 2, rodar no PC dele a captura automática do clipboard no Exe. Conferir: o que ele copia no Windows entra no histórico, uma senha copiada de um gerenciador não entra, e a pausa e os programas ignorados funcionam. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -872,6 +873,7 @@ Widgets na área de trabalho: relógio, clima e monitores.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** na parte 3, rodar no PC dele as janelinhas dos widgets na área de trabalho. Conferir: ficam fixas no lugar, não atrapalham jogos nem tela cheia e somem ao desligar. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -904,6 +906,7 @@ Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DW
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** abrir Projetos e modelos no Exe, no PC dele. Conferir: a tela acha os desenhos e modelos das obras, a marca de última revisão bate com a pasta, Abrir chama o programa certo e Mostrar na pasta marca o arquivo. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
