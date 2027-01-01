@@ -1106,6 +1106,8 @@ Painel de periféricos de mouse, teclado e headset.
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Periféricos, no Exe, pergunta ao Windows (SetupAPI, sem administrador) quais mouses, teclados e saídas e entradas de som estão ligados, com o nome, o fabricante, a ligação (USB, Bluetooth ou interna, pelo aparelho pai) e o estado do Gerenciador de Dispositivos em palavras simples, juntando as entradas repetidas. Só lê, com o `sistema.ler`: o `usb` da embalagem fica sem uso nesta entrega, porque nada é aberto nem mandado aos aparelhos. Bateria, DPI e luzes dependem do programa de cada marca e não entram. No Web e no Apk a tela explica que é do Exe.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E067 — Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote
