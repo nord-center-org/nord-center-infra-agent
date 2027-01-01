@@ -1201,6 +1201,8 @@ Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadr
 
 **Plano da entrega (01/01, zzNICK):** Ferramentas → Player de estudo abre um vídeo ou áudio do próprio aparelho (Exe, Web e Apk), nos formatos que o navegador toca, sem enviar o arquivo. Tem velocidade fina de 0,25x a 3x em passos de 0,05, repetir um trecho de A até B (sem fim ou um número de vezes), marcadores com nome no ponto atual, que voltam ao reabrir o mesmo arquivo e podem ser baixados em CSV, e a captura do quadro atual em PNG. Atalhos de teclado para tocar, voltar e avançar 5 s e mudar a velocidade. O `arq.escrever` fica só nos downloads de arquivos novos (CSV e PNG); os marcadores ficam guardados só neste aparelho. Formatos que o navegador não toca ficam para o player da E072, que usa motor externo.
 
+**Entrega (01/01, zzNICK):** frontend #643, mesclado (squash `76e51b6`) com CI e Codex verdes. Ferramentas → Player de estudo toca vídeo ou áudio do próprio aparelho sem enviar o arquivo, com velocidade de 0,25x a 3x em passos de 0,05, trecho de A até B repetido sem fim ou um número de vezes, marcadores com nome guardados por arquivo neste aparelho (até 50 arquivos) e baixados em CSV, e captura do quadro atual em PNG. Atalhos: espaço, setas para voltar e avançar 5 s, e colchetes para a velocidade. O teste com vídeos e áudios reais no PC e no celular segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E075 — Gravador de tela, webcam e microfone, com cenas básicas e replay
