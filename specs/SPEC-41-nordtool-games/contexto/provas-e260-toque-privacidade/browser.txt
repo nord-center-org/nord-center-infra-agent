@@ -1,0 +1,2 @@
+{"touch": "arrasto abertura/encaixe esquerda, cancelamento e ponta inválida rejeitados", "erro": []}
+{"remoteHost": "CSPRNG em montagem e início (54 trocas mínimas), projeção por vaga, slot bloqueado", "sorteios": 54, "tv": [0, 0, 0, 0], "maos": [[7, 0, 0, 0], [0, 7, 0, 0], [0, 0, 7, 0], [0, 0, 0, 7]], "erro": []}

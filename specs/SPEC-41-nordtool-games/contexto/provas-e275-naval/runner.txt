@@ -1,0 +1,26 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('/tmp/e275-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for modo,n,tema in [('classico',2,'oceano'),('salva',4,'noite'),('especiais',8,'artico'),('classico',1,'oceano')]:
+  for name,w,h,gpu in [('desktop',844,480,True),('mobile',390,844,False)]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader']+(['--use-gl=angle','--use-angle=swiftshader'] if gpu else ['--disable-webgl']))
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5194') or r.request.url.startswith(('data:','blob:')) else r.abort())
+   try:
+    pg.goto(f'http://127.0.0.1:5194/qa-e275.html?modo={modo}&n={n}&tema={tema}',wait_until='domcontentloaded')
+    pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+    a=pg.evaluate('qa.attrs()');assert a['visual']==('3d' if gpu else '2d') and a['frotas']==str(n)
+    quadro=pg.evaluate('qa.quadro()');assert all(x==0 for x in quadro['tv'])
+    slot=pg.evaluate('qa.slot()')
+    fn=f'{modo}-{n}-{name}.jpg';pg.screenshot(path=str(out/fn),type='jpeg',quality=82)
+    play=pg.evaluate('qa.play()') if not gpu and n>1 else None
+    print(json.dumps({'modo':modo,'n':n,'tema':tema,'attrs':a,'quadro':quadro,'slot':slot,'play':play,'hash':hashlib.sha256((out/fn).read_bytes()).hexdigest(),'pageerrors':errs},ensure_ascii=False),flush=True)
+    pg.evaluate('qa.destroy()');assert not errs and pg.locator('#caixa canvas').count()==0
+   finally:b.close()
+ b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-webgl'])
+ pg=b.new_page(viewport={'width':390,'height':844});pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5194') else r.abort())
+ try:
+  pg.goto('http://127.0.0.1:5194/qa-e275.html?modo=especiais&n=4&remoto=1',wait_until='domcontentloaded');pg.wait_for_function('window.qa||window.qaErro');print(json.dumps({'fixture':'host de controle remoto','quadro':pg.evaluate('qa.quadro()')},ensure_ascii=False),flush=True)
+ finally:b.close()

@@ -1,0 +1,45 @@
+import { criarMotorDomino } from "./src/react-app/components/games/jogos/domino/motorDomino";
+import { avatarDaVaga } from "./src/react-app/components/games/central/sprites";
+import { criarEstadoDomino, type EstadoDomino } from "./src/react-app/utils/games/domino";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,modo=(q.get("modo")??"individual") as "individual"|"duplas"|"rapido",n=Number(q.get("n")??2) as 2|4|6|8,tv=q.get("tv")==="1",todosBots=q.get("bots")==="1";
+const seed=Array.from({length:100},(_,i)=>i+1).find(s=>criarEstadoDomino({semente:s,jogadores:n}).inicial===0)??93;
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas QA","Helena QA","Bento QA","Rodolfo QA","Clara QA","Tomás QA","Lívia QA","Gael QA"][i],avatar:avatarDaVaga(i,null),bot:tv||todosBots?("dificil" as const):i===0?null:("dificil" as const),...(tv?{controle:i}:{})}));
+const original=Date.now;Date.now=()=>seed;
+try{
+ const privados:unknown[]=[];const m=criarMotorDomino(caixa,vagas,modo,{morte:()=>{},vibrarLocal:()=>{},privado:(i,d)=>privados.push({i,d})});
+ m.iniciarRodada();Date.now=original;
+ const quadro=(i:number)=>m.quadro!(i) as EstadoDomino & {contagem:number[],contagemMonte:number};
+ const priv=()=>({tv:quadro(-1).maos.map(m=>m.length),monte:quadro(-1).monte.length,vagas:vagas.map((_,i)=>quadro(i).maos.map(m=>m.length)),privados});
+ const draw=()=>m.desenhar(1,1/60,"jogando",null);
+ const attrs=()=>{const c=caixa.querySelector<HTMLCanvasElement>('canvas[aria-label="Mesa de Dominó"]')!;return{visual:c.dataset.visual,pixels:c.width*c.height,comandos:!caixa.querySelector<HTMLElement>(".domino-toque")?.hidden,seed};};
+ const play=()=>{let fim=null,passos=0,stale=0,ultimo="",bloqueio=null;const limite=modo==="rapido"?9000:28800;
+  for(;passos<limite&&!fim;passos++){fim=m.passo([]);const e=quadro(-1),k=JSON.stringify([e.placar,e.pontas,e.mesa,e.contagem,e.contagemMonte,e.proximo,e.rodadaFechada]);
+   stale=k===ultimo?stale+1:0;ultimo=k;if(stale===480&&!e.rodadaFechada){const mao=quadro(e.proximo).maos[e.proximo];const ordenada=[...mao].sort((a,b)=>Number(b.a===b.b)-Number(a.a===a.b)||(b.a+b.b)-(a.a+a.b));bloqueio={passos,jogador:e.proximo,pontas:e.pontas,escolha:ordenada[0]?.id,legais:mao.filter(p=>e.pontas?.includes(p.a)||e.pontas?.includes(p.b)).map(p=>p.id)};break;}
+  }draw();return{fim,passos,bloqueio,placar:quadro(-1).placar,mesa:quadro(-1).mesa.length};};
+ const primeira=()=>{const e=quadro(0),mao=e.maos[0],p=[...mao].sort((a,b)=>Number(b.a===b.b)-Number(a.a===a.b)||(b.a+b.b)-(a.a+a.b))[0];return {a:p.a,b:p.b,id:p.id};};
+ const jogadas=()=>quadro(-1).jogadas;
+ const slotTeste=()=>{
+  if(!todosBots||tv)throw Error("somente treino local");
+  for(let i=0;i<240;i++)m.passo([]);
+  const antes=m.slot!.salvar();
+  const estado=JSON.stringify(Array.from({length:n},(_,i)=>quadro(i)));
+  for(let i=0;i<240;i++)m.passo([]);
+  const depois=JSON.stringify(m.slot!.salvar());
+  const invalido=m.slot!.carregar({...antes as object,checksum:0});
+  const rejeitouSemAlterar=!invalido&&JSON.stringify(m.slot!.salvar())===depois;
+  const voltou=m.slot!.carregar(antes);
+  const identico=JSON.stringify(Array.from({length:n},(_,i)=>quadro(i)))===estado && JSON.stringify(m.slot!.salvar())===JSON.stringify(antes);
+  for(let i=0;i<240;i++)m.passo([]);
+  const replay=JSON.stringify(m.slot!.salvar())===depois;
+  const caixa2=document.createElement("div");caixa2.style.cssText="position:absolute;width:390px;height:844px";document.body.appendChild(caixa2);
+  const outro=criarMotorDomino(caixa2,vagas,modo,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});
+  outro.iniciarRodada();const outroVoltou=outro.slot!.carregar(antes);
+  for(let i=0;i<240;i++)outro.passo([]);
+  const outroReplay=JSON.stringify(outro.slot!.salvar())===depois;
+  outro.destruir();caixa2.remove();draw();
+  return {voltou,identico,replay,outroVoltou,outroReplay,rejeitouSemAlterar,bytes:JSON.stringify(antes).length};
+ };
+
+ const fixture=()=>{const e=criarEstadoDomino({semente:seed,jogadores:n});e.proximo=0;e.inicial=1;e.pontas=[6,3];e.mesa=[{id:"3-6",a:6,b:3}];e.jogadas=[{jogador:1,peca:e.mesa[0],ponta:"esquerda",invertida:false}];e.maos[0]=[{id:"2-6",a:2,b:6},{id:"3-5",a:3,b:5}];m.aplicar!(e,[]);draw();};
+ draw();Object.assign(window,{qa:{draw,play,priv,attrs,primeira,jogadas,fixture,slotTeste,slotDisponivel:()=>!!m.slot,destroy:()=>m.destruir()}});
+}catch(e){Date.now=original;Object.assign(window,{qaErro:String(e)})}

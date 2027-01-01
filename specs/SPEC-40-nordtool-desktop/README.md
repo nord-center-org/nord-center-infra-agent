@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 30%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 31%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -133,7 +133,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E108 | Voz e vídeo no chat da equipe do NordTool | backend, frontend | planejada | — | — | — | — |
 | E109 | Compartilhar a tela em reunião da equipe a partir do exe | backend, frontend | planejada | — | — | — | — |
 | E110 | IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso | frontend | planejada | — | — | — | — |
-| E111 | Painéis de integração: Defender, cofre de senhas e contas conectadas | frontend | em-andamento | zzNICK | `feature-spec-40-e111-integracoes` | — | 2027-01-01 |
+| E111 | Painéis de integração: Defender, cofre de senhas e contas conectadas | frontend | concluida | zzNICK | `feature-spec-40-e111-integracoes` | [nord-tool-frontend#666](https://github.com/nord-center-org/nord-tool-frontend/pull/666), [nord-tool-frontend#668](https://github.com/nord-center-org/nord-tool-frontend/pull/668) | 2027-01-01 |
 | E112 | Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | frontend | planejada | — | — | — | — |
 | E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | frontend | planejada | — | — | — | — |
 | E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | frontend (Apk) | planejada | — | — | — | — |
