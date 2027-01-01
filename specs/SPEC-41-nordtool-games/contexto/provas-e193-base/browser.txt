@@ -1,0 +1,34 @@
+labels P 1 of 1
+gramado-mobile-gpu {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '2', 'hud': 868770, 'pixels': 868770, 'rect': [382, 836], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} ea4ff69f23010ee0936a54d3133f9b1d0d9f37fcc0d1760c43f4c7991711adaf
+labels P 1 of 1
+gramado-mobile-2d {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '2', 'hud': 868770, 'pixels': 0, 'rect': [382, 836], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} 949f84ae456f4328fdb40ebbe7c624a0919084d24cd0e96703107c46343d852e
+estado GPU/2D idêntico gramado mobile c7cd070b54c6d936ec24dedf520d1ea767aa55e9e984542d388b5ed1ddaf3ba8
+labels P 1 of 1
+gramado-desktop-gpu {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '2', 'hud': 1007424, 'pixels': 1007424, 'rect': [1272, 792], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} 2dac4a554792d85996a93e8d461c15eb295b775ba82f322b74259eb38e4c48be
+labels P 1 of 1
+gramado-desktop-2d {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '2', 'hud': 1007424, 'pixels': 0, 'rect': [1272, 792], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} 0f89ca1f94b5c1f123a99c97ebc3ff54227931c6fd5ea7a17a5d6c954a8c3719
+estado GPU/2D idêntico gramado desktop c7cd070b54c6d936ec24dedf520d1ea767aa55e9e984542d388b5ed1ddaf3ba8
+labels P 1 of 4
+society-mobile-gpu {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '4', 'hud': 868770, 'pixels': 868770, 'rect': [382, 836], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} 2f5f911bd993ace09ce795d0cdc498e28e02e66ecb7e1f7a5c77558dd1179055
+labels P 1 of 4
+society-mobile-2d {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '4', 'hud': 868770, 'pixels': 0, 'rect': [382, 836], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} 92f6efd271be956843428e9ed0583bebdc98ab156a17def2f4c55f0ace85057e
+estado GPU/2D idêntico society mobile 38e9fc37d92b3c22fac6d0fecb6e9c35d55f7a1a34f25d37aca8eb3855ccd3cd
+labels P 1 of 4
+society-desktop-gpu {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '4', 'hud': 1007424, 'pixels': 1007424, 'rect': [1272, 792], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} c151d50f84090bbf31c0b6c8c6135501ec785360826b352f01c44e14586f4686
+labels P 1 of 4
+society-desktop-2d {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '4', 'hud': 1007424, 'pixels': 0, 'rect': [1272, 792], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} b681c6aef23b1f38d20ba1ebb8da8db953871c2ab0fcd93bd36716f8dea4352b
+estado GPU/2D idêntico society desktop 38e9fc37d92b3c22fac6d0fecb6e9c35d55f7a1a34f25d37aca8eb3855ccd3cd
+labels P 1 of 8
+pixels sem cap mobile {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '16', 'hud': 5581195, 'pixels': 5576272, 'rect': [1912, 1072], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'}
+perda e retorno mobile {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '16', 'hud': 868770, 'pixels': 868770, 'rect': [382, 836], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '16', 'hud': 868770, 'pixels': 868770, 'rect': [382, 836], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'}
+praia-mobile-gpu {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '16', 'hud': 868770, 'pixels': 868770, 'rect': [382, 836], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} 43468be67959bade62c384e5523d9631ebf5eddd692ca26909e333224af26309
+labels P 1 of 8
+praia-mobile-2d {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '16', 'hud': 868770, 'pixels': 0, 'rect': [382, 836], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} eb2cb0ec8e9e4e380baa8e9e1815fe88fc75e6f0a5fcd68c5c56fb5e382a781f
+estado GPU/2D idêntico praia mobile 6f727b6073d749c0cfdf9e21bfc6165db6760ebf19629f024de9b749d47f7f60
+labels P 1 of 8
+pixels sem cap desktop {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '16', 'hud': 2049664, 'pixels': 2049664, 'rect': [1912, 1072], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'}
+perda e retorno desktop {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '16', 'hud': 1007424, 'pixels': 1007424, 'rect': [1272, 792], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '16', 'hud': 1007424, 'pixels': 1007424, 'rect': [1272, 792], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'}
+praia-desktop-gpu {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '3d', 'atletas': '16', 'hud': 1007424, 'pixels': 1007424, 'rect': [1272, 792], 'glError': 0, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} 46d75aa2798bfa6d4bfe3c05c71706de6cc924015e67013cbe03654f3ccf02d6
+labels P 1 of 8
+praia-desktop-2d {'textos': ['P1', 'AZUL', 'VERMELHO', '0 : 0', '01:57'], 'visual': '2d', 'atletas': '16', 'hud': 1007424, 'pixels': 0, 'rect': [1272, 792], 'glError': None, 'quadro': 'undefined', 'aplicar': 'undefined'} 180 ticks, 3 resizes, slot {'ok': True, 'igual': True} c2e524a5283dbea5db339d8d0361a71d35906be754d3a6e83a707514311a3b68
+estado GPU/2D idêntico praia desktop 6f727b6073d749c0cfdf9e21bfc6165db6760ebf19629f024de9b749d47f7f60
