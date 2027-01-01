@@ -1835,6 +1835,8 @@ Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com
 
 **Plano da entrega (01/01, zzNICK):** em partes, começando pelo que não muda como o NordTool guarda nada. Parte 1: o aviso na tela quando a internet cai (no Web, no Apk e no Exe), dizendo que as mudanças não vão ser gravadas até a conexão voltar, e o aviso de que ela voltou. Parte 2: abrir sem internet, com as telas guardadas pelo service worker que já existe para as notificações. Parte 3: a fila de mudanças e o conflito com escolha, que mexem no backend e pedem decisão de como cada tela resolve o conflito.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #677, mesclado (squash `11cb3ae`) com CI e Codex verdes. Uma faixa no topo avisa quando a internet cai (as mudanças não são gravadas até a conexão voltar) e, por 4 segundos, quando ela volta. A etapa segue em andamento até as partes 2 e 3.
+
 ## Branches sugeridas
 
 | Etapa | Branch |
