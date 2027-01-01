@@ -154,7 +154,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E125 | 1945 — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E126 | 1945 — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E127 | Fechar lote 1 | frontend | planejada | — | — | — | — |
-| E128 | Call of zombie (Last Horde) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E128 | Call of zombie (Last Horde) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e128-horda-base` | — | 2026-12-31 |
 | E129 | Call of zombie (Last Horde) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E130 | Call of zombie (Last Horde) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E131 | Call of zombie (Last Horde) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
