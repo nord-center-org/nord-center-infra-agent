@@ -211,7 +211,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E182 | Hot Potato — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E183 | Hot Potato — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E184 | Hot Potato — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E185 | Parkour — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E185 | Parkour — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e185-parkour-base` | — | 2027-01-01 |
 | E186 | Parkour — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E187 | Parkour — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E188 | Parkour — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
