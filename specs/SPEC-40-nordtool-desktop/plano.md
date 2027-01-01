@@ -1108,6 +1108,8 @@ Painel de periféricos de mouse, teclado e headset.
 
 **Plano da entrega (01/01, zzNICK):** Ferramentas → Periféricos, no Exe, pergunta ao Windows (SetupAPI, sem administrador) quais mouses, teclados e saídas e entradas de som estão ligados, com o nome, o fabricante, a ligação (USB, Bluetooth ou interna, pelo aparelho pai) e o estado do Gerenciador de Dispositivos em palavras simples, juntando as entradas repetidas. Só lê, com o `sistema.ler`: o `usb` da embalagem fica sem uso nesta entrega, porque nada é aberto nem mandado aos aparelhos. Bateria, DPI e luzes dependem do programa de cada marca e não entram. No Web e no Apk a tela explica que é do Exe.
 
+**Entrega (01/01, zzNICK):** frontend #651, mesclado (squash `bbf65f9`) com CI, o teste do Exe no Windows e o Codex verdes. Ferramentas → Periféricos lista no Exe os mouses, teclados e aparelhos de som que o Windows vê, com fabricante, ligação e estado, juntando os repetidos; só lê, com o `sistema.ler`. A rodada no PC do Nicolas segue pendente, como pede o passo 3.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E067 — Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote
