@@ -139,7 +139,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E110 | Space Run — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E111 | Tank war — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e111-tanques-base` | [nord-center-infra-agent#567](https://github.com/nord-center-org/nord-center-infra-agent/pull/567) | 2026-12-31 |
 | E112 | Tank war — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e112-tanques-jogabilidade` | [nord-tool-frontend#560](https://github.com/nord-center-org/nord-tool-frontend/pull/560) | 2026-12-31 |
-| E113 | Tank war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E113 | Tank war — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e113-tanques-luz` | — | 2026-12-31 |
 | E114 | Tank war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E115 | Tank war — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E116 | Tank war — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
