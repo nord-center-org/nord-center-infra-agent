@@ -1,0 +1,22 @@
+✔ climas têm cores e texturas próprias, borda difusa e núcleo legível (109.214558ms)
+✔ pulso é suave, determinístico e limitado no tempo (1.318538ms)
+✔ nomes reais compactos, homônimos e identidade sem Pn ou e-mail (6.597929ms)
+✔ oito engenheiros juntos e prévias de obra respeitam faixa, HUD e bordas (15.465926ms)
+✔ pontos de obra ficam ao lado da estrada, sem encostar nela; a estrada termina na base (3.982244ms)
+✔ sem torres, os inimigos chegam na base e a vida dela cai até o fim de jogo (34.082662ms)
+✔ B no ponto de obra ergue a torre escolhida e depois melhora; fora dele troca a escolha (0.589136ms)
+✔ torre derruba o inimigo que passa e o ouro vai para o time; cristal coletado também (0.629535ms)
+✔ só bots, de 1 a 8: constroem torres e aguentam ondas; no cooperativo a 8 terminam com MVP (1392.101904ms)
+✔ Infinito: a cada 5 ondas vem um chefão e o fim fica com quem mais pontuou (527.037654ms)
+✔ oito confirmações simultâneas no mesmo ponto: uma torre nível 1 e um débito; melhoria posterior deliberada (1.568746ms)
+✔ dois pontos diferentes continuam simultâneos; tentativa sem saldo não bloqueia concorrente válido (0.590949ms)
+✔ analógico contínuo, diagonal normalizada e direção de mira unitária (0.870099ms)
+✔ prévia de onda é derivada sem consumir RNG, coincide com a onda real e sinaliza chefes (1.748791ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2370.62935

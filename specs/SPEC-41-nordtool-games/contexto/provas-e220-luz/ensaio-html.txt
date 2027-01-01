@@ -1,0 +1,1 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1"><style>html,body{margin:0;background:#11131b;width:100%;height:100%}#caixa{position:relative;width:100%;height:100%;overflow:hidden}</style></head><body><div id="caixa"></div><script type="module" src="/qa-e220.ts"></script></body></html>

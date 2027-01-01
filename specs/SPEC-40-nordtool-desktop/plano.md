@@ -1291,6 +1291,8 @@ Comparar revisões de planta, sobrepondo versões e destacando a diferença.
 
 **Plano da entrega (01/01, zzNICK):** dentro do Visualizador DXF da E077. Com uma planta aberta, Comparar com outra revisão abre a segunda no próprio aparelho e sobrepõe as duas: o que não mudou fica cinza, o que saiu fica vermelho e o que entrou fica verde, com a contagem de cada grupo e a opção de esconder cada um. A comparação é pela forma e pela posição de cada item, com tolerância de 1 milésimo da unidade, e não depende da ordem nem do sentido em que a linha foi desenhada; trocar um item de camada sem mexer nele não conta como mudança. Medição, camadas e zoom seguem funcionando na sobreposição. Só mostra: nada é gravado.
 
+**Entrega (01/01, zzNICK):** frontend #633, mesclado (squash `952fe3e`) com CI e Codex verdes. No Visualizador DXF, Comparar com outra revisão sobrepõe as duas plantas: cinza sem mudança, vermelho o que saiu e verde o que entrou, com a contagem e a caixa para esconder cada grupo; camadas, zoom e medição seguem na sobreposição. A comparação (`utils/dxfComparar.ts`) é por forma e posição a 1 milésimo, sem depender do sentido nem do ponto de partida, e não olha a camada. O teste com duas revisões reais de uma obra segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E082 — Croqui 2D leve sobre a planta, para medição
@@ -1302,6 +1304,8 @@ Croqui 2D leve sobre a planta, para medição.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** dentro do Visualizador DXF da E077. Duas ferramentas de croqui, Linha e Retângulo, desenham por cima da planta com dois cliques que encostam nas pontas do desenho, e cada traço mostra a medida na unidade do desenho (o retângulo mostra os dois lados e a área). A lista do croqui soma os comprimentos e as áreas, e dá para apagar um traço ou o croqui inteiro. Baixar croqui gera um DXF novo só com os traços e as medidas, na camada NORDTOOL_CROQUI e na mesma unidade, para abrir no CAD por cima da planta; a planta original nunca é alterada. O croqui fica só na tela até ser baixado.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
