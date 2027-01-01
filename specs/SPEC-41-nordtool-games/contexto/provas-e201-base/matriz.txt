@@ -1,0 +1,65 @@
+{"arena":"vulcao","modo":"versus","dif":"facil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"8c11de9db8b9dc9f8a573736e8d84a58ea0cd2ca35783382ed467ee440602e40"}
+{"arena":"vulcao","modo":"versus","dif":"facil","n":4,"seed":46,"ticks":1807,"vencedor":3,"elims":11,"transform":8,"proj":10,"ataques":83,"orbes":4,"hash":"fc24374a78e137cacc321d51ac2123c7f034140c96ed3ebaf5bd3d79cb86a9ee"}
+{"arena":"vulcao","modo":"versus","dif":"facil","n":8,"seed":50,"ticks":1657,"vencedor":0,"elims":23,"transform":11,"proj":2,"ataques":168,"orbes":4,"hash":"62fb833afd6e78fe13d890be0174f9ef943c19c764e2b4eacdc1f9ec8ba5fe7f"}
+{"arena":"vulcao","modo":"versus","dif":"medio","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"8c11de9db8b9dc9f8a573736e8d84a58ea0cd2ca35783382ed467ee440602e40"}
+{"arena":"vulcao","modo":"versus","dif":"medio","n":4,"seed":46,"ticks":1498,"vencedor":2,"elims":11,"transform":6,"proj":7,"ataques":85,"orbes":4,"hash":"445a9383655d6dd062a5ab3e6ae1ab81a8557894b98de47e1d70a1a4202411fe"}
+{"arena":"vulcao","modo":"versus","dif":"medio","n":8,"seed":50,"ticks":1315,"vencedor":3,"elims":23,"transform":10,"proj":2,"ataques":164,"orbes":4,"hash":"3d2bb7a0afd7e60b2886aef5452a4db6a1e4dee5faf2630820d1147e16e6a157"}
+{"arena":"vulcao","modo":"versus","dif":"dificil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"8c11de9db8b9dc9f8a573736e8d84a58ea0cd2ca35783382ed467ee440602e40"}
+{"arena":"vulcao","modo":"versus","dif":"dificil","n":4,"seed":46,"ticks":1356,"vencedor":2,"elims":11,"transform":6,"proj":6,"ataques":77,"orbes":4,"hash":"684fb4c6074e0ddb1e0302c94a6cf71df618f161699ff6732edb51dc518bfa3e"}
+{"arena":"vulcao","modo":"versus","dif":"dificil","n":8,"seed":50,"ticks":1197,"vencedor":4,"elims":23,"transform":9,"proj":3,"ataques":153,"orbes":3,"hash":"679157f310216a848a4bc5cc0c13c891a475422863643fd16356afaf27a9a812"}
+{"arena":"vulcao","modo":"copa","dif":"facil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"688644a7205b21ffbceb70a0970b50725e506ccd1463d5e294eeec5f392209df"}
+{"arena":"vulcao","modo":"copa","dif":"facil","n":4,"seed":46,"ticks":1807,"vencedor":3,"elims":11,"transform":8,"proj":10,"ataques":83,"orbes":4,"hash":"773c9dc5097b705961c2dffceb123c6641ec9d08c339b9b3d0e4bbac21ba121f"}
+{"arena":"vulcao","modo":"copa","dif":"facil","n":8,"seed":50,"ticks":1657,"vencedor":0,"elims":23,"transform":11,"proj":2,"ataques":168,"orbes":4,"hash":"392ac8b44d7fe0467d313074a4b4e920368415c261118df8b998543e9e302c79"}
+{"arena":"vulcao","modo":"copa","dif":"medio","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"688644a7205b21ffbceb70a0970b50725e506ccd1463d5e294eeec5f392209df"}
+{"arena":"vulcao","modo":"copa","dif":"medio","n":4,"seed":46,"ticks":1498,"vencedor":2,"elims":11,"transform":6,"proj":7,"ataques":85,"orbes":4,"hash":"b6c0f13a7e9c34e2f7477992b1cab7e0e6a228e94c40dda0f61322e16a64f973"}
+{"arena":"vulcao","modo":"copa","dif":"medio","n":8,"seed":50,"ticks":1315,"vencedor":3,"elims":23,"transform":10,"proj":2,"ataques":164,"orbes":4,"hash":"dc11f3ffa121e3a833a79a141cc8d4cb74927ab66eb1c9ae6795612683bb3d82"}
+{"arena":"vulcao","modo":"copa","dif":"dificil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"688644a7205b21ffbceb70a0970b50725e506ccd1463d5e294eeec5f392209df"}
+{"arena":"vulcao","modo":"copa","dif":"dificil","n":4,"seed":46,"ticks":1356,"vencedor":2,"elims":11,"transform":6,"proj":6,"ataques":77,"orbes":4,"hash":"4451975ac603e8effed45bf43894d10dda913df1751e5d0bc4d338f5ea677211"}
+{"arena":"vulcao","modo":"copa","dif":"dificil","n":8,"seed":50,"ticks":1197,"vencedor":4,"elims":23,"transform":9,"proj":3,"ataques":153,"orbes":3,"hash":"58a80e086a2df45ec4a1a87263e6d68c94d72bf000a82a94947cc468af798940"}
+{"arena":"glaciar","modo":"versus","dif":"facil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"825752f0b31522c9d66b1451c9e370733a90f30d07e170a8a7aa570de123a05b"}
+{"arena":"glaciar","modo":"versus","dif":"facil","n":4,"seed":46,"ticks":1807,"vencedor":3,"elims":11,"transform":8,"proj":10,"ataques":83,"orbes":4,"hash":"fec1bb9f68374fa71d42375a3e113b038eaf86d5561a92f69b68a36b5921d5d6"}
+{"arena":"glaciar","modo":"versus","dif":"facil","n":8,"seed":50,"ticks":1657,"vencedor":0,"elims":23,"transform":11,"proj":2,"ataques":168,"orbes":4,"hash":"7c37a0d5aa55e6e1a79c5c4a3396e9ec359d8a1f281585449ce0af7512f057e4"}
+{"arena":"glaciar","modo":"versus","dif":"medio","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"825752f0b31522c9d66b1451c9e370733a90f30d07e170a8a7aa570de123a05b"}
+{"arena":"glaciar","modo":"versus","dif":"medio","n":4,"seed":46,"ticks":1498,"vencedor":2,"elims":11,"transform":6,"proj":7,"ataques":85,"orbes":4,"hash":"5088abf701f34917ccf3dff5acc272325de5119ee803dfd743926b6338575f96"}
+{"arena":"glaciar","modo":"versus","dif":"medio","n":8,"seed":50,"ticks":1315,"vencedor":3,"elims":23,"transform":10,"proj":2,"ataques":164,"orbes":4,"hash":"338e663e26eea780316c9b78802779b7460d4c1fa4d9d2200f7a135525734f43"}
+{"arena":"glaciar","modo":"versus","dif":"dificil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"825752f0b31522c9d66b1451c9e370733a90f30d07e170a8a7aa570de123a05b"}
+{"arena":"glaciar","modo":"versus","dif":"dificil","n":4,"seed":46,"ticks":1356,"vencedor":2,"elims":11,"transform":6,"proj":6,"ataques":77,"orbes":4,"hash":"114d011ab3773321fa7b3ff6fe5330ee32d14245fe47e7485b7371adcf7f19d8"}
+{"arena":"glaciar","modo":"versus","dif":"dificil","n":8,"seed":50,"ticks":1197,"vencedor":4,"elims":23,"transform":9,"proj":3,"ataques":153,"orbes":3,"hash":"f0f6993dde552ae5283ff2344401773905239d9b7b815a6eb11a4537ecdacddf"}
+{"arena":"glaciar","modo":"copa","dif":"facil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"d6614b74acb4f45e524956c6d1826b7a1f4d3f565158dc3b89d2e69d06daf250"}
+{"arena":"glaciar","modo":"copa","dif":"facil","n":4,"seed":46,"ticks":1807,"vencedor":3,"elims":11,"transform":8,"proj":10,"ataques":83,"orbes":4,"hash":"9152f552aba96cf6f48a8417c293fa2485557885ca61e9f2fa57e4a483b8ffcb"}
+{"arena":"glaciar","modo":"copa","dif":"facil","n":8,"seed":50,"ticks":1657,"vencedor":0,"elims":23,"transform":11,"proj":2,"ataques":168,"orbes":4,"hash":"590dbc67d8ea665e715ad18ddf1b08aa9538729e2f215d4b6e1ae26ba0ee60cc"}
+{"arena":"glaciar","modo":"copa","dif":"medio","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"d6614b74acb4f45e524956c6d1826b7a1f4d3f565158dc3b89d2e69d06daf250"}
+{"arena":"glaciar","modo":"copa","dif":"medio","n":4,"seed":46,"ticks":1498,"vencedor":2,"elims":11,"transform":6,"proj":7,"ataques":85,"orbes":4,"hash":"50fd140a66db1424ffd1d59bd61c12f7eade79257b1a0738704e87d1bb04d7e2"}
+{"arena":"glaciar","modo":"copa","dif":"medio","n":8,"seed":50,"ticks":1315,"vencedor":3,"elims":23,"transform":10,"proj":2,"ataques":164,"orbes":4,"hash":"86a0d3c3a4bd8364058dbc4b2f7efdb90f16f7e2c4e607ae81c42e295119423e"}
+{"arena":"glaciar","modo":"copa","dif":"dificil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"d6614b74acb4f45e524956c6d1826b7a1f4d3f565158dc3b89d2e69d06daf250"}
+{"arena":"glaciar","modo":"copa","dif":"dificil","n":4,"seed":46,"ticks":1356,"vencedor":2,"elims":11,"transform":6,"proj":6,"ataques":77,"orbes":4,"hash":"e5e8ec49296718ada1de0d26a187307451ba873117355f16de05aae076e4ff06"}
+{"arena":"glaciar","modo":"copa","dif":"dificil","n":8,"seed":50,"ticks":1197,"vencedor":4,"elims":23,"transform":9,"proj":3,"ataques":153,"orbes":3,"hash":"d7bcf707128579c08759b457f56a7d8bc6824b001626871c06b300e90ce26ebd"}
+{"arena":"industria","modo":"versus","dif":"facil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"a0140b407b159b6c5a256de46804d743f2c9a495174ec8b806118301074950ab"}
+{"arena":"industria","modo":"versus","dif":"facil","n":4,"seed":46,"ticks":1807,"vencedor":3,"elims":11,"transform":8,"proj":10,"ataques":83,"orbes":4,"hash":"644a7cb1aad75df0028428dcf117329c8ffc2009102fc8bd200d6c88f9f380b9"}
+{"arena":"industria","modo":"versus","dif":"facil","n":8,"seed":50,"ticks":1657,"vencedor":0,"elims":23,"transform":11,"proj":2,"ataques":168,"orbes":4,"hash":"7df9a5f3dd9de29beba613627e994714c499a694878e8b6fccf1e227e6f913d2"}
+{"arena":"industria","modo":"versus","dif":"medio","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"a0140b407b159b6c5a256de46804d743f2c9a495174ec8b806118301074950ab"}
+{"arena":"industria","modo":"versus","dif":"medio","n":4,"seed":46,"ticks":1498,"vencedor":2,"elims":11,"transform":6,"proj":7,"ataques":85,"orbes":4,"hash":"f8f9c6d796c962e5146e036490672481510abdc8d5285a73efa941621fe6950d"}
+{"arena":"industria","modo":"versus","dif":"medio","n":8,"seed":50,"ticks":1315,"vencedor":3,"elims":23,"transform":10,"proj":2,"ataques":164,"orbes":4,"hash":"46917a38b92afadac0f66477cf5379b0b135fe209b1025c85ed24ed874bdb4a6"}
+{"arena":"industria","modo":"versus","dif":"dificil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"a0140b407b159b6c5a256de46804d743f2c9a495174ec8b806118301074950ab"}
+{"arena":"industria","modo":"versus","dif":"dificil","n":4,"seed":46,"ticks":1356,"vencedor":2,"elims":11,"transform":6,"proj":6,"ataques":77,"orbes":4,"hash":"c0572cb11e79631fd3690c7e38b3c28174fb47f52662eeddbb51f5c06cc5a2b2"}
+{"arena":"industria","modo":"versus","dif":"dificil","n":8,"seed":50,"ticks":1197,"vencedor":4,"elims":23,"transform":9,"proj":3,"ataques":153,"orbes":3,"hash":"0c8e9c94557e35b0efa802af66774a228753505a930ef83cd207dae03e64687a"}
+{"arena":"industria","modo":"copa","dif":"facil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"c09c67f222eab23f1235cd5070baa0be2cef49eca5493a60d4b67b3b79aa1aba"}
+{"arena":"industria","modo":"copa","dif":"facil","n":4,"seed":46,"ticks":1807,"vencedor":3,"elims":11,"transform":8,"proj":10,"ataques":83,"orbes":4,"hash":"0ca24a25d69988af0ea49de987c259162b42aa32c5d989260b9b7b23cda08e57"}
+{"arena":"industria","modo":"copa","dif":"facil","n":8,"seed":50,"ticks":1657,"vencedor":0,"elims":23,"transform":11,"proj":2,"ataques":168,"orbes":4,"hash":"e703a2d9566219239be4864b9e5e7791fbf45fcd68b7702a6ac6a5d63e56823c"}
+{"arena":"industria","modo":"copa","dif":"medio","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"c09c67f222eab23f1235cd5070baa0be2cef49eca5493a60d4b67b3b79aa1aba"}
+{"arena":"industria","modo":"copa","dif":"medio","n":4,"seed":46,"ticks":1498,"vencedor":2,"elims":11,"transform":6,"proj":7,"ataques":85,"orbes":4,"hash":"c12cccdf12b285a142a3b1701d2558a2bf6ede1aaa7731e2fc78eeb84c75b5b2"}
+{"arena":"industria","modo":"copa","dif":"medio","n":8,"seed":50,"ticks":1315,"vencedor":3,"elims":23,"transform":10,"proj":2,"ataques":164,"orbes":4,"hash":"c70efefd3fd0697b08e4e2cde94ded3b2a4a53fcb7794f260b4716dee075a205"}
+{"arena":"industria","modo":"copa","dif":"dificil","n":1,"seed":43,"ticks":5940,"vencedor":0,"elims":0,"transform":0,"proj":0,"ataques":0,"orbes":3,"hash":"c09c67f222eab23f1235cd5070baa0be2cef49eca5493a60d4b67b3b79aa1aba"}
+{"arena":"industria","modo":"copa","dif":"dificil","n":4,"seed":46,"ticks":1356,"vencedor":2,"elims":11,"transform":6,"proj":6,"ataques":77,"orbes":4,"hash":"d715a9913e293434de0d7b246ae791ddd75c363900487d9e5509e27d9c5489f2"}
+{"arena":"industria","modo":"copa","dif":"dificil","n":8,"seed":50,"ticks":1197,"vencedor":4,"elims":23,"transform":9,"proj":3,"ataques":153,"orbes":3,"hash":"2a294fd2f9ab896e741275334c90ce1ab87a2db9a53c2a9a1810a0d1707b31e8"}
+TOTAL 54 replays 54 eliminacoes 612 transformacoes 300 projeteis 180 ataques 4380 orbes 192
+fixtures {
+  spawn8Unicos: 4,
+  eixosNaN: true,
+  respawnVelocidadeRetida: true,
+  protecaoRespawn: 60,
+  expiracao: 212,
+  protecaoForma: 15,
+  projetilIgnoraY: 86,
+  ringOutFinal: 1
+}
