@@ -4,22 +4,22 @@ Revisão feita em 01/01/2027 cruzando o [inventário da E015](inventario-program
 
 Como ler: **já tem no NordTool** quer dizer que todas as etapas ligadas ao programa estão concluídas; **em andamento** quer dizer que pelo menos uma já entregou parte e alguma ainda falta (em geral a rodada no PC do Nicolas ou uma parte que depende de motor); **ainda externo** quer dizer que a etapa está planejada ou que o programa fica como atalho para a cópia oficial.
 
-## Já tem no NordTool (4)
+## Já tem no NordTool (3)
 
 | Programa | Classificação na E015 | Situação e por quê |
 |---|---|---|
 | CrystalDiskInfo | integração | Já tem no NordTool: E053 concluída. |
 | Imagens ISO de Linux | catálogo local, sem integrar | Já tem no NordTool: E102 concluída. |
-| WinRAR | clean-room (7z e ZIP pelo 7-Zip) | Já tem no NordTool: E020 concluída. |
 | DeskPins | clean-room (resposta do Nicolas em 31/12, D6) | Já tem no NordTool: E042 concluída. |
 
-## Em andamento (3)
+## Em andamento (4)
 
 | Programa | Classificação na E015 | Situação e por quê |
 |---|---|---|
-| 7-Zip | integração como motor separado | Em andamento no NordTool: E020 concluída, E021 em andamento. |
+| 7-Zip | integração como motor separado | Em andamento no NordTool: E020 e E021 constam no registro, mas a função está desligada pela contenção de segurança da E019 ([e019-contencao-seguranca.md](e019-contencao-seguranca.md)) até as correções serem revisadas e religadas. Não aposentar antes disso. |
 | VLC | integração como motor separado | Em andamento no NordTool: E072 em andamento, E073 planejada. |
 | Redragon K624P, M711 e M913 | atalho; painel próprio em clean-room | Em andamento no NordTool: E065 planejada, E066 em andamento. |
+| WinRAR | clean-room (7z e ZIP pelo 7-Zip) | Em andamento no NordTool: E020 consta no registro, mas a função está desligada pela contenção de segurança da E019 ([e019-contencao-seguranca.md](e019-contencao-seguranca.md)) até as correções serem revisadas e religadas. Não aposentar antes disso. |
 
 ## Continua externo (49)
 
@@ -88,7 +88,6 @@ Nenhum programa é desinstalado nem desligado pelo NordTool. A decisão de apose
 Estes já têm a função no NordTool e podem ser aposentados, se o Nicolas quiser:
 
 - CrystalDiskInfo: aposentar ou manter? **Resposta:** pendente
-- WinRAR: aposentar ou manter? **Resposta:** pendente
 - DeskPins: aposentar ou manter? **Resposta:** pendente
 
 Os que estão em andamento só entram nesta lista quando a etapa fechar, porque a parte que falta costuma ser justamente a conferência no PC.
