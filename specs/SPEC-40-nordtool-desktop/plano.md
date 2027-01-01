@@ -777,6 +777,8 @@ Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #659, mesclado (squash `f7dabbd`) com CI e Codex verdes. A Captura anotada guarda no histórico do aparelho, separado por conta, cada captura que sai da tela (as 30 últimas, com reabrir e apagar), e envia a captura como foto do diário de obra de hoje, com legenda e confirmação na tela, só para quem pode escrever no diário. A etapa segue em andamento até a parte 2.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #670, mesclado (squash `68928fc`) com CI e Codex verdes. A Captura anotada ganhou Juntar a próxima embaixo: a pessoa rola, captura de novo e a nova parte entra embaixo, sem repetir o trecho igual, achado pelos pixels. A captura também abre uma pendência do canteiro (no lugar de uma tarefa solta, porque a pendência é a tarefa com foto do NordTool), com local, descrição e confirmação na tela, para quem pode escrever nos mapeamentos. Fica para uma parte 3 a rolagem automática da janela no Exe. A etapa segue em andamento.
+
 ## E041 — Gravação curta da tela em MP4 ou GIF
 
 Gravação curta da tela em MP4 ou GIF.
