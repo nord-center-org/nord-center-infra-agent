@@ -13,3 +13,7 @@ Candidato FE `79a716775c3f8127feb71b65ca07c020af9bee1f` sobre E005 procedência 
 ## Head final — 31/12 23h07 BRT
 
 `423cd6d8ea67cf2061ea76dc04c0e78e0124ccc0` sobre Develop `2adb281` (#591). Todos nove arquivos base iguais ao candidato anterior; árvore integral idêntica a `79a7167` (git diff --quiet). Diff 131 inserções/55 remoções em 9 arquivos. Reexecutados 11/11 focais, 1882/1882 suíte UTC, build/TSC --manifest e scanner: 48/48 registros/hashes/bytes/consumidores exatos, 33 com cacheHash/fallback, nenhuma aprovação RN-01. Prova WebGL/404 anterior vale para árvore integral idêntica; publicação aguarda CI/Codex e CD predecessor.
+
+
+## Integração verificada
+Frontend #592 mesclado em Develop (`41929872288e8bd25339c83efb9466fb9f0b7a0d`), CI e Codex exatos verdes, pipeline de push [53074240233](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53074240233) com seis jobs concluídos, inclusive CD Railway. Entrega parcial; E005 mantém pendências de proveniência/direitos, peso integral e gate.
