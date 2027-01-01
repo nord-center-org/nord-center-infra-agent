@@ -14,3 +14,7 @@ Reserva #553, squash afd6d71. Candidato frontend 92ee35bd58a787f35bb44d9165c2297
 - Perfis 5/5: [Baixa](provas-e107-movimento/perfil-baixa.png) 81.748/520.000, Média 507.300/850.000, Alta 1.129.349/1.130.000, [Ultra](provas-e107-movimento/perfil-ultra.png) 2.397.465/2.400.000, automático baixa 93.203/520.000 pixels. Hash igual, gl.getError=0, sem canvas residual. Não equivale ao benchmark físico.
 
 Aceite depende de E104–E106, revisão/merge autorizado, Develop e validação física. Não contabilizar como concluída antes do aceite.
+
+## Recuperação controlada — 31/12 21h11 BRT
+
+E107 candidato 92ee35b: CenaSpaceRun, motorEspacial e arquivos movimentoSpaceRun novos, preservando blobs originais. A lista de testes atual e o pin integral divergiram desde a prova antiga; não copiar a lista antiga. Acrescentar só `src/react-app/components/games/jogos/espacial/movimentoSpaceRun.test.ts` junto de `espacial.test.ts`, no contexto idêntico de Develop e #556, e comprovar merge-tree sem conflito adicional no arquivo. Validar testes no estado atual antes PR, manter E107 parcial até dependências/aceite físico.
