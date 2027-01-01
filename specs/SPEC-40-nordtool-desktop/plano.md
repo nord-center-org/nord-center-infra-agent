@@ -549,6 +549,8 @@ Analisador de disco visual com mapa e maiores arquivos.
 
 **Revisão da parte 2 (01/01, zzNICK):** o Bento aprovou o #597 no head `15db973`, depois de três ajustes: número de pedido que não se repete e descarte ao sair da tela, a vez reservada antes de enfileirar o trabalho (Parar logo no início vale) e prazo e sinal também na procura da pasta. A escrita do explorador continua desligada. A E024 só fecha quando a parte 2 estiver no develop.
 
+**Concluída (01/01, zzNICK):** a parte 2 entrou no develop pelo #597 (squash `650879b`), depois do OK do Bento no head e com CI, Codex e testes no Windows verdes. Apagar ou mover arquivos pelo analisador fica para depois que a escrita do explorador voltar.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E025 — Cliente FTP e SFTP com fila, retomada e favoritos
