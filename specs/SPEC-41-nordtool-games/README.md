@@ -219,7 +219,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E190 | Parkour — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E191 | Parkour — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E192 | Parkour — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E193 | Fifa Street (Street Soccer) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E193 | Fifa Street (Street Soccer) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e193-soccer-base` | — | 2027-01-01 |
 | E194 | Fifa Street (Street Soccer) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E195 | Fifa Street (Street Soccer) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E196 | Fifa Street (Street Soccer) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
