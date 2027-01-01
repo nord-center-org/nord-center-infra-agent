@@ -195,7 +195,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E166 | Splef (Splef Paf) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E167 | Splef (Splef Paf) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E168 | Splef (Splef Paf) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E169 | Usurper — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E169 | Usurper — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e169-usurper-base` | — | 2027-01-01 |
 | E170 | Usurper — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E171 | Usurper — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E172 | Usurper — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
