@@ -1,3 +1,7 @@
 # E005 — Manifesto diagnóstico e aviso OFL
 
 Continuação da reserva E005 de Bento, após integração do scanner diagnóstico ainda não ativado. FE branch homônima `74872f6`: manifesto observado em build real `69a7525`, 48 artefatos, 4.017.542 bytes, 34 JPEGs pendentes e 14 registros origem identificada, nenhum marcado comprovado. Limite da observação documentado; não aprovar mídia nem mudar gate. O aviso `public/games-player/licencas/press-start-2p-OFL.txt` copia byte a byte LICENSE de @fontsource/press-start-2p 5.3.1 (SHA256 98e451fe911e5ee4a1a45359535dc30ea7df28b8d9a9cd1f741778efab1387ee, Git blob 5891186b36c9f9a60bc523c36934fd018974d91f); não adiciona fonte binária. O registro do diagnóstico não autoriza os JPEGs, preserva estado histórico e exige revalidar build atual antes do PR. E005 permanece em andamento; não tocar pin/paridade.
+
+## Revalidação em 31/12 22h49 BRT
+
+Head FE `d87c1f65b08a48b9a5aeb29497a17d39bac85c14` sobre Develop `d6bf060` após scanner #589. 171 inserções, 3 arquivos, 20/20 testes focais, TSC/build --manifest API QA verdes; scanner e manifesto equivalentes em todos 48 paths/hashes/bytes/consumidores, total 4.017.542, zero erro de descoberta. Aviso OFL idêntico byte a byte ao LICENSE npm. Modo estrito realmente retorna falha tanto com base Develop sem manifesto quanto usando manifesto diagnóstico atual (mensagem 'manifesto de diagnóstico: não é autorização de mídia'). Nenhum registro comprovado, não autoriza as capas, não muda gate nem adiciona mídia. Publicar apenas após revisão/CI/CD seguros.
