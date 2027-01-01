@@ -497,6 +497,8 @@ Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade.
 
 **Pendente com o Nicolas (31/12):** o `tar.exe` do Windows não põe senha AES-256 nem divide em volumes. Para a parte 2 a Helena propôs o 7-Zip (gratuito, LGPL) como primeiro motor da camada 2, baixado só quando a função é ligada e conferido por hash, pelo contrato da E011. A parte 2 espera a resposta dele.
 
+**Situação (01/01, pedido do Nicolas):** a parte 1 está no develop, mas sem uso: a contenção do frontend #569 deixa o explorador só de leitura e tira o compactar da tela. A parte 2 espera duas coisas: a resposta do Nicolas sobre o 7-Zip e o OK do Bento nas correções de segurança do explorador (frontend #573, #574, #578 e #583, em rascunho), que valem também para o compactar.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E022 — Renomear em lote com prévia e desfazer
@@ -508,6 +510,8 @@ Renomear em lote com prévia e desfazer.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Situação (01/01, pedido do Nicolas):** pausada. Renomear grava no disco, então só começa depois que o Bento aprovar as correções do explorador e a escrita for religada (correção 5). A reserva do infra #585 segue em rascunho.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -521,6 +525,8 @@ Achar duplicados por hash e mandar para a lixeira com seleção segura.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Situação (01/01, pedido do Nicolas):** espera como a E022, porque manda itens para a lixeira pelo mesmo caminho de escrita do explorador.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E024 — Analisador de disco visual com mapa e maiores arquivos
@@ -532,6 +538,8 @@ Analisador de disco visual com mapa e maiores arquivos.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e024-analisador-disco`, adiantada porque só lê (`arq.ler`) e não depende da escrita do explorador. A tela percorre uma pasta escolhida dentro das pastas da pessoa, com teto de itens e de tempo e botão Parar, e mostra o mapa por tamanho e a lista dos maiores arquivos. Não mexe em nada: apagar ou mover pelo analisador fica para depois que a escrita do explorador voltar.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
