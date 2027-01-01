@@ -1758,6 +1758,8 @@ Painéis de integração: Defender, cofre de senhas e contas conectadas.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, só leitura: uma tela que junta o estado do Defender e se este computador está lembrado no cofre do Windows (no Exe, com os comandos que já existem), e os links de integração da conta (Gemini, ChatGPT e afins), com o último uso e um aviso para os que estão sem uso há mais de 60 dias. O token do cofre nunca aparece. Parte 2: as ações no próprio painel (revogar link, esquecer este computador, abrir a Segurança do Windows), com confirmação.
+
 ## E112 — Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação…
 
 Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação do uso.
