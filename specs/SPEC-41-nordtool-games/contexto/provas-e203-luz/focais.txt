@@ -1,0 +1,12 @@
+✔ três arenas e três planos determinísticos, leves, silhuetas distintas e céu opaco (175.416843ms)
+✔ parallax apenas cosmético, finito, limitado e com profundidade diferente (0.337055ms)
+✔ chão de suporte esmaece em todas as bordas e luz não mascara a pista (71.368713ms)
+✔ sombra de contato suave sem moldura opaca (0.950787ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 409.345612
