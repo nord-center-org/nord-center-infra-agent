@@ -881,6 +881,8 @@ Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abre
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1: a tela de perfis com Modo Engenharia, Dev e Edição prontos e editáveis, guardados só no aparelho e por conta. Cada perfil junta telas do NordTool, que aparecem só se a conta tem permissão para elas, e, no Exe, programas do menu Iniciar. Abrir o perfil mostra antes a lista do que vai abrir, e os programas abrem pelos comandos da paleta que já existem (`paleta_programas` e `paleta_abrir`, com a permissão `processos` e o registro). Parte 2: liberar memória ao entrar, restaurar ao sair e incluir monitor e periféricos (E106 e E066), que mexem no sistema.
+
 ## E049 — Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e…
 
 Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e imagem.
