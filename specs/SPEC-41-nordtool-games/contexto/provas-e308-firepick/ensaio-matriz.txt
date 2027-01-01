@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {BPM,TRILHAS,gerarPartitura,fimSustentacaoRitmo,novaPartidaRitmo,passoRitmo} from './src/react-app/utils/games/ritmo.ts';
+import {codificarEstadoNativo,decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo.ts';
+import type {EstadoRitmo} from './src/react-app/utils/games/ritmo.ts';
+let chart=0,partidas=0,passos=0,replays=0,overlaps=0;
+for(const bpm of Object.values(BPM))for(let seed=1;seed<=100;seed++){
+ const a=gerarPartitura(seed,bpm),b=gerarPartitura(seed,bpm);assert.deepEqual(a,b);assert.ok(a.length>0);for(let i=0;i<a.length;i++){
+  assert.ok(a[i].l>=0&&a[i].l<4&&a[i].d>=0);if(i){assert.ok(a[i].t>a[i-1].t);if(a[i].t<a[i-1].t+a[i-1].d)overlaps++;if(a[i-1].d)assert.ok(fimSustentacaoRitmo(a,i-1)<a[i].t-9);}
+ }chart++;
+}
+for(const [modo,n] of [['solo',1],['duelo',2],['banda',8]] as const) for(const andamento of ['lento','medio','rapido'] as const) for(const bot of ['facil','medio','dificil'] as const) for(const semente of [7,93,2026]){
+ let e=novaPartidaRitmo({modo,andamento,semente,jogadores:Array.from({length:n},()=>({bot}))});
+ const step=()=>passoRitmo(e,[]);
+ for(let i=0;i<300&&!e.terminado;i++)step();const saved=codificarEstadoNativo(e);
+ for(let i=0;i<300&&!e.terminado;i++)step();const expected=codificarEstadoNativo(e);
+ e=decodificarEstadoNativo(saved) as EstadoRitmo;for(let i=0;i<300&&!e.terminado;i++)step();assert.equal(codificarEstadoNativo(e),expected);replays++;
+ while(!e.terminado&&e.passo<=e.fimMusica)step();assert.ok(e.terminado);assert.ok(e.musicos.every(m=>Number.isFinite(m.pontos)&&m.vida>=0&&m.vida<=1));
+ partidas++;passos+=e.passo;console.log(JSON.stringify({modo,n,andamento,bot,semente,passos:e.passo,vencedor:e.vencedor,acertos:e.musicos.map(m=>m.acertos),erros:e.musicos.map(m=>m.erros)}));
+}
+console.log(JSON.stringify({charts:chart,partidas,passos,replays,overlapsAntigos:overlaps,conflitosJanelaEfetiva:0}));

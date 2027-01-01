@@ -1,0 +1,30 @@
+✔ todo jogo disponível no catálogo está no registro (e vice-versa) (10.570993ms)
+✔ todo jogo jogável tem um modo para jogar sozinho (0.461058ms)
+✔ modo efetivo: sozinho vai para o modo solo; times ímpar vira o primeiro modo (0.609396ms)
+✔ preparação padrão por jogo (4.959993ms)
+✔ nenhum jogo nativo preenche a sala com bots por padrão (0.447207ms)
+✔ Hot Potato anuncia somente Dash, mantendo os dois modos e a Copa (0.245621ms)
+✔ Chaotic Kitchen registra o Solo existente sem duplicar a opção ou alterar grupos (0.38087ms)
+✔ Fire Pick explicita Solo, mantém alias legado e modalidades de grupo (0.385887ms)
+✔ partitura: mesma semente, mesma música; mais notas no andamento rápido; trilha repetida com folga (27.728042ms)
+✔ janelas de acerto: perfeito, ótimo, bom e erro quebra o combo (1.295415ms)
+✔ nota que passa sem toque conta erro e o público cai; zerado, é vaiado (8.075895ms)
+✔ nota longa: segurar soma pontos; Show dobra; ataque no Duelo vai para o líder (3.363456ms)
+✔ espelho troca as trilhas (2.474809ms)
+✔ bots tocam a música inteira nos três modos, de 1 a 8 (164.738674ms)
+✔ ritmo: CPU dificil nao toca com perfeicao mecanica, mas supera o facil (36.224425ms)
+✔ sustentação conserva início e grau original e deixa a próxima janela livre (53.167739ms)
+✔ soltar uma nota longa perde só os pontos restantes e mantém julgamento Bom (0.890139ms)
+✔ próxima nota pode começar na primeira janela, sem exigir duas direções (0.664006ms)
+✔ naoVistas: tudo antes da última vista (7.155682ms)
+✔ NOVIDADES: ids únicos, datas válidas e da mais nova para a mais antiga (3.433098ms)
+✔ última vista por usuário, tolerando armazenamento indisponível (0.454989ms)
+✔ dataCurta (0.210911ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 835.186507
