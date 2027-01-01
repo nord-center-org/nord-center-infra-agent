@@ -1,0 +1,34 @@
+# E099 - Nord Grand Prix: movimento e câmera compartilhada
+
+Reserva #516 integrada em `92239d7ee82a312fb999dac05cc86421b1f9566e`, FE empilhado sobre E098 `5946ae695e5c8e74a5fe56b9209b197a1e813599`. P2 preserva as regras Develop: todos os pilotos na mesma câmera ortográfica, simulação 2D/visual 2.5D; não introduzir cockpit, câmera privativa ou modo novo. Sem assets externos.
+
+- Câmera compartilhada calcula frustum a partir dos limites reais do circuito e dos carros, inclusive fora da pista. Escolhe orientação 0/90° somente ao redimensionar, melhora espaço em retrato/paisagem, inclinação moderada .35rad; abre imediatamente para não cortar, aproxima com inércia e respeita movimento reduzido. Prova matemática com câmera Three real: 20 pistas x 4 tamanhos + 4 carros nas extremidades, revisor adicional 20x5 incl 320x180 e 768 pontos de borda; max |x| .8003 e |y| .6877, nenhum corte do campo. Nomes continuam legíveis e respeitam tela. Fallback 2D idêntico.
+- Pneus e aros com cinco raios, 32 instâncias por lote para oito pilotos; rotação negativa conforme deslocamento longitudinal/raio real, esterço dianteiro a partir da mudança de rumo, inclinação/arfagem com antecipação e recuperação, reduzido zera tilt. Pausa dt0 real da Moldura/espelho congela movimento e qualidade/escala, reset no slot, rodada ou salto de quadro. Não modifica estado, controles nem dados do save. Regressão tangente do pneu comprova cancelamento da translação na banda inferior.
+- Objetos estáticos cenográficos mantidos; se um prop ocultar o carro, raycast ortográfico com prefiltragem AABB e alcance até o centro detecta a oclusão; seta direcional discreta com cor da vaga, sem colisão nova. Material transparente pode acionar seta redundante (P3 não bloqueante), sem esconder o jogo.
+- 27/27 focais e re-revisão independente sem P1/P2 após correções do sentido físico de giro/rolagem e pausa. Duas provas browser reais (Oficina 1280x800, Porto 390x844) com oclusão forçada sob pit: seta aparece 2/2, pausa 8 frames dt0 (800 ms) hash de pixels idêntico e sem pageerror. Provas 6/6 no motor Edge Intel UHD D3D11, estado idêntico no tick 180, 5 imagens 3D alteradas, fallback 2D hash idêntico. Contagem WebGL triângulos/draw calls (incl sombras/pós): Oficina 37558/250 → 41398/222, Porto 20712/156 → 22632/142, Lunar 31111/234 → 34951/206, Viaduto 33228/267 → 37068/239, Dunas 30659/211 → 34499/183. Não é aceite de desempenho Android, nem partida em servidor real.
+- Dependências E098/E097/E096/E014/E016 e FE #496 ainda humanas, revalidação em Develop na ordem. Sem custo, DDL, backend ou produção. Rollback previsto por revert isolado, não executado.
+
+Comparativo real no tick180, antes E098 e depois E099, SHA256:
+- dunas-media-768 [antes](e099-micro-provas/dunas-media-768-antes.png) a531c0d3b6b86ea86d98dec1e5ad47c71f4eef7ce1103d6048aead138f7561fd; [depois](e099-micro-provas/dunas-media-768-depois.png) a4b771074417dd2ca62a97ef7e59f541a720872f2efcc1d64709ef45f7f2981c
+- lunar-media-844 [antes](e099-micro-provas/lunar-media-844-antes.png) 704290353af55efcd0aa182b116072dd5124cc270b9ad1734e8cccd5353cdbbe; [depois](e099-micro-provas/lunar-media-844-depois.png) bf8d521945ea7941cdc47561c782d36694756953e3efad0db0c936c614f48fab
+- oficina-alta-1280 [antes](e099-micro-provas/oficina-alta-1280-antes.png) fcb995e4a19a708620e96e99fe2a3e653d41df2c55612e99cdadb776a29f3dbe; [depois](e099-micro-provas/oficina-alta-1280-depois.png) cdcdbfb5a7e0f1c4502fc2f47dab3625adc5f504306f71d4dd65e160a0907ce3
+- porto-baixa-390 [antes](e099-micro-provas/porto-baixa-390-antes.png) aaf7278a12ffb354eef75a22c3be8f5c169a81ee73ba47d023bd3b5c7524d85c; [depois](e099-micro-provas/porto-baixa-390-depois.png) befa22e838e0a7ac54b651ea18ef643fb385884ac9f7e99d38ed4c527428b5ab
+- viaduto-alta-390 [antes](e099-micro-provas/viaduto-alta-390-antes.png) 8b39746ee2eba283e51198a8a9363fbdf08b778d3fa7d943535105d0f14c5ea9; [depois](e099-micro-provas/viaduto-alta-390-depois.png) 8b39746ee2eba283e51198a8a9363fbdf08b778d3fa7d943535105d0f14c5ea9
+- viaduto-alta-960 [antes](e099-micro-provas/viaduto-alta-960-antes.png) eceff3200b7a7efbc4d359dfdf8005950eb9681a8fd738913bbdcca931e076e9; [depois](e099-micro-provas/viaduto-alta-960-depois.png) 58732a7063b414ee2c45251902720de0cc1018246c7bad287d4bf2123d7c5d1c
+- [Oclusão oficina](e099-micro-provas/oficina-oculto.png) f71bb0f545e3db6b5dd6c6f5087267cdfddbdc333b01adcddb70f6d363ae141e
+- [Oclusão porto](e099-micro-provas/porto-oculto.png) fb2484af61c426a78cfeb33ea4e4ef10b4a8d79a5d83099cbb50e1fb669d7a5e
+
+Candidato FE [621a7f6](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e099-micro-camera-prep), gate completo 1763/1763, lint 0 erros/10 avisos existentes, build e orçamento micro 655/234 KiB gzip (limite 1200/300), Gitleaks zero. Primeira execução do checkout Windows registrou 1762/1763 apenas por regex LF do teste Caddyfile; checkout canônico separado criado com autocrlf=false por comando, sem alteração do Caddyfile original ou config global, APK2/2 e suíte inteira 1763/1763. 14 imagens de prova documental (2774162 bytes) não são assets do jogo. Candidato preservado, sem publicação.
+
+
+## Pré-ensaio cumulativo de 31/12 21h59 BRT
+
+E099 `621a7f6530b745c08bde7d8f04fb9c24840389f0` aplicada em checkout descartável do Develop E097 `3d424a5` com E016 completa e E098 originais. 11/11 focais (incluindo 20 circuitos × 4 tamanhos/frustum real, extremos e movimento visual vinculado ao deslocamento), 1866/1866 suíte UTC. Chromium SwiftShader com motor real Grand Prix, oito participantes QA, 180 ticks, troca de tamanho no mesmo motor: 390×844, 844×390, 768×1024, 1280×800, quatro quadros WebGL não vazios, `data-ocultos=0`, estado serializado byte a byte idêntico no resize, zero pageerror e canvas removido ao desmontar. Simulação de tamanhos, não aparelho físico. Revalidar head após E098 integrada; nenhuma publicação E099 neste ensaio.
+
+## Pré-ensaio cumulativo — 31/12 23h07 BRT
+
+FE head `be06bf0bcac4b02dc3be5aad6cc53116ccb4cb44` sobre candidato E005 fallback/cache `423cd6d`; 209 inserções/24 remoções, 8 arquivos. Lista atual preserva quatro testes E005 e adiciona apenas cameraMicro/movimentoMicro; merge-file base73c8d93 / pin53982de, três conflitos históricos idênticos após retirar as duas linhas. 11/11 focais, 1887/1887 suíte UTC e TSC verdes. Revalidar novamente após E005 #592 integrada. A prova visual histórica permanece simulação, não concluir E099 por FPS físico.
+
+
+## Integração verificada
+Frontend #593 mesclado em Develop (`b4b8baf8604378c434b475a4e7b465d4930939dc`), CI e Codex exatos verdes, pipeline de push [53075213468](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53075213468) com seis jobs concluídos, inclusive CD Railway. Árvore candidata validada idêntica ao squash, 1887/1887 suíte UTC. E099 parcial, falta aceite FPS/visibilidade em aparelhos físicos e demais critérios.
