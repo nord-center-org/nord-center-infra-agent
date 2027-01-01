@@ -149,3 +149,8 @@
 
 - **Resultado:** quatro partes de fontes e runtime (FE #584–#587) integradas e publicadas; FE #588 aplica materiais no Grand Prix, CI/revisão e CD verdes. Sete grafos reproduzidos, cena de amostra 7/7 com todos três mapas e uso no motor real.
 - **Escopo:** biblioteca procedural e cena de prova, conforme [E016](contexto/e016-materiais.md); não afirmar FPS físico, aceite visual de todos os jogos ou E005 concluída. Pin preservado.
+
+## Registro de execução E119 — 1945 base e direção (31/12/2026, 23h25 BRT)
+
+- **Resultado:** infra #611 integrado (3c88ad4), CI Specs/MCP e Codex exatos verdes. Ficha preservada e verificações 10/10 focais, 54/54 partidas determinísticas, 3/3 vistas WebGL simuladas, 9/9 resizes sem mudar estado.
+- **Escopo:** diagnóstico sem alteração de regra ou código executável; lacunas e direção de arte documentadas em [E119](contexto/e119-1945-base.md). Não afirma aprovação física ou conclusão das unidades seguintes.
