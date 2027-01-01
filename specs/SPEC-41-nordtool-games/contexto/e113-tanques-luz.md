@@ -7,7 +7,7 @@ Candidato frontend `6dc16560297a63571589284dd233f443d8892192`, base `423cd6d8ea6
 ## Provas locais do candidato
 - 11/11 focais (incluindo regras existentes), 1884/1884 suíte UTC, TypeScript e lint sem falhas.
 - Chromium simulado desktop 1280×800 e retrato 390×844. Comparação antes/depois da mesma semente, 8 avatares de QA, 180 ticks: 6/6 estados serializados iguais, 6/6 imagens diferentes; fallback e recuperação mantêm estado, teardown sem pageerror.
-- Capturas PNG locais (sha256, bytes), hashes abaixo; não são provas em aparelhos físicos. Arquivos a anexar na branch de evidência antes da revisão.
+- Capturas PNG locais (sha256, bytes), hashes abaixo; não são provas em aparelhos físicos. Capturas preservadas em [provas-e113-luz](provas-e113-luz/), com comparação antes/depois.
 
 ```text
 deserto 1280 antes 59153 4be8212d96f40cd2caa263d2761cc05b27633f3ad6c71198261af39645635e14
