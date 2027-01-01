@@ -315,3 +315,7 @@ Reserva #840, FE #678 squash `47b8e1261b287b5669c8509f8958e64ed6f9bf58`, CD53194
 ## Registro de execução E307 — Fire Pick (01/01/2027, 17h43 BRT)
 
 Reserva #848, diagnóstico #849 `d933ecf60d11d6367d85a20ce4fa078478246711`. Cinco blobs iguais na candidata isolada. 300 configurações, 81 partidas naturais/replays, 490.869 passos, 8 Chromium/slots e quatro finais do motor. Áudio desligado; sem faixa externa ou alteração executável. Solo já efetivo, alias no registro; P2 Duelo/Banda e BPM preservados. Débitos HUD, sustentação e quadro remoto registrados. [Provas](contexto/e307-firepick-base.md).
+
+## Registro de execução E300 — Quebra-blocos (01/01/2027, 17h54 BRT)
+
+Reserva #845, FE #680 squash `9ca19b4829ac5aaf1a36b80fad1b381eec38a343`, CD53196671646 seis verdes; infra #854 `29847deccc10b494ddd68c02b032a4ba9a1a0f90`. Copa respeita o relógio e bônus único, campo limpo preserva vidas e pontos; telefone mostra própria pista e não simula/salva. Duelo/Muralha preservados. 2160/2160 UTC e 36 partidas naturais/replays, 8 Chromium/espelhos; paridade 3637/3637 isolada. [Provas](contexto/e300-arkanoid-jogo.md). E305 rede e E306 dispositivo físico separados.
