@@ -1,0 +1,13 @@
+✔ os arquivos reais dos dois cartões voltam byte a byte em outra sessão (3.156242ms)
+✔ não captura cartão vazio nem aceita caminhos inválidos e conflitos (0.247644ms)
+✔ nomes idênticos nos cartões MC0/MC1 não colidem nem compartilham os bytes (0.831653ms)
+✔ uma alteração em apenas um dos cartões entre as duas leituras invalida toda a captura (0.267233ms)
+✔ a presença de um arquivo no MC1 impede restaurar qualquer parte no MC0 (0.225322ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.239264

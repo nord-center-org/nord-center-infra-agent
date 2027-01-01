@@ -1,0 +1,35 @@
+MC capture pass {
+  "phase": "capture",
+  "values": [
+    [
+      0,
+      23,
+      7,
+      9
+    ],
+    [
+      1,
+      42,
+      8,
+      6
+    ]
+  ]
+}
+MC restore pass {
+  "phase": "restore",
+  "values": [
+    [
+      0,
+      23,
+      7,
+      9
+    ],
+    [
+      1,
+      42,
+      8,
+      6
+    ]
+  ]
+}
+boot Emulação iniciada: nordtool-color-diagnostic.iso errors [] external []
