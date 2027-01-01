@@ -1,0 +1,29 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {criarEstadoFight,passoFight,pensarBotFight,entradaFight,FIGHT_TEMPO,type ArenaFight,type ModoFight,type EntradaFight} from "./src/react-app/utils/games/arenaFighter.ts";
+type D="facil"|"medio"|"dificil";
+const hash=(v:unknown)=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
+const neutro={x:0,z:0,jump:false,attack:false,special:false};
+function sim(arena:ArenaFight,modo:ModoFight,dif:D,n:number,seed:number){
+ const op={jogadores:n,modo,arena,seed,bots:[null,...Array(n-1).fill(dif)]};
+ let e=criarEstadoFight(op),elims=0,transform=0,proj=0,ataques=0,orbes=0;const inputs:EntradaFight[][]=[];
+ for(let i=0;i<FIGHT_TEMPO&&!e.terminou;i++){
+  const a=[pensarBotFight(e,{...e.jogadores[0],bot:"medio"})];inputs.push(a);
+  const z=passoFight(e,a);
+  for(const [j,p] of z.jogadores.entries()){const old=e.jogadores[j];elims+=Math.max(0,old.stocks-p.stocks);transform+=Number(old.transformAte===0&&p.transformAte>0);ataques+=Number(p.ataqueAte>old.ataqueAte);assert.ok(p.stocks>=0&&p.stocks<=3);assert.ok(p.energia>=0&&p.energia<=100);assert.ok([p.x,p.z,p.y,p.vx,p.vy,p.vz,p.hp,p.dano].every(Number.isFinite));}
+  proj+=z.projeteis.filter(p=>p.vida===89).length;orbes+=Number(z.orbes.length>e.orbes.length);e=z;
+ }
+ let replay=criarEstadoFight(op);for(const a of inputs)replay=passoFight(replay,a);assert.deepEqual(replay,e);assert.ok(e.terminou);
+ return {arena,modo,dif,n,seed,ticks:e.passo,vencedor:e.vencedor,elims,transform,proj,ataques,orbes,hash:hash(e)};
+}
+const casos=[];for(const arena of ["vulcao","glaciar","industria"] as const)for(const modo of ["versus","copa"] as const)for(const dif of ["facil","medio","dificil"] as const)for(const n of [1,4,8])casos.push(sim(arena,modo,dif,n,42+n));
+for(const c of casos)console.log(JSON.stringify(c));
+console.log("TOTAL",casos.length,"replays",casos.length,"eliminacoes",casos.reduce((s,c)=>s+c.elims,0),"transformacoes",casos.reduce((s,c)=>s+c.transform,0),"projeteis",casos.reduce((s,c)=>s+c.proj,0),"ataques",casos.reduce((s,c)=>s+c.ataques,0),"orbes",casos.reduce((s,c)=>s+c.orbes,0));
+const criar=(n=2)=>criarEstadoFight({jogadores:n,modo:"versus",arena:"vulcao",seed:42});
+let f=criar(8);const unicos=new Set(f.jogadores.map(p=>[p.x,p.z].join("/"))).size;assert.equal(unicos,8);
+let nan=passoFight(criar(),[entradaFight(null,NaN,Infinity,false,false)]);assert.ok(Number.isFinite(nan.jogadores[0].x)&&Number.isFinite(nan.jogadores[0].z));
+let r=criar();r.jogadores[0].x=1.09;r.jogadores[0].vx=.003;r.jogadores[0].vz=.001;r.jogadores[0].vy=-.03;r=passoFight(r,[]);assert.equal(r.jogadores[0].stocks,2);assert.equal(r.jogadores[0].respawn,90);for(let i=0;i<91;i++)r=passoFight(r,[]);assert.ok(!r.jogadores[0].fora);assert.ok(r.jogadores[0].vx===0&&r.jogadores[0].vy===0);const expiracao=r.jogadores[0].invulneravel;let protegidos=0;while(r.jogadores[0].invulneravel>r.passo){protegidos++;r=passoFight(r,[]);}assert.equal(protegidos,120);
+let e=criar();e.jogadores[0].energia=100;e=passoFight(e,[{...neutro,special:true}]);assert.ok(e.jogadores[0].transformAte===360);let t=0;while(e.jogadores[0].invulneravel>e.passo){t++;e=passoFight(e,[]);}assert.equal(t,30);
+let proj=criar();proj.jogadores[1].x=0;proj.jogadores[1].z=0;proj.jogadores[1].y=.48;proj.projeteis=[{dono:0,x:-.014,z:0,y:.1,vx:.014,vz:0,vida:90,dano:14}];proj=passoFight(proj,[]);assert.equal(proj.jogadores[1].hp,100);
+let morte=criar();morte.jogadores[0].stocks=1;morte.jogadores[0].x=1.1;morte=passoFight(morte,[]);assert.equal(morte.terminou,true);assert.equal(morte.vencedor,1);assert.equal(passoFight(morte,[]),morte);
+console.log("fixtures",{spawn8Unicos:unicos,eixosFinitos:true,respawnVelocidadeZero:true,protecaoRespawn:protegidos,expiracao,protecaoForma:t,projetilEsquivaY:proj.jogadores[1].hp,ringOutFinal:morte.vencedor});

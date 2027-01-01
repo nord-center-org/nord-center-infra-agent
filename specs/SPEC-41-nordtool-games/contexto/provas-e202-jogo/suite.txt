@@ -1,0 +1,5 @@
+ℹ tests 1959
+ℹ pass 1959
+ℹ fail 0
+ℹ duration_ms 41463.404453
+TSC app + lint seis arquivos zero erros. Base final pós #616.
