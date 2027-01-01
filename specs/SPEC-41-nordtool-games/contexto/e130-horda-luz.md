@@ -1,6 +1,6 @@
 # E130 — Last Horde: luz, clima e bruma procedural
 
-Reserva #633 integrada `dfe6a24de7177d7109c2663cffe8ddff544bbada`, E129 concluída. Candidato local base FE `8805e7d7d758232a703452b6577f17650ba5cc9e`; quatro arquivos. Entrega parcial até medição física.
+Reserva #633 integrada `dfe6a24de7177d7109c2663cffe8ddff544bbada`, E129 concluída. Candidato FE `4baa083e1030c15c6e15aa4b6c733c9a4bd488ab`, base atual `2befd4344029f69c4b229e6f42297e8fb51c73e4`; quatro arquivos. Árvore dos arquivos modificados idêntica ao ensaio anterior na base 8805e7d. Entrega parcial até medição física.
 
 ## Técnica
 - Rua sob a lua: ambiente azul frio e lanterna quente; Bruma de lavoura: névoa púrpura mais densa, exterior recortado em âmbar, interior quente; Vigília de emergência: azul petróleo e acentos verde-água, lanterna fria. Exposição, cor, luz ambiente, lua, recorte e interior próprios; alternância suave no intervalo/onda, clarão limitado ao evento existente.
@@ -40,4 +40,4 @@ alta [{'clima': None, 'qualidade': None, 'pixels': 955000}, {'clima': 'Bruma de 
 2/2 perfis explícitos, estado igual, zero pageerror
 ```
 
-Pendente suíte final/TSC/lint na árvore exata do PR, CI/Codex/CD e os FPS dos três aparelhos físicos. Capturas não representam modelos finais; ainda há superfícies/figuras geométricas e identidade arquitetônica a refinar em E131, sem prometer acabamento final. 
+Suíte final 1898/1898 UTC, `tsc -b` e lint focais verdes na árvore atual (referência E137 já integrada); 4 blobs locais/remotos idênticos. Pendente CI/Codex/CD e os FPS dos três aparelhos físicos. Capturas não representam modelos finais; ainda há superfícies/figuras geométricas e identidade arquitetônica a refinar em E131, sem prometer acabamento final. 
