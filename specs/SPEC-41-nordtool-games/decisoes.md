@@ -180,3 +180,7 @@ Reserva #629, FE #600 integrado `2befd4344029f69c4b229e6f42297e8fb51c73e4`, CD 5
 ## Registro de execução E144 — Great Colossus base e direção (01/01/2027, 00h52 BRT)
 
 Reserva #634 e doc #636 `5b5f87861fad67982d43102c2ccc94935e0b8054` integrados. Base Develop sem executável alterado, mantém coop, competitivo, Rush três chefes, aviso/escudo/esquiva. 36 partidas encerradas, 16 vitórias, 20 derrotas (Rush 0/12 natural; 12/12 transições sintéticas distintas), 3 pares Chromium e 18 resizes sem mudar estado. Bugs reais e divergências P2 registrados em [E144](contexto/e144-colossus-base.md); arte, equilíbrio, rede e prova física não encerrados.
+
+## Registro de execução E145 — Great Colossus jogabilidade (01/01/2027, 01h16 BRT)
+
+Reserva #639, FE #602 integrado `2d554003ba3a53e548d28f955e553d856a95a91f`, CD 53086055524 seis jobs verdes, provas infra #642 `3e2e583f45528d057dec4fb18261c7949e3b9fa9`. NaN no contato exato, dano excedente, nomes e texto competitivo corrigidos; P2 preserva pontuação, modos e regras humanas. Bots melhoram esquiva e cooperação sem reduzir HP/ataques; 36 partidas encerradas e Rush 14/30 vitórias naturais após ajuste, antes 0/30. Não confundir ensaios com física/rede nem promover propostas da ficha. [Provas](contexto/e145-colossus-jogabilidade.md).
