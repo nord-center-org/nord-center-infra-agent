@@ -1,0 +1,20 @@
+import { criarMotorTycoon } from "./src/react-app/components/games/jogos/tycoon/MotorTycoon";
+import { avatarDaVaga } from "./src/react-app/components/games/central/sprites";
+import { decodificarEstadoNativo } from "./src/react-app/components/games/comum/estadoSlotNativo";
+import type { EstadoTycoon } from "./src/react-app/utils/games/tycoon";
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>("#caixa")!,modo=(q.get("modo")??"tabuleiro") as "tabuleiro"|"speed"|"alianca",n=Number(q.get("n")??4),solo=q.get("solo")==="1";
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas QA","Helena QA","Bento QA","Rodolfo QA","Clara QA","Tomás QA","Lívia QA","Gael QA"][i],avatar:avatarDaVaga(i,null),bot:solo?null:("dificil" as const)}));
+const original=Date.now;Date.now=()=>93;
+try {
+ const privados:unknown[]=[];const m=criarMotorTycoon(box,vagas,modo,{morte:()=>{},vibrarLocal:()=>{},privado:(i,d)=>{if(privados.length<20)privados.push({i,d})}});
+ m.iniciarRodada();Date.now=original;
+ const snapshot=()=>m.slot!.salvar() as {corpo:string};
+ const estado=()=> (decodificarEstadoNativo(snapshot().corpo) as {estado:EstadoTycoon}).estado;
+ const draw=()=>m.desenhar(1,1/60,"jogando",null);
+ const attrs=()=>{const c=box.querySelector<HTMLCanvasElement>('canvas[aria-label="Tabuleiro de New Business"]')!;return{visual:c.dataset.visual,lotes:c.dataset.lotes,pixels:c.width*c.height,quadro:typeof m.quadro,aplicar:typeof m.aplicar};};
+ const passo=()=>{let fim=null;for(let i=0;i<120;i++){fim=m.passo([]);if(fim)break;}draw();return fim;};
+ const base=()=>{const a=estado(),antes=a.jogadores.map(j=>j.pos);m.passo(solo?[{a:true,b:true,direcao:null}]:[]);const b=estado();return{antes,depois:b.jogadores.map(j=>j.pos),turnoAntes:a.turno,turnoDepois:b.turno,privados:privados.length};};
+ const slot=()=>{const s=snapshot(),e=JSON.stringify(estado());passo();const depois=JSON.stringify(snapshot());const ok=m.slot!.carregar(s),identico=JSON.stringify(estado())===e;passo();return{ok,identico,replay:JSON.stringify(snapshot())===depois,bytes:JSON.stringify(s).length};};
+ const play=()=>{let fim=null,passos=0;const limite=modo==="speed"?10800:20000;for(;passos<limite&&!fim;passos++)fim=m.passo([]);const e=estado();draw();return{fim,passos,turno:e.turno,pos:e.jogadores.map(j=>j.pos),saldo:e.jogadores.map(j=>j.saldo),falidos:e.jogadores.map(j=>j.falido),restante:e.restante,terminou:e.terminou};};
+ draw();Object.assign(window,{qa:{draw,attrs,base,slot,play,estado,destroy:()=>m.destruir()}});
+}catch(e){Date.now=original;Object.assign(window,{qaErro:String(e)})}
