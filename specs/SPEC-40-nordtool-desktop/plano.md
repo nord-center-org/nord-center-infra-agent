@@ -888,6 +888,8 @@ Painel de hardware com CPU, memória, placa e GPU.
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e051-painel-hardware`, adiantada porque só lê e não depende da escrita do explorador. O Exe lê do próprio Windows, sem programa de fora, o processador (nome, núcleos e linhas), a memória total e livre, o fabricante e o modelo da placa-mãe e da BIOS, e as placas de vídeo com a memória de cada uma. A tela mostra isso num painel e deixa copiar o resumo; temperaturas e sensores ficam para a E052.
 
+**Concluída (01/01, zzNICK):** frontend #609 (squash `e5de4d8`), com CI, testes no Windows e Codex verdes. O módulo `hardware` da ponte tem só `sistema.ler` e o comando `hardware_ler`. A tela fica em Ferramentas → Painel de hardware, com Ler de novo e Copiar resumo. Sem dependência nova: só a feature `Win32_System_SystemInformation` do `windows-sys` que o projeto já usa.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E052 — Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja
