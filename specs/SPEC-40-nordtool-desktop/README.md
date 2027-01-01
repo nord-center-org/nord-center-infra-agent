@@ -128,7 +128,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E103 | Pendrive bootável a partir de ISO, com travas de segurança | frontend | planejada | — | — | — | — |
 | E104 | Várias ISOs no mesmo pendrive | frontend | planejada | — | — | — | — |
 | E105 | Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada | frontend | planejada | — | — | — | — |
-| E106 | Painel de monitor seguro: resolução, escala, frequência e perfis por monitor | frontend | planejada | — | — | — | — |
+| E106 | Painel de monitor seguro: resolução, escala, frequência e perfis por monitor | frontend | em-andamento | zzNICK | `feature-spec-40-e106-monitores` | — | 2027-01-01 |
 | E107 | Resolução personalizada, com backup e restauração | frontend | planejada | — | — | — | — |
 | E108 | Voz e vídeo no chat da equipe do NordTool | backend, frontend | planejada | — | — | — | — |
 | E109 | Compartilhar a tela em reunião da equipe a partir do exe | backend, frontend | planejada | — | — | — | — |

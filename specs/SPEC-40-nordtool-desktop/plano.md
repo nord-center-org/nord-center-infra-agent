@@ -1693,6 +1693,8 @@ Painel de monitor seguro: resolução, escala, frequência e perfis por monitor.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, só leitura (`sistema.ler`): o Exe mostra cada monitor ligado, com o nome, qual é o principal, a posição, a resolução, a frequência e a escala atuais, e a lista das resoluções e frequências que ele aceita. Nada é trocado. Parte 2: trocar com segurança (volta sozinho em 15 segundos se ninguém confirmar) e perfis por monitor, com a permissão `sistema.alterar` e registro.
+
 ## E107 — Resolução personalizada, com backup e restauração
 
 Resolução personalizada, com backup e restauração.
