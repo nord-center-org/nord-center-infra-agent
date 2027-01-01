@@ -204,7 +204,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E175 | Usurper — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E176 | Usurper — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E177 | Hot Potato — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e177-hotpotato-base` | [nord-center-infra-agent#665](https://github.com/nord-center-org/nord-center-infra-agent/pull/665) | 2027-01-01 |
-| E178 | Hot Potato — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E178 | Hot Potato — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e178-hotpotato-jogo` | — | 2027-01-01 |
 | E179 | Hot Potato — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E180 | Hot Potato — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E181 | Hot Potato — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
