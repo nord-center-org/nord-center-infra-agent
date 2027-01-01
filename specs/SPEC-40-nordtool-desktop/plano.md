@@ -1279,6 +1279,8 @@ Visualizador IFC com as propriedades dos elementos.
 
 **Plano da entrega (01/01, zzNICK):** em duas partes, com leitor próprio do IFC em texto (STEP, ISO 10303-21), sem biblioteca nova. Parte 1: Ferramentas → Visualizador IFC abre o arquivo no próprio aparelho (Exe, Web e Apk) e mostra a árvore do modelo (projeto, terreno, edifício, pavimentos e os elementos de cada um, como paredes, lajes, portas e janelas), com busca, contagem por tipo e, ao escolher um elemento, as propriedades e quantidades dele (Pset e Qto). Parte 2, se for pedida: a vista 3D com o three.js que o NordTool já tem. Só mostra: nada é gravado.
 
+**Entrega (01/01, zzNICK):** frontend #637, mesclado (squash `e4a4f4a`) com CI e Codex verdes. Ferramentas → Visualizador IFC (`/ferramentas/visualizador-ifc`) abre o .ifc no próprio aparelho com o leitor próprio `utils/ifc.ts`: árvore do projeto ao pavimento e aos elementos, busca, contagem por tipo e as propriedades (Pset) e quantidades (Qto) de cada elemento. A etapa fica concluída com a parte 1, pela recomendação da equipe; a vista 3D entra como etapa nova se for pedida, sem reabrir esta. O teste com um modelo real do Revit ou do ArchiCAD segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E081 — Comparar revisões de planta, sobrepondo versões e destacando a diferença
