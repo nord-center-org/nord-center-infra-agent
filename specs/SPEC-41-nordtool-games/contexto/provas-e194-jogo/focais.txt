@@ -1,0 +1,20 @@
+✔ nomes exibíveis e homônimos distintos sem e-mail ou Pn (2.115331ms)
+✔ oito rótulos compactos no mesmo ponto, sem invadir placar nem limites (1.636367ms)
+✔ cria dois times em campo responsivo (0.989525ms)
+✔ jogador se aproxima da bola e a recolhe (0.683235ms)
+✔ após 120 segundos, empate na Copa ativa gol de ouro (0.185172ms)
+✔ o gol de ouro encerra ao marcar (0.213644ms)
+✔ coop coloca as vagas humanas no mesmo time contra bots (0.744425ms)
+✔ bot mais próximo pressiona e o companheiro abre opção no lado oposto (0.69341ms)
+✔ CPU fácil e difícil mantêm velocidades distintas; nenhuma mudança na entrada humana (0.307892ms)
+✔ goleiro defensor bloqueia nos dois lados, com rebote dentro do campo (0.263908ms)
+✔ bola que retorna do limite não marca gol (0.182799ms)
+✔ spawn único em todas as modalidades e eixos não finitos neutros (1.701252ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.321782

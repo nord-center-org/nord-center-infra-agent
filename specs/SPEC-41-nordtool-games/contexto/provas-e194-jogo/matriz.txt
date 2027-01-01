@@ -1,0 +1,65 @@
+{"campo":"gramado","modo":"partida","diff":"facil","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":40,"shot":14,"hash":"a9accb84853e8c437dd1aa59987995b7e004236cde3d0e30d3cc199fa156aefa"}
+{"campo":"gramado","modo":"partida","diff":"facil","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":33,"shot":13,"hash":"abc247af912235ae7dd922ec42e9f6772e3afeaeb72ae6a92251a66933086cb2"}
+{"campo":"gramado","modo":"partida","diff":"medio","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":38,"shot":11,"hash":"62cd644d38ed2ab59b6e92308fe5d74ae25a07ae1bf1b55b1059ad5817a84655"}
+{"campo":"gramado","modo":"partida","diff":"medio","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":38,"shot":12,"hash":"77bb98cc35b560a1df9d38641044974d2b3b6320b199846b7f757bfccfe67746"}
+{"campo":"gramado","modo":"partida","diff":"dificil","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":36,"shot":10,"hash":"bf2ce04397cbefb42e6047310343981f4974a63561915232c0b8c5a24bfd5851"}
+{"campo":"gramado","modo":"partida","diff":"dificil","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":67,"shot":26,"hash":"14fd16217f2c8da8336e53d20e3f28a89e484fb39cdb41fdc6a4edd6063336c3"}
+{"campo":"gramado","modo":"copa","diff":"facil","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":56,"shot":20,"hash":"0d16359e1e902fd519bc7a0c55b1f88e43c0a6bb6c0891025fdad6ab2efbecae"}
+{"campo":"gramado","modo":"copa","diff":"facil","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":49,"shot":18,"hash":"680483d3514f2028c1bbc8d9246dd851daf0b3dcc43e47df1c046853cb9babac"}
+{"campo":"gramado","modo":"copa","diff":"medio","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":57,"shot":16,"hash":"e0550b0a8992524c827a57cc849d7533da0bb18b6ac57dc4ae564a02b825877b"}
+{"campo":"gramado","modo":"copa","diff":"medio","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":55,"shot":19,"hash":"f19b461858e0d0131da2eb87609b8e5d005dbb6a419bc36843014807506c2b3e"}
+{"campo":"gramado","modo":"copa","diff":"dificil","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":52,"shot":14,"hash":"672879427af876e9aac67e7d4c7ba519b75db8754a51929d2b0287300b012f0e"}
+{"campo":"gramado","modo":"copa","diff":"dificil","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":95,"shot":38,"hash":"0654880ec230820272a2c2c0ae57e4fb82a36039707f34ebedb75ccf3d78c58a"}
+{"campo":"gramado","modo":"coop","diff":"facil","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[0,1],"total":1,"ouro":false,"poss":42,"shot":18,"hash":"544d5d6a843d839073b909c2ff12848ebf6e0cf5d4dd0ebf5ebd912a44bdabe2"}
+{"campo":"gramado","modo":"coop","diff":"facil","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":39,"shot":17,"hash":"2f957b48057d3b802ae1a871187925d20f953a39937b635130d364771a93b463"}
+{"campo":"gramado","modo":"coop","diff":"medio","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":56,"shot":21,"hash":"ad184f6785444cbb78c212283c77e6ebf4219bf40e30a23f93c4494a32e5eb46"}
+{"campo":"gramado","modo":"coop","diff":"medio","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":62,"shot":22,"hash":"ed9c7b4751be73b4b1edc243867ddb6593a40297a3b598733244f30b6ba83395"}
+{"campo":"gramado","modo":"coop","diff":"dificil","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[1,0],"total":1,"ouro":false,"poss":38,"shot":14,"hash":"15631c19ef42496c609599ac6941e4a8554d431656d315a91261881a231b9ef7"}
+{"campo":"gramado","modo":"coop","diff":"dificil","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":47,"shot":17,"hash":"d4c41806a6f29cd035a191ee6053d4b823facf69e504abf7964c62cce8f63b51"}
+{"campo":"society","modo":"partida","diff":"facil","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":40,"shot":14,"hash":"9678b37fd95659c113702c3dac4f1914e3235bd6015071926e810f83354d2bcc"}
+{"campo":"society","modo":"partida","diff":"facil","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":33,"shot":13,"hash":"cf396db5143189b209d10e0fb79c1ae5a7120744087ad6fa9ffbe78f51485ec3"}
+{"campo":"society","modo":"partida","diff":"medio","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":42,"shot":12,"hash":"3d192bfdda3b200df0414952c25f00b1f1c3b49fb8d7bcbea08cb2385bf78d55"}
+{"campo":"society","modo":"partida","diff":"medio","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":38,"shot":12,"hash":"cda4f0e641fbffc4cae20e9617bed82b5794b595f8d5270d87fe3cceee52cda4"}
+{"campo":"society","modo":"partida","diff":"dificil","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":37,"shot":9,"hash":"58fc6f601ddb14791469a7fc3d2f9c094384c2ad7502e36bb2385b8828a3be96"}
+{"campo":"society","modo":"partida","diff":"dificil","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":67,"shot":26,"hash":"104d1aea0d041c4e85fe9f760d55a7ce809f15e2c5321e98ba5d74e195691adc"}
+{"campo":"society","modo":"copa","diff":"facil","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":56,"shot":20,"hash":"f54416c7c85c349432980345436ad2c0b1ee9c4d200135f8fa3410973c0d6c05"}
+{"campo":"society","modo":"copa","diff":"facil","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":48,"shot":19,"hash":"80e00cbeb2e7809491ccb760d8146efd252b500680bbb9496758e5ced6c3bc7c"}
+{"campo":"society","modo":"copa","diff":"medio","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":53,"shot":17,"hash":"f470a72683bf27028e71e081e3c5dc040c6623f39b3062c3e5684dac53b83545"}
+{"campo":"society","modo":"copa","diff":"medio","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":55,"shot":19,"hash":"369976b8eb9d288a94260c41701d3b7b2c3c797acedcb6976d91c780bfa2fe02"}
+{"campo":"society","modo":"copa","diff":"dificil","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":57,"shot":18,"hash":"5bb999405ba7bfea71b28ee187b770b2c1b652afa60a54072c37f95e977f7378"}
+{"campo":"society","modo":"copa","diff":"dificil","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":95,"shot":38,"hash":"c5cdccc17131a2fe12608020b4cfa9233c7dec4c8c07aef5c050c005ce712ff2"}
+{"campo":"society","modo":"coop","diff":"facil","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[0,1],"total":1,"ouro":false,"poss":42,"shot":18,"hash":"55dc8f413515163f14127787a6186ba1d2b7bf9ebe414999043da73c564d537b"}
+{"campo":"society","modo":"coop","diff":"facil","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":39,"shot":17,"hash":"bb149876a8327f38e8ca538f19815e66391e2119f829f7400ec5a9a7f14e2123"}
+{"campo":"society","modo":"coop","diff":"medio","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":44,"shot":16,"hash":"9b5aa15ef5d582bf53cadc1775563a3279dbd5d29e6e1318193bed431c7f5f43"}
+{"campo":"society","modo":"coop","diff":"medio","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":62,"shot":22,"hash":"1c2ac7bbd35f09ed7e5be63a0f226cee71c5776e6b306eadb0ddf79bd2389467"}
+{"campo":"society","modo":"coop","diff":"dificil","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[1,0],"total":1,"ouro":false,"poss":39,"shot":15,"hash":"494178f7ee87bd705179e7f16dc3b651511828da12d9863112c877594d391ee5"}
+{"campo":"society","modo":"coop","diff":"dificil","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":51,"shot":18,"hash":"bbb79670f77759845ef4c835553a016167260fcee6807ea2b14aad3da80cb0c6"}
+{"campo":"praia","modo":"partida","diff":"facil","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":39,"shot":14,"hash":"a44b7a09bbb63b16a7e1907c08ed6e486d9ea9f99f0ab031143084f765b19aff"}
+{"campo":"praia","modo":"partida","diff":"facil","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":40,"shot":16,"hash":"bd759f460b18e07983cca41f7cee0481567dda5b7f377d7cc49994ede3728d7d"}
+{"campo":"praia","modo":"partida","diff":"medio","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":45,"shot":16,"hash":"d16473c20e59a24b20d1e5171c705da37d260abb2c213f68df8bb4f4d143067f"}
+{"campo":"praia","modo":"partida","diff":"medio","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":48,"shot":17,"hash":"941fc20ce6035fd06e1eb0cbc2ffcc93255540e338f32078d2d16bb81d275620"}
+{"campo":"praia","modo":"partida","diff":"dificil","vagas":2,"atletas":2,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":51,"shot":18,"hash":"5bc789c2a8b56556114d09cc95caac398521f01ecee68a1ca9dc644818e1f9a6"}
+{"campo":"praia","modo":"partida","diff":"dificil","vagas":8,"atletas":8,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":83,"shot":36,"hash":"625fefa6f39026b464ea51e570b98772d93f67127bbbdfd98410a999d5928e5b"}
+{"campo":"praia","modo":"copa","diff":"facil","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":57,"shot":20,"hash":"772f00d22e39bca2b97148e704443b4bf9dedda951faa6f9e2a29f63428dfeed"}
+{"campo":"praia","modo":"copa","diff":"facil","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":64,"shot":26,"hash":"ca2652e9a2bf521b8612f1c35a304e1b87ecbd37ab523a5aa4ff48f276ec35e0"}
+{"campo":"praia","modo":"copa","diff":"medio","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":66,"shot":23,"hash":"d06b3118a5d6e5219857df1956dbbba8a3cc40a0184a53b635b68910cb08ece1"}
+{"campo":"praia","modo":"copa","diff":"medio","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":81,"shot":28,"hash":"0bb89119531806fd74411d68192b22ce0ff8c131892776a61d49a25e91224d17"}
+{"campo":"praia","modo":"copa","diff":"dificil","vagas":2,"atletas":2,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":71,"shot":26,"hash":"1f80f383cf9b59f6e5ddff8951cec7eba2f7b1a8774a321e7fb8d0934488f5d7"}
+{"campo":"praia","modo":"copa","diff":"dificil","vagas":8,"atletas":8,"terminou":false,"ticks":10800,"gols":[0,0],"total":0,"ouro":true,"poss":115,"shot":50,"hash":"69706c0338325868b92c851aa3911222397f3e20ad6dca638e84e82fad89dcea"}
+{"campo":"praia","modo":"coop","diff":"facil","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":55,"shot":22,"hash":"891561edb11d1ee8b96f7caf59df94a098362524eae4bdc3770eb1298969132a"}
+{"campo":"praia","modo":"coop","diff":"facil","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":45,"shot":20,"hash":"24103e8d0f78a2f9f8144ece28010803b1c03a98b3cb67de2ef3659fc79517b0"}
+{"campo":"praia","modo":"coop","diff":"medio","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":50,"shot":19,"hash":"da32138a4a99c505e33f9d29b1eaa7588f1f489ee91ea17462d46a7e8c3e4a7a"}
+{"campo":"praia","modo":"coop","diff":"medio","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":55,"shot":22,"hash":"eafca833a7b7cf2c8c7e9fb73e3be57f81f0e3d74513342045f996252df3a268"}
+{"campo":"praia","modo":"coop","diff":"dificil","vagas":2,"atletas":4,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":52,"shot":20,"hash":"37a7d343271637d9b397fa6659817faee417d3d1b8a09b5299c5c860e0cafc0d"}
+{"campo":"praia","modo":"coop","diff":"dificil","vagas":8,"atletas":16,"terminou":true,"ticks":7200,"gols":[0,0],"total":0,"ouro":false,"poss":49,"shot":20,"hash":"5848f4d0a6eaefc4fe5a253834723b984b4688b74f9d4bda2a55cde3a7e45833"}
+fixtures {
+  ouroEncerra: true,
+  golUmaVez: [ 0, 1 ],
+  goleiroCorreto: 'esquerdo .62 não defendeu .48; consulta esquerdo',
+  rebote: -0.010692,
+  chute: 0.01782,
+  eixosNeutralizados: true,
+  coop16: 16,
+  spawnUnicos: 16
+}
+TOTAL 54 replays 54 encerrados 36 ouro 18 gols 4 trocasPosse 2864 soltou 1056
