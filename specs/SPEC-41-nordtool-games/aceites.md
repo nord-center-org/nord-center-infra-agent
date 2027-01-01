@@ -2,7 +2,7 @@
 
 <!-- Gerado por scripts/specs/games-aceites.mjs a partir da ficha, plano, matriz e aceites-dados.json. Não editar à mão. -->
 
-**70/353 etapas concluídas** · 74 em andamento · 0 descartadas (353 cadastradas).
+**70/353 etapas concluídas** · 75 em andamento · 0 descartadas (353 cadastradas).
 
 A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livres são históricos e datados; o status atual vem da ficha. Evidência parcial não conta como etapa final; PR de reserva, teste simulado ou candidato local não é publicação. Dependências, critérios e rollback previsto não significam rollback executado. A [matriz E007](../../features/games/inventario-33-jogos.md) liga nomes aos IDs estáveis.
 
@@ -343,7 +343,7 @@ A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livr
 | E331 | Relíquias do Vórtice — Unidade 7: Prova | Fase 6 | Relíquias do Vórtice | planejada | Não reservado | E330 | Sem PR concluído | Critério: Nicolas aprova a captura. Aceite específico: relíquias únicas em disputas simultâneas. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E332 | Fechar lote 6 | Fase 6 | plataforma | planejada | Não reservado | P8 | Sem PR concluído | Critério: o critério de pronto do [spec.md](spec.md). | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E333 | Inventário e interface comum (emulação) | Fase 7 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: jogo de emulador entra pelo mesmo Jogar agora. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
-| E334 | SNES | Fase 7 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: jogador 1, 2 e multitap provados. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
+| E334 | SNES | Fase 7 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: jogador 1, 2 e multitap provados. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E335 | PS2 | Fase 7 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: memory cards separados; teste com homebrew autorizado. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E336 | Ponte de inputs | Fase 7 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: Bluetooth com eixos e gatilhos reconhecidos. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E337 | Coop e online na emulação | Fase 7 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: sem suporte confiável, online marcado como incompatível. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
