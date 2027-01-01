@@ -212,3 +212,7 @@ Reserva #679 e diagnóstico #681 integrado `de5230876a517d7828668c899d308499d810
 ## Registro de execução E193 — Street Soccer base e direção (01/01/2027, 04h31 BRT)
 
 Reserva #684 e diagnóstico #686 integrado `da41e7d85caea6717f3b359f044fcb42e998fd29`. P2 preserva Partida/Copa120s/Time Coop, goleiros IA, posse, chute e carrinho, gol de ouro. 54 naturais/replays, 7 focais, 6 pares Chromium GPU/2D. Goleiro do lado errado, NaN, spawn coincidente, nomes P1 e cap reproduzidos; 9 Copa ainda no ouro após180s simulados. Cinco blobs iguais Develop/pin; sem alteração executável. [Provas](contexto/e193-soccer-base.md). Rede e física separadas.
+
+## Registro de execução E186 — Parkour jogabilidade (01/01/2027, 04h49 BRT)
+
+Reserva #685, FE #617 integrada `6b9c259b73f0ef9167fa77216ad78638c86ffd0f`, CD53108098120 seis verdes e provas infra #691 `b1df0f4acd7896dfa7a613a5639e5268b0b7be22`. HUD nomes, entrada inválida, timeout solo/coop e recuperação GPU; P2 preserva buffer/coyote/dash/checkpoints, modos, câmera e geometria. 9 focais,1940 suíte,54 naturais/replays idênticos, seis pares Chromium,36+4 resizes,12 slots,2 restores,8 fixtures sem falsa vitória. [Provas](contexto/e186-parkour-jogo.md). Não atribuir rede, física ou arte.
