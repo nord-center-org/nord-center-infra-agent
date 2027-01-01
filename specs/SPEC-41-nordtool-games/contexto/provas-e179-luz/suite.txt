@@ -1,0 +1,7 @@
+ℹ tests 1937
+ℹ pass 1937
+ℹ fail 0
+ℹ skipped 0
+ℹ duration_ms 47459.544798
+TSC: 0
+ESLint: 0
