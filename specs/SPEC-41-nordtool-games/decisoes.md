@@ -335,3 +335,7 @@ Reserva #862, diagnóstico #865 `ef4e54b2ff9c3e666c6abca18228feffd5732158`. 17 f
 ## Registro de execução E317 — Duelo ao Meio-Dia (01/01/2027, 18h38 BRT)
 
 Reserva #859, FE #683 squash `67a62a1cc0b8c242ea60bc8271a7761e201dadb9`, CD53202508994 seis verdes, infra #868 `46de7a3eda088243bd5f4f7f0b69b50544dc703c`. HUD responsivo e nomes, espelho passivo sem slot; regras, simulação e ocultação preservadas. Rebase 2171/2171 UTC, 60 partidas/replays 65.743 passos byte idênticos, oito Chromium, paridade 3642/3642 isolada. [Provas](contexto/e317-duelo-jogo.md). E322 rede e E323 físico separados.
+
+## Registro de execução E325 — Relíquias do Vórtice (01/01/2027, 19h09 BRT)
+
+Reserva #867, FE #686 squash `670e6f26d658d55be95d372d7d708be1c0bbc5fb`, CD53206231572 seis verdes, infra #877 `f588ed59934542da90f42380a0c889174a7264bb`. Spawn fora e HP negativo zerados, HUD nomes e duelo, espelho sem seed/slot, 108 replays efetivos/8 Chromium/24 fixtures; 2184/2184 UTC no rebase, paridade 3647/3647 isolada. P2 preservado e oculto; coletas simultâneas e saída/autoridade E330, hardware E331. [Provas](contexto/e325-reliquias-jogo.md).
