@@ -1,0 +1,24 @@
+import {criarMotorReliquia,type ArenaRel} from './src/react-app/components/games/jogos/reliquia/MotorReliquia';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import {som} from './src/react-app/components/games/audio/sintetizador';
+import type {ModoReliquia,EstadoReliquia} from './src/react-app/utils/games/reliquia';
+som.mudo=true;
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'versus') as ModoReliquia,n=Number(q.get('n')||4),cenario=(q.get('cenario')||'templo') as ArenaRel;
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:'dificil' as const}));
+const ganchos={morte:()=>{},vibrarLocal:()=>{},privado:()=>{}};
+const now=Date.now;Date.now=()=>93;
+try{
+const m=criarMotorReliquia(box,vagas,modo,cenario,ganchos);m.iniciarRodada();Date.now=now;
+const save=()=>m.slot!.salvar() as {corpo:string};
+const state=()=> (decodificarEstadoNativo(save().corpo) as {estado:EstadoReliquia}).estado;
+const draw=()=>m.desenhar(1,1/60,'jogando',null);
+const canvas=()=>box.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;
+const attrs=()=>{const c=canvas(),r=c.getBoundingClientRect(),b=box.getBoundingClientRect();return {width:r.width,height:r.height,semCorte:r.x>=b.x&&r.y>=b.y&&r.right<=b.right+1&&r.bottom<=b.bottom+1,label:c.getAttribute('aria-label'),pixels:c.width*c.height}};
+const passos=(max:number)=>{let fim=null;for(let i=0;i<max&&!fim;i++)fim=m.passo([]);return fim};
+const slot=()=>{const s=save();passos(150);const depois=JSON.stringify(save());const ok=m.slot!.carregar(s);const identico=JSON.stringify(save())===JSON.stringify(s);passos(150);return{ok,identico,replay:JSON.stringify(save())===depois}};
+const play=()=>{const fim=passos(7200),e=state();m.desenhar(1,0,'fimPartida',fim?.vencedor??null);return{fim,passos:e.passo,terminou:e.terminou}};
+const espelho=()=>{const el=document.createElement('div');el.style.cssText='position:absolute;width:320px;height:440px';document.body.append(el);const i=n-1;const v=vagas.map((a,k)=>({...a,privada:k===i}));const outro=criarMotorReliquia(el,v,modo,cenario,ganchos);outro.iniciarRodada();const estado1=JSON.stringify(outro.slot?.salvar());outro.passo([]);const inerte=JSON.stringify(outro.slot?.salvar())===estado1;const slotDisponivel=!!outro.slot;const quadro=!!outro.quadro,aplicar=!!outro.aplicar;outro.destruir();el.remove();return{slotDisponivel,quadro,aplicar,inerte}};
+const resize=(w:number,h:number)=>{box.style.width=w+"px";box.style.height=h+"px";m.redimensionar();draw();const a=attrs();box.style.width="100%";box.style.height="100%";m.redimensionar();draw();return a;};
+draw();Object.assign(window,{qa:{attrs,slot,play,espelho,resize,draw,state,destroy:()=>m.destruir()}});
+}catch(e){Date.now=now;Object.assign(window,{qaErro:String(e)})}
