@@ -184,3 +184,7 @@ Reserva #634 e doc #636 `5b5f87861fad67982d43102c2ccc94935e0b8054` integrados. B
 ## Registro de execução E145 — Great Colossus jogabilidade (01/01/2027, 01h16 BRT)
 
 Reserva #639, FE #602 integrado `2d554003ba3a53e548d28f955e553d856a95a91f`, CD 53086055524 seis jobs verdes, provas infra #642 `3e2e583f45528d057dec4fb18261c7949e3b9fa9`. NaN no contato exato, dano excedente, nomes e texto competitivo corrigidos; P2 preserva pontuação, modos e regras humanas. Bots melhoram esquiva e cooperação sem reduzir HP/ataques; 36 partidas encerradas e Rush 14/30 vitórias naturais após ajuste, antes 0/30. Não confundir ensaios com física/rede nem promover propostas da ficha. [Provas](contexto/e145-colossus-jogabilidade.md).
+
+## Registro de execução E153 — Bombardeio base e direção (01/01/2027, 01h34 BRT)
+
+Reserva #646 e diagnóstico #647 integrado `5a72574de12e67d0fef74dded0f190a8d68a2acc`. Base 2.5D com fallback 2D, preservadas as regras vigentes: cruz, cadeia, três modos de arena, campanha 9/3, controles/revanche/montarias. 38 testes, 27 partidas naturais e campanha 9 fases por fixture, 3 pares GPU/2D e 3 chefes conferidos. Luz lavada, perda definitiva de 3D e rótulos P1 registrados; [provas e direção](contexto/e153-bombardeio-base.md). Sem alteração de executáveis, pin, dados ou alegação de rede/física.
