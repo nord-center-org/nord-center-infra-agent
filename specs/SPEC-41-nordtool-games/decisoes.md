@@ -133,3 +133,8 @@
 - **Recomendação:** Manter a skill na develop e mover a pasta para dentro do repositório da infra.
 - **Decidir em:** E002
 - **Resposta:** pela recomendação; o Nicolas aprovou os planos pelas recomendações em mensagem de 31/12 ("Pode aprovar") (2026-12-31, zzNICK)
+
+## Registro de execução E018 — terreno e física (31/12/2026, 21h04 BRT)
+
+- **Resultado:** E018 integrada pelo frontend #575 (20bd617), CI/revisão e CD Railway 53058350171 verdes. Revalidação 13/13 no merge comprova o critério: colisão e navegação numéricas independem do aspecto visual; entradas degeneradas e raios fora do orçamento são recusados.
+- **Escopo:** kit comum, não remodelagem completa dos 33 jogos nem FPS físico; não altera dados/saves. Provas em [E018](contexto/e018-terreno.md).

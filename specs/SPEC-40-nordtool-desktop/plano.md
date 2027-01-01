@@ -461,6 +461,8 @@ Explorador de arquivos com abas, painel duplo e pré-visualização.
 
 **Entrega, parte 2 (31/12, zzNICK):** frontend #565, na branch `feature-spec-40-e019-explorador-002`. Um clique num arquivo mostra embaixo a pré-visualização: imagem até 8 MB ou o começo do texto até 64 KB, com tamanho e data (comando `explorador_previa`, `arq.ler`, só dentro das pastas da pessoa). SVG, PDF, páginas e os demais tipos não são lidos. O botão Pré-visualização liga e desliga.
 
+**Entrega, parte 3 (31/12, zzNICK):** frontend #566, na branch `feature-spec-40-e019-explorador-003`. Com um item selecionado, F5 copia e F6 move para a pasta do outro painel, F2 renomeia e Delete manda para a Lixeira do Windows (comandos `explorador_copiar`, `explorador_mover`, `explorador_renomear` com `arq.escrever` e `explorador_lixeira` com `arq.lixeira`). Tudo fica dentro das pastas da pessoa, nada é sobrescrito (nome repetido ganha número) e as pastas principais e os atalhos simbólicos não são mexidos. Cada ação entra no registro da ponte (E007): copiar, mover e renomear se desfazem pelo registro, com Ctrl+Z ou o botão Desfazer (a cópia desfeita vai para a lixeira), e o que foi para a lixeira volta pela Lixeira do Windows. **Acréscimo:** dois tipos novos de desfazer na ponte, `mover` e `copia`.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E020 — Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11
@@ -473,6 +475,12 @@ Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Entrega, parte 1 (31/12, zzNICK):** frontend #568, na branch `feature-spec-40-e020-compactados`. No explorador da E019, um clique num ZIP, 7z, RAR, TAR (e gz, bz2, xz, cab) mostra o conteúdo, até 2.000 nomes, e Extrair cria uma pasta nova ao lado, sem sobrescrever nada (módulo `compactados` da ponte, `arq.ler` e `arq.escrever`). Desfazer manda a pasta extraída para a lixeira. Segue a parte 2: a entrada no menu de contexto do Windows 11 (`sistema.alterar`).
+
+**Acréscimo (decisão da Helena, 31/12):** o extrator é o `tar.exe` que já vem no Windows (libarchive; o Windows 11 atual abre também 7z e RAR), chamado pelo caminho completo em System32. Assim nada é baixado, não há custo nem licença nova, e a permissão `motor` não é usada nesta etapa. Um Windows mais antigo que não abra 7z ou RAR mostra uma mensagem clara. Se o Nicolas preferir o 7-Zip como motor da camada 2, ele entra pelo contrato da E011 numa etapa própria.
+
+**Entrega, parte 2 (31/12, zzNICK):** frontend #570, na branch `feature-spec-40-e020-compactados-002`. O botão Menu do Windows, no explorador, põe "Abrir com o NordTool" no clique com o botão direito dos arquivos compactados, só na conta da pessoa (HKCU, sem administrador). No Windows 11 a entrada fica em "Mostrar mais opções", porque o menu novo só aceita apps empacotados. O exe recebe `--compactado <arquivo>`, também quando já está aberto, e abre o explorador na pasta com o arquivo selecionado. Nada é extraído sem a pessoa apertar Extrair, e um arquivo fora das pastas da pessoa mostra o aviso do explorador. Ligar e desligar usa `sistema.alterar` e se desfaz pelo registro da ponte. **Acréscimo:** tipo novo de desfazer `menu`.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E021 — Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade
@@ -484,6 +492,10 @@ Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Entrega, parte 1 (31/12, zzNICK):** frontend #571, na branch `feature-spec-40-e021-compactar`. No explorador, com um arquivo ou pasta selecionado, os botões ZIP e 7z criam um compactado novo ao lado, sem senha e sem sobrescrever nada. Testar lê o compactado inteiro e diz se está íntegro, sem gravar nada (módulo `compactados`, `arq.escrever` e `arq.ler`, com o mesmo `tar.exe` do Windows da E020). Desfazer manda o compactado novo para a lixeira.
+
+**Pendente com o Nicolas (31/12):** o `tar.exe` do Windows não põe senha AES-256 nem divide em volumes. Para a parte 2 a Helena propôs o 7-Zip (gratuito, LGPL) como primeiro motor da camada 2, baixado só quando a função é ligada e conferido por hash, pelo contrato da E011. A parte 2 espera a resposta dele.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
