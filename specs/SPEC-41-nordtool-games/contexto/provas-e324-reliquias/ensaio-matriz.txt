@@ -5,21 +5,24 @@ import {JOGOS_DA_VITRINE,JOGOS} from './src/react-app/utils/games/catalogo.ts';
 assert.equal(JOGOS_DA_VITRINE.some(j=>j.id==='reliquia'),false);
 assert.deepEqual(JOGOS.find(j=>j.id==='reliquia')?.modos,['Versus','Copa (120 s)','Campanha Coop']);
 const input=(e:EstadoReliquia,perfil:number):EntradaRel[]=>e.jogadores.map(p=>({x:Math.sign((perfil===1&&e.modo==='coop'?.5:e.reliquia)-p.x),ataque:perfil===1&&e.modo==='coop'?Math.abs(p.x-.5)<.28:Math.abs(e.reliquia-p.x)<.07,esquiva:perfil===2&&e.passo%13===0,artefato:perfil===2&&e.passo%7===0,slot:perfil===2?((e.passo%2+1) as 1|2):undefined}));
-let partidas=0,replays=0,passos=0,initFora=0,foraApos=0,coopVitorias=0,duelos=0,duplos=0,negHP=0;
+let partidas=0,replays=0,passosReplay=0,passos=0,initFora=0,foraApos=0,coopVitorias=0,duelos=0,duplos=0,negHP=0;
 for(const modo of ['versus','copa','coop'] as ModoReliquia[])for(const n of [1,2,4,8])for(const seed of [7,93,2026])for(let perfil=0;perfil<3;perfil++){
  let e=criarReliquia(n,modo,seed),d=0,duplo=0,neg=0,off=0;
  assert.equal(e.jogadores.length,n);
  initFora+=e.jogadores.filter(p=>p.x>1||p.x<0).length;
  const step=()=>{const old=e; e=passoReliquia(e,input(e,perfil)); if(e.duelo===1200)d++;if(e.jogadores.reduce((s,p)=>s+p.artefatos,0)-old.jogadores.reduce((s,p)=>s+p.artefatos,0)>1)duplo++;neg+=e.jogadores.filter(p=>p.hp<0).length;off+=e.jogadores.filter(p=>p.x>1||p.x<0).length;assert.ok(e.jogadores.every(p=>Number.isFinite(p.hp)&&p.equipamentos.length<=2&&p.energia>=0&&p.energia<=100));assert.equal(old.passo+1,e.passo)};
- while(!e.terminou&&e.passo<150)step(); const snap=codificarEstadoNativo(e);
- for(let i=0;i<240&&!e.terminou;i++)step();const esperado=codificarEstadoNativo(e);let replay=decodificarEstadoNativo(snap) as EstadoReliquia;
- for(let i=0;i<240&&!replay.terminou;i++)replay=passoReliquia(replay,input(replay,perfil));
- assert.equal(codificarEstadoNativo(replay),esperado);replays++;
  while(!e.terminou&&e.passo<7200)step();assert.equal(e.terminou,true);assert.strictEqual(passoReliquia(e,[]),e);
+ // A snapshot is taken strictly before the natural end, even for one-step games.
+ let baseline=criarReliquia(n,modo,seed);
+ const corte=Math.min(150,Math.floor(e.passo/2));for(let i=0;i<corte;i++)baseline=passoReliquia(baseline,input(baseline,perfil));
+ assert.equal(baseline.terminou,false);const snap=codificarEstadoNativo(baseline);let replay=decodificarEstadoNativo(snap) as EstadoReliquia;
+ const quantidade=Math.min(240,e.passo-corte);assert.ok(quantidade>=1);
+ for(let i=0;i<quantidade;i++){baseline=passoReliquia(baseline,input(baseline,perfil));replay=passoReliquia(replay,input(replay,perfil));}
+ assert.equal(replay.passo,corte+quantidade);assert.equal(codificarEstadoNativo(replay),codificarEstadoNativo(baseline));replays++;passosReplay+=quantidade;
  partidas++;passos+=e.passo;duelos+=d;duplos+=duplo;negHP+=neg;foraApos+=off;coopVitorias+=Number(e.coopVenceu);
  console.log(JSON.stringify({modo,n,seed,perfil,passos:e.passo,vencedor:e.vencedor,coopVenceu:e.coopVenceu,duelos:d,coletasMultiplas:duplo,negHP:neg,foraApos:off,artefatos:e.jogadores.map(p=>p.artefatos)}));
 }
 let e=criarReliquia(8,'versus',93);const iniciais=e.jogadores.map(p=>p.x);e=passoReliquia(e,[]);const apos=e.jogadores.map(p=>p.x);
 let c=criarReliquia(2,'coop',93);c.jogadores.forEach(p=>p.x=.2);c=passoReliquia(c,[{x:0,ataque:true,esquiva:false,artefato:false}]);assert.equal(c.jogadores[1].hp,88);
 let s=criarReliquia(1,'versus',93);s=passoReliquia(s,[]);assert.equal(s.terminou,true);
-console.log(JSON.stringify({partidas,replays,passos,initFora,foraApos,coopVitorias,duelos,duplos,negHP,fixtures:{iniciais,apos,coopDanoAliado:c.jogadores[1].hp,versus1Termina:s.passo}}));
+console.log(JSON.stringify({partidas,replays,passosReplay,passos,initFora,foraApos,coopVitorias,duelos,duplos,negHP,fixtures:{iniciais,apos,coopDanoAliado:c.jogadores[1].hp,versus1Termina:s.passo}}));
