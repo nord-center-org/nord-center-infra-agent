@@ -914,6 +914,8 @@ Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo.
 
 **Plano da entrega (01/01, zzNICK):** em duas partes, sobre a paleta (E016 a E018) e os perfis (E048). Parte 1: os perfis aparecem na paleta, achados pelo nome ou por um programa ou uma tela que eles têm. Escolher um perfil leva à prévia do que ele abre, que ainda pede confirmação. Parte 2: as obras e os projetos do NordTool como resultado, abrindo já com a obra escolhida e o perfil certo. A rodada no PC do Nicolas (passo 2) continua pendente.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #675, mesclado (squash `c931ac5`) com CI e Codex verdes. A paleta acha os perfis de trabalho pelo nome ou por um programa ou uma tela deles (até 3), e escolher um leva à prévia do perfil, que ainda pede confirmação. A etapa segue em andamento até a parte 2, e a rodada no PC do Nicolas continua pendente.
+
 ## E051 — Painel de hardware com CPU, memória, placa e GPU
 
 Painel de hardware com CPU, memória, placa e GPU.
