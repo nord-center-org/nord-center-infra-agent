@@ -1,0 +1,7 @@
+import React,{useState} from "react";
+import {createRoot} from "react-dom/client";
+import "./src/react-app/index.css";
+import ConfigPartida from "./src/react-app/components/games/central/ConfigPartida";
+import {configPadrao,modoEfetivo} from "./src/react-app/utils/games/registroJogos";
+function Lobby(){const [cfg,mudar]=useState(configPadrao("cozinha"));return <><ConfigPartida jogo="cozinha" humanos={1} cfg={cfg} mudar={mudar}/><output data-efetivo={modoEfetivo("cozinha",cfg.modo,1+cfg.bots)}>{cfg.modo}</output></>;}
+createRoot(document.getElementById("root")!).render(<Lobby/>);

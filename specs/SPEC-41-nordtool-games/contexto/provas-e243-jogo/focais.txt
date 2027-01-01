@@ -1,0 +1,27 @@
+✔ enquadra os oito cantos de ambas as cozinhas incluindo chef e rótulo em todas as telas (11.360277ms)
+✔ duelo empilha no retrato sem mudar estado nem sobrepor área das cozinhas (3.723076ms)
+✔ planta: estações certas e todos nascem no chão (6.421034ms)
+✔ prato só aceita o que leva a uma receita (0.289976ms)
+✔ salada do começo ao fim: pega, corta, monta, entrega e o prato volta sujo para lavar (10.955572ms)
+✔ frigideira esquecida queima, pega fogo, espalha e o extintor apaga (13.746567ms)
+✔ pedido vencido tira 10 e zera o combo (0.303917ms)
+✔ bots cozinham as quatro receitas no Cooperativo e no Duelo, de 1 a 8 (5419.802902ms)
+✔ analógico puro respeita direção, intensidade e dono da vaga (1.461099ms)
+✔ analógico neutro não repete direção, diagonal não acelera, eixo inválido usa digital (0.522609ms)
+✔ duelo não sorteia unilateralmente se qualquer cozinha estiver cheia (0.88369ms)
+✔ dois cozinheiros na mesma cozinha não duplicam o extintor (0.519163ms)
+✔ todo jogo disponível no catálogo está no registro (e vice-versa) (1.695013ms)
+✔ todo jogo jogável tem um modo para jogar sozinho (0.76143ms)
+✔ modo efetivo: sozinho vai para o modo solo; times ímpar vira o primeiro modo (0.442962ms)
+✔ preparação padrão por jogo (0.834818ms)
+✔ nenhum jogo nativo preenche a sala com bots por padrão (0.22434ms)
+✔ Hot Potato anuncia somente Dash, mantendo os dois modos e a Copa (0.161618ms)
+✔ Chaotic Kitchen registra o Solo existente sem duplicar a opção ou alterar grupos (0.383954ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5941.39056

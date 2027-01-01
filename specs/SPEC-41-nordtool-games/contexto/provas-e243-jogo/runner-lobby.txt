@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process'])
+ pg=b.new_page(viewport={'width':390,'height':844});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+ pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5191') or r.request.url.startswith(('data:','blob:')) else r.abort())
+ pg.goto('http://127.0.0.1:5191/qa-e243-lobby.html',wait_until='domcontentloaded')
+ modo=pg.locator('select').first;modo.wait_for()
+ assert modo.locator('option').all_text_contents()==['Desafio Solo']
+ assert pg.locator('output').get_attribute('data-efetivo')=='solo'
+ pg.get_by_role('button',name='Mais bots').click()
+ assert modo.locator('option').all_text_contents()==['Cooperativo (todos numa cozinha)','Duelo de Cozinhas (vermelho × azul)']
+ assert pg.locator('output').get_attribute('data-efetivo')=='coop'
+ modo.select_option('duelo');assert pg.locator('output').get_attribute('data-efetivo')=='duelo'
+ pg.get_by_role('button',name='Menos bots').click();assert modo.locator('option').all_text_contents()==['Desafio Solo']
+ assert pg.locator('output').get_attribute('data-efetivo')=='solo'
+ assert not errs,errs
+ print('Lobby real: 1 vaga = Solo; 2 vagas = Coop/Duelo; volta para solo sem duplicar opção; zero pageerror')
+ b.close()

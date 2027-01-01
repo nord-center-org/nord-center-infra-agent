@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {ALTURA,LARGURA,TEMPO,RECEITAS,novaPartidaCozinha,passoCozinha,celulaEm,estrelas,type EstadoCozinha,type Item,type ModoCozinha,type TemaCozinha} from "./src/react-app/utils/games/cozinha.ts";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado.ts";
+import {codificarEstadoNativo,decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo.ts";
+import type {Dificuldade} from "./src/react-app/utils/games/bombas.ts";
+const hash=(e:EstadoCozinha)=>createHash("sha256").update(JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)})).digest("hex");
+const temas=["bistro","food","navio"] as const;
+const configs=[["coop",4],["coop",8],["duelo",2],["duelo",4],["duelo",8],["solo",1]] as const;
+const difs=["facil","medio","dificil"] as const;
+const prato=(it:Item|null)=>it?.k==="prato"?1:it?.k==="sujos"?it.n:0;
+function pratos(e:EstadoCozinha,k:number){return e.celulas.filter(c=>c.cozinha===k).reduce((s,c)=>s+c.pratos+prato(c.item),0)+e.cozinheiros.filter(c=>c.time===k).reduce((s,c)=>s+prato(c.mao),0)+e.retornos.filter(r=>r.cozinha===k).length;}
+for(let seed=1;seed<=500;seed++)for(const tema of temas)for(const [modo,n] of configs){
+ const o={modo,tema,semente:seed,jogadores:Array.from({length:n},()=>({bot:null}))},e=novaPartidaCozinha(o);
+ assert.equal(hash(e),hash(novaPartidaCozinha(o)));assert.equal(e.celulas.length,LARGURA*ALTURA*e.cozinhas);
+ assert.equal(new Set(e.cozinheiros.map(c=>c.x+","+c.z)).size,n);
+ for(const c of e.cozinheiros){assert.equal(celulaEm(e,Math.floor(c.x),Math.floor(c.z))?.tipo,"chao");assert.equal(Math.floor(c.x/LARGURA),c.time);}
+ for(let k=0;k<e.cozinhas;k++)for(const t of ["caixa","tabua","fogao","pia","retorno","pilha","entrega","lixeira"]){assert.ok(e.celulas.some(c=>c.cozinha===k&&c.tipo===t));}
+}
+console.log("GERAÇÃO 9000 estados determinísticos, estações e nascimentos verificados");
+function sim(tema:TemaCozinha,modo:ModoCozinha,n:number,dif:Dificuldade,seed:number){
+ const o={modo,tema,semente:seed,jogadores:Array.from({length:n},()=>({bot:dif}))},e=novaPartidaCozinha(o),ini=e.pontos.map((_,k)=>pratos(e,k)),start=performance.now();
+ let solido=0,ocioso=0,entregas=0,venceu=0,fogo=0,desigual=0,pts=0,maxFogo=0;const receitas=new Set<string>();const pedidos:string[][]=Array.from({length:e.cozinhas},()=>[]);
+ for(let tick=0;tick<TEMPO;tick++){
+ const antes=e.cozinheiros.map(j=>({x:j.x,z:j.z,p:j.pontos,r:j.entregas}));const saldo=[...e.pontos],combo=[...e.combo];
+ passoCozinha(e,[]);
+ for(const ev of e.eventos){
+ if(ev.tipo==="pedido")pedidos[ev.cozinha].push(ev.receita);
+ if(ev.tipo==="venceu"){saldo[ev.cozinha]=Math.max(0,saldo[ev.cozinha]-10);combo[ev.cozinha]=0;venceu++;}
+ if(ev.tipo==="entrega"){assert.ok(ev.pontos>=RECEITAS[ev.receita].base&&ev.pontos<=RECEITAS[ev.receita].base+40);assert.equal(ev.combo,Math.min(4,combo[ev.cozinha]+1));combo[ev.cozinha]=ev.combo;saldo[ev.cozinha]+=ev.pontos;antes[ev.jogador].p+=ev.pontos;antes[ev.jogador].r++;pts+=ev.pontos;entregas++;receitas.add(ev.receita);}
+ if(ev.tipo==="fogo")fogo++;
+ }
+ assert.deepEqual(e.pontos,saldo);assert.deepEqual(e.combo,combo);
+ for(let k=0;k<e.cozinhas;k++){assert.equal(pratos(e,k),ini[k]);assert.ok(e.pedidos.filter(p=>p.cozinha===k).every(p=>p.prazo>e.passo));}
+ for(const j of e.cozinheiros){assert.ok([j.x,j.z].every(Number.isFinite));assert.equal(Math.floor(j.x/LARGURA),j.time);assert.equal(j.pontos,antes[j.id].p);assert.equal(j.entregas,antes[j.id].r);
+ if(e.passo>600&&Math.hypot(j.x-antes[j.id].x,j.z-antes[j.id].z)<1e-8)ocioso++;
+ if([-.298,.298].some(dx=>[-.298,.298].some(dz=>celulaEm(e,Math.floor(j.x+dx),Math.floor(j.z+dz))?.tipo!=="chao")))solido++;
+ }
+ maxFogo=Math.max(maxFogo,e.celulas.filter(c=>c.fogo>0).length);
+ if(e.cozinhas===2&&pedidos[0].length!==pedidos[1].length)desigual++;
+ }
+ assert.equal(e.passo,TEMPO);assert.ok(e.terminado);const h=hash(e);passoCozinha(e,[]);assert.equal(e.passo,TEMPO);
+ const replay=novaPartidaCozinha(o);for(let i=0;i<TEMPO;i++)passoCozinha(replay,[]);assert.equal(hash(replay),h);
+ return {tema,modo,n,dif,seed,pts,entregas,venceu,fogo,maxFogo,solido,ocioso,desigual,receitas:[...receitas],pedidos:pedidos.map(p=>p.length),mesmosPedidos:e.cozinhas===2?JSON.stringify(pedidos[0])===JSON.stringify(pedidos[1]):null,pontos:e.pontos,meta:e.meta,estrelas:e.pontos.map((_,k)=>estrelas(e,k)),ms:Math.round(performance.now()-start),hash:h};
+}
+const rows=[];for(const [i,tema] of temas.entries())for(const [modo,n] of configs)for(const dif of difs){const r=sim(tema,modo,n,dif,[3,6,42][i]);rows.push(r);console.log(JSON.stringify(r));}
+console.log("TOTAL",JSON.stringify({partidas:rows.length,replays:rows.length,entregas:rows.reduce((s,r)=>s+r.entregas,0),pts:rows.reduce((s,r)=>s+r.pts,0),expiracoes:rows.reduce((s,r)=>s+r.venceu,0),fogo:rows.reduce((s,r)=>s+r.fogo,0),overlap:rows.reduce((s,r)=>s+r.solido,0),ocioso:rows.reduce((s,r)=>s+r.ocioso,0),duelosDiferentes:rows.filter(r=>r.mesmosPedidos===false).length,semMeta:rows.filter(r=>r.pontos.some(p=>p<r.meta)).length}));
+const s=novaPartidaCozinha({modo:"coop",tema:"bistro",semente:42,jogadores:Array.from({length:4},()=>({bot:"dificil" as const}))});for(let i=0;i<1200;i++)passoCozinha(s,[]);const q=decodificarEstadoNativo(codificarEstadoNativo(s)) as EstadoCozinha;assert.equal(hash(q),hash(s));for(let i=0;i<240;i++){passoCozinha(q,[]);passoCozinha(s,[]);}assert.equal(hash(q),hash(s));console.log("slot +240 RNG idêntico");
+const axis=novaPartidaCozinha({modo:"solo",tema:"bistro",semente:42,jogadores:[{bot:null}]});const start=axis.cozinheiros[0].x;for(let i=0;i<12;i++)passoCozinha(axis,[{direcao:null,a:false,b:false,eixoX:1,eixoY:0}]);console.log("eixo puro delta",axis.cozinheiros[0].x-start);
