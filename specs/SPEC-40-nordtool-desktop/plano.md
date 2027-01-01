@@ -927,6 +927,8 @@ Saúde SMART dos discos com alerta para fazer backup.
 
 **Plano da entrega (01/01, zzNICK):** adiantada porque só lê. Parte 1, sem administrador: o exe abre cada disco físico sem pedir leitura nem escrita e pergunta ao próprio Windows o modelo, o tipo de ligação (NVMe, SATA, USB), o aviso de falha que o disco dá e, quando o Windows entrega sem privilégio, a tabela SMART (SATA) ou o registro de saúde (NVMe). A tela diz por disco Tudo certo, Atenção ou Faça backup agora, com uma frase simples: aviso de falha do disco, setores remanejados, pendentes ou sem correção, desgaste acima de 90% ou reserva abaixo do limite pedem backup ou atenção; sem dados nunca vira alarme. Número de série não aparece. Parte 2, se a parte 1 não ler o suficiente nos PCs reais: leitura completa pelo auxiliar de administrador (E008), com a confirmação do Windows.
 
+**Entrega (01/01, zzNICK):** frontend #626, mesclado (squash `21d275e`) com CI, os testes no Windows e o Codex verdes. Módulo `smart` da ponte só com `sistema.ler` e comando `smart_ler`; a seção Saúde dos discos fica dentro de Ferramentas → Saúde do PC. Regras da tela: aviso de falha, alerta crítico do NVMe, reserva abaixo do limite ou setores pendentes ou sem correção pedem Faça backup agora; setores trocados, erros de leitura, desgaste a partir de 90% ou 60 °C pedem Atenção. A etapa fica concluída com a parte 1. Se a rodada num PC real mostrar Sem dados nos discos internos, a leitura pelo auxiliar de administrador entra como etapa nova, sem reabrir esta.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E054 — Teste de velocidade do disco com perfis
