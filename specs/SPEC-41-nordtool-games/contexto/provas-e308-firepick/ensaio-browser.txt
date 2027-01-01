@@ -1,0 +1,24 @@
+import {criarMotorRitmo} from './src/react-app/components/games/jogos/ritmo/motorRitmo';
+import {arranjarPistasRitmo} from './src/react-app/components/games/jogos/ritmo/PalcoRitmo';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import {som} from './src/react-app/components/games/audio/sintetizador';
+import type {Andamento,ModoRitmo,EstadoRitmo} from './src/react-app/utils/games/ritmo';
+som.mudo=true; // ensaio visual, não gera nem toca áudio
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'duelo') as ModoRitmo,n=Number(q.get('n')||4),andamento=(q.get('andamento')||'medio') as Andamento;
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:'dificil' as const}));
+const ganchos={morte:()=>{},vibrarLocal:()=>{},privado:()=>{}};
+const random=Math.random;Math.random=()=>93/1e9;
+try{
+const m=criarMotorRitmo(box,vagas,modo,andamento,ganchos);m.iniciarRodada();Math.random=random;
+const save=()=>m.slot!.salvar() as {corpo:string};
+const state=()=> (decodificarEstadoNativo(save().corpo) as {estado:EstadoRitmo}).estado;
+const draw=()=>m.desenhar(1,1/60,'jogando',null);
+const canvas=()=>box.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;
+const attrs=()=>{const c=canvas(),r=c.getBoundingClientRect(),p=arranjarPistasRitmo(r.width,r.height,n);return{visual:c.dataset.visual,pistas:c.dataset.pistas,width:r.width,height:r.height,semCorte:p.every(a=>a.x>=0&&a.y>=0&&a.x+a.w<=r.width+1e-6&&a.y+a.h<=r.height+1e-6),tamanho:p.map(a=>a.w)}};
+const passos=(max:number)=>{let fim=null;for(let i=0;i<max&&!fim;i++)fim=m.passo([]);return fim};
+const slot=()=>{const s=save();passos(300);const depois=JSON.stringify(save());const ok=m.slot!.carregar(s);const identico=JSON.stringify(save())===JSON.stringify(s);passos(300);return{ok,identico,replay:JSON.stringify(save())===depois}};
+const play=()=>{const fim=passos(7200),e=state();draw();return{fim,passos:e.passo,terminou:e.terminado}};
+const espelho=()=>{const el=document.createElement('div');el.style.cssText='position:absolute;width:320px;height:440px';document.body.append(el);const i=n-1;const v=vagas.map((a,k)=>({...a,privada:k===i}));const outro=criarMotorRitmo(el,v,modo,andamento,ganchos);outro.iniciarRodada();const q=m.quadro!(i) as any;outro.aplicar!(q,[]);outro.desenhar(1,0,'jogando',null);const igual=JSON.stringify(outro.quadro!(i))===JSON.stringify(q);const antes=JSON.stringify(outro.quadro!(i));outro.passo([]);const inerte=JSON.stringify(outro.quadro!(i))===antes;const c=el.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;const pistas=c.dataset.pistas;const slotDisponivel=!!outro.slot;const todos=q.musicos.length;const temSeed=typeof q.semente==='number';outro.destruir();el.remove();return{igual,pistas,slotDisponivel,todos,temSeed,inerte}};
+draw();Object.assign(window,{qa:{attrs,slot,play,espelho,draw,destroy:()=>m.destruir()}});
+}catch(e){Math.random=random;Object.assign(window,{qaErro:String(e)})}
