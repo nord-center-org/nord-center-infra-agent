@@ -1,0 +1,15 @@
+✔ cada cenário já cadastrado tem identidade de luz e superfície distinta; legado seguro (2.149611ms)
+✔ perfis limitam DPR, pixels e sombra nos três tamanhos (0.709724ms)
+✔ bot filtra a mão antes de escolher a maior peça: três travamentos E259 (3.421431ms)
+✔ a primeira peça e a ponta são validadas igualmente para interface e motor (0.508618ms)
+✔ a heurística chega ao alvo mantendo 28 peças e sem estagnar (68.674385ms)
+✔ sorteio opcional é aplicado nas 27 trocas e na rodada seguinte; índice inválido é recusado (5.390467ms)
+✔ projeção TV e vaga omite monte, mãos alheias e campos extras (1.255707ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 374.453743

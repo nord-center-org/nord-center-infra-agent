@@ -1,0 +1,22 @@
+✔ a frota sorteada tem 5 navios sem se encostar (11.852797ms)
+✔ água, acerto e afundou; tiro repetido não vale; a vez passa (1.143842ms)
+✔ Salva: tiros na vez = navios de pé (0.192493ms)
+✔ Especiais: sonar conta as partes intactas; cruz atinge 5 casas; cada um uma vez (0.522619ms)
+✔ bot de alvo segue a linha de dois acertos (2.179544ms)
+✔ 8 bots jogam até sobrar uma frota; Difícil afunda mais rápido que Fácil (256.864629ms)
+✔ Caçada sozinho: vence afundando tudo; perde ao passar do limite (1.434158ms)
+✔ tempo da batalha esgotado: vence a frota mais inteira (0.362132ms)
+✔ ação direta não pula pausa, vez, limite, alvo ou coordenada; rejeição sem mudar estado (2.594856ms)
+✔ Salva respeita intervalo e mantém tiros restantes ao mudar frota afundada (1.218502ms)
+✔ toque seleciona, mas não confirma; não mira por outro jogador, bot ou durante pausa (0.983176ms)
+✔ no prazo do turno apenas uma ação por passo, inclusive em Salva (0.508027ms)
+✔ projeção pública não leva casas intactas, plano, semente ou campos extras (3.024257ms)
+✔ injeção de entropia substitui a semente sem registrar fonte na projeção (3.592071ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 518.709684

@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {novaPartidaNaval,passoNaval,disparar,sortearFrota,FROTA,FROTA_REDUZIDA,N,LIMITE_BATALHA,LIMITE_CACADA,type EstadoNaval,type ModoNaval} from '/tmp/nordgames/e276-current/src/react-app/utils/games/naval.ts';
+import {rng} from '/tmp/nordgames/e276-current/src/react-app/utils/games/bombas.ts';
+import {codificarEstadoNativo} from '/tmp/nordgames/e276-current/src/react-app/components/games/comum/estadoSlotNativo.ts';
+const P={direcao:null,a:false,b:false} as const;
+const modos=['classico','salva','especiais'] as const;
+let frotas=0,casas=0;
+for(const reduzida of [false,true])for(let s=1;s<=500;s++){
+ const nav=sortearFrota(rng(s),reduzida);
+ assert.deepEqual(nav.map(n=>n.tam),[...(reduzida?FROTA_REDUZIDA:FROTA)]);
+ const all=nav.flatMap(n=>n.casas);assert.equal(new Set(all).size,all.length);assert.ok(all.every(c=>Number.isInteger(c)&&c>=0&&c<100));
+ for(const a of nav)for(const b of nav)if(a!==b)for(const ca of a.casas)for(const cb of b.casas)assert.ok(Math.abs(ca%N-cb%N)>1||Math.abs(Math.floor(ca/N)-Math.floor(cb/N))>1);
+ frotas++;casas+=all.length;
+}
+let partidas=0,naturais=0,limites=0,empates=0,passos=0,tiros=0;
+const jogar=(modo:ModoNaval,n:number,s:number)=>{const e=novaPartidaNaval({modo,semente:s,jogadores:Array.from({length:n},(_,i)=>({bot:(['facil','medio','dificil'] as const)[(i+s)%3]}))});while(!e.terminado&&e.passo<LIMITE_BATALHA)passoNaval(e,Array(n).fill(P));return e};
+for(const modo of modos)for(const n of [2,4,8])for(let s=1;s<=10;s++){
+ const a=jogar(modo,n,s),b=jogar(modo,n,s);assert.equal(codificarEstadoNativo(a),codificarEstadoNativo(b));assert.ok(a.terminado);assert.ok(a.frotas.flatMap(f=>f.tiros).every(x=>[0,1,2,3].includes(x)));assert.ok(a.vencedor===null||a.frotas[a.vencedor].viva);partidas++;passos+=a.passo;tiros+=a.jogadores.reduce((v,j)=>v+j.tiros,0);if(a.passo<LIMITE_BATALHA)naturais++;else limites++;if(a.vencedor===null)empates++;
+}
+const e=novaPartidaNaval({modo:'classico',semente:93,jogadores:[{bot:null},{bot:null}]});const a=e.vez,b=1-a;
+const primeira=disparar(e,a,b,0,'tiro'),segunda=disparar(e,a,b,1,'tiro');
+const c=novaPartidaNaval({modo:'classico',semente:93,jogadores:[{bot:null},{bot:null}]});const alvo=1-c.vez;
+let invalido:boolean|string=false;try{invalido=disparar(c,c.vez,alvo,-1,'tiro')}catch(x){invalido=String(x)}
+console.log(JSON.stringify({frotas,casas,partidas,naturais,limites,empates,passos,tiros,replay:'90/90 byte idênticos',fixture:{primeira,segunda,tirosNaVez:e.tirosNaVez,passo:e.passo,entradaNegativa:invalido,tirosInvalidos:c.jogadores[c.vez].tiros},observacao:'disparar direto rejeita segundo tiro na pausa e entradas inválidas.'},null,2));
