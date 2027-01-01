@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 19%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 20%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -359,7 +359,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E330 | Relíquias do Vórtice — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E331 | Relíquias do Vórtice — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E332 | Fechar lote 6 | frontend | planejada | — | — | — | — |
-| E333 | Inventário e interface comum (emulação) | frontend | em-andamento | Bento | `feature-spec-41-e333-inventario-emulacao` | — | 2027-01-01 |
+| E333 | Inventário e interface comum (emulação) | frontend | concluida | Bento | `feature-spec-41-e333-inventario-emulacao` | [nord-tool-frontend#687](https://github.com/nord-center-org/nord-tool-frontend/pull/687), [nord-center-infra-agent#880](https://github.com/nord-center-org/nord-center-infra-agent/pull/880) | 2027-01-01 |
 | E334 | SNES | frontend | em-andamento | Bento | `feature-spec-41-e334-snes` | — | 2027-01-01 |
 | E335 | PS2 | frontend | planejada | — | — | — | — |
 | E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
