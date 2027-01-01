@@ -1,0 +1,10 @@
+import assert from "node:assert/strict";
+import {novaPartidaCozinha,passoCozinha,idx,type EstadoCozinha} from "./src/react-app/utils/games/cozinha.ts";
+const newE=(modo:"coop"|"duelo",n:number)=>novaPartidaCozinha({modo,tema:"bistro",semente:6,jogadores:Array.from({length:n},()=>({bot:null}))});
+const a={direcao:null,a:true,b:false} as const;
+const e=newE("coop",2);
+for(const c of e.cozinheiros)Object.assign(c,{x:7.5,z:1.5,dir:"baixo"});
+passoCozinha(e,[a,a]);assert.equal(e.cozinheiros.filter(c=>c.mao?.k==="extintor").length,1);assert.equal(e.celulas[idx(e,7,2)].item,null);assert.equal(e.eventos.filter(ev=>ev.tipo==="pegou").length,1);console.log("duas ações simultâneas: extintor transferido uma vez; evento único");
+function saturar(k:number){const e=newE("duelo",2);for(let i=0;i<3;i++)e.pedidos.push({id:++e.idPedido,receita:"salada",cozinha:k,criado:0,prazo:3600});e.proximoPedido[0]=1;passoCozinha(e,[]);return e.eventos.filter(ev=>ev.tipo==="pedido");}
+console.log("time vermelho saturado ->",JSON.stringify(saturar(0)));
+console.log("time azul saturado ->",JSON.stringify(saturar(1)));

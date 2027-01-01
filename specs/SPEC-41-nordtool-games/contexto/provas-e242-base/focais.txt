@@ -1,0 +1,14 @@
+✔ planta: estações certas e todos nascem no chão (2.125214ms)
+✔ prato só aceita o que leva a uma receita (0.249557ms)
+✔ salada do começo ao fim: pega, corta, monta, entrega e o prato volta sujo para lavar (6.09491ms)
+✔ frigideira esquecida queima, pega fogo, espalha e o extintor apaga (7.667441ms)
+✔ pedido vencido tira 10 e zera o combo (0.228957ms)
+✔ bots cozinham as quatro receitas no Cooperativo e no Duelo, de 1 a 8 (2881.914475ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3127.937335
