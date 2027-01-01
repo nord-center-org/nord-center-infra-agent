@@ -159,3 +159,8 @@
 
 - **Resultado:** frontend #596 b4e7803 e infra #620 a49ed1c integrados, CI/Codex e CD Railway 53077660395 verdes. Identidade segura e combo sem mudança de regras; 16/16 focais, 1892/1892 suíte, partidas completas e replay determinístico.
 - **Escopo:** P2 preserva Develop, divergências como propostas e provas em [E120](contexto/e120-1945-jogabilidade.md). Não afirma aceite físico, rede ou arte das próximas unidades.
+
+## Registro de execução E128 — Last Horde base e direção (31/12/2026, 23h56 BRT)
+
+- **Resultado:** infra #619 1e26fb5 integrado, CI/Codex verdes. 11/11 focais, 36 ensaios delimitados, 3/3 vistas FPS/mapa e 9/9 redimensionamentos com estado idêntico.
+- **Escopo:** diagnóstico sem alteração de regras; diferença de inicialização com/sem WebGL reproduzida, demais lacunas e direção artística em [E128](contexto/e128-horda-base.md). Não declara FPS físico ou rede concluídos.
