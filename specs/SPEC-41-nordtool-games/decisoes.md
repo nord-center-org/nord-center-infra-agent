@@ -232,3 +232,7 @@ Reserva #698, FE #621 integrada `dac62d6d2e814987497b9f0a23b466816a8f26fc`, CD53
 ## Registro de execução E210 — Dungeon Knight base e direção (01/01/2027, 05h26 BRT)
 
 Reserva #703 e diagnóstico #704 integrado `39859837e13312583262d2c130dc49a0db572066`. P2 Fuga/Diário, geração de salas, chave/baús, espada/esquiva, fantasma e guardião. 5 focais,500 mapas,54 naturais/replays (0 vitórias,45 derrotas,9 limite do ensaio; NaN reproduzido), seis pares Chromium com 12 slots e mais240 ticks RNG após retomada. Fuso diário divergente, eixo analógico ignorado, spawn repetido, NaN no bot, falta retorno GPU e nomes registrados. Cinco blobs Develop/pin idênticos; não mudou executável. [Provas](contexto/e210-dungeon-base.md).
+
+## Registro de execução E218 — Tower Defense base e direção (01/01/2027, 05h55 BRT)
+
+Reserva #713, diagnóstico #714 integrado `7a5cb8e0062c22111068af42f71399df9fd11e8c`. P2 Cooperativo/Infinito, 1–8 engenheiros, caminho fixo, torre e ouro do time. 6 focais, 500 sementes,54 naturais/replays,2.262.519 ticks com ouro reconciliado, seis pares Chromium/12 slots. Uma torre mas três ações simultâneas no mesmo ponto, eixos ignorados, ausência de nomes e retorno GPU reproduzidos. Cinco blobs Develop/pin iguais; nenhum executável alterado. [Provas](contexto/e218-towerdefense-base.md). Rede/física e modos divergentes não fazem parte deste aceite.
