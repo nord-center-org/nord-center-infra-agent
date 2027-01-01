@@ -1,0 +1,23 @@
+import {criarMotorDuelo,type CenarioDuelo} from './src/react-app/components/games/jogos/duelo/motorDuelo';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import {som} from './src/react-app/components/games/audio/sintetizador';
+import type {ModoDuelo,EstadoDuelo} from './src/react-app/utils/games/duelo';
+som.mudo=true;
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'duelo') as ModoDuelo,n=Number(q.get('n')||4),cenario=(q.get('cenario')||'meiodia') as CenarioDuelo;
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:'dificil' as const}));
+const ganchos={morte:()=>{},vibrarLocal:()=>{},privado:()=>{}};
+const random=Math.random;Math.random=()=>93/2**31;
+try{
+const m=criarMotorDuelo(box,vagas,modo,cenario,ganchos);m.iniciarRodada();Math.random=random;
+const save=()=>m.slot!.salvar() as {corpo:string};
+const state=()=> (decodificarEstadoNativo(save().corpo) as {estado:EstadoDuelo}).estado;
+const draw=()=>m.desenhar(1,1/60,'jogando',null);
+const canvas=()=>box.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;
+const attrs=()=>{const c=canvas(),r=c.getBoundingClientRect(),b=box.getBoundingClientRect();return {width:r.width,height:r.height,semCorte:r.x>=b.x&&r.y>=b.y&&r.right<=b.right+1&&r.bottom<=b.bottom+1,visual:'2d',label:c.getAttribute('aria-label')}};
+const passos=(max:number)=>{let fim=null;for(let i=0;i<max&&!fim;i++)fim=m.passo([]);return fim};
+const slot=()=>{const s=save();passos(150);const depois=JSON.stringify(save());const ok=m.slot!.carregar(s);const identico=JSON.stringify(save())===JSON.stringify(s);passos(150);return{ok,identico,replay:JSON.stringify(save())===depois}};
+const play=()=>{const fim=passos(18000),e=state();draw();return{fim,passos:e.passo,terminou:e.terminado}};
+const espelho=()=>{const el=document.createElement('div');el.style.cssText='position:absolute;width:320px;height:440px';document.body.append(el);const i=n-1;const v=vagas.map((a,k)=>({...a,privada:k===i}));const outro=criarMotorDuelo(el,v,modo,cenario,ganchos);outro.iniciarRodada();const q=m.quadro!(i) as any;outro.aplicar!(q,[]);outro.desenhar(1,0,'jogando',null);const igual=JSON.stringify(outro.quadro!(i))===JSON.stringify(q);const slotDisponivel=!!outro.slot;const todos=q.atiradores.length;const dadosFuturos=typeof q.sinalEm==='number';outro.destruir();el.remove();return{igual,slotDisponivel,todos,dadosFuturos}};
+draw();Object.assign(window,{qa:{attrs,slot,play,espelho,draw,destroy:()=>m.destruir()}});
+}catch(e){Math.random=random;Object.assign(window,{qaErro:String(e)})}
