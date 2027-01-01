@@ -1,0 +1,19 @@
+✔ o baralho tem 40 cartas únicas (1.273232ms)
+✔ vira determina a próxima manilha e volta de 3 para 4 (0.242286ms)
+✔ manilhas paulistas vencem cartas comuns e desempate usa naipe (0.333781ms)
+✔ manilhas fixas mineiras têm força superior (0.187426ms)
+✔ seed repete distribuição e forma duplas cruzadas (1.52945ms)
+✔ ação fora da vez não altera estado (0.491282ms)
+✔ jogar remove uma carta, avança a vez e preserva o estado anterior (1.348593ms)
+✔ pedido de Truco pode ser aceito ou corrido pelo valor previamente aceito (0.240144ms)
+✔ Truco Mineiro parte de dois tentos e sobe para quatro (0.304327ms)
+✔ aposta aceita vira o novo valor mínimo da mão (0.415071ms)
+✔ terceira vaza aceita cartas dos jogadores restantes e a partida chega ao alvo (13.085634ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.330496

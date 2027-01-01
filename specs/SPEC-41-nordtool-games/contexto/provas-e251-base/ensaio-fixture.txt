@@ -1,0 +1,15 @@
+import assert from "node:assert/strict";
+import {criarEstadoTruco,aplicarAcaoTruco,forcaCartaTruco,criarBaralhoTruco} from "./src/react-app/utils/games/truco.ts";
+for(const variante of ["paulista","mineiro"] as const){
+ let e=criarEstadoTruco({semente:93,variante,jogadores:2});
+ const primeira=e.proximo;e=aplicarAcaoTruco(e,{tipo:"jogar",jogador:primeira,indice:0});
+ const pediu=e.proximo;e=aplicarAcaoTruco(e,{tipo:"pedir",jogador:pediu});
+ const aceitou=e.proximo;e=aplicarAcaoTruco(e,{tipo:"aceitar",jogador:aceitou});
+ const depoisAceite=e.proximo;
+ e=aplicarAcaoTruco(e,{tipo:"jogar",jogador:depoisAceite,indice:0});
+ assert.deepEqual(e.vazas[0].jogadas.map(j=>j.jogador),[primeira,primeira]);
+ console.log(JSON.stringify({variante,primeira,pediu,aceitou,depoisAceite,vezEsperada:pediu,vaza:e.vazas[0].jogadas.map(j=>j.jogador),lacuna:"mesmo jogador duas vezes na mesma vaza"}));
+}
+const max=Math.max(...criarBaralhoTruco().map(c=>forcaCartaTruco(c,"paulista","4")));
+assert.equal(max,104);
+console.log("Paulista: força máxima 104; motor botStep exige 106 para pedir/aceitar espontaneamente.");

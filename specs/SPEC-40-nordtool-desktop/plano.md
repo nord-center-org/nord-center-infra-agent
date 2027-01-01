@@ -1543,6 +1543,8 @@ Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, sem conectar em banco nenhum: montar o SQL com prévia a partir de um CSV (tipos das colunas deduzidos e ajustáveis, CREATE TABLE e INSERT em lotes, para MySQL ou PostgreSQL, com nomes e textos escapados), o diagrama das tabelas a partir de um SQL colado (tabelas, colunas, chaves e ligações) e o SQL de criar usuário com permissões, tudo para copiar ou baixar. Parte 2: rodar esse SQL e exportar tabelas em CSV direto no banco, junto com o cliente SQL da E094.
+
 ## E096 — Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar
 
 Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar.

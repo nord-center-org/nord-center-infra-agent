@@ -1,0 +1,14 @@
+paulista 2 200 estados e 40 partidas/replays OK
+paulista 4 200 estados e 40 partidas/replays OK
+paulista 6 200 estados e 40 partidas/replays OK
+paulista 8 200 estados e 40 partidas/replays OK
+mineiro 2 200 estados e 40 partidas/replays OK
+mineiro 4 200 estados e 40 partidas/replays OK
+mineiro 6 200 estados e 40 partidas/replays OK
+mineiro 8 200 estados e 40 partidas/replays OK
+rapido 2 200 estados e 40 partidas/replays OK
+rapido 4 200 estados e 40 partidas/replays OK
+rapido 6 200 estados e 40 partidas/replays OK
+rapido 8 200 estados e 40 partidas/replays OK
+força máxima Paulista 104
+{"states":2400,"partidas":480,"replays":480,"acoes":75900,"mao":5781,"empates":187,"corridas":0,"pedidos":0}

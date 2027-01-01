@@ -1,0 +1,6 @@
+100644 blob 1a79d6a175bfb9b6af060420cc6683fd32343d64	src/react-app/components/games/jogos/truco/CenaTruco.ts
+100644 blob 3f7dfca2a9049206c9e68557b7cde7dfc7bcb2f5	src/react-app/components/games/jogos/truco/MesaVisualTruco.ts
+100644 blob 91fa89d18ef279ae8a7f5ab77ab2290ffc279a92	src/react-app/components/games/jogos/truco/VazaBlefe.tsx
+100644 blob 4f38857db08736797df3b2728673248dbc749f73	src/react-app/components/games/jogos/truco/motorTruco.ts
+100644 blob 8e33b2c66af82935faf16dc9522c43fbfbe90374	src/react-app/utils/games/truco.test.ts
+100644 blob aa502b0513e75dde4d6586d92f1552cfaacc6619	src/react-app/utils/games/truco.ts
