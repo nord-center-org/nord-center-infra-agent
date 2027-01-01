@@ -339,3 +339,7 @@ Reserva #859, FE #683 squash `67a62a1cc0b8c242ea60bc8271a7761e201dadb9`, CD53202
 ## Registro de execução E325 — Relíquias do Vórtice (01/01/2027, 19h09 BRT)
 
 Reserva #867, FE #686 squash `670e6f26d658d55be95d372d7d708be1c0bbc5fb`, CD53206231572 seis verdes, infra #877 `f588ed59934542da90f42380a0c889174a7264bb`. Spawn fora e HP negativo zerados, HUD nomes e duelo, espelho sem seed/slot, 108 replays efetivos/8 Chromium/24 fixtures; 2184/2184 UTC no rebase, paridade 3647/3647 isolada. P2 preservado e oculto; coletas simultâneas e saída/autoridade E330, hardware E331. [Provas](contexto/e325-reliquias-jogo.md).
+
+## Registro de execução E333 — Inventário e interface comum de emulação (01/01/2027, 19h21 BRT)
+
+Reserva #872, FE #687 squash `351779f02aa2a805c6815021210d0b2f9d32a629`, CD53207409901 seis verdes, infra #880 `5119ec2cd0d953fd3826a1006355a5476a8dc8dd`. Inventário e CTA comum Jogar agora; SNES até cinco vagas condicionais ao cartucho, PS2 anuncia uma pela interface atual. 14 focais, 7 provas reais WASM sintéticas, 16 Chromium simulados, 2187/2187 UTC, paridade 3650/3650 isolada. [Provas](contexto/e333-inventario-emulacao.md). Não afirmar sala real, boot PS2 nem dispositivo físico; E334/E335/E338 separados.
