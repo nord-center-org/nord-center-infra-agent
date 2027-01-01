@@ -1,0 +1,13 @@
+ℹ tests 2226
+ℹ suites 3
+ℹ pass 2226
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40114.30258
+e088-latest-app-status: 0
+e088-latest-node-status: 0
+e088-latest-lint-clean-status: 0
+
+Rebase #694: em teste.
