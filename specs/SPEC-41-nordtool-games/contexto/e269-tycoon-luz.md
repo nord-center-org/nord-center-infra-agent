@@ -1,0 +1,9 @@
+# E269 — New Business: luz e clima (registro parcial)
+
+Reserva [#822](https://github.com/nord-center-org/nord-center-infra-agent/pull/822), squash `5055d8e1aa2b58c3768425fa1188997cea24342a`. Código [FE #674](https://github.com/nord-center-org/nord-tool-frontend/pull/674), head `66147c44150c3b91eb4acb3df39476c88638607d`, árvore `75e6d80938d2e8097623ad17adc985b13daa0948`, squash em Develop `328d01222387801e62d5d275cb6f5ecd0a48acc7`. [Pipeline pós-merge 53182121816](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53182121816), 6/6 jobs verdes: lint/build/testes, segredos, vulnerabilidades, imagem, alertas e CD Railway.
+
+P2: continua o Tabuleiro de 40 casas, Speed e Aliança; preços, turnos, regras e save não foram alterados. Luz de fim de tarde, sombras de contato, fundo procedural, contraste de ruas e perfis NordRender/fallback 2D. Estado idêntico nos nove pares antes/depois (3 modos × 3 tamanhos simulados) segundo relatório da execução no corpo do PR. 5 focais, suíte 2135/2135, TSC app/node e lint zero, cinco perfis, recuperação de contexto. Não equivale à medição física.
+
+Paridade isolada [commit c7bc613](https://github.com/nord-center-org/nord-tool-frontend/commit/c7bc613dadb591a0380932d3f18933ba50054c15), árvore `7907d9cc83dd696e8db2d5f21864930be4ca70fa`; execução anterior registrou 3631/3631 e app/node/lint zero. Não promovida nem repinada. O ambiente de QA da execução anterior foi recriado nesta rodada e os arquivos locais das capturas/ensaios não estão disponíveis; este registro vincula apenas os PRs e os resultados verificáveis, sem simular evidências perdidas. Recuperar ou refazer as capturas na mesma semente antes do aceite final.
+
+**Não concluir E269:** faltam FPS nos três aparelhos físicos e recuperação/renovação da evidência visual. Nenhuma alteração de economia, rede ou hardware neste registro.

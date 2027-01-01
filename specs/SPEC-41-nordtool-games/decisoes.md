@@ -291,3 +291,7 @@ Reserva #823, diagnóstico #825 integrado `15d611867ac436ed149d563d6b019e2afac97
 ## Registro de execução E276 — Naval War (01/01/2027, 16h26 BRT)
 
 Reserva #821, FE #673 publicado 2b49b31, CD53181187159 seis jobs verdes; prova #826 integrada a26364e. P2 preservado. Seleção local, confirmação única, projeção explícita por vaga, host remoto sem slot/seed/plano e CSPRNG. 2137/2137, 90 partidas, 8 slots e 11 fixtures Chromium. Paridade 3629/3629 preservada separadamente. [Provas](contexto/e276-naval-jogo.md). E281 rede e E282 prova em aparelho físico não concluídas.
+
+## Registro parcial E269 — New Business (01/01/2027, 16h29 BRT)
+
+Reserva #822, FE #674 squash 328d012, CD53182121816 seis jobs verdes. Iluminação, sombras, contraste, perfis e retorno 2D; regras, preços, turnos e save preservados. [Registro parcial](contexto/e269-tycoon-luz.md). Prova física pendente; capturas anteriores indisponíveis no ambiente recriado, refazer antes do aceite final.
