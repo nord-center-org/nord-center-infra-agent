@@ -1,0 +1,5 @@
+ℹ tests 1961
+ℹ pass 1961
+ℹ fail 0
+ℹ duration_ms 50551.882908
+TSC app/lint 4 arquivos sem erros.
