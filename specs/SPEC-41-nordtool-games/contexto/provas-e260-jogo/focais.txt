@@ -1,0 +1,22 @@
+✔ conjunto duplo-seis tem 28 peças únicas (1.589327ms)
+✔ mãos e monte recebem distribuição correta e reproduzível (1.417424ms)
+✔ inicia quem tem a maior bucha (0.272841ms)
+✔ duplas são cruzadas (0.194696ms)
+✔ salas grandes mantêm times alternados e mãos menores (0.410594ms)
+✔ detecta peça compatível em qualquer ponta (0.230799ms)
+✔ sem peças na mesa existe jogada e a maior bucha abre a partida (1.282456ms)
+✔ ação fora da vez não altera o estado (0.21138ms)
+✔ encaixe na ponta esquerda atualiza valor aberto e pode fechar a rodada (0.416332ms)
+✔ compra para quando a peça comprada permite jogar (0.39458ms)
+✔ próxima rodada preserva o placar (0.343715ms)
+✔ bot filtra a mão antes de escolher a maior peça: três travamentos E259 (3.437244ms)
+✔ a primeira peça e a ponta são validadas igualmente para interface e motor (0.545151ms)
+✔ a heurística chega ao alvo mantendo 28 peças e sem estagnar (43.854489ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.345383

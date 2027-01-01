@@ -257,3 +257,8 @@ Os PRs e documentos de E235, E236 parcial, E242, E243 e E251 já estão no Devel
 ## Registro de execução E259 — Dominó base e direção (01/01/2027, 14h02 BRT)
 
 Reserva #794, diagnóstico #797 integrado `94293192d3075598518fce7a3871195142401f62`. P2 preserva duplo-seis, Individual/Duplas/Rápido até 50, equipes atuais e toque em peça/ponta. 11 focais, 400/400 partidas núcleo com ações legais, 46.499 ações, 16.029 layouts, seis Chromium, toque local; três partidas do motor real bloqueadas ao escolher peça incompatível, tema ignorado e divergência Individual registradas. [Provas](contexto/e259-domino-base.md). Não altera o jogo. E260 corrige seleção do bot; arte/rede/física separadas.
+
+
+## Registro de execução E267 — New Business base e direção (01/01/2027, 14h30 BRT)
+
+Reserva #804 e diagnóstico #805 integrado `cbdbb2a0b728945b7e990056b36b02a0f44d9578`. P2 preserva 40 casas, compra, aluguel, Speed 180s, Aliança, leilão, troca, hipoteca, prisão. 9 focais, 600 estados, 120 ensaios delimitados, 135.902 ações, 6 Chromium/slots, falências Aliança divergentes, dados/turno repetitivos, entradas inválidas, ausência de quadro/aplicar documentadas. [Provas](contexto/e267-tycoon-base.md). E268 corrige lacunas sem mudar regras; rede e prova física separadas. Registros E244/E252 são parciais já publicados, sem concluir etapas físicas.
