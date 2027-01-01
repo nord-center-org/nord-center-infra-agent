@@ -1583,6 +1583,8 @@ Catálogo local de ISOs com verificação de hash.
 1. 👤 **Nicolas:** responder a P7 (uso de Adobe, Ftoo, Strap, Housoft, Lugia Nexus, Redragon, Veyon, AsterPro, APKs e ISOs) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Catálogo de ISOs confere imagens do próprio aparelho (Exe, Web e Apk) pelo SHA-256, lido em partes para não pedir a ISO inteira na memória, e compara com a soma que o site de origem publica, colada na tela ou lida de um arquivo de somas (SHA256SUMS, .sha256). O catálogo guarda nome, tamanho, soma calculada, soma esperada, resultado e uma nota, só neste aparelho, avisa quando a mesma imagem aparece com nomes diferentes e sai em CSV. Só lê os arquivos: nada é enviado, movido ou apagado; o `arq.escrever` fica só no download do CSV, um arquivo novo. Soma em SHA-1 ou MD5 é reconhecida e explicada, sem conferência. Gravar a ISO em pendrive fica para a E103.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E103 — Pendrive bootável a partir de ISO, com travas de segurança
