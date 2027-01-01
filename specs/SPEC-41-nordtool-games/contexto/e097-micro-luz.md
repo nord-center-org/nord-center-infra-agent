@@ -24,3 +24,8 @@ Candidato FE [ab5e96f](https://github.com/nord-center-org/nord-tool-frontend/tre
 Candidato ab5e96f validado historicamente com E096. Conteúdos base MicroAbertura3d, VisualMicro3d idênticos a Develop e pin #556; MotorMicro base da E096 `8d7cb540fc45407d7398ef8374f035282882089e` está em Develop e E096, pin preserva original `2b8a86f27ac349a8628cd182d9567ee14dbf8a17` igual a 73c8d93. Promover os 5 blobs finais e acrescentar somente teste `luzMicro.test.ts` em âncora comum da lista atual, sem copiar lista histórica. Conferir merge-file antes/depois e rodar suíte atual. Manter etapa parcial até prova física, sem contar simulação nem alterar pin #556.
 
 Revalidação 31/12 21h35: candidato promovível `67e3a1f90df4bdf61b258c49a5cb1babce074f95`, checkout sobre `d0ebeb9` E108. 18/18 focais luz+microCorrida, 1854/1854 suíte UTC. Comparação `git merge-file` com base 73c8d93, Develop d0ebeb9 e pin #556: três conflitos preexistentes idênticos antes/depois, única diferença entrada `luzMicro.test.ts` adicionada fora de conflito. Não afirmar paridade integral nem aceite físico. Aguardando PR/CI/CD.
+
+
+## Publicação parcial em Develop — 31/12 21h52 BRT
+
+FE [#582](https://github.com/nord-center-org/nord-tool-frontend/pull/582), head 67e3a1f, CI (Pipeline, documentação e limite) e Codex exato verdes. Squash `3d424a5cba5ade8db9c46d71ae5dd83a26a744fa`, push 53064099257: todos os seis jobs completaram com sucesso, inclusive CD Railway. 18/18 focais e 1854/1854 suíte UTC em checkout da entrega. As medições anteriores de GPU PC não substituem os aparelhos físicos; E097 permanece em andamento, não contar como concluída. Pin integral #556 não alterado.
