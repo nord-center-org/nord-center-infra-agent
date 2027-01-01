@@ -1,0 +1,27 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('e177-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ def run(profile,n,webgl=True):
+  w,h=(390,844) if profile=='mobile' else (1280,800)
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+  pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1,has_touch=profile=='mobile');errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  if not webgl:pg.add_init_script('''(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...p){return t.startsWith("webgl")?null:f.call(this,t,...p)}})()''')
+  pg.goto(f'http://127.0.0.1:5198/qa-e177.html?n={n}');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+  init=pg.evaluate('qa.quadro()');pg.evaluate('qa.step(180)');pg.evaluate('qa.draw()');s=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()');assert a['visual']==('3d' if webgl else '2d'),a
+  path=out/f'{profile}-{n}-{"gpu" if webgl else "2d"}.png';pg.screenshot(path=str(path))
+  for ww,hh in [(844,390),(700,700),(w,h)]:
+   pg.set_viewport_size({'width':ww,'height':hh});pg.evaluate('qa.resize()');assert pg.evaluate('qa.quadro()')==s
+  if webgl and n==8:
+   pg.evaluate('qa.lose()');pg.wait_for_timeout(350);pg.evaluate('qa.draw()');lost=pg.evaluate('qa.attrs()');assert lost['visual']=='2d' and pg.evaluate('qa.quadro()')==s,lost
+   pg.evaluate('qa.restore()');pg.wait_for_timeout(900);pg.evaluate('qa.draw()');restored=pg.evaluate('qa.attrs()');assert pg.evaluate('qa.quadro()')==s
+   print('context loss / restore attempt',profile,lost,restored,flush=True)
+  r=pg.evaluate('qa.reload()');assert r=={'ok':True,'igual':True},r
+  pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+  print(profile,n,webgl,a,r,'file',hashlib.sha256(path.read_bytes()).hexdigest(),flush=True)
+  b.close();return init,s
+ for profile in ['mobile','desktop']:
+  for n in [1,4,8]:
+   x=run(profile,n);y=run(profile,n,False);assert x==y
+   print('GPU/fallback state identical',profile,n,hashlib.sha256(x[1].encode()).hexdigest(),flush=True)
