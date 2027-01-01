@@ -1,0 +1,5 @@
+ℹ tests 1943
+ℹ pass 1943
+ℹ fail 0
+ℹ duration_ms 42660.322636
+TSC app e lint seis arquivos: exit 0 (2027-01-01 UTC); suite UTC sem CUDA opcional.
