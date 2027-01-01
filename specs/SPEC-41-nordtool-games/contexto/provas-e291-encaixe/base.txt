@@ -1,0 +1,5 @@
+05224cf80eb0ed700c5e240f4687d8ffade601da
+b09e73f7635cde6fcc7739d9ec3b04cfa8fefd50
+040000 tree ced88c3c854feba3b96d40c047b3afd9a809bc20	src/react-app/components/games/jogos/encaixe
+100644 blob 922a0e05c716075ed12a40691f90cd7e65cd805d	src/react-app/utils/games/encaixe.test.ts
+100644 blob 92cbfcc188297d334dc47ab3afc105433e56b3a2	src/react-app/utils/games/encaixe.ts

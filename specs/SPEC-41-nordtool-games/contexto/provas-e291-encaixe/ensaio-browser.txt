@@ -1,0 +1,23 @@
+import {criarMotorEncaixe} from './src/react-app/components/games/jogos/encaixe/motorEncaixe';
+import {distribuirTetris} from './src/react-app/components/games/jogos/encaixe/CenaTetris';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import type {EstadoEncaixe,ModoEncaixe} from './src/react-app/utils/games/encaixe';
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'versus') as ModoEncaixe,n=Number(q.get('n')||4),tema=(q.get('tema')||'noite') as 'noite'|'arcade'|'oceano';
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:'dificil' as const}));
+const ganchos={morte:()=>{},vibrarLocal:()=>{},privado:()=>{}};
+const original=Math.random;Math.random=()=>93/2**31;
+try {
+const m=criarMotorEncaixe(box,vagas,modo,tema,ganchos);m.iniciarRodada();Math.random=original;
+const save=()=>m.slot!.salvar() as {corpo:string};
+const state=()=> (decodificarEstadoNativo(save().corpo) as {estado:EstadoEncaixe}).estado;
+const draw=()=>m.desenhar(1,1/60,'jogando',null);
+const canvas=()=>box.querySelector<HTMLCanvasElement>('canvas[aria-label]')!;
+const attrs=()=>{const c=canvas(),r=c.getBoundingClientRect(),paineis=distribuirTetris(r.width,r.height,n);return {visual:c.dataset.visual,label:c.getAttribute('aria-label'),width:r.width,height:r.height,paineis,celulas:paineis.map(p=>p.t),semCorte:paineis.every(p=>p.x>=0&&p.y>=0&&p.x+19*p.t<=r.width+1e-6&&p.y+24*p.t<=r.height+1e-6)}};
+const passos=(max:number)=>{let fim=null;for(let i=0;i<max&&!fim;i++)fim=m.passo([]);return fim};
+const slot=()=>{const s=save();passos(300);const depois=JSON.stringify(save());const ok=m.slot!.carregar(s);const identico=JSON.stringify(save())===JSON.stringify(s);passos(300);return{ok,identico,replay:JSON.stringify(save())===depois,bytes:JSON.stringify(s).length}};
+const play=()=>{const fim=passos(108000),e=state();draw();return{fim,passos:e.passo,terminou:e.terminado,linhas:e.tabuleiros.map(t=>t.linhas)}};
+const quadro=()=>{const a=m.quadro!(-1) as any,b=m.quadro!(0) as any;return {mesmo:JSON.stringify(a)===JSON.stringify(b),tabuleiros:a.tabuleiros.length,temPlano:a.tabuleiros.some((t:any)=>t.plano!==null),temFila:a.tabuleiros.every((t:any)=>Array.isArray(t.fila)),rng:'sortear' in a}};
+const espelho=()=>{const el=document.createElement('div');el.style.cssText='position:absolute;width:320px;height:440px';document.body.append(el);const outro=criarMotorEncaixe(el,vagas,modo,tema,ganchos);const q=m.quadro!(0);outro.aplicar!(q,[]);outro.desenhar(1,0,'jogando',null);const antes=JSON.stringify(outro.quadro!(0));const igual=antes===JSON.stringify(q);outro.destruir();el.remove();return {igual}};
+draw();Object.assign(window,{qa:{attrs,slot,play,quadro,espelho,draw,destroy:()=>m.destruir()}});
+}catch(e){Math.random=original;Object.assign(window,{qaErro:String(e)})}
