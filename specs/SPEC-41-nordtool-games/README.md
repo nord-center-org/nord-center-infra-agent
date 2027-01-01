@@ -342,7 +342,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E313 | Guitar hero (Fire Pick) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E314 | Guitar hero (Fire Pick) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E315 | Fechar lote 5 | frontend | planejada | — | — | — | — |
-| E316 | Duelo ao Meio-Dia — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E316 | Duelo ao Meio-Dia — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e316-duelo-base` | — | 2027-01-01 |
 | E317 | Duelo ao Meio-Dia — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E318 | Duelo ao Meio-Dia — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E319 | Duelo ao Meio-Dia — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
