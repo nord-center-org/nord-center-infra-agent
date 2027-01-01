@@ -1,0 +1,18 @@
+✔ trivyignore exige justificativa e validade de até 30 dias (1365.874509ms)
+✔ uso errado sai com 2 (328.064671ms)
+ℹ tests 2165
+ℹ suites 3
+ℹ pass 2165
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77967.13101
+app=0
+node=0
+final-lint=0
+final-suite=0
+browser=0
+
+Rebase em Develop 0d81522d688a2b4b7d26c8157079e9820f844770: ℹ tests 2171 ℹ pass 2171 ℹ fail 0 
+TSC app 0, node 0, lint 0 (harness temporários fora do checkout).
