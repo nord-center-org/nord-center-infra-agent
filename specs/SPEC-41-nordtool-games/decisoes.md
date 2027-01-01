@@ -323,3 +323,7 @@ Reserva #845, FE #680 squash `9ca19b4829ac5aaf1a36b80fad1b381eec38a343`, CD53196
 ## Registro de execução E316 — Duelo ao Meio-Dia (01/01/2027, 18h03 BRT)
 
 Reserva #856, diagnóstico #857 `ba9fdd8b74ab4376e8894eba161fe808f6b637d5`. Jogo fictício mantido oculto e regras P2 congeladas. 17 focais/catálogo, 60 partidas/replays, 65.743 passos, oito Chromium e quatro finais motor. HUD corta retrato, nomes P1/P2 e dados futuros no quadro; E317 UI, E322 autoridade e E323 dispositivo físico. [Provas](contexto/e316-duelo-base.md). Sem alteração de simulação ou vitrine.
+
+## Registro de execução E308 — Fire Pick (01/01/2027, 18h11 BRT)
+
+Reserva #851, FE #681 squash `5821f5df8264baca85976ef77b44ce5150d95dc7`, CD53199072041 seis verdes; infra #860 `0b0d331b941fc8597471b40ff55d2ff5e8497b79`. Solo explícito, nomes e sustentação com grau original, zero conflitos efetivos, telefone próprio sem slot. Regras/modos/partitura e áudio preservados. 2164/2164 UTC, 81 partidas/replays, 8 Chromium; paridade 3641/3641 isolada. [Provas](contexto/e308-firepick-jogo.md). E313/E314 rede/latência e físico separados.
