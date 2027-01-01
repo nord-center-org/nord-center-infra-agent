@@ -287,7 +287,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E258 | Truco — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E259 | Dominó — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e259-domino-base` | [nord-center-infra-agent#797](https://github.com/nord-center-org/nord-center-infra-agent/pull/797) | 2027-01-01 |
 | E260 | Dominó — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e260-domino-jogo` | [nord-tool-frontend#665](https://github.com/nord-center-org/nord-tool-frontend/pull/665), [nord-tool-frontend#667](https://github.com/nord-center-org/nord-tool-frontend/pull/667), [nord-center-infra-agent#809](https://github.com/nord-center-org/nord-center-infra-agent/pull/809), [nord-center-infra-agent#812](https://github.com/nord-center-org/nord-center-infra-agent/pull/812) | 2027-01-01 |
-| E261 | Dominó — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E261 | Dominó — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e261-domino-luz` | — | 2027-01-01 |
 | E262 | Dominó — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E263 | Dominó — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E264 | Dominó — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
