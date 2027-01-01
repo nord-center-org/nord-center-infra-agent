@@ -343,3 +343,7 @@ Reserva #867, FE #686 squash `670e6f26d658d55be95d372d7d708be1c0bbc5fb`, CD53206
 ## Registro de execução E333 — Inventário e interface comum de emulação (01/01/2027, 19h21 BRT)
 
 Reserva #872, FE #687 squash `351779f02aa2a805c6815021210d0b2f9d32a629`, CD53207409901 seis verdes, infra #880 `5119ec2cd0d953fd3826a1006355a5476a8dc8dd`. Inventário e CTA comum Jogar agora; SNES até cinco vagas condicionais ao cartucho, PS2 anuncia uma pela interface atual. 14 focais, 7 provas reais WASM sintéticas, 16 Chromium simulados, 2187/2187 UTC, paridade 3650/3650 isolada. [Provas](contexto/e333-inventario-emulacao.md). Não afirmar sala real, boot PS2 nem dispositivo físico; E334/E335/E338 separados.
+
+## Registro de execução E342 — QA automatizado (01/01/2027, 19h29 BRT)
+
+Reserva #875, FE #688 squash `b2ccc416d390bfb9a55f5bd2377cb53c84e655ef`, CD53208507422 seis verdes, infra #883 `9a9da0bed02be73c282ba2f5d2e76224fa85a5b2`. 33 jogos com regressões dedicadas registradas, 23 núcleos no replay comum (17 novos), validação de invariantes, manifesto e dependências do pipeline. 20 focais, 2207/2207 UTC TSC/lint0; paridade isolada 3670/3670. [Provas](contexto/e342-qa-automatizado.md). Sem alterar regras ou gates; rede/carga/hardware e paridade integral separados.
