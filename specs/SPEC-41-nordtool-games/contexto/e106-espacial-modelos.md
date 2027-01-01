@@ -18,3 +18,7 @@ Aceite formal depende de E104/E105, revisão/merge autorizado, Develop e valida�
 ## Recuperação para promoção parcial — 31/12 21h05 BRT
 
 CenaSpaceRun.ts da E106 recuperada exatamente (blob `ca37a7006e760d24536e3f5db958d40cca906935`), sobre o blob E105 `c251d7b22745515b41f6979b51e11c695b842e7c` já integrado em `e0eab1fe9bcb64518aab91f75342b4adf4936a4b`. O candidato integral #556 não alterou o blob inicial da E104; não se altera seu pin. Promoção somente após CD anterior, CI e revisão exata, mantendo E106 parcial até E105/aceites finais. Capturas e procedência acima foram preservadas, nenhuma nova imagem externa.
+
+## Publicação parcial — 31/12 21h17 BRT
+
+FE #577 head `93ebec28ee0faea558aa42573bf795adf7f9d234`, Pipeline 53059481687, Documentação 53059481647, Limite 53059481643 e Codex exatos verdes. Squash `ea289c5b9eea53d692c54cdb7dcce321f9113175`; Pipeline push 53060209018 completo verde, CD Railway. Lote de materiais e modelos publicado, sem alteração de regra ou física. E106 segue em andamento por dependência/aceite físico; não contabilizar oficialmente como concluída.
