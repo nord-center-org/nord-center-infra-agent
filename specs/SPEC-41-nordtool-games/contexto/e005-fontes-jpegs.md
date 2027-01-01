@@ -40,3 +40,7 @@ Revisão de origem em 31/12/2026. 25 capas e o selo Nord Edition vieram de anexo
 Origem identificada é diagnóstico, não autorização de distribuição nem conclusão. Caps aprovadas permanecem intocadas. Não reproduzir ou copiar material de terceiros. Fallback, cache por hash e prova de qualidade/orçamento por consumidor precisam de validação; modo estrito continua recusando este manifesto.
 
 FE candidato `6cf8e7bb42fcb79edabdac5fecbbb846402d8683` sobre Develop `6d2f94c` (após #590). Apenas metadados, manifest 48/48 origem identificada, nenhum comprovado. Os 30 JPEGs com transformação têm MAE de 0,742–2,248/255 e segundo melhor ≥30,058/255; variante Overcooked rejeitada não correspondeu (MAE 89,068), versão original correspondeu 1,782. Dois arquivos fonte exatos (NordEdition e JPG legado); capa/selo Wilddraw recentes conferidos no lote 2. Acesso só aos anexos/arte do projeto, não versionar originais privados. Revalidar catálogo e CI/CD antes merge. Sem conclusão oficial E005, direitos/cache/prova ainda pendentes.
+
+
+## Integração verificada
+Frontend #591 mesclado em Develop (`2adb281afa7ecb914a572a41552a0c238965637e`), CI e revisão Codex exata verdes; pipeline de push [53073311288](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53073311288), seis jobs concluídos com sucesso, inclusive CD Railway. Origem identificada não equivale a direitos comprovados; não concluir E005.
