@@ -777,6 +777,8 @@ Gravação curta da tela em MP4 ou GIF.
 
 **Plano da entrega (01/01, zzNICK):** Ferramentas → Gravação de tela grava a tela, uma janela ou uma aba pelo seletor do sistema (Exe e Web; o Android não oferece esse seletor ao app), em vídeo de até 5 minutos, com ou sem o som da tela, ou em GIF de até 20 segundos. O vídeo sai em MP4 onde o navegador grava MP4 e em WebM nos outros; o GIF é montado no próprio aparelho, a 8 quadros por segundo e até 480 de largura, sem biblioteca nem motor externo. Nada é enviado: a gravação fica no aparelho até o download, e o `arq.escrever` fica só nesse arquivo novo. A conversão para MP4 de um WebM e a gravação mais longa, com webcam e cenas, ficam na E073 e na E075.
 
+**Entrega (01/01, zzNICK):** frontend #646, mesclado (squash `1861684`) com CI e Codex verdes. Ferramentas → Gravação de tela grava a tela, uma janela ou uma aba em vídeo de até 5 minutos (MP4 onde o navegador grava MP4, WebM nos outros, com ou sem o som) ou em GIF de até 20 segundos, montado no aparelho a 8 quadros por segundo e até 480 de largura. Para sozinha no limite e quando o compartilhamento termina. O teste de gravação no Exe do PC segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E042 — Fixar janela no topo com atalho

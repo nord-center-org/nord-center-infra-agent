@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 26%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 27%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -63,7 +63,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E038 | OCR de tela para o clipboard ou uma nota, sem internet | frontend | planejada | — | — | — | — |
 | E039 | Captura de região ou janela com anotação | frontend | concluida | zzNICK | `feature-spec-40-e039-captura-anotada` | [nord-tool-frontend#645](https://github.com/nord-center-org/nord-tool-frontend/pull/645) | 2027-01-01 |
 | E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | planejada | — | — | — | — |
-| E041 | Gravação curta da tela em MP4 ou GIF | frontend | em-andamento | zzNICK | `feature-spec-40-e041-gravacao-tela` | — | 2027-01-01 |
+| E041 | Gravação curta da tela em MP4 ou GIF | frontend | concluida | zzNICK | `feature-spec-40-e041-gravacao-tela` | [nord-tool-frontend#646](https://github.com/nord-center-org/nord-tool-frontend/pull/646) | 2027-01-01 |
 | E042 | Fixar janela no topo com atalho | frontend | concluida | zzNICK | `feature-spec-40-e042-fixar-topo` | [nord-tool-frontend#616](https://github.com/nord-center-org/nord-tool-frontend/pull/616) | 2027-01-01 |
 | E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | planejada | — | — | — | — |
 | E044 | Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows… | frontend | planejada | — | — | — | — |
