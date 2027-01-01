@@ -71,7 +71,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E046 | Papel de parede animado que pausa em jogo e na bateria, em vários monitores | frontend | planejada | — | — | — | — |
 | E047 | Widgets na área de trabalho: relógio, clima e monitores | frontend | em-andamento | zzNICK | `feature-spec-40-e047-widgets` | — | 2027-01-01 |
 | E048 | Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto… | frontend | em-andamento | zzNICK | `feature-spec-40-e048-perfis` | — | 2027-01-01 |
-| E049 | Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e… | frontend | planejada | — | — | — | — |
+| E049 | Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e… | frontend | em-andamento | zzNICK | `feature-spec-40-e049-projetos` | — | 2027-01-01 |
 | E050 | Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo | frontend | em-andamento | zzNICK | `feature-spec-40-e050-launcher` | — | 2027-01-01 |
 | E051 | Painel de hardware com CPU, memória, placa e GPU | frontend | concluida | zzNICK | `feature-spec-40-e051-painel-hardware` | [nord-tool-frontend#609](https://github.com/nord-center-org/nord-tool-frontend/pull/609) | 2027-01-01 |
 | E052 | Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | frontend | planejada | — | — | — | — |
@@ -135,6 +135,6 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E110 | IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso | frontend | planejada | — | — | — | — |
 | E111 | Painéis de integração: Defender, cofre de senhas e contas conectadas | frontend | concluida | zzNICK | `feature-spec-40-e111-integracoes` | [nord-tool-frontend#666](https://github.com/nord-center-org/nord-tool-frontend/pull/666), [nord-tool-frontend#668](https://github.com/nord-center-org/nord-tool-frontend/pull/668) | 2027-01-01 |
 | E112 | Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | frontend | planejada | — | — | — | — |
-| E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | frontend | planejada | — | — | — | — |
+| E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | frontend | em-andamento | zzNICK | `docs-spec-40-e113-so-nordtool` | — | 2027-01-01 |
 | E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | frontend (Apk) | planejada | — | — | — | — |
 | E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | frontend | em-andamento | zzNICK | `feature-spec-40-e115-offline` | — | 2027-01-01 |
