@@ -1,0 +1,22 @@
+✔ feixes distintos por mar, contínuos, determinísticos e com orçamento fixo (2.368682ms)
+✔ nomes reais, homônimos, info de tensão e oxigênio (2.564941ms)
+✔ oito rótulos aglomerados cabem sem sobrepor HUD e faixa (8.037285ms)
+✔ orçamento de mensagens agrega duplicatas e protege aviso crítico (0.749943ms)
+✔ pescaria: peixe no anzol fica fisgado; puxar com calma traz o peixe e dá os pontos (3.471584ms)
+✔ pescaria: puxar sem parar enquanto o peixe briga arrebenta a linha; largar a linha deixa escapar (7.989625ms)
+✔ mergulho: oxigênio acaba no fundo e enche na superfície; tesouro vira carga e só pontua entregue (13.725257ms)
+✔ mergulho: o arpão caça o peixe (atum leva 2) e vira carga (2.398295ms)
+✔ só bots, de 1 a 8, nos dois modos: pontuam e a partida acaba no tempo (620.3554ms)
+✔ linha se liga ao peixe na mesma fisgada, sem lag no anzol; barco raso respeita fundo (0.656515ms)
+✔ peixes inicializados ou atraídos não passam pelo fundo (1.440928ms)
+✔ eixos contínuos em ambos modos, inválidos neutros e diagonal limitada (0.788128ms)
+✔ impulso custa ar uma vez, decai mesmo com B segurado e carga limita velocidade (1.08207ms)
+✔ dano fatal afoga na mesma atualização, perde carga e encerra arpões antigos (0.481728ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 939.389007

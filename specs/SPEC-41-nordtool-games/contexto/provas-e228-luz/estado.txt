@@ -1,0 +1,12 @@
+abissal-desktop-2d.json idêntico
+abissal-desktop-gpu.json idêntico
+abissal-mobile-2d.json idêntico
+abissal-mobile-gpu.json idêntico
+entardecer-desktop-2d.json idêntico
+entardecer-desktop-gpu.json idêntico
+entardecer-mobile-2d.json idêntico
+entardecer-mobile-gpu.json idêntico
+tropical-desktop-2d.json idêntico
+tropical-desktop-gpu.json idêntico
+tropical-mobile-2d.json idêntico
+tropical-mobile-gpu.json idêntico

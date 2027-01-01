@@ -1,0 +1,3 @@
+baixa 518940 1998375 baixa
+alta 1129156 1998375 alta
+estados iguais, sem FPS físico
