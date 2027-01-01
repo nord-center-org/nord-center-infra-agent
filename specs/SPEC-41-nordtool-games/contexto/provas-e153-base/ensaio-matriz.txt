@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {novaPartida,passo,ENTRADA_VAZIA,type Modo,type Bioma,type Estado} from "./src/react-app/utils/games/bombas.ts";
+import {novaCampanha,passoCampanha,entrarCampanha,ETAPAS_CAMPANHA} from "./src/react-app/utils/games/campanhaBombas.ts";
+import {serializar} from "./src/react-app/utils/games/espelho.ts";
+import {createHash} from "node:crypto";
+const hash=(v:unknown)=>createHash("sha256").update(JSON.stringify(serializar(v))).digest("hex");
+let total=0,encerradas=0,soloVitorias=0,soloDerrotas=0,explosoes=0,caixas=0,mortes=0;
+function finite(e:Estado){assert.ok(e.jogadores.every(j=>Number.isFinite(j.x)&&Number.isFinite(j.y)&&Number.isFinite(j.alvoX)&&Number.isFinite(j.alvoY)));assert.equal(e.grade.length,e.largura*e.altura);}
+for(const bioma of ["fabrica","gelo","vulcao"] as Bioma[])for(const modo of ["sobrevivencia","times","moedas"] as Modo[])for(const n of [1,4,8]){
+ const e=novaPartida({modo,bioma,semente:1945,jogadores:Array.from({length:n},(_,i)=>({nome:"QA "+(i+1),bot:"medio" as const}))});
+ let xp=0,cb=0,de=0;
+ const cap=e.duracao+600;
+ for(let t=0;t<cap&&!e.terminado;t++){passo(e,[]);finite(e);for(const ev of e.eventos){if(ev.tipo==="explosao")xp++;else if(ev.tipo==="caixa")cb++;else if(ev.tipo==="morte")de++;}}
+ ++total;if(e.terminado)encerradas++;if(n===1)(e.vencedor===0?soloVitorias++:soloDerrotas++);explosoes+=xp;caixas+=cb;mortes+=de;
+ console.log(bioma,modo,n,JSON.stringify({terminado:e.terminado,passos:e.passo,vencedor:e.vencedor,time:e.timeVencedor,explosoes:xp,caixas:cb,mortes:de,moedas:e.jogadores.map(j=>j.moedas),hash:hash(e).slice(0,12)}));
+}
+console.log("TOTAL",JSON.stringify({total,encerradas,soloVitorias,soloDerrotas,explosoes,caixas,mortes}));
+const replay=()=>{const e=novaPartida({modo:"sobrevivencia",bioma:"fabrica",semente:2026,jogadores:Array.from({length:8},(_,i)=>({nome:"QA "+(i+1),bot:"medio" as const}))});for(let i=0;i<3600&&!e.terminado;i++)passo(e,[]);return hash(e);};
+const r1=replay(),r2=replay();assert.equal(r1,r2);console.log("replay3600",r1);
+const camp=novaCampanha(Array.from({length:8},(_,i)=>"QA "+(i+1)),[0],0,1945);
+const c=camp.campanha!;let tipoChefes=0,transicoes=0;
+const antesVida=c.vidas;assert.ok(entrarCampanha(camp,1));assert.equal(c.vidas,antesVida-1);
+for(let i=0;i<9;i++){
+ assert.equal(c.etapa,i);assert.equal(camp.bioma,ETAPAS_CAMPANHA[i].bioma);assert.equal(c.inimigos.length,ETAPAS_CAMPANHA[i].quantidade);
+ const chefes=c.inimigos.filter(o=>o.tipo==="chefe");if(i%3===2){assert.equal(chefes.length,1);assert.equal(chefes[0].aspecto,Math.floor(i/3));tipoChefes++;}else assert.equal(chefes.length,0);
+ const portal=c.saida;console.log("campanha fixture",i+1,camp.bioma,"inimigos",c.inimigos.length,"chefe",chefes[0]?.aspecto??"-","vida",chefes[0]?.vida??"-");
+ c.inimigos.forEach(o=>o.vida=0);camp.jogadores[0].x=camp.jogadores[0].alvoX=portal.x;camp.jogadores[0].y=camp.jogadores[0].alvoY=portal.y;
+ passoCampanha(camp,Array.from({length:8},()=>ENTRADA_VAZIA));
+ if(i<8){assert.ok(c.transicaoEm);for(let t=0;t<121&&c.etapa===i;t++)passoCampanha(camp,[]);assert.equal(c.etapa,i+1);transicoes++;}
+}
+assert.equal(tipoChefes,3);assert.equal(transicoes,8);assert.ok(camp.terminado&&camp.vencedor!==null);console.log("campanha 9/9 montadas, 3/3 chefes, 8/8 portais, entrada consumiu 1 vida e vitória sintética; não vitória natural");
