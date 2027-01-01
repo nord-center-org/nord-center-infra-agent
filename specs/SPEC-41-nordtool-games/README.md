@@ -363,12 +363,12 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E334 | SNES | frontend | em-andamento | Bento | `feature-spec-41-e334-snes` | — | 2027-01-01 |
 | E335 | PS2 | frontend | em-andamento | Bento | `feature-spec-41-e335-ps2` | — | 2027-01-01 |
 | E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
-| E337 | Coop e online na emulação | frontend | planejada | — | — | — | — |
+| E337 | Coop e online na emulação | frontend | em-andamento | Bento | `feature-spec-41-e337-emulacao-online` | — | 2027-01-01 |
 | E338 | Aceite de emulação | frontend | planejada | — | — | — | — |
 | E339 | Telemetria com consentimento | backend, frontend | planejada | — | — | — | — |
 | E340 | Peso e carga | frontend | planejada | — | — | — | — |
 | E341 | Teste de carga das salas | backend, frontend | planejada | — | — | — | — |
-| E342 | QA automatizado | frontend | em-andamento | Bento | `feature-spec-41-e342-qa-automatizado` | — | 2027-01-01 |
+| E342 | QA automatizado | frontend | concluida | Bento | `feature-spec-41-e342-qa-automatizado` | [nord-tool-frontend#688](https://github.com/nord-center-org/nord-tool-frontend/pull/688), [nord-center-infra-agent#883](https://github.com/nord-center-org/nord-center-infra-agent/pull/883) | 2027-01-01 |
 | E343 | Playtest físico | frontend | planejada | — | — | — | — |
 | E344 | Validação visual e acessibilidade | frontend | planejada | — | — | — | — |
 | E345 | Revisão de marcas | infra | planejada | — | — | — | — |
