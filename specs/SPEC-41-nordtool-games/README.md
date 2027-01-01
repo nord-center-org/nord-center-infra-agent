@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 18%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 19%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -334,7 +334,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E305 | Arkanoid (Quebra-blocos) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E306 | Arkanoid (Quebra-blocos) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E307 | Guitar hero (Fire Pick) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e307-firepick-base` | [nord-center-infra-agent#849](https://github.com/nord-center-org/nord-center-infra-agent/pull/849) | 2027-01-01 |
-| E308 | Guitar hero (Fire Pick) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e308-firepick-jogo` | — | 2027-01-01 |
+| E308 | Guitar hero (Fire Pick) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e308-firepick-jogo` | [nord-tool-frontend#681](https://github.com/nord-center-org/nord-tool-frontend/pull/681), [nord-center-infra-agent#860](https://github.com/nord-center-org/nord-center-infra-agent/pull/860) | 2027-01-01 |
 | E309 | Guitar hero (Fire Pick) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E310 | Guitar hero (Fire Pick) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E311 | Guitar hero (Fire Pick) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
@@ -350,8 +350,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E321 | Duelo ao Meio-Dia — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E322 | Duelo ao Meio-Dia — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E323 | Duelo ao Meio-Dia — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E324 | Relíquias do Vórtice — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
-| E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E324 | Relíquias do Vórtice — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e324-reliquias-base` | [nord-center-infra-agent#865](https://github.com/nord-center-org/nord-center-infra-agent/pull/865) | 2027-01-01 |
+| E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e325-reliquias-jogo` | — | 2027-01-01 |
 | E326 | Relíquias do Vórtice — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E327 | Relíquias do Vórtice — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E328 | Relíquias do Vórtice — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |

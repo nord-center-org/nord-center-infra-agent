@@ -13,3 +13,6 @@ node=0
 final-lint=0
 final-suite=0
 browser=0
+
+Rebase em Develop 0d81522d688a2b4b7d26c8157079e9820f844770: ℹ tests 2171 ℹ pass 2171 ℹ fail 0 
+TSC app 0, node 0, lint 0 (harness temporários fora do checkout).

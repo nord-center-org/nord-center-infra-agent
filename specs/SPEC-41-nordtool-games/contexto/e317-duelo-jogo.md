@@ -1,6 +1,6 @@
-# E317 — Duelo ao Meio-Dia: HUD responsivo (candidato)
+# E317 — Duelo ao Meio-Dia: HUD responsivo (publicado)
 
-Reserva #859 squash `c6c18d3ce081520777f084d92771f8b15434ed57`. FE candidato head `e9d4eead1cca4c10ca0a2bec35da9e0baf1eca8f`, árvore `f34aa1b6be4585f2ef6abca342e5eb129c16b199`, base `5821f5df8264baca85976ef77b44ce5150d95dc7`. Aguardar CI/revisão e publicação.
+Reserva #859 squash `c6c18d3ce081520777f084d92771f8b15434ed57`. FE candidato rebase head `f2bbaaac60e9d52683bbf8dd6f3af6967dd50583`, árvore `5433765a6060882919a2d4bebc0549c24185163f`, base `0d81522d688a2b4b7d26c8157079e9820f844770`. Rebase preserva Clipboard da SPEC-40, os três blobs de jogo idênticos; 2171/2171 UTC, TSC app/node/lint0. CI e Codex exatos verdes, squash `67a62a1cc0b8c242ea60bc8271a7761e201dadb9` com árvore idêntica, CD53202508994 seis jobs verdes (Railway confirmado).
 
 **Somente interface de jogo fictício.** Nome real, aviso central com largura limitada e fonte adaptada, indicador lateral de controle abstrato em HUD contrastado fora da transformação da cena, placar em espaço seguro; avatares e fila de espectadores dimensionados para retrato. A tela de celular fica legível sem cortar texto nem personagens. Espelho privado recebe quadro mas não simula nem oferece slot; dados futuros e autoridade continuam E322. Nenhuma alteração em simulação, sinais, regras, vento, empate, controles, armas ou vitrine. O jogo permanece oculto; sem anúncio público em Novidades. P2 preservado. Os componentes MolduraPartida e TelaEspelho já observam resize e chamam motor.redimensionar; o ensaio confirma resposta explícita do motor sem duplicar observadores.
 
