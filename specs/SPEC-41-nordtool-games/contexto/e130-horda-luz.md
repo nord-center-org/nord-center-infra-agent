@@ -40,4 +40,4 @@ alta [{'clima': None, 'qualidade': None, 'pixels': 955000}, {'clima': 'Bruma de 
 2/2 perfis explícitos, estado igual, zero pageerror
 ```
 
-Suíte final 1898/1898 UTC, `tsc -b` e lint focais verdes na árvore atual (referência E137 já integrada); 4 blobs locais/remotos idênticos. Pendente CI/Codex/CD e os FPS dos três aparelhos físicos. Capturas não representam modelos finais; ainda há superfícies/figuras geométricas e identidade arquitetônica a refinar em E131, sem prometer acabamento final. 
+Suíte final 1898/1898 UTC, `tsc -b` e lint focais verdes na árvore atual (referência E137 já integrada); 4 blobs locais/remotos idênticos. FE [#601](https://github.com/nord-center-org/nord-tool-frontend/pull/601) integrado em `5f7688ee8f8038ac64304ba24da172115e8597d3`, CI/Codex exatos verdes e CD Railway [53084926100](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53084926100) seis jobs verdes. Quatro blobs integrados iguais aos validados. Pendente medir FPS nos três aparelhos físicos. Capturas não representam modelos finais; ainda há superfícies/figuras geométricas e identidade arquitetônica a refinar em E131, sem prometer acabamento final. 
