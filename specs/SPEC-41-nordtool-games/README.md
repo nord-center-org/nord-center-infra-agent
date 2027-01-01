@@ -375,7 +375,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E346 | Release seguro | frontend, infra | planejada | — | — | — | — |
 | E347 | Lançamento da demo | frontend | planejada | — | — | — | — |
 | E348 | Operação contínua | frontend | planejada | — | — | — | — |
-| E349 | Prova de necessidade e escolha (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
+| E349 | Prova de necessidade e escolha (Godot) | Godot (novo), frontend | em-andamento | Bento | `feature-spec-41-e349-godot-condicional` | — | 2027-01-01 |
 | E350 | Protótipo no PC Lugia (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
 | E351 | Ponte com a sala (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
 | E352 | Linha de produção de modelos (Godot) | Godot (novo), frontend | planejada | — | — | — | — |

@@ -2,7 +2,7 @@
 
 <!-- Gerado por scripts/specs/games-aceites.mjs a partir da ficha, plano, matriz e aceites-dados.json. Não editar à mão. -->
 
-**75/353 etapas concluídas** · 75 em andamento · 0 descartadas (353 cadastradas).
+**75/353 etapas concluídas** · 76 em andamento · 0 descartadas (353 cadastradas).
 
 A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livres são históricos e datados; o status atual vem da ficha. Evidência parcial não conta como etapa final; PR de reserva, teste simulado ou candidato local não é publicação. Dependências, critérios e rollback previsto não significam rollback executado. A [matriz E007](../../features/games/inventario-33-jogos.md) liga nomes aos IDs estáveis.
 
@@ -358,7 +358,7 @@ A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livr
 | E346 | Release seguro | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: develop com smoke real; produção só com autorização separada. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E347 | Lançamento da demo | Fase 8 | plataforma | planejada | Não reservado | P10 | Sem PR concluído | Critério: demo no ar (decisão do Nicolas sobre pronto). | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E348 | Operação contínua | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: regressão em jogo publicado reabre a etapa. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
-| E349 | Prova de necessidade e escolha (Godot) | Fase 9 | plataforma | planejada | Não reservado | P9 | Sem PR concluído | Critério: relatório com números (decisão do Nicolas). | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
+| E349 | Prova de necessidade e escolha (Godot) | Fase 9 | plataforma | em-andamento | Bento | P9 | Sem PR concluído | Critério: relatório com números (decisão do Nicolas). | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E350 | Protótipo no PC Lugia (Godot) | Fase 9 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: roda no PC Lugia. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E351 | Ponte com a sala (Godot) | Fase 9 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: celulares da sala viram os controles. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E352 | Linha de produção de modelos (Godot) | Fase 9 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: só depois da decisão da etapa 3. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
