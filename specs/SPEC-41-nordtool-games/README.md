@@ -302,7 +302,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E273 | Banco imobiliário (New Business) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E274 | Banco imobiliário (New Business) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E275 | Naval war — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e275-naval-base` | [nord-center-infra-agent#814](https://github.com/nord-center-org/nord-center-infra-agent/pull/814) | 2027-01-01 |
-| E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e276-naval-jogo` | — | 2027-01-01 |
 | E277 | Naval war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E278 | Naval war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E279 | Naval war — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
