@@ -188,7 +188,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E159 | Bombas (Bombardeio) — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
 | E160 | Bombas (Bombardeio) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E161 | Splef (Splef Paf) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e161-splef-base` | [nord-center-infra-agent#652](https://github.com/nord-center-org/nord-center-infra-agent/pull/652) | 2027-01-01 |
-| E162 | Splef (Splef Paf) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E162 | Splef (Splef Paf) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e162-splef-jogo` | — | 2027-01-01 |
 | E163 | Splef (Splef Paf) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E164 | Splef (Splef Paf) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E165 | Splef (Splef Paf) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
