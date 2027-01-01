@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import {novaPartidaHex,passoHex,ENTRADA_PARADA,RAIO_JOGADOR,alturaDaCamada,type EstadoHex,type ModoHex} from "./src/react-app/utils/games/hexagonos.ts";
+import {serializar} from "./src/react-app/utils/games/espelho.ts";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado.ts";
+import {codificarEstadoNativo,decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo.ts";
+import {createHash} from "node:crypto";
+const hash=(e:EstadoHex)=>createHash("sha256").update(JSON.stringify([serializar(e),sementeDoRng(e.sortear)])).digest("hex");
+let total=0,encerradas=0,soloVitorias=0,soloDerrotas=0,dash=0,pulo=0,caiu=0,mortes=0,borda=0,empurrao=0;
+for(const modo of ["queda","sumo"] as ModoHex[])for(const n of [1,4,8])for(const seed of [7,1945,2026]){
+ const e=novaPartidaHex({modo,semente:seed,jogadores:Array.from({length:n},(_,i)=>({nome:"QA "+(i+1),bot:"medio" as const}))});
+ let evs={dash:0,pulo:0,caiu:0,morte:0,borda:0,empurrao:0};
+ for(let t=0;t<e.duracao+1&&!e.terminado;t++){passoHex(e,[]);assert.ok(e.jogadores.every(j=>[j.x,j.y,j.z,j.vx,j.vy,j.vz].every(Number.isFinite)));for(const ev of e.eventos)if(ev.tipo in evs)evs[ev.tipo as keyof typeof evs]++;}
+ ++total;if(e.terminado)encerradas++;if(n===1)(e.vencedor===0?soloVitorias++:soloDerrotas++);dash+=evs.dash;pulo+=evs.pulo;caiu+=evs.caiu;mortes+=evs.morte;borda+=evs.borda;empurrao+=evs.empurrao;
+ console.log(modo,n,seed,JSON.stringify({atual:e.modo,pisos:e.pisos.length,camadas:e.camadas,terminado:e.terminado,ticks:e.passo,vencedor:e.vencedor,evs,hash:hash(e).slice(0,12)}));
+}
+console.log("TOTAL",JSON.stringify({total,encerradas,soloVitorias,soloDerrotas,dash,pulo,caiu,mortes,borda,empurrao}));
+const nova=()=>novaPartidaHex({modo:"queda",semente:2049,jogadores:Array.from({length:8},(_,i)=>({nome:"QA "+(i+1),bot:"medio" as const}))});
+const a=nova(),b=nova();for(let t=0;t<1800;t++){passoHex(a,[]);passoHex(b,[]);}assert.equal(hash(a),hash(b));console.log("replay1800",hash(a));
+const c=nova();for(let t=0;t<240;t++)passoHex(c,[]);
+const snap=codificarEstadoNativo(c),rec=decodificarEstadoNativo(snap) as EstadoHex;assert.equal(hash(c),hash(rec));for(let t=0;t<240;t++){passoHex(c,[]);passoHex(rec,[]);}assert.equal(hash(c),hash(rec));console.log("slot RNG 240+240",hash(c),"bytes",snap.length);
+const d=novaPartidaHex({modo:"sumo",semente:1,jogadores:[{nome:"QA1",bot:null},{nome:"QA2",bot:null}]});d.jogadores.forEach(j=>{j.x=0;j.z=0;});passoHex(d,[ENTRADA_PARADA,ENTRADA_PARADA]);const dist=Math.hypot(d.jogadores[0].x-d.jogadores[1].x,d.jogadores[0].z-d.jogadores[1].z);assert.ok(dist>=2*RAIO_JOGADOR-1e-9);console.log("lacuna contato coincidente",dist,"diâmetro esperado",2*RAIO_JOGADOR);
+const f=novaPartidaHex({modo:"queda",semente:1,jogadores:[{nome:"QA1",bot:null},{nome:"QA2",bot:null}]});for(const j of f.jogadores){j.y=alturaDaCamada(f.camadas-1)-11;j.noChao=false;}passoHex(f,[ENTRADA_PARADA,ENTRADA_PARADA]);assert.ok(f.terminado&&f.vencedor===null);console.log("empate simultâneo validado");
