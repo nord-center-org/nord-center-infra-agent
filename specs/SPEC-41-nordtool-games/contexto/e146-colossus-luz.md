@@ -32,4 +32,4 @@ Rush natural 8 bots difíceis seed7: {'transicoes': [{'tipo': 'golem', 'clima': 
 2/2 mudanças naturais de tipo e clima, zero pageerror
 ```
 
-Pendente CI/revisão/CD do candidato frontend. Rollback isolado do PR; não alterar saves/dados. Sem prova física.
+FE [#604](https://github.com/nord-center-org/nord-tool-frontend/pull/604) integrado em `a3da3794131c64743afaaab2a6f9e0da9f422894`, CI/revisão Codex exatas verdes. [CD Railway 53088931384](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53088931384) seis jobs verdes; quatro blobs integrados conferidos idênticos: ArenaBigBoss `b46b141310c4bee81c0b862eab7b17c23a6da6c2`, motorChefao `981a27a3ef4108526ffe9d8b165ead90e3a8da34`, luzColossus `153de525da218eef4f712fdd4d2904221cc65e2a`, chefao.test `b567f26a7baf335d16457abf12dc550c11b5836e`. E146 continua parcial, FPS físico pendente. Rollback isolado do PR; não alterar saves/dados. Sem prova física.
