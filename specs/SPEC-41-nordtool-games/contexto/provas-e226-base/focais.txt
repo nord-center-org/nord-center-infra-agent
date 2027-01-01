@@ -1,0 +1,13 @@
+✔ pescaria: peixe no anzol fica fisgado; puxar com calma traz o peixe e dá os pontos (3.062812ms)
+✔ pescaria: puxar sem parar enquanto o peixe briga arrebenta a linha; largar a linha deixa escapar (6.905181ms)
+✔ mergulho: oxigênio acaba no fundo e enche na superfície; tesouro vira carga e só pontua entregue (8.715022ms)
+✔ mergulho: o arpão caça o peixe (atum leva 2) e vira carga (1.130672ms)
+✔ só bots, de 1 a 8, nos dois modos: pontuam e a partida acaba no tempo (708.102884ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1002.711437

@@ -1,0 +1,5 @@
+100644 blob 0ba9eafd5b5796a80f269639f3327dce694e3eb7	src/react-app/components/games/jogos/pescaria/CenaDeepFishing.ts
+100644 blob 0e8798a566fcc139704ddeb5cdddc2fce21cd76d	src/react-app/components/games/jogos/pescaria/PescariaSubmarino.tsx
+100644 blob 8e3d2c8cf58d031c7b5f207273707797d33f015b	src/react-app/components/games/jogos/pescaria/motorPescaria.ts
+100644 blob 9c5a6e56ee00692843b6c46c798c6d687e264bf5	src/react-app/utils/games/pescaria.test.ts
+100644 blob 67b26f42cb6e97b9c0ea8ff4111fa722b36d07de	src/react-app/utils/games/pescaria.ts
