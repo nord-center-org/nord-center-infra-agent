@@ -1,0 +1,26 @@
+ℹ tests 2226
+ℹ suites 3
+ℹ pass 2226
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40114.30258
+e088-latest-app-status: 0
+e088-latest-node-status: 0
+e088-latest-lint-clean-status: 0
+
+Rebase #694
+ℹ tests 2229
+ℹ suites 3
+ℹ pass 2229
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39824.117126
+e088-rebase2-app-status: 0
+e088-rebase2-node-status: 0
+e088-rebase2-lint-status: 0
+
+CI head49564d4: todos checks requeridos verdes; Codex sem achados. CD53218355120 6/6 verde; Railway164804828352 sucesso.
