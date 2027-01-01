@@ -1,0 +1,32 @@
+import {createHash} from "node:crypto";
+import {criarEstadoBatata,direcaoBotBatata,passoBatata,BATATA_TPS,BATATA_DURACAO,BATATA_DASH_RECARGA,BATATA_TRANSFERENCIA_BLOQUEIO,BATATA_REAPARECE,type EstadoBatata} from "./src/react-app/utils/games/batataQuente.ts";
+import assert from "node:assert/strict";
+const sha=(e:unknown)=>createHash("sha256").update(JSON.stringify(e)).digest("hex");
+const parado={x:0,y:0,dash:false};
+let total=0,transferencias=0,explosoes=0,fins=0,vitorias=0,derrotas=0;
+const ensaio=(seed:number,n:number,d:"facil"|"medio"|"dificil")=>{
+ let e=criarEstadoBatata({semente:seed,bots:Array.from({length:n-1},()=>d)}),tr=0,ex=0,novas=0,dashes=0;
+ const primeiro=e.pavio;assert(primeiro>=7*BATATA_TPS&&primeiro<=11*BATATA_TPS);
+ for(let i=0;i<BATATA_DURACAO&&!e.terminou;i++){
+  // humano sintético: percurso determinístico com aproximação do rival quando portador.
+  const p=e.jogadores[0],alvo=e.portador!==null&&e.portador!==0?e.jogadores[e.portador]:e.jogadores.filter(j=>j.id!==0&&j.vivo).sort((a,b)=>Math.hypot(a.x-p.x,a.y-p.y)-Math.hypot(b.x-p.x,b.y-p.y))[0];
+  const ang=alvo?Math.atan2(alvo.y-p.y,alvo.x-p.x)+(e.portador===0?0:Math.PI):i/90;
+  const entradas=e.jogadores.map(j=>j.id?direcaoBotBatata(e,j.id,e.passo):p.vivo?{x:Math.cos(ang),y:Math.sin(ang),dash:i%130===0}:parado);
+  const ant=e;const r=passoBatata(e,entradas);e=r.estado;
+  assert(e.jogadores.every(j=>Number.isFinite(j.x)&&Number.isFinite(j.y)&&j.x>=.035-1e-9&&j.x<=.965+1e-9&&j.y>=.035-1e-9&&j.y<=.965+1e-9));
+  assert(e.restante>=0&&e.passo===i+1);
+  assert(e.portador===null||e.jogadores[e.portador]?.vivo);
+  dashes+=e.jogadores.filter((j,k)=>j.dashAte!==ant.jogadores[k].dashAte).length;
+  for(const ev of r.eventos){if(ev.tipo==="transferencia"){tr++;assert(e.jogadores[ev.jogador!].protegidoAte===e.passo+BATATA_TRANSFERENCIA_BLOQUEIO);assert(ant.jogadores[ev.jogador!].protegidoAte<=e.passo)}if(ev.tipo==="explosao"){ex++;assert(!e.jogadores[ev.jogador!].vivo)}if(ev.tipo==="nova-batata")novas++;}
+ }
+ assert(e.terminou&&e.passo<=BATATA_DURACAO);
+ return {seed,n,d,ticks:e.passo,pavioInicial:primeiro,transferencias:tr,explosoes:ex,novas,dashes,vencedor:e.vencedor,hash:sha(e)};
+};
+for(const seed of [7,93,2026])for(const n of [1,4,8])for(const d of ["facil","medio","dificil"] as const){const r=ensaio(seed,n,d);assert.deepEqual(r,ensaio(seed,n,d));total++;transferencias+=r.transferencias;explosoes+=r.explosoes;fins++;if(r.vencedor===0)vitorias++;else derrotas++;console.log(JSON.stringify(r))}
+console.log({total,transferencias,explosoes,fins,vitorias,derrotas});
+// Fixtures dirigidas: bloqueio até tick 36, janela de retorno após explosão, dash e término aos 90s.
+let e=criarEstadoBatata({semente:37,bots:[null,null]});e.portador=0;e.pavio=600;Object.assign(e.jogadores[0],{x:.5,y:.5});Object.assign(e.jogadores[1],{x:.55,y:.5});Object.assign(e.jogadores[2],{x:.92,y:.92});
+e=passoBatata(e,[]).estado;assert.equal(e.portador,1);for(let k=0;k<BATATA_TRANSFERENCIA_BLOQUEIO-1;k++){e=passoBatata(e,[]).estado;assert.equal(e.portador,1)}e=passoBatata(e,[]).estado;assert.equal(e.portador,0);
+e.pavio=1;e=passoBatata(e,[]).estado;assert.equal(e.portador,null);assert.equal(e.esperaNova,BATATA_REAPARECE);for(let k=0;k<BATATA_REAPARECE-1;k++){e=passoBatata(e,[]).estado;assert.equal(e.portador,null)}e=passoBatata(e,[]).estado;assert(e.portador!==null&&e.jogadores[e.portador].vivo);
+let f=criarEstadoBatata({semente:7,bots:[null]});f=passoBatata(f,[{x:1,y:0,dash:true}]).estado;assert.equal(f.jogadores[0].dashAte,f.passo+BATATA_DASH_RECARGA);
+console.log("fixtures: antidevolucao 36 ticks, reaparece 120 ticks, dash 120 ticks, 27/27 replays iguais");
