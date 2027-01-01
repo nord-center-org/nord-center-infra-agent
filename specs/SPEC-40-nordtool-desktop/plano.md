@@ -987,6 +987,8 @@ Teste de velocidade do disco com perfis.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `velocidade` (`sistema.ler` e `arq.escrever`) grava um arquivo de teste na pasta `NordTool-teste-velocidade` do disco escolhido. O arquivo é aberto sem o cache do Windows e marcado para sumir ao fechar. O módulo mede a gravação e a leitura em sequência (blocos de 1 MB) e a leitura espalhada em blocos de 4 KB por até 3 segundos, apaga o arquivo e a pasta e registra a ação. São três perfis: Rápido (64 MB), Padrão (256 MB) e Completo (1 GB). O teste só roda se o disco ficar com o dobro do arquivo e mais 2 GB livres, um por vez, depois de uma confirmação na tela. Parte 2: gravação espalhada em 4 KB, várias filas e o histórico dos testes por disco. Como grava no disco, a etapa só fecha depois de uma rodada no PC do Nicolas.
+
 ## E055 — Inventário completo exportável em HTML e CSV
 
 Inventário completo exportável em HTML e CSV.
