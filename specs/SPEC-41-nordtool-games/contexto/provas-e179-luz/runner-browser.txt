@@ -1,0 +1,42 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib,os
+base=os.getenv("BASE","0")=="1";out=Path('/tmp/e179-base' if base else '/tmp/e179-cand');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ def run(profile,n,webgl=True):
+  w,h=(390,844) if profile=='mobile' else (1280,800)
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+  pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1,has_touch=profile=='mobile');errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  if not webgl:pg.add_init_script('''(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...p){return t.startsWith("webgl")?null:f.call(this,t,...p)}})()''')
+  pg.add_init_script('''(()=>{let h=2166136261;for(const c of navigator.userAgent+'|'+Math.max(screen.width,screen.height)+'x'+Math.min(screen.width,screen.height)+'@'+devicePixelRatio){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}localStorage.setItem('nordgames:qualidade:'+(h>>>0).toString(36),JSON.stringify({nivel:'LOWHIGH',manual:true}))})()'''.replace('LOWHIGH','baixa' if profile=='mobile' else 'alta'))
+  if profile=='mobile':pg.emulate_media(reduced_motion='reduce')
+  pg.goto(f'http://127.0.0.1:5199/qa-e177.html?n={n}');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+  init=pg.evaluate('qa.quadro()');pg.evaluate('qa.step(180)');pg.evaluate('qa.draw()');s=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()');assert a['visual']==('3d' if webgl else '2d'),a
+  path=out/f'{profile}-{n}-{"gpu" if webgl else "2d"}.png';pg.screenshot(path=str(path))
+  assert a['rotulos']==str(n) and a['sobreposicoes']=='0' and a['fora']=='0' and a['hud']<=2002000 and a['pixels']<=1132000 and a['glError'] in (None,0),a
+  if not base and webgl: assert a['qualidade']==('baixa' if profile=='mobile' else 'alta'),a
+  for ww,hh in [(844,390),(700,700),(w,h)]:
+   pg.set_viewport_size({'width':ww,'height':hh});pg.evaluate('qa.resize()');assert pg.evaluate('qa.quadro()')==s
+   if not base:
+    z=pg.evaluate('qa.attrs()');assert z['sobreposicoes']=='0' and z['fora']=='0',z
+  if webgl and n==8:
+   pg.evaluate('qa.lose()');pg.wait_for_timeout(350);pg.evaluate('qa.draw()');lost=pg.evaluate('qa.attrs()');assert lost['visual']=='2d' and pg.evaluate('qa.quadro()')==s,lost
+   pg.evaluate('qa.restore()');pg.wait_for_timeout(900);pg.evaluate('qa.draw()');restored=pg.evaluate('qa.attrs()');assert pg.evaluate('qa.quadro()')==s
+   assert restored['visual']=='3d' and restored['glError']==0,restored
+   print('context loss / restore',profile,lost,restored,flush=True)
+  r=pg.evaluate('qa.reload()');assert r=={'ok':True,'igual':True},r
+  if n==8:
+   assert pg.evaluate('qa.fixture()');z=pg.evaluate('qa.attrs()');assert z['visual']==('3d' if webgl else '2d'),z
+   assert z['rotulos']=='8' and z['sobreposicoes']=='0' and z['fora']=='0' and not any('@' in x or x in ('P1','P2') for x in z['textos']),z
+   if not base and webgl:assert int(z['pavio'])>=65 and int(z['faiscas'])==(0 if profile=='mobile' else 10),z
+   fixture=out/f'{profile}-{n}-{"gpu" if webgl else "2d"}-fixture.png';pg.screenshot(path=str(fixture));print('fixture8',profile,webgl,z,flush=True)
+  pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+  print(profile,n,webgl,a,r,'file',hashlib.sha256(path.read_bytes()).hexdigest(),flush=True)
+  (out/f'{profile}-{n}-{"gpu" if webgl else "2d"}.json').write_text(init+'\n'+s)
+  b.close();return init,s
+ for profile in ['mobile','desktop']:
+  for n in [1,4,8]:
+   x=run(profile,n);y=run(profile,n,False);assert x==y
+   if not base:
+    old=Path('/tmp/e179-base')/f'{profile}-{n}-gpu.json';assert '\n'.join(x)==old.read_text()
+   print('GPU/fallback state identical',profile,n,hashlib.sha256(x[1].encode()).hexdigest(),flush=True)

@@ -200,3 +200,15 @@ Reserva #664 e diagnóstico #665 integrado `5c0fd1a58a01f7d23826a829e8ce4262b4c4
 ## Registro de execução E170 — Usurper jogabilidade (01/01/2027, 03h17 BRT)
 
 Reserva #659, FE #607 integrado `278c4fe58c59a4484c97c71bf844a69ddde7cf5c`, CD 53096404139 seis verdes e provas infra #666 `16a4a9c5229df29b2a1fbb210552a069f71f3f19`. P2 preserva Coroa/Pega-Pega/solo; relógio próxima bomba, evento moeda, nomes/rótulos e recuperação WebGL corrigidos. 9 focais, 1918 suíte, 18 partidas idênticas, seis pares Chromium e 4 fixtures com oito rótulos sem sobrepor. Sem atribuir aceite de arte, câmera de pulos, rede ou física. [Provas](contexto/e170-usurper-jogo.md).
+
+## Registro de execução E178 — Hot Potato jogabilidade (01/01/2027, 03h55 BRT)
+
+Reserva #671, FE #612 integrado `b1eb00644d7cb42957a31661fb3b6af41560c41d`, CD 53102722256 seis verdes e provas infra #675 `ad928842923f096ae4aa5cef89679a9574a34951`. P2 preserva Pega-Pega/Copa90s e contato; HUD/nomes e estado de pavio/nova batata, entrada inválida, restauração WebGL e slot corrigidos. 19 focais, 1930 suíte, 27 naturais/replays iguais, seis pares Chromium, 36 resizes e 12 slots. Sem atribuir aceite de rede, física, arte ou câmera E179–184. [Provas](contexto/e178-hotpotato-jogo.md).
+
+## Registro de execução E185 — Parkour base e direção (01/01/2027, 04h16 BRT)
+
+Reserva #679 e diagnóstico #681 integrado `de5230876a517d7828668c899d308499d810b13d`. Base lateral 2.5D e fallback 2D, corrida/Copa/coop, buffer8, coyote6, dash18, checkpoints; 54 naturais/replays, 6 focais, 6 pares Chromium em 1/4/8 vagas. NaN, HUD P1, cap e restauração GPU reproduzidos; discrepâncias da ficha preservadas P2. Cinco blobs idênticos à base/pin e nenhum código executável alterado. [Provas](contexto/e185-parkour-base.md). Rede/física e novas propostas separadas.
+
+## Registro de execução E193 — Street Soccer base e direção (01/01/2027, 04h31 BRT)
+
+Reserva #684 e diagnóstico #686 integrado `da41e7d85caea6717f3b359f044fcb42e998fd29`. P2 preserva Partida/Copa120s/Time Coop, goleiros IA, posse, chute e carrinho, gol de ouro. 54 naturais/replays, 7 focais, 6 pares Chromium GPU/2D. Goleiro do lado errado, NaN, spawn coincidente, nomes P1 e cap reproduzidos; 9 Copa ainda no ouro após180s simulados. Cinco blobs iguais Develop/pin; sem alteração executável. [Provas](contexto/e193-soccer-base.md). Rede e física separadas.

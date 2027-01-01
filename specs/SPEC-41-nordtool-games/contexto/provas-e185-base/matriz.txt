@@ -1,0 +1,64 @@
+{"curso":"templo","modo":"corrida","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"05ebb6986f7a0120564f9abd3132607e145d63387406f51a9a91f5fb345c70b1"}
+{"curso":"templo","modo":"corrida","diff":"facil","n":8,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":17,"hash":"5671131fcf3b11c74fe213dfc00cc80a0dc1fc622178083384a263252d9e3a70"}
+{"curso":"templo","modo":"corrida","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"05ebb6986f7a0120564f9abd3132607e145d63387406f51a9a91f5fb345c70b1"}
+{"curso":"templo","modo":"corrida","diff":"medio","n":8,"ticks":462,"chegaram":3,"vencedor":1,"penal":3,"checks":21,"hash":"d082920f222bbe85a7ea51fa48f0295a297e61e2353f3d81cb2e4638644bc6f8"}
+{"curso":"templo","modo":"corrida","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"05ebb6986f7a0120564f9abd3132607e145d63387406f51a9a91f5fb345c70b1"}
+{"curso":"templo","modo":"corrida","diff":"dificil","n":8,"ticks":355,"chegaram":1,"vencedor":7,"penal":4,"checks":19,"hash":"82e5af1b5cd45fe020cb86bf95278d4eff55b16b9597de663e3babfa6ae67327"}
+{"curso":"templo","modo":"copa","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"009a491cbcfab12444bc8fdfb7adbc0f8353064e2fc1099175a90a914e174d3e"}
+{"curso":"templo","modo":"copa","diff":"facil","n":8,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":17,"hash":"f7d8295abd6577a1700b1aa650885d328c0aee0171ee85dda661323397cc502f"}
+{"curso":"templo","modo":"copa","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"009a491cbcfab12444bc8fdfb7adbc0f8353064e2fc1099175a90a914e174d3e"}
+{"curso":"templo","modo":"copa","diff":"medio","n":8,"ticks":462,"chegaram":3,"vencedor":1,"penal":3,"checks":21,"hash":"146c8193ac7af0353727922ade08017b15980490adf217246e7d7b5fd085d8da"}
+{"curso":"templo","modo":"copa","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"009a491cbcfab12444bc8fdfb7adbc0f8353064e2fc1099175a90a914e174d3e"}
+{"curso":"templo","modo":"copa","diff":"dificil","n":8,"ticks":355,"chegaram":1,"vencedor":7,"penal":4,"checks":19,"hash":"604eb256dc3835ce02c32915a77835d383dd37ea2fe21258dc57006fb543ccd4"}
+{"curso":"templo","modo":"coop","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"75969f4c6b04258d642b4e80cc7b2a9e07f716ba597efd88977636e2c12fd72e"}
+{"curso":"templo","modo":"coop","diff":"facil","n":8,"ticks":592,"chegaram":8,"vencedor":0,"penal":0,"checks":24,"hash":"56f1b65db0df95f7a04e43379916920719db415094f1d817790fc6db96eb15a0"}
+{"curso":"templo","modo":"coop","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"75969f4c6b04258d642b4e80cc7b2a9e07f716ba597efd88977636e2c12fd72e"}
+{"curso":"templo","modo":"coop","diff":"medio","n":8,"ticks":622,"chegaram":8,"vencedor":0,"penal":3,"checks":24,"hash":"b54ec08f93740620f408df058857986478a2525d3f78bedf7a89cc815dcc2ead"}
+{"curso":"templo","modo":"coop","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"75969f4c6b04258d642b4e80cc7b2a9e07f716ba597efd88977636e2c12fd72e"}
+{"curso":"templo","modo":"coop","diff":"dificil","n":8,"ticks":510,"chegaram":8,"vencedor":0,"penal":4,"checks":24,"hash":"7512869400e3641906eed4d5f42c6d9d18e6f69879d11834b66f999537184011"}
+{"curso":"canyon","modo":"corrida","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"127163f8439fc3e04ccea92028b5954ddd2620fa703d7c9e9294594757400b3d"}
+{"curso":"canyon","modo":"corrida","diff":"facil","n":8,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":17,"hash":"fc5174d59b250bf8356d017bd8cd3f9a7f47db2fa9af3f5e13a92ff94a670bad"}
+{"curso":"canyon","modo":"corrida","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"127163f8439fc3e04ccea92028b5954ddd2620fa703d7c9e9294594757400b3d"}
+{"curso":"canyon","modo":"corrida","diff":"medio","n":8,"ticks":462,"chegaram":3,"vencedor":1,"penal":3,"checks":21,"hash":"d1f4e89df4abd17ab2c5a452c27d6bee679e2453ae01e5b397e3caf16b0575d3"}
+{"curso":"canyon","modo":"corrida","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"127163f8439fc3e04ccea92028b5954ddd2620fa703d7c9e9294594757400b3d"}
+{"curso":"canyon","modo":"corrida","diff":"dificil","n":8,"ticks":355,"chegaram":1,"vencedor":7,"penal":4,"checks":19,"hash":"a623fa49f2d8791ff6caadfd1d83f3241d1ece582fa83d2b991ae8b89ec4e28a"}
+{"curso":"canyon","modo":"copa","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"e6909fe604aa85434f14001b2e0024e2ae7b67cde78391c73cad34725faf4d2a"}
+{"curso":"canyon","modo":"copa","diff":"facil","n":8,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":17,"hash":"844643ab6cb3ef52d9eba159d6f7cc454a5354b935a25001d7068b35a72927b8"}
+{"curso":"canyon","modo":"copa","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"e6909fe604aa85434f14001b2e0024e2ae7b67cde78391c73cad34725faf4d2a"}
+{"curso":"canyon","modo":"copa","diff":"medio","n":8,"ticks":462,"chegaram":3,"vencedor":1,"penal":3,"checks":21,"hash":"8139f8c48a622c7a3d2679897da364f853b1ad84f5facfcbea804deec0e8bb72"}
+{"curso":"canyon","modo":"copa","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"e6909fe604aa85434f14001b2e0024e2ae7b67cde78391c73cad34725faf4d2a"}
+{"curso":"canyon","modo":"copa","diff":"dificil","n":8,"ticks":355,"chegaram":1,"vencedor":7,"penal":4,"checks":19,"hash":"dce3b9efd997cfc9787ad10237f0bdb08dd72c0d1ddc51566f28b0fe77e8986e"}
+{"curso":"canyon","modo":"coop","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"002618b8fc23d4e96a15d71845dbde5db86cfa74bbb6931cf01b948fb0c0eea3"}
+{"curso":"canyon","modo":"coop","diff":"facil","n":8,"ticks":592,"chegaram":8,"vencedor":0,"penal":0,"checks":24,"hash":"2c0856cbd1ae45eab22e56b04c6a2d0d74ff477a6831aa3bd8925c9b112312d7"}
+{"curso":"canyon","modo":"coop","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"002618b8fc23d4e96a15d71845dbde5db86cfa74bbb6931cf01b948fb0c0eea3"}
+{"curso":"canyon","modo":"coop","diff":"medio","n":8,"ticks":622,"chegaram":8,"vencedor":0,"penal":3,"checks":24,"hash":"0c5d9f6da3585c661dd4ec9e3af549f1bcf7c0f11c655c6f22b14a7e1610446f"}
+{"curso":"canyon","modo":"coop","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"002618b8fc23d4e96a15d71845dbde5db86cfa74bbb6931cf01b948fb0c0eea3"}
+{"curso":"canyon","modo":"coop","diff":"dificil","n":8,"ticks":510,"chegaram":8,"vencedor":0,"penal":4,"checks":24,"hash":"405ad367af5be3713eb57c11387d455f4caa478f6edf093cbf41aaf68ca8928e"}
+{"curso":"fabrica","modo":"corrida","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"5862aa8b77eddabb404c8b535e5e2064c20ca713fff0ba0d9ea4aeefcaa493b1"}
+{"curso":"fabrica","modo":"corrida","diff":"facil","n":8,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":17,"hash":"a757d6d6479c041486f5ae4255c3ad6656c7436ec6df0b6fdbb930bd6fdfbde0"}
+{"curso":"fabrica","modo":"corrida","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"5862aa8b77eddabb404c8b535e5e2064c20ca713fff0ba0d9ea4aeefcaa493b1"}
+{"curso":"fabrica","modo":"corrida","diff":"medio","n":8,"ticks":462,"chegaram":3,"vencedor":1,"penal":3,"checks":21,"hash":"ab227fb1b8ec004562fe10244711f0ca3fb1c6b7ccf3a5ac471f7f3c2d908e20"}
+{"curso":"fabrica","modo":"corrida","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"5862aa8b77eddabb404c8b535e5e2064c20ca713fff0ba0d9ea4aeefcaa493b1"}
+{"curso":"fabrica","modo":"corrida","diff":"dificil","n":8,"ticks":355,"chegaram":1,"vencedor":7,"penal":4,"checks":19,"hash":"5cf5dfef65c0edcc63139353671ab1c8c0b45dd39892179fc218d47882f4ba58"}
+{"curso":"fabrica","modo":"copa","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"49179befbee32e0f61aea7dd0e20ca4ba469a7f74ace68dc723c2f74f8c3eb83"}
+{"curso":"fabrica","modo":"copa","diff":"facil","n":8,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":17,"hash":"85c46956eabb5315c165d8ed7eb37e19e8f0acd5a26be2bc9f2b14a43b37e6df"}
+{"curso":"fabrica","modo":"copa","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"49179befbee32e0f61aea7dd0e20ca4ba469a7f74ace68dc723c2f74f8c3eb83"}
+{"curso":"fabrica","modo":"copa","diff":"medio","n":8,"ticks":462,"chegaram":3,"vencedor":1,"penal":3,"checks":21,"hash":"e117aa9263d825f28fa2ba6e46f5e11cf2047c55f3326b0482680cb21d4f65d4"}
+{"curso":"fabrica","modo":"copa","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"49179befbee32e0f61aea7dd0e20ca4ba469a7f74ace68dc723c2f74f8c3eb83"}
+{"curso":"fabrica","modo":"copa","diff":"dificil","n":8,"ticks":355,"chegaram":1,"vencedor":7,"penal":4,"checks":19,"hash":"9d4fbf7ea86f81cb5628e95062d13a255160aa661c85ec38e4150eaf38450332"}
+{"curso":"fabrica","modo":"coop","diff":"facil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"76821d975436c4ab89a59cd8a382112ae3ffead29053efa1552c902dd43d6daa"}
+{"curso":"fabrica","modo":"coop","diff":"facil","n":8,"ticks":592,"chegaram":8,"vencedor":0,"penal":0,"checks":24,"hash":"aff2f9cd7a8b61fc608c664b1f81e5c6fd61d6f86d4446cac33f3a90f8d67c7f"}
+{"curso":"fabrica","modo":"coop","diff":"medio","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"76821d975436c4ab89a59cd8a382112ae3ffead29053efa1552c902dd43d6daa"}
+{"curso":"fabrica","modo":"coop","diff":"medio","n":8,"ticks":622,"chegaram":8,"vencedor":0,"penal":3,"checks":24,"hash":"12b622f8f582932c0c398169dc113999b2f58046491837c3c68be8f4463cf9c7"}
+{"curso":"fabrica","modo":"coop","diff":"dificil","n":1,"ticks":464,"chegaram":1,"vencedor":0,"penal":0,"checks":3,"hash":"76821d975436c4ab89a59cd8a382112ae3ffead29053efa1552c902dd43d6daa"}
+{"curso":"fabrica","modo":"coop","diff":"dificil","n":8,"ticks":510,"chegaram":8,"vencedor":0,"penal":4,"checks":24,"hash":"005031b91e339c50cf8ceb558f6e80c491febcc01d3d1b1e5370c87c77e53bcd"}
+fixtures {
+  buffer: 8,
+  coyote: [ true, false ],
+  checkpoint: 0.3,
+  fossoRetorno: 0.10999999999999999,
+  serraAntesCentro: 0.5122,
+  nanReproduzido: true,
+  dashNoChao: 18
+}
+TOTAL 54 replays 54 chegadas 129 penalidades 63 checkpoints 639 maxTicks 622

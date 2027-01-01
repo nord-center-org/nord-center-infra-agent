@@ -785,6 +785,8 @@ Fixar janela no topo com atalho.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano (01/01, zzNICK):** módulo `topo` da ponte com `atalho` e `janelas`. O atalho Win+Ctrl+T fixa ou solta a janela da frente (área de trabalho e barra de tarefas ficam de fora); se outro programa já usa o atalho, a tela avisa. Ferramentas → Fixar no topo lista as janelas fixadas pelo NordTool e solta cada uma. Cada troca entra no registro da ponte. Nada é gravado no programa da janela: ela só fica por cima enquanto aberta ou até ser solta.
+
 ## E043 — Zonas de janela e áreas de trabalho que abrem um conjunto de apps
 
 Zonas de janela e áreas de trabalho que abrem um conjunto de apps.

@@ -1,0 +1,15 @@
+✔ cria dois times em campo responsivo (1.139706ms)
+✔ jogador se aproxima da bola e a recolhe (0.4964ms)
+✔ após 120 segundos, empate na Copa ativa gol de ouro (0.203099ms)
+✔ o gol de ouro encerra ao marcar (0.359429ms)
+✔ coop coloca as vagas humanas no mesmo time contra bots (0.685658ms)
+✔ bot mais próximo pressiona e o companheiro abre opção no lado oposto (1.084174ms)
+✔ CPU fácil e difícil mantêm velocidades distintas; nenhuma mudança na entrada humana (0.387319ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.788974

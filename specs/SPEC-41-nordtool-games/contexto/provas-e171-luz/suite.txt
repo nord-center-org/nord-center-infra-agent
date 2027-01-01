@@ -1,0 +1,8 @@
+ℹ tests 1935
+ℹ pass 1935
+ℹ fail 0
+ℹ skipped 0
+ℹ duration_ms 51312.583301
+TSC: 0
+ESLint: 0
+Instalação CPU: ONNXRUNTIME_NODE_INSTALL=skip (somente binários CUDA adicionais da Nuget indisponíveis; CI padrão não alterado).
