@@ -1577,6 +1577,8 @@ Editor de código leve e abrir o projeto no VS Code.
 
 **Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, em Ferramentas → Editor de código, no Exe, no Web e no Apk: abrir um arquivo de texto ou código de até 5 MB, com números de linha, achar e trocar, recuo com Tab e Shift+Tab, quebra de linha opcional, linha e coluna, e gravar na mesma codificação (UTF-8, UTF-8 com BOM, UTF-16 ou a Windows-1252 dos arquivos antigos) e no mesmo fim de linha em que veio, avisando antes se algum caractere não couber. Grava no próprio arquivo só quando a pessoa manda (o navegador pede a permissão), ou baixa uma cópia. Parte 2, só no Exe: abrir a pasta do projeto no VS Code instalado, com o `processos`.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #653, mesclado (squash `752ec8f`) com CI e Codex verdes. Ferramentas → Editor de código abre texto e código de até 5 MB, com números de linha, achar e trocar, recuo e linha e coluna, e grava na mesma codificação e fim de linha, no próprio arquivo quando o aparelho deixa ou numa cópia baixada. A etapa segue em andamento até a parte 2. O teste com um .bat e um .ini antigos do PC segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E100 — Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL
