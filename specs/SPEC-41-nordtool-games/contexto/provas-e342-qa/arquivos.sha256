@@ -1,4 +1,4 @@
 74b8b149e54114a2fbc4c894b25c028c9794f100365901bcda3278b9aa819536  .github/workflows/pipeline.yml
-b7faa9b8d64bf558bbf87ea90548334e3484737c708112e21c02ec17e8086ff9  scripts/testar-suite.txt
+065f7352f13c0e255c197550df4796ea0c60759db66e79b0da58c3eeb81614f1  scripts/testar-suite.txt
 55969db9f62391adf85c370014b0d8839c25f287c20d19d946cfdbdb3e32484b  src/react-app/utils/games/qaNordGames.test.ts
 171b3d929719e4befa121224c5534b00b1d35e14099297fd510807a404b1dbda  src/react-app/utils/games/invariantesJogos.test.ts
