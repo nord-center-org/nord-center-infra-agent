@@ -28,3 +28,7 @@ E099 `621a7f6530b745c08bde7d8f04fb9c24840389f0` aplicada em checkout descartáve
 ## Pré-ensaio cumulativo — 31/12 23h07 BRT
 
 FE head `be06bf0bcac4b02dc3be5aad6cc53116ccb4cb44` sobre candidato E005 fallback/cache `423cd6d`; 209 inserções/24 remoções, 8 arquivos. Lista atual preserva quatro testes E005 e adiciona apenas cameraMicro/movimentoMicro; merge-file base73c8d93 / pin53982de, três conflitos históricos idênticos após retirar as duas linhas. 11/11 focais, 1887/1887 suíte UTC e TSC verdes. Revalidar novamente após E005 #592 integrada. A prova visual histórica permanece simulação, não concluir E099 por FPS físico.
+
+
+## Integração verificada
+Frontend #593 mesclado em Develop (`b4b8baf8604378c434b475a4e7b465d4930939dc`), CI e Codex exatos verdes, pipeline de push [53075213468](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53075213468) com seis jobs concluídos, inclusive CD Railway. Árvore candidata validada idêntica ao squash, 1887/1887 suíte UTC. E099 parcial, falta aceite FPS/visibilidade em aparelhos físicos e demais critérios.
