@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 17%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 18%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -64,7 +64,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E039 | Captura de região ou janela com anotação | frontend | planejada | — | — | — | — |
 | E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | planejada | — | — | — | — |
 | E041 | Gravação curta da tela em MP4 ou GIF | frontend | planejada | — | — | — | — |
-| E042 | Fixar janela no topo com atalho | frontend | em-andamento | zzNICK | `feature-spec-40-e042-fixar-topo` | — | 2027-01-01 |
+| E042 | Fixar janela no topo com atalho | frontend | concluida | zzNICK | `feature-spec-40-e042-fixar-topo` | [nord-tool-frontend#616](https://github.com/nord-center-org/nord-tool-frontend/pull/616) | 2027-01-01 |
 | E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | planejada | — | — | — | — |
 | E044 | Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows… | frontend | planejada | — | — | — | — |
 | E045 | Dock própria e grupos de ícones na área de trabalho | frontend | planejada | — | — | — | — |
