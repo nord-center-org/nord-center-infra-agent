@@ -1,0 +1,5 @@
+ℹ tests 2204
+ℹ pass 2204
+ℹ fail 0
+
+TSC app/node/lint0.
