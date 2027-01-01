@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 15%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 16%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -56,7 +56,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E031 | Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | frontend | planejada | — | — | — | — |
 | E032 | Atualizador de programas sobre o WinGet, com prévia | frontend | planejada | — | — | — | — |
 | E033 | Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | frontend | planejada | — | — | — | — |
-| E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | planejada | — | — | — | — |
+| E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | em-andamento | zzNICK | `feature-spec-40-e034-saude-pc` | — | 2027-01-01 |
 | E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | frontend | planejada | — | — | — | — |
 | E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | frontend | planejada | — | — | — | — |
 | E037 | Colar limpo ou formatado e atalhos de texto | frontend | planejada | — | — | — | — |
@@ -77,7 +77,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E052 | Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | frontend | planejada | — | — | — | — |
 | E053 | Saúde SMART dos discos com alerta para fazer backup | frontend | planejada | — | — | — | — |
 | E054 | Teste de velocidade do disco com perfis | frontend | planejada | — | — | — | — |
-| E055 | Inventário completo exportável em HTML e CSV | frontend | em-andamento | zzNICK | `feature-spec-40-e055-inventario` | — | 2027-01-01 |
+| E055 | Inventário completo exportável em HTML e CSV | frontend | concluida | zzNICK | `feature-spec-40-e055-inventario` | [nord-tool-frontend#610](https://github.com/nord-center-org/nord-tool-frontend/pull/610) | 2027-01-01 |
 | E056 | Sobreposição de desempenho e alertas de temperatura | frontend | planejada | — | — | — | — |
 | E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | planejada | — | — | — | — |
 | E058 | Backup versionado e cifrado para HD externo ou NAS, com restauração testada | frontend | planejada | — | — | — | — |
