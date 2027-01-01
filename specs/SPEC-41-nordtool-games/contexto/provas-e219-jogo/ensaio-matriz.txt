@@ -1,0 +1,40 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {BASE,ESTRADA,LARGURA,ALTURA,PONTOS_OBRA,TORRES,VIDA_BASE,novaPartidaDefesa,passoDefesa,precoMelhoria,distEstrada,type EstadoDefesa,type ModoDefesa} from "./src/react-app/utils/games/defesa.ts";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado.ts";
+import {codificarEstadoNativo,decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo.ts";
+const hash=(e:EstadoDefesa)=>createHash("sha256").update(JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)})).digest("hex");
+const P={direcao:null,a:false,b:false} as const;
+const ouroAbate={normal:8,rapido:10,blindado:18,chefe:150};
+const mapa=[];for(let seed=1;seed<=500;seed++){
+ const e=novaPartidaDefesa({modo:"cooperativo",semente:seed,jogadores:[{bot:null}]});
+ for(const c of e.cristais){assert.ok(distEstrada(c.x,c.y)>=1.4);assert.ok(PONTOS_OBRA.every(p=>Math.hypot(p.x-c.x,p.y-c.y)>=1.2));assert.ok(Math.hypot(BASE.x-c.x,BASE.y-c.y)>=2);}
+ assert.equal(hash(e),hash(novaPartidaDefesa({modo:"cooperativo",semente:seed,jogadores:[{bot:null}]})));mapa.push(e.cristais.length);
+}
+assert.deepEqual(ESTRADA.at(-1),BASE);assert.equal(new Set(PONTOS_OBRA.map(p=>p.x+"/"+p.y)).size,PONTOS_OBRA.length);
+console.log("mapa",500,"inícios determinísticos,",mapa.reduce((a,b)=>a+b,0),"cristais fora da estrada/base/obra; 15 pontos únicos");
+function sim(modo:ModoDefesa,dif:"facil"|"medio"|"dificil",n:number,seed:number){
+ const op={modo,semente:seed,jogadores:Array.from({length:n},()=>({bot:dif}))},a=novaPartidaDefesa(op);let coletas=0,abates=0,obras=0,chefes=0,base=0,ouroVerificado=0,duplas=0,tiros=0;
+ for(let k=0;k<60000&&!a.terminado;k++){
+  const prev=a.ouro,fase=a.fase;passoDefesa(a,[]);assert.ok(a.ouro>=0&&a.vidaBase>=0&&a.vidaBase<=VIDA_BASE);
+  assert.equal(new Set(a.torres.map(x=>x.ponto)).size,a.torres.length);assert.ok(a.torres.every(x=>x.nivel>=1&&x.nivel<=3));
+  assert.ok(a.jogadores.every(x=>Number.isFinite(x.x)&&Number.isFinite(x.y)&&x.x>=.4&&x.x<=LARGURA-.4&&x.y>=.4&&x.y<=ALTURA-.4));
+  assert.ok(a.inimigos.every(x=>Number.isFinite(x.x)&&Number.isFinite(x.y)&&x.hp>0&&x.trecho>=0&&x.trecho<ESTRADA.length-1));
+  let delta=0;const pontos=new Set<number>();for(const ev of a.eventos){
+   if(ev.tipo==="abate"){delta+=ouroAbate[ev.inimigo];abates++;if(ev.inimigo==="chefe")chefes++;}
+   if(ev.tipo==="coleta"){delta+=ev.valor;coletas++;}
+   if(ev.tipo==="obra"){delta-=ev.nivel===1?TORRES[ev.torre].preco:precoMelhoria(ev.nivel-1);obras++;if(pontos.has(ev.ponto))duplas++;pontos.add(ev.ponto);}
+   if(ev.tipo==="base")base++;
+   if(ev.tipo==="tiro")tiros++;
+  }
+  if(fase==="onda"&&(a.fase==="intervalo"||a.venceram))delta+=40+a.onda*10;
+  assert.equal(a.ouro,prev+delta);ouroVerificado++;
+ }
+ const b=novaPartidaDefesa(op);for(let i=0;i<a.passo;i++)passoDefesa(b,[]);assert.equal(hash(a),hash(b));
+ return {modo,dif,n,seed,ticks:a.passo,terminado:a.terminado,venceu:a.venceram,onda:a.onda,vida:a.vidaBase,ouro:a.ouro,torres:a.torres.length,obras,abates,coletas,chefes,base,tiros,duplas,ouroVerificado,hash:hash(a)};
+}
+const casos=[];for(const seed of [3,6,42])for(const modo of ["cooperativo","infinito"] as const)for(const dif of ["facil","medio","dificil"] as const)for(const n of [1,4,8]){const c=sim(modo,dif,n,seed);casos.push(c);console.log(JSON.stringify(c));}
+const soma=(k:"obras"|"abates"|"coletas"|"chefes"|"base"|"tiros"|"duplas"|"ouroVerificado")=>casos.reduce((s,c)=>s+c[k],0);console.log("TOTAL",casos.length,"replays",casos.length,"vitórias",casos.filter(c=>c.venceu).length,"derrotas",casos.filter(c=>c.terminado&&!c.venceu).length,"limites de ensaio",casos.filter(c=>!c.terminado).length,"obras",soma("obras"),"abates",soma("abates"),"coletas",soma("coletas"),"chefes",soma("chefes"),"base",soma("base"),"tiros",soma("tiros"),"ações mesmo ponto mesmo tick",soma("duplas"),"steps com ouro reconciliado",soma("ouroVerificado"));
+const e=novaPartidaDefesa({modo:"cooperativo",semente:6,jogadores:Array.from({length:8},()=>({bot:null}))});e.jogadores.forEach(j=>{Object.assign(j,PONTOS_OBRA[0]);j.escolha="flecha";});const ouro=e.ouro;passoDefesa(e,e.jogadores.map(()=>({...P,b:true})));assert.equal(e.torres.length,1);assert.equal(e.torres[0].nivel,1);assert.equal(ouro-e.ouro,100);passoDefesa(e,e.jogadores.map(()=>P));passoDefesa(e,e.jogadores.map(()=>({...P,b:true})));assert.equal(e.torres[0].nivel,2);assert.equal(ouro-e.ouro,180);console.log("fixture: 8 B simultâneos, mesma obra: 1 ação, nível 1, 100 ouro; após soltar/apertar, upgrade deliberado nível 2, 180 ouro total");
+const a=novaPartidaDefesa({modo:"cooperativo",semente:6,jogadores:[{bot:null}]});const x=a.jogadores[0].x;passoDefesa(a,[{...P,eixoX:.5,eixoY:0}]);assert.ok(Math.abs(a.jogadores[0].x-x-.045)<1e-9);console.log("fixture analógico contínuo eixo .5: avanço .045 e direção unitária");
+const s=novaPartidaDefesa({modo:"infinito",semente:42,jogadores:Array.from({length:4},()=>({bot:"dificil"}))});for(let i=0;i<1200;i++)passoDefesa(s,[]);const p=decodificarEstadoNativo(codificarEstadoNativo(s)) as EstadoDefesa;assert.equal(hash(s),hash(p));for(let i=0;i<240;i++){passoDefesa(s,[]);passoDefesa(p,[]);}assert.equal(hash(s),hash(p));console.log("fixture slot+240 RNG exato");

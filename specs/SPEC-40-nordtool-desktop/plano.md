@@ -927,6 +927,8 @@ Saúde SMART dos discos com alerta para fazer backup.
 
 **Plano da entrega (01/01, zzNICK):** adiantada porque só lê. Parte 1, sem administrador: o exe abre cada disco físico sem pedir leitura nem escrita e pergunta ao próprio Windows o modelo, o tipo de ligação (NVMe, SATA, USB), o aviso de falha que o disco dá e, quando o Windows entrega sem privilégio, a tabela SMART (SATA) ou o registro de saúde (NVMe). A tela diz por disco Tudo certo, Atenção ou Faça backup agora, com uma frase simples: aviso de falha do disco, setores remanejados, pendentes ou sem correção, desgaste acima de 90% ou reserva abaixo do limite pedem backup ou atenção; sem dados nunca vira alarme. Número de série não aparece. Parte 2, se a parte 1 não ler o suficiente nos PCs reais: leitura completa pelo auxiliar de administrador (E008), com a confirmação do Windows.
 
+**Entrega (01/01, zzNICK):** frontend #626, mesclado (squash `21d275e`) com CI, os testes no Windows e o Codex verdes. Módulo `smart` da ponte só com `sistema.ler` e comando `smart_ler`; a seção Saúde dos discos fica dentro de Ferramentas → Saúde do PC. Regras da tela: aviso de falha, alerta crítico do NVMe, reserva abaixo do limite ou setores pendentes ou sem correção pedem Faça backup agora; setores trocados, erros de leitura, desgaste a partir de 90% ou 60 °C pedem Atenção. A etapa fica concluída com a parte 1. Se a rodada num PC real mostrar Sem dados nos discos internos, a leitura pelo auxiliar de administrador entra como etapa nova, sem reabrir esta.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E054 — Teste de velocidade do disco com perfis
@@ -1132,6 +1134,8 @@ Visualizador de DOCX, XLSX e PPTX dentro do NordTool.
 
 1. 👤 **Nicolas:** responder a P8 (licença de leitura de DWG e do editor Office) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** pela P8, só visualizar e com bibliotecas de licença aberta que o NordTool já usa: mammoth (BSD-2) para o Word, SheetJS Community (Apache-2.0) para Excel, ODS e CSV, e JSZip (MIT) para abrir o PowerPoint. Uma tela em Ferramentas abre o arquivo escolhido no próprio aparelho, sem mandar para servidor nenhum, no Exe, no Web e no Apk: o Word aparece com a formatação limpa, a planilha aba por aba em tabela, e cada slide do PowerPoint com o texto na ordem. Arquivo antigo (.doc, .ppt), com senha ou quebrado mostra uma frase simples em vez de travar. Não há motor externo, então o teste de falha é o do arquivo estragado ou grande demais.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 

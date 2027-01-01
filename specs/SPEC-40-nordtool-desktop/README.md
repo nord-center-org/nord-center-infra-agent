@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 19%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 20%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -75,7 +75,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E050 | Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo | frontend | planejada | — | — | — | — |
 | E051 | Painel de hardware com CPU, memória, placa e GPU | frontend | concluida | zzNICK | `feature-spec-40-e051-painel-hardware` | [nord-tool-frontend#609](https://github.com/nord-center-org/nord-tool-frontend/pull/609) | 2027-01-01 |
 | E052 | Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | frontend | planejada | — | — | — | — |
-| E053 | Saúde SMART dos discos com alerta para fazer backup | frontend | em-andamento | zzNICK | `feature-spec-40-e053-smart` | — | 2027-01-01 |
+| E053 | Saúde SMART dos discos com alerta para fazer backup | frontend | concluida | zzNICK | `feature-spec-40-e053-smart` | [nord-tool-frontend#626](https://github.com/nord-center-org/nord-tool-frontend/pull/626) | 2027-01-01 |
 | E054 | Teste de velocidade do disco com perfis | frontend | planejada | — | — | — | — |
 | E055 | Inventário completo exportável em HTML e CSV | frontend | concluida | zzNICK | `feature-spec-40-e055-inventario` | [nord-tool-frontend#610](https://github.com/nord-center-org/nord-tool-frontend/pull/610) | 2027-01-01 |
 | E056 | Sobreposição de desempenho e alertas de temperatura | frontend | planejada | — | — | — | — |
@@ -91,7 +91,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E066 | Painel de periféricos de mouse, teclado e headset | frontend | planejada | — | — | — | — |
 | E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | planejada | — | — | — | — |
 | E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
-| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | planejada | — | — | — | — |
+| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | em-andamento | zzNICK | `feature-spec-40-e069-visualizador-office` | — | 2027-01-01 |
 | E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | planejada | — | — | — | — |
 | E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | planejada | — | — | — | — |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |

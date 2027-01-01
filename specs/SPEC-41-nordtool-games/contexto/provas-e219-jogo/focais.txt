@@ -1,0 +1,20 @@
+✔ nomes reais compactos, homônimos e identidade sem Pn ou e-mail (2.02483ms)
+✔ oito engenheiros juntos e prévias de obra respeitam faixa, HUD e bordas (6.91205ms)
+✔ pontos de obra ficam ao lado da estrada, sem encostar nela; a estrada termina na base (1.488019ms)
+✔ sem torres, os inimigos chegam na base e a vida dela cai até o fim de jogo (20.972657ms)
+✔ B no ponto de obra ergue a torre escolhida e depois melhora; fora dele troca a escolha (0.556028ms)
+✔ torre derruba o inimigo que passa e o ouro vai para o time; cristal coletado também (0.624379ms)
+✔ só bots, de 1 a 8: constroem torres e aguentam ondas; no cooperativo a 8 terminam com MVP (1350.661833ms)
+✔ Infinito: a cada 5 ondas vem um chefão e o fim fica com quem mais pontuou (415.380224ms)
+✔ oito confirmações simultâneas no mesmo ponto: uma torre nível 1 e um débito; melhoria posterior deliberada (0.508098ms)
+✔ dois pontos diferentes continuam simultâneos; tentativa sem saldo não bloqueia concorrente válido (0.371167ms)
+✔ analógico contínuo, diagonal normalizada e direção de mira unitária (1.537853ms)
+✔ prévia de onda é derivada sem consumir RNG, coincide com a onda real e sinaliza chefes (1.705349ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1965.52159

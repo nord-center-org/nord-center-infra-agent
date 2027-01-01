@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {LW,LH,SUPERFICIE,TEMPO,O2_MAX,PEIXES,novaPartidaPescaria,passoPescaria,fundoEm,type EstadoPescaria,type ModoPescaria} from "./src/react-app/utils/games/pescaria.ts";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado.ts";
+import {codificarEstadoNativo,decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo.ts";
+const P={direcao:null,a:false,b:false} as const;
+const hash=(e:EstadoPescaria)=>createHash("sha256").update(JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)})).digest("hex");
+let peixes=0,tesouros=0;
+for(let seed=1;seed<=500;seed++)for(const modo of ["pescaria","mergulho"] as const){
+ const a=novaPartidaPescaria({modo,semente:seed,jogadores:Array.from({length:8},()=>({bot:null}))});assert.equal(a.fundo.length,LW);assert.ok(a.fundo.every(y=>y>=19&&y<=22.5));assert.equal(hash(a),hash(novaPartidaPescaria({modo,semente:seed,jogadores:Array.from({length:8},()=>({bot:null}))})));peixes+=a.peixes.length;tesouros+=a.tesouros.length;
+ assert.ok(a.tesouros.every(t=>t.y===fundoEm(a,t.x)-.4));assert.equal(new Set(a.jogadores.map(j=>j.x)).size,8);
+}
+console.log("500 sementes × 2 modos",peixes,"peixes",tesouros,"tesouros no fundo e oito spawns únicos");
+function sim(modo:ModoPescaria,dif:"facil"|"medio"|"dificil",n:number,seed:number){
+ const op={modo,semente:seed,jogadores:Array.from({length:n},()=>({bot:dif}))},a=novaPartidaPescaria(op);
+ const count:Record<string,number>={};let linha=0,anzolFundo=0,peixeFundo=0,o2Neg=0,scoreEsperado=0;
+ for(let k=0;k<TEMPO&&!a.terminado;k++){
+  const pts=a.jogadores.reduce((s,j)=>s+j.pontos,0);passoPescaria(a,[]);
+  for(const j of a.jogadores){
+   assert.ok([j.x,j.y,j.vx,j.vy,j.tensao,j.oxigenio,j.carga,j.anzolY].every(Number.isFinite));assert.ok(j.carga>=0&&j.oxigenio<=O2_MAX&&j.tensao>=0&&j.tensao<1);
+   if(j.oxigenio<0)o2Neg++;
+   if(modo==="pescaria"){
+    if(j.peixe!==null){const p=a.peixes.find(p=>p.id===j.peixe);if(!p||p.fisgado!==j.id||p.y!==j.anzolY)linha++;}
+    else if(j.anzolY>fundoEm(a,j.x)-.4+1e-8)anzolFundo++;
+   }
+  }
+  for(const p of a.peixes){assert.ok(Number.isFinite(p.x)&&Number.isFinite(p.y));if(p.fisgado!==null&&a.jogadores[p.fisgado]?.peixe!==p.id)linha++;if(p.y>fundoEm(a,p.x)-.4+1e-8)peixeFundo++;}
+  let delta=0;for(const ev of a.eventos){count[ev.tipo]=(count[ev.tipo]??0)+1;if(ev.tipo==="pegou")delta+=ev.pontos;if(ev.tipo==="entregou")delta+=ev.valor;}
+  assert.equal(a.jogadores.reduce((s,j)=>s+j.pontos,0),pts+delta);scoreEsperado+=delta;
+ }
+ assert.equal(a.passo,TEMPO);assert.ok(a.terminado);const b=novaPartidaPescaria(op);for(let i=0;i<a.passo;i++)passoPescaria(b,[]);assert.equal(hash(a),hash(b));
+ return {modo,dif,n,seed,ticks:a.passo,venceu:a.vencedor!==null,pts:scoreEsperado,linha,anzolFundo,peixeFundo,o2Neg,count,hash:hash(a)};
+}
+const casos=[];for(const seed of [3,6,42])for(const modo of ["pescaria","mergulho"] as const)for(const dif of ["facil","medio","dificil"] as const)for(const n of [1,4,8]){const a=sim(modo,dif,n,seed);casos.push(a);console.log(JSON.stringify(a));}
+const ev=(k:string)=>casos.reduce((s,c)=>s+(c.count[k]??0),0);const soma=(k:"linha"|"anzolFundo"|"peixeFundo"|"o2Neg"|"pts")=>casos.reduce((s,c)=>s+c[k],0);
+console.log("TOTAL",casos.length,"replays",casos.length,"pontos",soma("pts"),"fisgadas",ev("fisgou"),"capturas",ev("pegou"),"rupturas",ev("arrebentou"),"fugas",ev("escapou"),"arpões",ev("arpao"),"tesouros",ev("tesouro"),"entregas",ev("entregou"),"afogamentos",ev("afogou"),"feridos",ev("ferido"),"linha inconsistente",soma("linha"),"anzol abaixo fundo",soma("anzolFundo"),"peixe abaixo fundo",soma("peixeFundo"),"oxigênio negativo",soma("o2Neg"));
+const e=novaPartidaPescaria({modo:"pescaria",semente:6,jogadores:[{bot:null}]});e.peixes=[];e.fundo=e.fundo.map((_,i)=>i<20?22.5:19);Object.assign(e.jogadores[0],{x:19.95,anzolY:22});passoPescaria(e,[{...P,direcao:"direita"}]);assert.ok(e.jogadores[0].anzolY>fundoEm(e,e.jogadores[0].x)-.4);console.log("fixture barco se move para raso, anzol fica enterrado",e.jogadores[0].anzolY,fundoEm(e,e.jogadores[0].x));
+const a=novaPartidaPescaria({modo:"mergulho",semente:6,jogadores:[{bot:null}]});a.peixes=[];a.tesouros=[];const j=a.jogadores[0];Object.assign(j,{x:15,y:14,carga:400});for(let i=0;i<35;i++)passoPescaria(a,[{...P,direcao:"direita",b:true}]);const max=.16/(1+j.carga/200);assert.ok(Math.hypot(j.vx,j.vy)>max*2);console.log("fixture impulso mantido sem novo débito, ignora carga",Math.hypot(j.vx,j.vy),max);
+const o=novaPartidaPescaria({modo:"mergulho",semente:6,jogadores:[{bot:null}]});const k=o.jogadores[0];Object.assign(k,{x:12,y:10,oxigenio:5,carga:50});o.peixes=[{id:500,tipo:"aguaviva",x:k.x,y:k.y,dir:1,alvoY:k.y,fisgado:null,puxaAte:0,proximaBriga:0,hp:1,mordeEm:0}];passoPescaria(o,[]);assert.ok(k.oxigenio<0&&k.voltaEm===0);console.log("fixture perigo deixa oxigênio negativo e adianta retorno só no tick seguinte",k.oxigenio);
+for(const modo of ["pescaria","mergulho"] as const){const f=novaPartidaPescaria({modo,semente:6,jogadores:[{bot:null}]});const x=f.jogadores[0].x;passoPescaria(f,[{...P,eixoX:1,eixoY:0}]);assert.equal(f.jogadores[0].x,x);}
+const s=novaPartidaPescaria({modo:"pescaria",semente:42,jogadores:Array.from({length:4},()=>({bot:"dificil"}))});for(let i=0;i<1200;i++)passoPescaria(s,[]);const p=decodificarEstadoNativo(codificarEstadoNativo(s)) as EstadoPescaria;assert.equal(hash(s),hash(p));for(let i=0;i<240;i++){passoPescaria(s,[]);passoPescaria(p,[]);}assert.equal(hash(s),hash(p));console.log("eixo contínuo ignorado nos dois modos, slot +240 RNG exato");
