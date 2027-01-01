@@ -355,3 +355,7 @@ Reserva #879, FE #689 squash `ddf6e70774bc1b3b03d1a4d8bccb614abbe15954`, CD53210
 ## Registro de execução E341 — Carga das salas (01/01/2027, 19h55 BRT)
 
 Reserva #889, BE #275 squash `70e9754687da5175bf3897e4c4436fce7b885292`; Develop `1de33ef360153073a344a372dcc5a4d988767f28`, pipeline 53015649238 sete verdes, job real 51/51 serviço e 1437/1437 backend. 210 mil mensagens em 1207ms (1,21 ms/sala por segundo simulado); 56 mil concorrentes em 228ms, 100 salas abertas, 501ª rejeitada; FE atual 6/6 simulador. Infra #890 `b1afebf3932df3edec85855eb3ed1f7f7f101af3` [provas](contexto/e341-carga-salas.md). Sem carga externa, custo computacional do serviço conforme #275, não fatura nem rede física. E049/E343 separados.
+
+## Registro parcial E335 — PS2 (01/01/2027, 20h02 BRT)
+
+Reserva #882, FE #690 squash `c436e8f6dc54b58661616e77e3faced83f65e907`, CD53211819901 seis verdes; infra #893 `e75561fb8d6614add08bde0c682a22b78ec27300`. Boot real de homebrew original em dois perfis, MC0/MC1 isolados e quatro slots de estado nativo com retrocesso e reabertura. 2213/2213 UTC, TSC/lint0, paridade isolada 3676/3676. [Provas](contexto/e335-ps2.md). **Parcial**: interface Play! ainda não comprova segunda porta ou Multitap A-D; não concluir antes disso. Sem ROM/BIOS externa, sem teste físico.
