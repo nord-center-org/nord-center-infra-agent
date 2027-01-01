@@ -681,6 +681,12 @@ Saúde do PC em uma tela: disco, inicialização, atualizações e Defender.
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
+**Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e034-saude-pc`, adiantada porque só lê. Uma tela junta o espaço livre dos discos (da E055), os programas que abrem com o Windows, se há reinício pendente de atualização ou atualizações pausadas, e a idade das definições do Defender e se a proteção em tempo real está ligada, lidos do registro sem programa de fora. Cada área diz Tudo certo, Atenção ou Sem dados, com uma frase simples do que fazer; nada é mudado pela tela. A rodada no PC do Nicolas (passo 2) fica pendente.
+
+**Entrega (01/01, zzNICK):** frontend #611. Módulo `saude` da ponte só com `sistema.ler` e comando `saude_ler`; tela em Ferramentas → Saúde do PC. Regras da tela: disco fixo com menos de 10% livre, mais de 15 programas ligados na inicialização, reinício pendente ou pausa no futuro, tempo real desligado ou definições com mais de 7 dias pedem atenção; sem dados nunca vira alarme. Desligar programa da inicialização fica para a E031, que grava.
+
+**Situação (01/01, zzNICK):** o frontend #611 entrou no develop (squash `ce6e330`), com CI, os testes no Windows e o Codex verdes. A etapa segue em andamento só pelo passo 2: a rodada no PC do Nicolas.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E035 — Gerenciador de processos em linguagem simples, com prévia ao encerrar
@@ -940,6 +946,10 @@ Inventário completo exportável em HTML e CSV.
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e055-inventario`, adiantada porque só lê. Junta no painel de hardware da E051 a versão do Windows, os discos (letra, nome, sistema de arquivos, tamanho e espaço livre) e os programas instalados (nome, versão e fabricante, lidos das listas de desinstalação do Windows), e exporta tudo em HTML e em CSV pelo download do próprio app. Nada é enviado: o arquivo fica só com a pessoa.
+
+**Entrega (01/01, zzNICK):** frontend #610. Módulo `inventario` da ponte só com `sistema.ler` e comando `inventario_ler`; as novas seções e os botões Exportar HTML e Exportar CSV ficam no Painel de hardware. Sem dependência nova e sem comando de gravação no Exe: o arquivo sai pelo download do próprio app.
+
+**Concluída (01/01, zzNICK):** frontend #610 (squash `35a91d4`), com CI, os testes no Windows e o Codex verdes.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -1390,6 +1400,8 @@ Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e091-wifi`, adiantada porque só lê. O Exe lista as redes Wi-Fi ao redor pela API nativa do Windows (WLAN), sem programa de fora: nome, sinal, canal, faixa (2,4 ou 5 GHz) e segurança, marcando a rede conectada. A tela mostra a ocupação de cada canal e recomenda o menos disputado de cada faixa. Não conecta, não muda nada e não guarda senha; como não há motor externo, o teste de contrato do motor não se aplica, e o teste de falha cobre o Wi-Fi desligado ou ausente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
