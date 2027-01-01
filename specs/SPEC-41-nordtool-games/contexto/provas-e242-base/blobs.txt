@@ -1,0 +1,15 @@
+Develop testado 161ad4b98f063ca742661b219543b831d3761aa8
+100644 blob 4217aa4e8655141e0dd1dfa9ff521858459543b3	src/react-app/components/games/jogos/cozinha/CozinhaCaotica.tsx
+100644 blob 3554c3e79499af7bd10300b1fef7b056196d0d0d	src/react-app/components/games/jogos/cozinha/motorCozinha.ts
+100644 blob 9af05d7730c9f5d6cf7e4ed8fc0f71ea806153b7	src/react-app/utils/games/cozinha.test.ts
+100644 blob 59364d1b5e9cc3809bd0540f980dab601e2fc4b1	src/react-app/utils/games/cozinha.ts
+Develop atual 1f7540abd22dfb0a71a547c13f46f4cda9a1fb47
+100644 blob 4217aa4e8655141e0dd1dfa9ff521858459543b3	src/react-app/components/games/jogos/cozinha/CozinhaCaotica.tsx
+100644 blob 3554c3e79499af7bd10300b1fef7b056196d0d0d	src/react-app/components/games/jogos/cozinha/motorCozinha.ts
+100644 blob 9af05d7730c9f5d6cf7e4ed8fc0f71ea806153b7	src/react-app/utils/games/cozinha.test.ts
+100644 blob 59364d1b5e9cc3809bd0540f980dab601e2fc4b1	src/react-app/utils/games/cozinha.ts
+Referência de paridade
+100644 blob 4217aa4e8655141e0dd1dfa9ff521858459543b3	src/react-app/components/games/jogos/cozinha/CozinhaCaotica.tsx
+100644 blob 3554c3e79499af7bd10300b1fef7b056196d0d0d	src/react-app/components/games/jogos/cozinha/motorCozinha.ts
+100644 blob 9af05d7730c9f5d6cf7e4ed8fc0f71ea806153b7	src/react-app/utils/games/cozinha.test.ts
+100644 blob 59364d1b5e9cc3809bd0540f980dab601e2fc4b1	src/react-app/utils/games/cozinha.ts

@@ -1,0 +1,24 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('/tmp/e242-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for tema,modo,n in [('bistro','solo',1),('food','coop',4),('navio','duelo',8)]:
+  states=[]
+  for profile,w,h in [('mobile',390,844),('desktop',1280,800)]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   url=f'http://127.0.0.1:5187/qa-e242.html?tema={tema}&modo={modo}&n={n}'
+   pg.goto(url);pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+   init=pg.evaluate('qa.quadro()');pg.evaluate('qa.step(1200);qa.draw()');state=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()');states.append((init,state))
+   name=f'{tema}-{profile}';pg.screenshot(path=str(out/f'{name}.png'));(out/f'{name}.json').write_text(init+'\n'+state)
+   resizes=[]
+   for ww,hh in [(844,390),(700,700),(w,h)]:
+    pg.set_viewport_size({'width':ww,'height':hh});pg.evaluate('qa.resize()');assert pg.evaluate('qa.quadro()')==state;resizes.append(pg.evaluate('qa.attrs()'))
+   print(name,'attrs',a,'resizes',[(x['pixels'],x['fora'],x['gl']) for x in resizes],flush=True)
+   sr=pg.evaluate('qa.slotReplay()');print('slot +240',name,sr,flush=True);assert sr=={'ok':True,'igual':True},sr
+   pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+   print('capture',name,hashlib.sha256((out/f'{name}.png').read_bytes()).hexdigest(),flush=True);b.close()
+  assert states[0]==states[1],(tema,'desktop/mobile')
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process'])
+  pg=b.new_page();pg.add_init_script('''(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...p){return t.startsWith("webgl")?null:f.call(this,t,...p)}})()''');pg.goto(url);pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);print('WebGL indisponível',tema,pg.evaluate('window.qaErro||"fallback ativo"'),flush=True);b.close()

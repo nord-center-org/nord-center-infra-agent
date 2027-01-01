@@ -1,0 +1,3 @@
+duas ações simultâneas: extintor transferido uma vez; evento único
+time vermelho saturado -> []
+time azul saturado -> [{"tipo":"pedido","cozinha":0,"receita":"burgerSalada"}]
