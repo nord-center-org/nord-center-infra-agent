@@ -499,6 +499,8 @@ Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade.
 
 **Situação (01/01, pedido do Nicolas):** a parte 1 está no develop, mas sem uso: a contenção do frontend #569 deixa o explorador só de leitura e tira o compactar da tela. A parte 2 espera duas coisas: a resposta do Nicolas sobre o 7-Zip e o OK do Bento nas correções de segurança do explorador (frontend #573, #574, #578 e #583, em rascunho), que valem também para o compactar.
 
+**Decisão (01/01, pela autorização do Nicolas de 18/12):** o Nicolas mandou que as decisões de dono sigam as recomendações da equipe. Fica adotado o 7-Zip (gratuito, LGPL) como primeiro motor da camada 2 para a parte 2, pelo contrato da E011: baixado só quando a função é ligada, conferido por hash e listado nos créditos da E009. A parte 2 continua parada até o OK do Bento nas correções do explorador, porque compactar grava arquivos e a escrita segue desligada (frontend #569).
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E022 — Renomear em lote com prévia e desfazer
@@ -883,6 +885,8 @@ Painel de hardware com CPU, memória, placa e GPU.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e051-painel-hardware`, adiantada porque só lê e não depende da escrita do explorador. O Exe lê do próprio Windows, sem programa de fora, o processador (nome, núcleos e linhas), a memória total e livre, o fabricante e o modelo da placa-mãe e da BIOS, e as placas de vídeo com a memória de cada uma. A tela mostra isso num painel e deixa copiar o resumo; temperaturas e sensores ficam para a E052.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
