@@ -1,0 +1,13 @@
+✔ torres com rei no topo; tiro voa e explode tirando resistência dos blocos (16.6944ms)
+✔ simulação do tiro sente o vento (0.328883ms)
+✔ bloco sem apoio cai; rei que perde o chão cai (0.781489ms)
+✔ bots Difícil derrubam reis até sobrar um (8.12246ms)
+✔ sozinho: alvos; acertar todos em 12 tiros vence (13.533033ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 194.773659

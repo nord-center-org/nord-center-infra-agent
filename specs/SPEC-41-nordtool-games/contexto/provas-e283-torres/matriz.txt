@@ -1,0 +1,11 @@
+{
+  "inicial": 360,
+  "repeticoes": 27,
+  "terminadas": 27,
+  "limite": 0,
+  "passos": 28374,
+  "slots": 27,
+  "limiteEnsaio": "20600 passos de jogo por execução, não limite oficial",
+  "preservado": "tabuleiro, estado, vento virtual e resolução idênticos entre originais e retomados",
+  "solo": 12
+}
