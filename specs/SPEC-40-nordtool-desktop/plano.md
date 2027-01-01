@@ -1837,6 +1837,8 @@ Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #677, mesclado (squash `11cb3ae`) com CI e Codex verdes. Uma faixa no topo avisa quando a internet cai (as mudanças não são gravadas até a conexão voltar) e, por 4 segundos, quando ela volta. A etapa segue em andamento até as partes 2 e 3.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #679, mesclado (squash `52f0dab`) com CI e Codex verdes, com o OK do Nicolas na conversa do mesmo dia. O service worker guarda a tela de abertura (rede primeiro, cópia só quando a rede falha) e os arquivos de `/assets/` já usados. Os arquivos antigos saem quando a página publicada muda, e API, outros sites e páginas estáticas ficam de fora. Configurações > Uso sem internet tem o botão para limpar o que ficou guardado. A etapa segue em andamento até a parte 3 (fila de mudanças e conflito com escolha).
+
 ## Branches sugeridas
 
 | Etapa | Branch |

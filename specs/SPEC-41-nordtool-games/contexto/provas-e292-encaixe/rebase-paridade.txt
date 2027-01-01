@@ -1,0 +1,43 @@
+Rebase Develop #679: head eeb4c5ce763cf77bfb29795816237d18a97d4c13, árvore 8b7ebf1949d7dc9fdf0310ba65a8f220c41d5ea7
+✔ dataCurta (0.318048ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 338.850043
+✔ uso errado sai com 2 (181.510026ms)
+ℹ tests 2155
+ℹ suites 3
+ℹ pass 2155
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 40207.527836
+focais=0 suite=0
+Paridade c6b78cf93d173afa8be8e075f0aaae49f9fdbce4 árvore b804458fd6b705ebddc2f771477e71e16f206d31
+ℹ tests 2007
+ℹ pass 2007
+ℹ fail 0
+ℹ tests 182
+ℹ pass 182
+ℹ fail 0
+ℹ tests 498
+ℹ pass 498
+ℹ fail 0
+ℹ tests 929
+ℹ pass 929
+ℹ fail 0
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+suite=0
+app=0
+node=0
+lint=0
+rebase app=0
+rebase node=0
+rebase lint=0
