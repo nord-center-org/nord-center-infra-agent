@@ -1833,6 +1833,8 @@ Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em partes, começando pelo que não muda como o NordTool guarda nada. Parte 1: o aviso na tela quando a internet cai (no Web, no Apk e no Exe), dizendo que as mudanças não vão ser gravadas até a conexão voltar, e o aviso de que ela voltou. Parte 2: abrir sem internet, com as telas guardadas pelo service worker que já existe para as notificações. Parte 3: a fila de mudanças e o conflito com escolha, que mexem no backend e pedem decisão de como cada tela resolve o conflito.
+
 ## Branches sugeridas
 
 | Etapa | Branch |
