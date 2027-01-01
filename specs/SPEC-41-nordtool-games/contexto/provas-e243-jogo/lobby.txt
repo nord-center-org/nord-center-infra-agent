@@ -1,0 +1,1 @@
+Lobby real: 1 vaga = Solo; 2 vagas = Coop/Duelo; volta para solo sem duplicar opção; zero pageerror

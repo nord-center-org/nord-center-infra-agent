@@ -1,0 +1,3 @@
+teclado e gamepad simulado, direito inativo {'p': 8, 'x': 2.5, 'z': 4.5, 'dir': 'cima'} {'p': 22, 'x': 3.1000000000000014, 'z': 4.5, 'dir': 'direita'} {'p': 42, 'x': 2.5, 'z': 4.5, 'dir': 'esquerda'}
+touch mobile {'p': 1, 'x': 2.5, 'z': 4.5, 'dir': 'cima'} {'p': 33, 'x': 2.992000000000001, 'z': 4.5, 'dir': 'direita'} {'p': 53, 'x': 3.7915000000000023, 'z': 4.5, 'dir': 'direita'}
+UI 2/2 teclado/gamepad simulado/toque CDP e nome real

@@ -1,0 +1,31 @@
+from playwright.sync_api import sync_playwright
+import json
+with sync_playwright() as p:
+ for mobile in [False,True]:
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
+  pg=b.new_page(viewport={'width':390 if mobile else 844,'height':844 if mobile else 600},has_touch=mobile,is_mobile=mobile);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5191') or r.request.url.startswith(('data:','blob:')) else r.abort())
+  pg.add_init_script("""window.qaAxes=[0,0,0,0];Object.defineProperty(navigator,'getGamepads',{value:()=>[{id:'QA Standard',index:0,connected:true,mapping:'standard',axes:window.qaAxes,buttons:Array.from({length:17},()=>({pressed:false,touched:false,value:0})),timestamp:performance.now()}]});""")
+  try:
+   pg.goto('http://127.0.0.1:5191/qa-e243-ui.html',wait_until='domcontentloaded')
+   pg.wait_for_function("window.fase==='jogando' && window.state?.cozinheiros?.length===1",timeout=30000)
+   read=lambda:pg.evaluate("({p:state.passo,x:state.cozinheiros[0].x,z:state.cozinheiros[0].z,dir:state.cozinheiros[0].dir})")
+   ini=read();hud=pg.get_by_role('list',name='Jogadores').inner_text();assert 'Nicolas QA' in hud and 'P1' not in hud,hud
+   if mobile:
+    el=pg.get_by_role('group',name='Direcional');el.wait_for();box=el.bounding_box();x=box['x']+box['width']/2;y=box['y']+box['height']/2
+    c=pg.context.new_cdp_session(pg)
+    c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y,'id':1}]})
+    c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+30,'y':y,'id':1}]})
+    pg.wait_for_function("state.cozinheiros[0].x > "+str(ini['x']+.25),timeout=6000)
+    touch=read();c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+    pg.wait_for_timeout(160);stop=read();pg.wait_for_timeout(250);assert read()['x']==stop['x']
+    print('touch mobile',ini,touch,stop,flush=True)
+   else:
+    pg.keyboard.down('ArrowRight');pg.wait_for_function("state.cozinheiros[0].x > "+str(ini['x']+.3),timeout=6000);pg.keyboard.up('ArrowRight');pg.wait_for_timeout(120)
+    key=read();assert key['dir']=='direita'
+    pg.evaluate("qaAxes=[-.75,0,0,0]");pg.wait_for_function("state.cozinheiros[0].x < "+str(key['x']-.2),timeout=6000);pg.evaluate("qaAxes=[0,0,1,1]");pg.wait_for_timeout(180);stop=read();pg.wait_for_timeout(250);assert read()['x']==stop['x'] and read()['z']==stop['z'],[stop,read()]
+    print('teclado e gamepad simulado, direito inativo',ini,key,stop,flush=True)
+   assert not errs,errs
+   pg.screenshot(path='/tmp/e243-ui-'+('mobile' if mobile else 'desktop')+'.png')
+  finally:b.close()
+print('UI 2/2 teclado/gamepad simulado/toque CDP e nome real',flush=True)

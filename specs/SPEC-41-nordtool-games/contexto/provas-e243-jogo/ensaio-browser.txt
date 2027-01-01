@@ -1,0 +1,26 @@
+import {criarMotorCozinha} from "./src/react-app/components/games/jogos/cozinha/motorCozinha";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import {decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado";
+import type {EstadoCozinha,ModoCozinha,TemaCozinha} from "./src/react-app/utils/games/cozinha";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,n=Number(q.get("n")||8),tema=(q.get("tema")||"bistro") as TemaCozinha,modo=(q.get("modo")||"coop") as ModoCozinha;
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas","Helena","Helena","QA","Bento","Rodolfo","Tomas","Clara"][i],avatar:avatarDaVaga(i,null),bot:"dificil" as const}));
+try{
+const fabrica=(alternativo:ModoCozinha=modo)=>criarMotorCozinha(caixa,vagas,alternativo,tema,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});
+let m=fabrica();const random=Math.random;Math.random=()=>6/1e9;m.iniciarRodada();Math.random=random;
+const draw=()=>m.desenhar(1,1/60,"jogando",null);
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++){m.passo([]);if(i%20===0)draw();}};
+const quadro=()=>{const s=m.slot!.salvar() as {corpo:string};const e=(decodificarEstadoNativo(s.corpo) as {estado:EstadoCozinha}).estado;return JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)});};
+const attrs=()=>{
+ const overlay=caixa.querySelector<HTMLCanvasElement>('canvas[aria-label="Chaotic Kitchen"]')!,gpu=caixa.querySelector<HTMLCanvasElement>("canvas:not([aria-label])"),e=JSON.parse(quadro());
+ const cards=Array.from(caixa.querySelectorAll("div[style*='max-width:130px']")) as HTMLElement[];
+ const panel=caixa.querySelector<HTMLDivElement>("div[style*='max-height']")!;
+ const r=overlay.getBoundingClientRect(), pr=panel.getBoundingClientRect();
+ return {visual:overlay.dataset.visual,layout:overlay.dataset.layout,modo:e.modo,tema:e.tema,cozinhas:e.cozinhas,passo:e.passo,jogadores:e.cozinheiros.length,pontos:e.pontos,pedidos:e.pedidos.length,texto:caixa.innerText,pixels:Math.max(overlay.width*overlay.height,gpu?gpu.width*gpu.height:0),gl:gpu?.getContext("webgl2")?.getError()??0,cards:cards.length,fora:cards.filter(x=>{const r=x.getBoundingClientRect();return r.left<0||r.right>innerWidth||r.bottom>innerHeight||r.top<0}).length,overlay:{x:r.x,y:r.y,w:r.width,h:r.height},panel:{h:pr.height,scroll:panel.scrollHeight,client:panel.clientHeight,intersect:pr.bottom>r.top},placar:m.placar()};
+};
+let ext:WEBGL_lose_context|null=null;
+const contexto=(perder:boolean)=>{const gpu=caixa.querySelector<HTMLCanvasElement>("canvas:not([aria-label])");if(perder)ext=gpu?.getContext("webgl2")?.getExtension("WEBGL_lose_context")??null;if(!ext)return false;perder?ext.loseContext():ext.restoreContext();return true;};
+const slotReplay=()=>{const s=m.slot!.salvar();step(240);const final=quadro();m.destruir();m=fabrica();const ok=m.slot!.carregar(s);step(240);return {ok,igual:final===quadro()};};
+const slotLegado=()=>{if(n!==1)return null;m.destruir();m=fabrica("coop");m.iniciarRodada();step(120);const old=quadro(),s=m.slot!.salvar();m.destruir();m=fabrica("solo");const ok=m.slot!.carregar(s);draw();return{ok,igual:old===quadro()};};
+draw();Object.assign(window,{qa:{attrs,step,draw,quadro,slotReplay,slotLegado,contexto,resize:()=>{m.redimensionar();draw()},destroy:()=>m.destruir()}});
+}catch(e){Object.assign(window,{qaErro:String(e)})}

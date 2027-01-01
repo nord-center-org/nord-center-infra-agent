@@ -1,0 +1,44 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from PIL import Image,ImageStat
+import json,hashlib,time
+out=Path('/tmp/e243-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for tema,modo,n in [('bistro','solo',1),('food','coop',4),('navio','duelo',8)]:
+  states=[]
+  for profile,w,h in [('mobile',390,844),('desktop',1280,800)]:
+   for visual in ['3d','2d']:
+    args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader']+(['--use-gl=angle','--use-angle=swiftshader'] if visual=='3d' else ['--disable-webgl'])
+    b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=args)
+    pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5191') or r.request.url.startswith(('data:','blob:')) else r.abort())
+    url=f'http://127.0.0.1:5191/qa-e243.html?tema={tema}&modo={modo}&n={n}'
+    try:
+     pg.goto(url,wait_until='domcontentloaded');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+     init=pg.evaluate('qa.quadro()');pg.evaluate('qa.step(1200);qa.draw()');state=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()');states.append((init,state))
+     assert a['layout']==('empilhado' if modo=='duelo' and profile=='mobile' else 'lado'),a
+     assert a['visual']==visual and a['gl']==0 and not a['fora'] and not a['panel']['intersect'],a
+     assert a['pixels']<=1131000,a['pixels']
+     name=f'{tema}-{profile}-{visual}';pg.screenshot(path=str(out/f'{name}.png'))
+     assert max(ImageStat.Stat(Image.open(out/f'{name}.png').convert('RGB')).stddev)>5
+     resizes=[]
+     for ww,hh in [(844,390),(700,700),(w,h)]:
+      pg.set_viewport_size({'width':ww,'height':hh});pg.evaluate('qa.resize()');assert pg.evaluate('qa.quadro()')==state
+      r=pg.evaluate('qa.attrs()');assert r['layout']==('empilhado' if modo=='duelo' and r['overlay']['w']<r['overlay']['h']*1.1 else 'lado'),r;assert r['visual']==visual and r['gl']==0 and not r['fora'] and not r['panel']['intersect'] and r['pixels']<=1131000,r
+      resizes.append([r['pixels'],r['fora'],r['gl']])
+     if visual=='3d' and tema=='navio':
+      assert pg.evaluate('qa.contexto(true)')
+      pg.wait_for_timeout(220);pg.evaluate('qa.draw()');assert pg.evaluate('qa.attrs().visual')=='2d'
+      assert pg.evaluate('qa.quadro()')==state
+      assert pg.evaluate('qa.contexto(false)')
+      pg.wait_for_timeout(700);pg.evaluate('qa.draw()');assert pg.evaluate('qa.attrs().visual')=='3d'
+      assert pg.evaluate('qa.quadro()')==state
+      print('contexto perdido/restaurado',name,flush=True)
+     sr=pg.evaluate('qa.slotReplay()');assert sr=={'ok':True,'igual':True},sr
+     legacy=pg.evaluate('qa.slotLegado()') if n==1 else None
+     if n==1:assert legacy=={'ok':True,'igual':True},legacy
+     print(json.dumps({'legacy':legacy,'name':name,'state':hashlib.sha256(state.encode()).hexdigest(),'attrs':a,'resizes':resizes,'slot':sr,'capture':hashlib.sha256((out/f'{name}.png').read_bytes()).hexdigest()},ensure_ascii=False),flush=True)
+     pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+    finally:b.close()
+  assert all(s==states[0] for s in states), (tema,'different state')
+ print('TOTAL 12/12 chromium, 36 resizes, 12 slots+240; estado idêntico por tema; 2 contextos',flush=True)
