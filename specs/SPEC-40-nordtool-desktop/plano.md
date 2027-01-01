@@ -1199,6 +1199,8 @@ Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadr
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** Ferramentas → Player de estudo abre um vídeo ou áudio do próprio aparelho (Exe, Web e Apk), nos formatos que o navegador toca, sem enviar o arquivo. Tem velocidade fina de 0,25x a 3x em passos de 0,05, repetir um trecho de A até B (sem fim ou um número de vezes), marcadores com nome no ponto atual, que voltam ao reabrir o mesmo arquivo e podem ser baixados em CSV, e a captura do quadro atual em PNG. Atalhos de teclado para tocar, voltar e avançar 5 s e mudar a velocidade. O `arq.escrever` fica só nos downloads de arquivos novos (CSV e PNG); os marcadores ficam guardados só neste aparelho. Formatos que o navegador não toca ficam para o player da E072, que usa motor externo.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E075 — Gravador de tela, webcam e microfone, com cenas básicas e replay

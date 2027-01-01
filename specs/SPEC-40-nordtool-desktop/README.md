@@ -96,7 +96,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | planejada | — | — | — | — |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
 | E073 | Conversor de mídia com predefinições e fila | frontend | planejada | — | — | — | — |
-| E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | planejada | — | — | — | — |
+| E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | em-andamento | zzNICK | `feature-spec-40-e074-player-estudo` | — | 2027-01-01 |
 | E075 | Gravador de tela, webcam e microfone, com cenas básicas e replay | frontend | planejada | — | — | — | — |
 | E076 | Integração com o OBS instalado para o uso avançado | frontend | planejada | — | — | — | — |
 | E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | concluida | zzNICK | `feature-spec-40-e077-visualizador-dxf` | [nord-tool-frontend#631](https://github.com/nord-center-org/nord-tool-frontend/pull/631) | 2027-01-01 |
