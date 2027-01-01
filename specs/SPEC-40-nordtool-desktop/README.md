@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 29%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 30%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -92,7 +92,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | em-andamento | zzNICK | `feature-spec-40-e067-caixa-pdf` | — | 2027-01-01 |
 | E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
 | E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | concluida | zzNICK | `feature-spec-40-e069-visualizador-office` | [nord-tool-frontend#629](https://github.com/nord-center-org/nord-tool-frontend/pull/629) | 2027-01-01 |
-| E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | em-andamento | zzNICK | `feature-spec-40-e070-exportar-acabamento` | — | 2027-01-01 |
+| E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | concluida | zzNICK | `feature-spec-40-e070-exportar-acabamento` | [nord-tool-frontend#654](https://github.com/nord-center-org/nord-tool-frontend/pull/654), [nord-tool-frontend#655](https://github.com/nord-center-org/nord-tool-frontend/pull/655) | 2027-01-01 |
 | E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | concluida | zzNICK | `feature-spec-40-e071-capas-imagem` | [nord-tool-frontend#649](https://github.com/nord-center-org/nord-tool-frontend/pull/649) | 2027-01-01 |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
 | E073 | Conversor de mídia com predefinições e fila | frontend | planejada | — | — | — | — |
