@@ -143,3 +143,9 @@
 
 - **Resultado:** FE #581 e2651d8, CI/revisão e CD Railway 53063213272 verdes. Motor real Bombardeio + IndexedDB QA comprovou fechar/reabrir/recarregar, offline e isolamento por conta, rejeição da corrupção e restauração tardia.
 - **Escopo:** save local versionado, não sincronização entre aparelhos; sem dados reais. Provas em [E036](contexto/e036-slots.md).
+
+
+## Registro de execução E016 — Materiais procedurais (31/12/2026 22h49 BRT)
+
+- **Resultado:** quatro partes de fontes e runtime (FE #584–#587) integradas e publicadas; FE #588 aplica materiais no Grand Prix, CI/revisão e CD verdes. Sete grafos reproduzidos, cena de amostra 7/7 com todos três mapas e uso no motor real.
+- **Escopo:** biblioteca procedural e cena de prova, conforme [E016](contexto/e016-materiais.md); não afirmar FPS físico, aceite visual de todos os jogos ou E005 concluída. Pin preservado.

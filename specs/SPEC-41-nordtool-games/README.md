@@ -42,7 +42,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E013 | Qualidade em 4 níveis | frontend | planejada | — | — | — | — |
 | E014 | Pós-processamento | frontend | em-andamento | Bento | `fix-spec-41-e014-pos-recursos` | — | 2026-12-31 |
 | E015 | Luz e céu | frontend | concluida | Bento | `fix-spec-41-e015-luz` | [nord-tool-frontend#564](https://github.com/nord-center-org/nord-tool-frontend/pull/564) | 2026-12-31 |
-| E016 | Materiais procedurais | frontend | em-andamento | Bento | `feature-spec-41-e016-materiais` | — | 2026-12-31 |
+| E016 | Materiais procedurais | frontend | concluida | Bento | `feature-spec-41-e016-materiais` | [nord-tool-frontend#584](https://github.com/nord-center-org/nord-tool-frontend/pull/584), [nord-tool-frontend#585](https://github.com/nord-center-org/nord-tool-frontend/pull/585), [nord-tool-frontend#586](https://github.com/nord-center-org/nord-tool-frontend/pull/586), [nord-tool-frontend#587](https://github.com/nord-center-org/nord-tool-frontend/pull/587), [nord-tool-frontend#588](https://github.com/nord-center-org/nord-tool-frontend/pull/588) | 2026-12-31 |
 | E017 | Modelos | frontend | em-andamento | Bento | `feature-spec-41-e017-modelos` | — | 2026-12-31 |
 | E018 | Terreno, estruturas e física | frontend | concluida | Bento | `docs-spec-41-e018-terreno` | [nord-tool-frontend#575](https://github.com/nord-center-org/nord-tool-frontend/pull/575) | 2026-12-31 |
 | E019 | Personagens e animação | frontend | em-andamento | Bento | `feature-spec-41-e019-personagens` | — | 2026-12-31 |
