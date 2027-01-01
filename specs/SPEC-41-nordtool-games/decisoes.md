@@ -307,3 +307,7 @@ Recuperada evidência visual com novo ensaio: 9 pares/18 capturas, semente 93, 4
 ## Registro de execução E299 — Quebra-blocos (01/01/2027, 17h25 BRT)
 
 Reserva #842, diagnóstico #843 `d5bd29ee20c1afba47b4ebe476e6a94acaee8854`. Seis blobs idênticos à candidata isolada, sem alterar regras P2. 36 partidas naturais/replays, 160.286 passos, 45 quadros privados, 8 Chromium e quatro finais no motor. Copa encerra antes de 120 s, bônus Muralha assimétrico e quadro antigo aceita regressão; E300 e E305 tratam separadamente. [Provas](contexto/e299-arkanoid-base.md).
+
+## Registro de execução E292 — Puzzle de encaixe (01/01/2027, 17h33 BRT)
+
+Reserva #840, FE #678 squash `47b8e1261b287b5669c8509f8958e64ed6f9bf58`, CD53194655200 seis verdes, infra #846 `3067596780a53eaa6a2c3b11ef621500d0e8b277`. Telefone mostra próprio campo, TV/local mostra todas as vagas; espelho não simula nem salva. P2 preservada. 2155/2155 local rebase, 27 partidas determinísticas, 8 Chromium; candidata paridade 3632/3632 isolada, sem repin. [Provas](contexto/e292-encaixe-jogo.md). E297 rede e E298 aparelho físico separados.
