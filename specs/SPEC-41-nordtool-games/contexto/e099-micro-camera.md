@@ -24,3 +24,7 @@ Candidato FE [621a7f6](https://github.com/nord-center-org/nord-tool-frontend/tre
 ## Pré-ensaio cumulativo de 31/12 21h59 BRT
 
 E099 `621a7f6530b745c08bde7d8f04fb9c24840389f0` aplicada em checkout descartável do Develop E097 `3d424a5` com E016 completa e E098 originais. 11/11 focais (incluindo 20 circuitos × 4 tamanhos/frustum real, extremos e movimento visual vinculado ao deslocamento), 1866/1866 suíte UTC. Chromium SwiftShader com motor real Grand Prix, oito participantes QA, 180 ticks, troca de tamanho no mesmo motor: 390×844, 844×390, 768×1024, 1280×800, quatro quadros WebGL não vazios, `data-ocultos=0`, estado serializado byte a byte idêntico no resize, zero pageerror e canvas removido ao desmontar. Simulação de tamanhos, não aparelho físico. Revalidar head após E098 integrada; nenhuma publicação E099 neste ensaio.
+
+## Pré-ensaio cumulativo — 31/12 23h07 BRT
+
+FE head `be06bf0bcac4b02dc3be5aad6cc53116ccb4cb44` sobre candidato E005 fallback/cache `423cd6d`; 209 inserções/24 remoções, 8 arquivos. Lista atual preserva quatro testes E005 e adiciona apenas cameraMicro/movimentoMicro; merge-file base73c8d93 / pin53982de, três conflitos históricos idênticos após retirar as duas linhas. 11/11 focais, 1887/1887 suíte UTC e TSC verdes. Revalidar novamente após E005 #592 integrada. A prova visual histórica permanece simulação, não concluir E099 por FPS físico.
