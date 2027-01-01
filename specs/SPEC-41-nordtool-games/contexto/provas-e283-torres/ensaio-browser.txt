@@ -1,0 +1,18 @@
+import {criarMotorTorres} from './src/react-app/components/games/jogos/torres/motorTorres';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo,codificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import type {EstadoTorres,Paisagem} from './src/react-app/utils/games/torres';
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,n=Number(q.get('n')||4),paisagem=(q.get('tema')||'campo') as Paisagem;
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:n===1?null:'dificil' as const}));
+const old=Math.random;Math.random=()=>.000000093;
+try{
+ const m=criarMotorTorres(box,vagas,n===1?'alvos':'batalha',paisagem,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});m.iniciarRodada();Math.random=old;
+ const draw=()=>m.desenhar(1,1/60,'jogando',null),save=()=>m.slot!.salvar() as {corpo:string},estado=()=> (decodificarEstadoNativo(save().corpo) as {estado:EstadoTorres}).estado;
+ const state=()=>codificarEstadoNativo(estado());
+ const attrs=()=>{const c=box.querySelector<HTMLCanvasElement>('canvas[aria-label="Campo das Worms"]')!;const e=estado();return{visual:c.dataset.visual,pixels:c.width*c.height,reis:e.reis.length,modo:e.modo,blocos:e.blocos.length,alvos:e.alvos.length}};
+ const passos=(n:number)=>{let fim=null;for(let i=0;i<n&&!fim;i++)fim=m.passo([]);draw();return fim};
+ const slot=()=>{const s=save(),a=state();passos(120);const b=state();const ok=m.slot!.carregar(s),igual=state()===a;passos(120);return {ok,igual,replay:state()===b,bytes:JSON.stringify(s).length}};
+ const espelho=()=>{const e=document.createElement('div');e.style.cssText='position:absolute;width:340px;height:500px';document.body.append(e);const r=criarMotorTorres(e,vagas,n===1?'alvos':'batalha',paisagem,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});const original=m.quadro!(-1);r.aplicar!(original,[]);r.desenhar(1,1/60,'jogando',null);const q=r.quadro!(-1);const igual=JSON.stringify(original)===JSON.stringify(q);r.destruir();e.remove();return igual};
+ const play=()=>{const fim=passos(20600);const e=estado();return {fim,terminou:e.terminado,passos:e.passo,vivos:e.reis.filter(x=>x.vivo).length}};
+ draw();Object.assign(window,{qa:{attrs,slot,espelho,play,draw,destroy:()=>m.destruir()}});
+}catch(e){Math.random=old;Object.assign(window,{qaErro:String(e)})}

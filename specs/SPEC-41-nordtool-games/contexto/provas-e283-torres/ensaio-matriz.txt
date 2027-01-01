@@ -1,0 +1,20 @@
+import assert from 'node:assert/strict';
+import {novaPartidaTorres,passoTorres,LW,LH,ALVOS_SOLO,TIROS_SOLO,type EstadoTorres,type Paisagem} from '/tmp/nordgames/e269-before/src/react-app/utils/games/torres.ts';
+import {codificarEstadoNativo,decodificarEstadoNativo} from '/tmp/nordgames/e269-before/src/react-app/components/games/comum/estadoSlotNativo.ts';
+const p={direcao:null,a:false,b:false} as const, paisagens=['campo','deserto','neve'] as const;
+let inicial=0,repeticoes=0,terminadas=0,limite=0,passos=0,slots=0;
+for(const paisagem of paisagens)for(const n of [1,2,4,8])for(let seed=1;seed<=30;seed++){
+ const s=novaPartidaTorres({modo:n===1?'alvos':'batalha',paisagem,semente:seed,jogadores:Array.from({length:n},()=>({bot:null}))});
+ assert.equal(s.blocos.length,LW*LH);assert.equal(s.chao.length,LW);assert.equal(s.reis.length,n);assert.equal(s.modo,n===1?'alvos':'batalha');assert.equal(s.alvos.length,n===1?ALVOS_SOLO:0);
+ assert.ok(s.blocos.every(v=>[0,1,2,3].includes(v)));inicial++;
+}
+for(const paisagem of paisagens)for(const n of [2,4,8])for(let seed=1;seed<=3;seed++){
+ const e=novaPartidaTorres({modo:'batalha',paisagem,semente:seed,jogadores:Array.from({length:n},()=>({bot:'dificil' as const}))});
+ for(let t=0;t<600&&!e.terminado;t++)passoTorres(e,Array(n).fill(p));
+ const a=codificarEstadoNativo(e),r=decodificarEstadoNativo(a) as EstadoTorres;
+ assert.equal(codificarEstadoNativo(r),a);slots++;
+ for(let t=0;t<20000&&!e.terminado;t++){passoTorres(e,Array(n).fill(p));passoTorres(r,Array(n).fill(p));}
+ assert.equal(codificarEstadoNativo(e),codificarEstadoNativo(r));assert.ok(e.blocos.every(v=>[0,1,2,3].includes(v)));
+ if(e.terminado)terminadas++;else limite++;passos+=e.passo;repeticoes++;
+}
+console.log(JSON.stringify({inicial,repeticoes,terminadas,limite,passos,slots,limiteEnsaio:'20600 passos de jogo por execução, não limite oficial',preservado:'tabuleiro, estado, vento virtual e resolução idênticos entre originais e retomados',solo:TIROS_SOLO},null,2));
