@@ -23,4 +23,4 @@ gelo 3D/2D início e final idênticos; perda/recuperação preservou estado
 0238df0cd5ab0f19ff2dc1b6eb1070d1a728efa1348118e0399b3725bc17655d  nordgames-cloud/e137-capturas/templo-fallback-inicio.png
 ```
 
-Pendente CI/Codex e CD Railway, confirmação de blobs integrados. Nenhuma afirmação de entrega física/competitiva.
+FE #600 integrado em `2befd4344029f69c4b229e6f42297e8fb51c73e4`, revisão Codex no head exato sem apontamentos, Pipeline/limite/documentação verdes (documentação reexecutada após criação da branch de provas). CD Railway [53083584013](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53083584013) seis jobs verdes. 3 blobs integrados exatamente iguais aos validados: motor `516634c9efce031eb6dc791798f24c029890cc35`, mapa `f7d69ee6e2d6488dd33085678d6a2586bb769d40`, teste `79725cd186dc17f0d6847e3daa4ff61945fd33bb`. Nenhuma afirmação de entrega física/competitiva.
