@@ -941,6 +941,8 @@ Inventário completo exportável em HTML e CSV.
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e055-inventario`, adiantada porque só lê. Junta no painel de hardware da E051 a versão do Windows, os discos (letra, nome, sistema de arquivos, tamanho e espaço livre) e os programas instalados (nome, versão e fabricante, lidos das listas de desinstalação do Windows), e exporta tudo em HTML e em CSV pelo download do próprio app. Nada é enviado: o arquivo fica só com a pessoa.
 
+**Entrega (01/01, zzNICK):** frontend #610. Módulo `inventario` da ponte só com `sistema.ler` e comando `inventario_ler`; as novas seções e os botões Exportar HTML e Exportar CSV ficam no Painel de hardware. Sem dependência nova e sem comando de gravação no Exe: o arquivo sai pelo download do próprio app.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E056 — Sobreposição de desempenho e alertas de temperatura
