@@ -1,0 +1,26 @@
+castelo coroa 1 {"modo":"moedas","ticks":1603,"terminado":true,"vencedor":0,"roubos":0,"explosoes":0,"moedas":20,"pulos":28,"hash":"7f1adae8bffb"}
+castelo coroa 4 {"modo":"coroa","ticks":5400,"terminado":true,"vencedor":2,"roubos":28,"explosoes":0,"moedas":0,"pulos":336,"hash":"0ccc25851dba"}
+castelo coroa 8 {"modo":"coroa","ticks":5400,"terminado":true,"vencedor":2,"roubos":61,"explosoes":0,"moedas":0,"pulos":512,"hash":"6d7f42185103"}
+castelo pegapega 1 {"modo":"moedas","ticks":1603,"terminado":true,"vencedor":0,"roubos":0,"explosoes":0,"moedas":20,"pulos":28,"hash":"7f1adae8bffb"}
+castelo pegapega 4 {"modo":"pegapega","ticks":3600,"terminado":true,"vencedor":0,"roubos":9,"explosoes":3,"moedas":0,"pulos":237,"hash":"31dedd58a68b"}
+castelo pegapega 8 {"modo":"pegapega","ticks":8400,"terminado":true,"vencedor":1,"roubos":34,"explosoes":7,"moedas":0,"pulos":731,"hash":"5b3bc2e15cbe"}
+floresta coroa 1 {"modo":"moedas","ticks":1648,"terminado":true,"vencedor":0,"roubos":0,"explosoes":0,"moedas":20,"pulos":44,"hash":"21234182c3d3"}
+floresta coroa 4 {"modo":"coroa","ticks":5400,"terminado":true,"vencedor":0,"roubos":35,"explosoes":0,"moedas":0,"pulos":315,"hash":"776ea43bef72"}
+floresta coroa 8 {"modo":"coroa","ticks":5400,"terminado":true,"vencedor":2,"roubos":55,"explosoes":0,"moedas":0,"pulos":473,"hash":"9a28aba755fb"}
+floresta pegapega 1 {"modo":"moedas","ticks":1648,"terminado":true,"vencedor":0,"roubos":0,"explosoes":0,"moedas":20,"pulos":44,"hash":"21234182c3d3"}
+floresta pegapega 4 {"modo":"pegapega","ticks":3600,"terminado":true,"vencedor":2,"roubos":18,"explosoes":3,"moedas":0,"pulos":198,"hash":"76af33ac54be"}
+floresta pegapega 8 {"modo":"pegapega","ticks":8400,"terminado":true,"vencedor":1,"roubos":37,"explosoes":7,"moedas":0,"pulos":656,"hash":"bc77caaa87ee"}
+nuvens coroa 1 {"modo":"moedas","ticks":1029,"terminado":true,"vencedor":0,"roubos":0,"explosoes":0,"moedas":20,"pulos":26,"hash":"a5b9e7deb451"}
+nuvens coroa 4 {"modo":"coroa","ticks":5400,"terminado":true,"vencedor":3,"roubos":44,"explosoes":0,"moedas":0,"pulos":329,"hash":"f442974ef75e"}
+nuvens coroa 8 {"modo":"coroa","ticks":5400,"terminado":true,"vencedor":3,"roubos":52,"explosoes":0,"moedas":0,"pulos":330,"hash":"4092eb0525c3"}
+nuvens pegapega 1 {"modo":"moedas","ticks":1029,"terminado":true,"vencedor":0,"roubos":0,"explosoes":0,"moedas":20,"pulos":26,"hash":"a5b9e7deb451"}
+nuvens pegapega 4 {"modo":"pegapega","ticks":3600,"terminado":true,"vencedor":1,"roubos":13,"explosoes":3,"moedas":0,"pulos":202,"hash":"c080a1bcc595"}
+nuvens pegapega 8 {"modo":"pegapega","ticks":8400,"terminado":true,"vencedor":7,"roubos":39,"explosoes":7,"moedas":0,"pulos":660,"hash":"1f61fe2ff89d"}
+TOTAL {"total":18,"end":18,"roubos":425,"explosoes":30,"moedas":120,"pulos":5175}
+coin visual event lacuna x -99 coordenada do jogador 1.5
+replay5400 8 vagas 10c6841fbae622726a4d014921253417bef04fcb60d24068b7ff91f58011fd8e ticks posse 5326 soma [
+   527, 1363, 296,
+  1139,  266, 318,
+   589,  828
+]
+Pega-Pega HUD após 90s: ainda ativo 5401 duracao nominal 5400 bombaAté 6000 vivos 4
