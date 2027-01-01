@@ -309,7 +309,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E280 | Naval war — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E281 | Naval war — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E282 | Naval war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E283 | Worms (Artilharia por turnos) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e283-torres-base` | — | 2027-01-01 |
+| E283 | Worms (Artilharia por turnos) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e283-torres-base` | [nord-center-infra-agent#825](https://github.com/nord-center-org/nord-center-infra-agent/pull/825) | 2027-01-01 |
 | E284 | Worms (Artilharia por turnos) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E285 | Worms (Artilharia por turnos) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E286 | Worms (Artilharia por turnos) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
@@ -317,7 +317,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E288 | Worms (Artilharia por turnos) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E289 | Worms (Artilharia por turnos) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E290 | Worms (Artilharia por turnos) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e291-encaixe-base` | — | 2027-01-01 |
 | E292 | Tetris (Puzzle de encaixe) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E293 | Tetris (Puzzle de encaixe) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E294 | Tetris (Puzzle de encaixe) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
