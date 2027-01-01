@@ -885,6 +885,8 @@ Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abre
 
 **Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1: a tela de perfis com Modo Engenharia, Dev e Edição prontos e editáveis, guardados só no aparelho e por conta. Cada perfil junta telas do NordTool, que aparecem só se a conta tem permissão para elas, e, no Exe, programas do menu Iniciar. Abrir o perfil mostra antes a lista do que vai abrir, e os programas abrem pelos comandos da paleta que já existem (`paleta_programas` e `paleta_abrir`, com a permissão `processos` e o registro). Parte 2: liberar memória ao entrar, restaurar ao sair e incluir monitor e periféricos (E106 e E066), que mexem no sistema.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #672, mesclado (squash `e096d44`) com CI e Codex verdes. Ferramentas → Perfis de trabalho traz os três perfis prontos e editáveis, com telas filtradas pela permissão da conta e, no Exe, programas do menu Iniciar com sugestões pelo nome. Abrir o perfil mostra antes o que vai abrir. A etapa segue em andamento até a parte 2.
+
 ## E049 — Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e…
 
 Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e imagem.
@@ -909,6 +911,10 @@ Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo.
 2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+**Plano da entrega (01/01, zzNICK):** em duas partes, sobre a paleta (E016 a E018) e os perfis (E048). Parte 1: os perfis aparecem na paleta, achados pelo nome ou por um programa ou uma tela que eles têm. Escolher um perfil leva à prévia do que ele abre, que ainda pede confirmação. Parte 2: as obras e os projetos do NordTool como resultado, abrindo já com a obra escolhida e o perfil certo. A rodada no PC do Nicolas (passo 2) continua pendente.
+
+**Entrega da parte 1 (01/01, zzNICK):** frontend #675, mesclado (squash `c931ac5`) com CI e Codex verdes. A paleta acha os perfis de trabalho pelo nome ou por um programa ou uma tela deles (até 3), e escolher um leva à prévia do perfil, que ainda pede confirmação. A etapa segue em andamento até a parte 2, e a rodada no PC do Nicolas continua pendente.
 
 ## E051 — Painel de hardware com CPU, memória, placa e GPU
 
