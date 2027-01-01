@@ -701,6 +701,10 @@ Gerenciador de processos em linguagem simples, com prévia ao encerrar.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, só leitura (`sistema.ler`): o Exe lista os programas abertos agrupados por nome, com uma frase simples do que cada um é, a memória e o uso do processador, a busca e a marca dos processos do Windows que não devem ser mexidos. Nada é encerrado. Parte 2: encerrar com prévia (o que fecha junto, aviso de trabalho não salvo, confirmação e registro), com a permissão `processos`.
+
+**Entrega da parte 1 (01/01, zzNICK):** frontend #662, mesclado (squash `1949da0`) com CI, o job do Exe Windows e o Codex verdes. Ferramentas → Processos, no Exe, lista os programas abertos agrupados, com frase simples, memória e processador, e marca os do Windows. O comando `processos_ler` só lê (`sistema.ler`, módulo `processos` no `ponte.json`). Falta rodar no PC do Nicolas. A etapa segue em andamento até a parte 2 (encerrar com prévia).
+
 ## E036 — Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar…
 
 Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar senhas.
@@ -1688,6 +1692,8 @@ Painel de monitor seguro: resolução, escala, frequência e perfis por monitor.
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, só leitura (`sistema.ler`): o Exe mostra cada monitor ligado, com o nome, qual é o principal, a posição, a resolução, a frequência e a escala atuais, e a lista das resoluções e frequências que ele aceita. Nada é trocado. Parte 2: trocar com segurança (volta sozinho em 15 segundos se ninguém confirmar) e perfis por monitor, com a permissão `sistema.alterar` e registro.
 
 ## E107 — Resolução personalizada, com backup e restauração
 

@@ -1,0 +1,39 @@
+import assert from "node:assert/strict";
+import { criarEstadoDomino, aplicarAcaoDomino, proximaRodadaDomino, temJogadaDomino, type EstadoDomino, type AcaoDomino } from "/tmp/nordgames/e252-current/src/react-app/utils/games/domino.ts";
+import { cadeiaDomino, arranjarDomino } from "/tmp/nordgames/e252-current/src/react-app/components/games/jogos/domino/TabuleiroDomino.ts";
+const sizes=[2,4,6,8] as const;
+function legal(e:EstadoDomino):AcaoDomino {
+ const jogador=e.proximo,mao=e.maos[jogador];const candidatos=mao.map((p,i)=>({p,i})).sort((a,b)=>Number(b.p.a===b.p.b)-Number(a.p.a===a.p.b)||(b.p.a+b.p.b)-(a.p.a+a.p.b));
+ for(const {p,i} of candidatos)for(const ponta of ["esquerda","direita"] as const){
+  const acao={tipo:"jogar" as const,jogador,indice:i,ponta};if(aplicarAcaoDomino(e,acao)!==e)return acao;
+ }
+ assert.equal(temJogadaDomino(mao,e.pontas),false);return {tipo:e.monte.length?"comprar":"passar",jogador};
+}
+function estadoValido(e:EstadoDomino){
+ const pecas=[...e.maos.flat(),...e.monte,...e.mesa];assert.equal(pecas.length,28);assert.equal(new Set(pecas.map(p=>p.id)).size,28);
+ const trilha=cadeiaDomino(e.jogadas,e.mesa);
+ assert.equal(trilha.length,e.mesa.length);for(let j=1;j<trilha.length;j++)assert.equal(trilha[j-1].b,trilha[j].a);
+ if(e.pontas){assert.equal(trilha[0].a,e.pontas[0]);assert.equal(trilha.at(-1)!.b,e.pontas[1]);}
+}
+let partidas=0,terminadas=0,acoes=0,layouts=0;
+for(const jogadores of sizes){
+ let fecharam=0,moves=0,rodadas=0,stall=0;
+ for(let seed=1;seed<=100;seed++){
+  let e=criarEstadoDomino({semente:seed,jogadores,alvo:50}),s=seed;
+  assert.deepEqual(e,criarEstadoDomino({semente:seed,jogadores,alvo:50}));
+  estadoValido(e);partidas++;
+  for(let i=0;i<3000&&!e.partidaFechada;i++){
+   if(e.rodadaFechada){s=(Math.imul(s,1664525)+1013904223)>>>0;e=proximaRodadaDomino(e,s);rodadas++;continue;}
+   const a=legal(e),r=aplicarAcaoDomino(e,a);assert.notEqual(e,r);moves++;acoes++;e=r;estadoValido(e);
+   if(e.mesa.length>0 && i%9===0)for(const [w,h] of [[740,240],[348,480],[460,130]]){
+    const ps=arranjarDomino(cadeiaDomino(e.jogadas,e.mesa),{x:9,y:11,w,h},98,true);
+    assert.equal(ps.length,e.mesa.length);
+    for(const p of ps){assert.ok(p.w>0&&p.h>0);assert.ok(p.x>=9-.00001&&p.y>=11-.00001&&p.x+p.w<=w+9+.00001&&p.y+p.h<=h+11+.00001);}
+    layouts++;
+   }
+  }
+  if(e.partidaFechada){assert.ok(Math.max(...e.placar)>=50&&e.vencedor!==null);fecharam++;terminadas++;}else stall++;
+ }
+ console.log(JSON.stringify({jogadores,partidas:100,fecharam,rodadas,moves,stall}));
+}
+console.log(JSON.stringify({partidas,terminadas,acoes,layouts}));

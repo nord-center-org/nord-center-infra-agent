@@ -57,7 +57,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E032 | Atualizador de programas sobre o WinGet, com prévia | frontend | planejada | — | — | — | — |
 | E033 | Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | frontend | planejada | — | — | — | — |
 | E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | em-andamento | zzNICK | `feature-spec-40-e034-saude-pc` | — | 2027-01-01 |
-| E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | frontend | planejada | — | — | — | — |
+| E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | frontend | em-andamento | zzNICK | `feature-spec-40-e035-processos` | — | 2027-01-01 |
 | E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | frontend | planejada | — | — | — | — |
 | E037 | Colar limpo ou formatado e atalhos de texto | frontend | em-andamento | zzNICK | `feature-spec-40-e037-colar-limpo` | — | 2027-01-01 |
 | E038 | OCR de tela para o clipboard ou uma nota, sem internet | frontend | planejada | — | — | — | — |
@@ -128,7 +128,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E103 | Pendrive bootável a partir de ISO, com travas de segurança | frontend | planejada | — | — | — | — |
 | E104 | Várias ISOs no mesmo pendrive | frontend | planejada | — | — | — | — |
 | E105 | Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada | frontend | planejada | — | — | — | — |
-| E106 | Painel de monitor seguro: resolução, escala, frequência e perfis por monitor | frontend | planejada | — | — | — | — |
+| E106 | Painel de monitor seguro: resolução, escala, frequência e perfis por monitor | frontend | em-andamento | zzNICK | `feature-spec-40-e106-monitores` | — | 2027-01-01 |
 | E107 | Resolução personalizada, com backup e restauração | frontend | planejada | — | — | — | — |
 | E108 | Voz e vídeo no chat da equipe do NordTool | backend, frontend | planejada | — | — | — | — |
 | E109 | Compartilhar a tela em reunião da equipe a partir do exe | backend, frontend | planejada | — | — | — | — |
