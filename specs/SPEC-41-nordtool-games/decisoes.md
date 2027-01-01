@@ -327,3 +327,7 @@ Reserva #856, diagnóstico #857 `ba9fdd8b74ab4376e8894eba161fe808f6b637d5`. Jogo
 ## Registro de execução E308 — Fire Pick (01/01/2027, 18h11 BRT)
 
 Reserva #851, FE #681 squash `5821f5df8264baca85976ef77b44ce5150d95dc7`, CD53199072041 seis verdes; infra #860 `0b0d331b941fc8597471b40ff55d2ff5e8497b79`. Solo explícito, nomes e sustentação com grau original, zero conflitos efetivos, telefone próprio sem slot. Regras/modos/partitura e áudio preservados. 2164/2164 UTC, 81 partidas/replays, 8 Chromium; paridade 3641/3641 isolada. [Provas](contexto/e308-firepick-jogo.md). E313/E314 rede/latência e físico separados.
+
+## Registro de execução E324 — Relíquias do Vórtice (01/01/2027, 18h26 BRT)
+
+Reserva #862, diagnóstico #865 `ef4e54b2ff9c3e666c6abca18228feffd5732158`. 17 focais, 108 partidas/replays não terminais, 93.191 passos naturais e 11.792 reexecutados; oito Chromium/slots, quatro finais motor. Spawn fora das bordas, HUD sobreposto, HP negativo e ausência de espelho foram demonstrados. P2 preserva Versus/Copa/Coop, jogo oculto; E325 corrige lacunas locais, E330 unicidade/autoridade, E331 física. [Provas](contexto/e324-reliquias-base.md).
