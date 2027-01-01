@@ -189,7 +189,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E160 | Bombas (Bombardeio) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E161 | Splef (Splef Paf) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e161-splef-base` | [nord-center-infra-agent#652](https://github.com/nord-center-org/nord-center-infra-agent/pull/652) | 2027-01-01 |
 | E162 | Splef (Splef Paf) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e162-splef-jogo` | [nord-tool-frontend#606](https://github.com/nord-center-org/nord-tool-frontend/pull/606), [nord-center-infra-agent#660](https://github.com/nord-center-org/nord-center-infra-agent/pull/660) | 2027-01-01 |
-| E163 | Splef (Splef Paf) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E163 | Splef (Splef Paf) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e163-splef-luz` | — | 2027-01-01 |
 | E164 | Splef (Splef Paf) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E165 | Splef (Splef Paf) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E166 | Splef (Splef Paf) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
