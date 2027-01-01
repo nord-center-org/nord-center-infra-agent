@@ -227,7 +227,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E198 | Fifa Street (Street Soccer) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E199 | Fifa Street (Street Soccer) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E200 | Fifa Street (Street Soccer) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E201 | Metal Slug (Stray Bullet) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E201 | Metal Slug (Stray Bullet) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e201-straybullet-base` | — | 2027-01-01 |
 | E202 | Metal Slug (Stray Bullet) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E203 | Metal Slug (Stray Bullet) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E204 | Metal Slug (Stray Bullet) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
