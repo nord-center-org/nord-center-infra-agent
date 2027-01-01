@@ -360,7 +360,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E331 | Relíquias do Vórtice — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E332 | Fechar lote 6 | frontend | planejada | — | — | — | — |
 | E333 | Inventário e interface comum (emulação) | frontend | em-andamento | Bento | `feature-spec-41-e333-inventario-emulacao` | — | 2027-01-01 |
-| E334 | SNES | frontend | planejada | — | — | — | — |
+| E334 | SNES | frontend | em-andamento | Bento | `feature-spec-41-e334-snes` | — | 2027-01-01 |
 | E335 | PS2 | frontend | planejada | — | — | — | — |
 | E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
 | E337 | Coop e online na emulação | frontend | planejada | — | — | — | — |
