@@ -1839,6 +1839,15 @@ Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com
 
 **Entrega da parte 2 (01/01, zzNICK):** frontend #679, mesclado (squash `52f0dab`) com CI e Codex verdes, com o OK do Nicolas na conversa do mesmo dia. O service worker guarda a tela de abertura (rede primeiro, cópia só quando a rede falha) e os arquivos de `/assets/` já usados. Os arquivos antigos saem quando a página publicada muda, e API, outros sites e páginas estáticas ficam de fora. Configurações > Uso sem internet tem o botão para limpar o que ficou guardado. A etapa segue em andamento até a parte 3 (fila de mudanças e conflito com escolha).
 
+**Parte 3, pendente de decisão do Nicolas (01/01, zzNICK):** a fila de mudanças feitas sem internet e o conflito com escolha dependem de ele decidir o que acontece em cada tela quando a mesma informação mudou no servidor enquanto o aparelho estava sem conexão. Até lá a parte 3 não começa, e a etapa segue em andamento. Recomendação da equipe, por grupo de telas:
+
+- **Registros de campo que só somam** (diário de obra, pendências do canteiro e dos apartamentos, relatório fotográfico, FVS, bloco de notas, apontamentos de medição): entram na fila sem internet e são enviados na ordem em que foram feitos quando a conexão volta. Como cada um é um registro novo, não há conflito: os dois ficam, nada é sobrescrito.
+- **Edição de um registro que outras pessoas também mexem** (cronograma semanal, vistoria de apartamento, demandas e SAC, cadastro da obra): entram na fila, e se o servidor mudou enquanto estava sem internet a tela mostra as duas versões lado a lado e a pessoa escolhe. Se ninguém escolher, vale a do servidor e a do aparelho fica guardada como rascunho.
+- **O que não pode duplicar nem mexe com dinheiro ou acesso** (retirada e devolução de chaves, financeiro, caixinha, Pix, acessos, colaboradores, permissões e links de integração): sem fila. Sem internet o botão fica desligado e a tela avisa que precisa de conexão.
+- **Telas só de leitura** (painéis, relatórios, visualizadores): nada muda, mostram o que foi aberto por último e a faixa de sem internet.
+
+Se o Nicolas confirmar, a parte 3 começa pelo primeiro grupo (que não tem conflito) e precisa de um campo de identificação única por registro no backend, para o reenvio não duplicar.
+
 ## Branches sugeridas
 
 | Etapa | Branch |
