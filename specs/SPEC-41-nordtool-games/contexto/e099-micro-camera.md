@@ -19,3 +19,8 @@ Comparativo real no tick180, antes E098 e depois E099, SHA256:
 - [Oclusão porto](e099-micro-provas/porto-oculto.png) fb2484af61c426a78cfeb33ea4e4ef10b4a8d79a5d83099cbb50e1fb669d7a5e
 
 Candidato FE [621a7f6](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e099-micro-camera-prep), gate completo 1763/1763, lint 0 erros/10 avisos existentes, build e orçamento micro 655/234 KiB gzip (limite 1200/300), Gitleaks zero. Primeira execução do checkout Windows registrou 1762/1763 apenas por regex LF do teste Caddyfile; checkout canônico separado criado com autocrlf=false por comando, sem alteração do Caddyfile original ou config global, APK2/2 e suíte inteira 1763/1763. 14 imagens de prova documental (2774162 bytes) não são assets do jogo. Candidato preservado, sem publicação.
+
+
+## Pré-ensaio cumulativo de 31/12 21h59 BRT
+
+E099 `621a7f6530b745c08bde7d8f04fb9c24840389f0` aplicada em checkout descartável do Develop E097 `3d424a5` com E016 completa e E098 originais. 11/11 focais (incluindo 20 circuitos × 4 tamanhos/frustum real, extremos e movimento visual vinculado ao deslocamento), 1866/1866 suíte UTC. Chromium SwiftShader com motor real Grand Prix, oito participantes QA, 180 ticks, troca de tamanho no mesmo motor: 390×844, 844×390, 768×1024, 1280×800, quatro quadros WebGL não vazios, `data-ocultos=0`, estado serializado byte a byte idêntico no resize, zero pageerror e canvas removido ao desmontar. Simulação de tamanhos, não aparelho físico. Revalidar head após E098 integrada; nenhuma publicação E099 neste ensaio.
