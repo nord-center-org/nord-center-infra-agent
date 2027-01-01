@@ -70,7 +70,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E045 | Dock própria e grupos de ícones na área de trabalho | frontend | planejada | — | — | — | — |
 | E046 | Papel de parede animado que pausa em jogo e na bateria, em vários monitores | frontend | planejada | — | — | — | — |
 | E047 | Widgets na área de trabalho: relógio, clima e monitores | frontend | planejada | — | — | — | — |
-| E048 | Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto… | frontend | planejada | — | — | — | — |
+| E048 | Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto… | frontend | em-andamento | zzNICK | `feature-spec-40-e048-perfis` | — | 2027-01-01 |
 | E049 | Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e… | frontend | planejada | — | — | — | — |
 | E050 | Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo | frontend | planejada | — | — | — | — |
 | E051 | Painel de hardware com CPU, memória, placa e GPU | frontend | concluida | zzNICK | `feature-spec-40-e051-painel-hardware` | [nord-tool-frontend#609](https://github.com/nord-center-org/nord-tool-frontend/pull/609) | 2027-01-01 |
