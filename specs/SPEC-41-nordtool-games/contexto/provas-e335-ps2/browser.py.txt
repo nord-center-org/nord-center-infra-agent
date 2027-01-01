@@ -1,0 +1,39 @@
+import asyncio
+from playwright.async_api import async_playwright
+base='http://127.0.0.1:18743'
+args=['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-zygote']
+async def main():
+ async with async_playwright() as p:
+  browser=await p.chromium.launch(executable_path='/tmp/chromium',args=args,headless=True)
+  try:
+   page=await browser.new_page(viewport={'width':1024,'height':700})
+   errors=[]; external=[]
+   page.on('pageerror',lambda e:errors.append(str(e)))
+   async def guard(route):
+    if route.request.url.startswith(base+'/'): await route.continue_()
+    else: external.append(route.request.url);await route.abort()
+   await page.route('**/*',guard)
+   await page.goto(base+'/.qa-e335/index.html')
+   await page.wait_for_function('document.body.dataset.result',timeout=40000)
+   status=await page.locator('body').get_attribute('data-result')
+   print('MC capture',status,await page.locator('#result').inner_text(),flush=True)
+   assert status=='pass'
+   await page.goto(base+'/.qa-e335/index.html#restore');await page.reload()
+   await page.wait_for_function('document.body.dataset.result',timeout=40000)
+   status=await page.locator('body').get_attribute('data-result')
+   print('MC restore',status,await page.locator('#result').inner_text(),flush=True)
+   assert status=='pass'
+   await page.screenshot(path='/tmp/e335-cards.png')
+   await page.goto(base+'/games-player/ps2/index.html')
+   await page.locator('#iso').wait_for(state='visible',timeout=30000)
+   await page.wait_for_function("!document.getElementById('iso').disabled",timeout=30000)
+   await page.locator('#iso').set_input_files('/tmp/e335-qa/nordtool-color-diagnostic.iso')
+   try: await page.locator('#player.jogando').wait_for(timeout=65000)
+   except Exception:
+    print('boot unavailable',await page.locator('body').inner_text(),errors,flush=True);raise
+   await page.wait_for_timeout(2500)
+   print('boot',await page.locator('#estado').inner_text(), 'errors',errors,'external',external,flush=True)
+   await page.screenshot(path='/tmp/e335-boot.png')
+   assert not errors and not external
+  finally: await browser.close()
+asyncio.run(main())

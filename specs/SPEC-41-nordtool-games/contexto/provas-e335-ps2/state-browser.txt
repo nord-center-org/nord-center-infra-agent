@@ -1,0 +1,1 @@
+PASS PS2: 4 slots, retrocesso real do contador no EE sem reiniciar, CSP sem eval JS. {"antes":70,"depois":408,"voltou":79} { depoisDeReabrir: 444 }
