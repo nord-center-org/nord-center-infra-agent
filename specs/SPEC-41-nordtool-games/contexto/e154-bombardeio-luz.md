@@ -35,4 +35,4 @@ perfil baixa {'clima': 'Usina de âmbar', 'qualidade': 'baixa', 'pixels': 257480
 perfil alta {'clima': 'Usina de âmbar', 'qualidade': 'alta', 'pixels': 579330, 'flashes': 1, 'erro': 0} explosões reais 1
 2/2 perfis, mesmo estado no evento; 2 perdas e recuperações
 ```
-Pendente CI/revisão/CD do candidato frontend. Rollback isolado, preservando dados.
+FE [#605](https://github.com/nord-center-org/nord-tool-frontend/pull/605) integrado `9cb3ca7a74bbc5888543ab1199c80295c6b736aa`, CI/revisão Codex exata sem apontamentos; [CD Railway 53090622179](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53090622179) seis jobs verdes, quatro blobs no squash idênticos aos validados: cenaBombas3d `62ba9ef443c692b6bd19450ab91ab217ac80a34a`, motorBombas `080c2d4dbfb8be2c725f811ed460e06152c51586`, bombas.test `6f963f35d61341b06199f83a80c74e55c8b8020f`, luzBombardeio `273a4360843b201ca6afa596f3d1f09033ded063`. E154 parcial, FPS físico pendente. Rollback isolado, preservando dados.
