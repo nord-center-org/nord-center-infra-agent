@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import {novaPartidaCoroa,passoCoroa,type Arena,type ModoCoroa,type EstadoCoroa} from "./src/react-app/utils/games/coroa.ts";
+import {serializar} from "./src/react-app/utils/games/espelho.ts";import {sementeDoRng} from "./src/react-app/utils/games/rngEstado.ts";import {createHash} from "node:crypto";
+const hash=(e:EstadoCoroa)=>createHash("sha256").update(JSON.stringify([serializar(e),sementeDoRng(e.sorteio)])).digest("hex");
+let total=0,end=0,roubos=0,explosoes=0,moedas=0,pulos=0;
+for(const arena of ["castelo","floresta","nuvens"] as Arena[])for(const modo of ["coroa","pegapega"] as ModoCoroa[])for(const n of [1,4,8]){
+ const e=novaPartidaCoroa({modo,arena,semente:1945,jogadores:Array.from({length:n},()=>({bot:"medio" as const}))});
+ let r=0,x=0,m=0,p=0;
+ for(let t=0;t<20000&&!e.terminado;t++){passoCoroa(e,[]);assert.ok(e.jogadores.every(j=>[j.x,j.y,j.vx,j.vy].every(Number.isFinite)));for(const ev of e.eventos){if(ev.tipo==="roubou")r++;if(ev.tipo==="explodiu")x++;if(ev.tipo==="moeda")m++;if(ev.tipo==="pulo")p++;}}
+ total++;if(e.terminado)end++;roubos+=r;explosoes+=x;moedas+=m;pulos+=p;
+ console.log(arena,modo,n,JSON.stringify({modo:e.modo,ticks:e.passo,terminado:e.terminado,vencedor:e.vencedor,roubos:r,explosoes:x,moedas:m,pulos:p,hash:hash(e).slice(0,12)}));
+}
+console.log("TOTAL",JSON.stringify({total,end,roubos,explosoes,moedas,pulos}));
+const e=novaPartidaCoroa({modo:"moedas",arena:"castelo",semente:1945,jogadores:[{bot:null}]});
+const j=e.jogadores[0];e.moedas=[{x:j.x,y:j.y-.5}];passoCoroa(e,[]);const ev=e.eventos.find(x=>x.tipo==="moeda") as {x:number};assert.equal(ev.x,-99);console.log("coin visual event lacuna x",ev.x,"coordenada do jogador",j.x);
+const criar8=()=>novaPartidaCoroa({modo:"coroa",arena:"castelo",semente:2026,jogadores:Array.from({length:8},()=>({bot:"medio" as const}))});
+const a=criar8(),b=criar8();let comDono=0;for(let i=0;i<5400;i++){passoCoroa(a,[]);passoCoroa(b,[]);if(a.dono!==null)comDono++;}assert.equal(hash(a),hash(b));assert.equal(a.jogadores.reduce((s,j)=>s+j.tempoCoroa,0),comDono);console.log("replay5400 8 vagas",hash(a),"ticks posse",comDono,"soma",a.jogadores.map(j=>j.tempoCoroa));
+const bomba=novaPartidaCoroa({modo:"pegapega",arena:"castelo",semente:1945,jogadores:Array.from({length:8},()=>({bot:"medio" as const}))});while(bomba.passo<5401&&!bomba.terminado)passoCoroa(bomba,[]);assert.equal(bomba.terminado,false);console.log("Pega-Pega HUD após 90s: ainda ativo",bomba.passo,"duracao nominal",bomba.duracao,"bombaAté",bomba.bombaAte,"vivos",bomba.jogadores.filter(j=>!j.fora).length);

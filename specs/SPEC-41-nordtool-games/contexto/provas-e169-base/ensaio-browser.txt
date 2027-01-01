@@ -1,0 +1,18 @@
+import {criarMotorCoroa} from "./src/react-app/components/games/jogos/coroa/motorCoroa";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import type {Arena,ModoCoroa} from "./src/react-app/utils/games/coroa";
+import type {Entrada} from "./src/react-app/utils/games/bombas";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,arena=(q.get("arena")||"castelo") as Arena,modo=(q.get("modo")||"coroa") as ModoCoroa;
+const n=Number(q.get("n")||8);
+const vagas=Array.from({length:n},(_,i)=>({nome:"QA "+(i+1),avatar:avatarDaVaga(i,null),bot:i?"medio" as const:null}));
+const original=Math.random;Math.random=()=>1945/1e9;
+try{
+let m=criarMotorCoroa(caixa,vagas,modo,arena,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});m.iniciarRodada();Math.random=original;
+const P:Entrada={direcao:null,a:false,b:false};let tick=0;
+const draw=()=>m.desenhar(1,1/60,"jogando",null);
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++,tick++){m.passo(vagas.map((_,j)=>j?P:{direcao:tick%120<60?"direita":"esquerda",a:tick%66===0,b:tick%80===0}));if(tick%10===0)draw();}};
+const attrs=()=>{const hud=caixa.querySelector<HTMLCanvasElement>("canvas[aria-label]")!,gl=caixa.querySelector<HTMLCanvasElement>("canvas[aria-hidden]");return {visual:hud.dataset.visual,hud:[hud.width,hud.height],gl:gl?[gl.width,gl.height]:null,display:gl?.style.display??null,rect:[hud.getBoundingClientRect().width,hud.getBoundingClientRect().height]};};
+let ext:WEBGL_lose_context|null=null;
+const reload=()=>{const s=m.slot?.salvar(),before=JSON.stringify(m.quadro?.(0));m.destruir();m=criarMotorCoroa(caixa,vagas,modo,arena,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});const ok=m.slot?.carregar(s);draw();return {ok,igual:before===JSON.stringify(m.quadro?.(0))}};
+draw();Object.assign(window,{qa:{attrs,step,draw,reload,quadro:()=>JSON.stringify(m.quadro?.(0)),resize:()=>{m.redimensionar();draw()},destroy:()=>m.destruir(),lose:()=>{const c=caixa.querySelector<HTMLCanvasElement>("canvas[aria-hidden]")!,gl=c.getContext("webgl2")!;ext=gl.getExtension("WEBGL_lose_context")!;ext.loseContext()},restore:()=>ext!.restoreContext()}});
+}catch(e){Math.random=original;Object.assign(window,{qaErro:String(e)})}
