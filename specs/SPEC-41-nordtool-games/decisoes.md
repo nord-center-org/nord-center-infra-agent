@@ -240,3 +240,11 @@ Reserva #713, diagnóstico #714 integrado `7a5cb8e0062c22111068af42f71399df9fd11
 ## Registro de execução E211 — Dungeon Knight jogabilidade (01/01/2027, 06h01 BRT)
 
 Reserva #708, FE #624 integrada `82894cd024b5d72da24a0b08f035467a10f01af2`, CD53115495281 seis verdes e provas infra #717 `41b7c18f992997d879177cd625dbc2db4f55af7f`. P2 preserva modos, salas e chefe; eixos, spawn de 8, mira do bot e NaN, HUD, fuso de Brasília e retorno GPU corrigidos. 13 focais,1977 suíte,54 naturais/replays,15 vitórias contra zero, nenhum NaN contra925.751 amostras, seis pares Chromium e 12 slots. [Provas](contexto/e211-dungeon-jogo.md). Não atribuir prova física, arte ou rede.
+
+## Registro de execução E219 — Tower Defense jogabilidade (01/01/2027, 06h23 BRT)
+
+Reserva #716, FE #627 integrada `263a828a7efe68d65a36ad93fbcc8d41c38ff372`, CD53117790941 seis verdes e provas infra #724 `5d7b94c8c969772ea8b7748d8779d77f85d4b41b`. P2 Coop/Infinito/engenheiros/ouro. Uma ação por ponto/tick, eixos e mira, prévia, nomes, cap e retorno GPU. 12 focais,1987 suíte,54 naturais/replays byte iguais E218,2.262.519 ticks ouro reconciliado, seis pares Chromium e 12 slots. [Provas](contexto/e219-towerdefense-jogo.md). Não atribuir rede ou física.
+
+## Registro de execução E226 — Deep Fishing base e direção (01/01/2027, 06h25 BRT)
+
+Reserva #722, diagnóstico #725 integrado `9e4e6dac4ae3afbe879ad5a1b2ca166317452a98`. P2 Pescaria/Mergulho 180s, linha/tensão, oxigênio/arpão e fundo. 5 focais,500 seeds por modo,54 naturais/replays e seis pares Chromium com 12 slots; 3.448 amostras de vínculo incompleto na fisgada,56 peixes abaixo fundo,127 O₂ negativos, anzol enterrado, impulso mantido, eixos e HUD/retorno GPU reproduzidos. Cinco blobs Develop/pin iguais, nenhum executável alterado. [Provas](contexto/e226-fishing-base.md). Rede/física/propostas próprias.

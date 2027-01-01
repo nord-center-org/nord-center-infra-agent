@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 12%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 13%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -245,14 +245,14 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E216 | Dungeon Knight — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E217 | Dungeon Knight — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E218 | Tower Defense — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e218-towerdefense-base` | [nord-center-infra-agent#714](https://github.com/nord-center-org/nord-center-infra-agent/pull/714) | 2027-01-01 |
-| E219 | Tower Defense — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e219-towerdefense-jogo` | — | 2027-01-01 |
+| E219 | Tower Defense — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e219-towerdefense-jogo` | [nord-tool-frontend#627](https://github.com/nord-center-org/nord-tool-frontend/pull/627), [nord-center-infra-agent#724](https://github.com/nord-center-org/nord-center-infra-agent/pull/724) | 2027-01-01 |
 | E220 | Tower Defense — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E221 | Tower Defense — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E222 | Tower Defense — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E223 | Tower Defense — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E224 | Tower Defense — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E225 | Tower Defense — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E226 | Deep fishing — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e226-fishing-base` | — | 2027-01-01 |
+| E226 | Deep fishing — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e226-fishing-base` | [nord-center-infra-agent#725](https://github.com/nord-center-org/nord-center-infra-agent/pull/725) | 2027-01-01 |
 | E227 | Deep fishing — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E228 | Deep fishing — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E229 | Deep fishing — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
