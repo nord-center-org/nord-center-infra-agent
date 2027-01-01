@@ -1279,6 +1279,8 @@ Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à o
 
 **Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1: no Visualizador DXF, Nota marca pontos numerados da planta com comentário e foto (tirada na hora no celular ou escolhida do aparelho, reduzida a 1280 px), Guardar medida leva a distância ou a área medida para as notas, e Baixar PDF gera a vista da tela numa A4 deitada seguida da lista das notas com as fotos. Tudo no aparelho, sem `nuvem`, e a planta original não muda. Parte 2: ligar o PDF e as notas à obra no NordTool, com o `nuvem`, depois de ver onde a obra guarda arquivos hoje.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #647, mesclado (squash `712403b`) com CI e Codex verdes. No Visualizador DXF, Nota marca pontos numerados com comentário e foto, Guardar medida leva a distância ou a área para as notas, e Baixar PDF gera a vista da tela com a lista das notas e as fotos. A etapa segue em andamento até a parte 2. O teste com uma planta e fotos reais de obra segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E080 — Visualizador IFC com as propriedades dos elementos
