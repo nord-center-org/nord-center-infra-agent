@@ -162,7 +162,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E133 | Call of zombie (Last Horde) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E134 | Call of zombie (Last Horde) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E135 | Call of zombie (Last Horde) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E136 | Krunker (Pixel Shot) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E136 | Krunker (Pixel Shot) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e136-fps-base` | — | 2027-01-01 |
 | E137 | Krunker (Pixel Shot) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E138 | Krunker (Pixel Shot) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E139 | Krunker (Pixel Shot) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
