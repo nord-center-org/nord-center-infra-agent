@@ -287,3 +287,7 @@ Reserva #816, FE #671 publicada `3ffec94d2197fd1cefa912703add7820f2b1ccc1`, CD53
 ## Registro de execução E283 — Artilharia por turnos base (01/01/2027, 15h43 BRT)
 
 Reserva #823, diagnóstico #825 integrado `15d611867ac436ed149d563d6b019e2afac97e45`. P2 preserva jogo fictício de torres e reis, Campo/Deserto/Neve, solo 5 alvos/12 oportunidades. 360 estados, 27 partidas/replays, 8 Chromium/slots, 8 espelhos locais, três finais de motor. Débitos: viewport retrato pequeno, rótulo legado e direção visual, sem alterar regras. E284 melhorias locais, E289 rede e E290 prova física. [Provas](contexto/e283-torres-base.md).
+
+## Registro de execução E276 — Naval War (01/01/2027, 16h26 BRT)
+
+Reserva #821, FE #673 publicado 2b49b31, CD53181187159 seis jobs verdes; prova #826 integrada a26364e. P2 preservado. Seleção local, confirmação única, projeção explícita por vaga, host remoto sem slot/seed/plano e CSPRNG. 2137/2137, 90 partidas, 8 slots e 11 fixtures Chromium. Paridade 3629/3629 preservada separadamente. [Provas](contexto/e276-naval-jogo.md). E281 rede e E282 prova em aparelho físico não concluídas.
