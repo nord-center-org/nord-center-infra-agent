@@ -1,0 +1,12 @@
+campo-desktop-2d.json idêntico
+campo-desktop-gpu.json idêntico
+campo-mobile-2d.json idêntico
+campo-mobile-gpu.json idêntico
+gelo-desktop-2d.json idêntico
+gelo-desktop-gpu.json idêntico
+gelo-mobile-2d.json idêntico
+gelo-mobile-gpu.json idêntico
+vulcao-desktop-2d.json idêntico
+vulcao-desktop-gpu.json idêntico
+vulcao-mobile-2d.json idêntico
+vulcao-mobile-gpu.json idêntico
