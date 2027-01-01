@@ -363,3 +363,7 @@ Reserva #882, FE #690 squash `c436e8f6dc54b58661616e77e3faced83f65e907`, CD53211
 ## Registro parcial E343 — Playtest físico (01/01/2027, 20h10 BRT)
 
 Reserva #897, [roteiro e matriz de pendências](contexto/e343-playtest-fisico.md). Kit real indisponível para ensaio no momento; plano de 20 min, 8 vagas, 3 reaberturas, dois controles, dois celulares, tablet, TV, calor e Bluetooth preparado. Não afirmar simulação como físico; etapa continua em andamento até a execução no kit.
+
+## Registro de execução E337 — Compatibilidade online da emulação (01/01/2027, 20h20 BRT)
+
+Reserva #885, FE #692 squash `20ee839f9aa1338594a2213cc889a19b33a4f438`, CD53214161020 seis verdes, infra #899 `03e818f20ae92f181ec12a02f1d07c202a585ddc`. PS2 explícito online incompatível e Solo preservado; SNES catálogo disponível sob flag, local/desativado indisponível. 5 focais, 18 Chromium UI simulados e 8 paridade, 2218/2218 UTC TSC/lint0 e paridade 3678/3678. [Provas](contexto/e337-emulacao-online.md). E334 determinismo real; E336/E343 físico e E338 matriz separados.

@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 20%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 21%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -363,7 +363,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E334 | SNES | frontend | concluida | Bento | `feature-spec-41-e334-snes` | [nord-tool-frontend#689](https://github.com/nord-center-org/nord-tool-frontend/pull/689), [nord-center-infra-agent#886](https://github.com/nord-center-org/nord-center-infra-agent/pull/886) | 2027-01-01 |
 | E335 | PS2 | frontend | em-andamento | Bento | `feature-spec-41-e335-ps2` | — | 2027-01-01 |
 | E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
-| E337 | Coop e online na emulação | frontend | em-andamento | Bento | `feature-spec-41-e337-emulacao-online` | — | 2027-01-01 |
+| E337 | Coop e online na emulação | frontend | concluida | Bento | `feature-spec-41-e337-emulacao-online` | [nord-tool-frontend#692](https://github.com/nord-center-org/nord-tool-frontend/pull/692), [nord-center-infra-agent#899](https://github.com/nord-center-org/nord-center-infra-agent/pull/899) | 2027-01-01 |
 | E338 | Aceite de emulação | frontend | em-andamento | Bento | `feature-spec-41-e338-matriz-emulacao` | — | 2027-01-01 |
 | E339 | Telemetria com consentimento | backend, frontend | planejada | — | — | — | — |
 | E340 | Peso e carga | frontend | planejada | — | — | — | — |
