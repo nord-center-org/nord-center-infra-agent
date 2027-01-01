@@ -1,0 +1,10 @@
+✔ céu e luz de três campos são determinísticos, distintos e compactos (93.649118ms)
+✔ sombra é suave, transparente na borda e opaca no centro (0.624027ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 310.323406
