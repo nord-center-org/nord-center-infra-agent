@@ -121,7 +121,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E096 | Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar | frontend | planejada | — | — | — | — |
 | E097 | Git visual: status, commit, branch, histórico e diferenças | frontend | planejada | — | — | — | — |
 | E098 | Terminal com perfis PowerShell e WSL e servidores SSH salvos | frontend | planejada | — | — | — | — |
-| E099 | Editor de código leve e abrir o projeto no VS Code | frontend | planejada | — | — | — | — |
+| E099 | Editor de código leve e abrir o projeto no VS Code | frontend | em-andamento | zzNICK | `feature-spec-40-e099-editor-codigo` | — | 2027-01-01 |
 | E100 | Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL | frontend | planejada | — | — | — | — |
 | E101 | Laboratório em um clique: máquina virtual descartável para testar arquivo ou programa | frontend | planejada | — | — | — | — |
 | E102 | Catálogo local de ISOs com verificação de hash | frontend | concluida | zzNICK | `feature-spec-40-e102-catalogo-iso` | [nord-tool-frontend#644](https://github.com/nord-center-org/nord-tool-frontend/pull/644) | 2027-01-01 |
