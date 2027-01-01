@@ -350,7 +350,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E321 | Duelo ao Meio-Dia — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E322 | Duelo ao Meio-Dia — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E323 | Duelo ao Meio-Dia — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E324 | Relíquias do Vórtice — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E324 | Relíquias do Vórtice — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e324-reliquias-base` | — | 2027-01-01 |
 | E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E326 | Relíquias do Vórtice — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E327 | Relíquias do Vórtice — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
