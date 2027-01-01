@@ -1,0 +1,21 @@
+✔ nomes compactos e homônimos sem Pn/login (4.048253ms)
+✔ oito marcas próximas cabem na sala e respeitam minimapa, faixa e cabeçalho (5.510103ms)
+✔ masmorra sorteada: início, chefe no fim do caminho, sala da chave e portas dos dois lados (28.251974ms)
+✔ Desafio Diário: mesma masmorra no mesmo dia (0.958709ms)
+✔ sala nova tranca com monstros; espada derruba; limpar abre e dá pontos (5.014824ms)
+✔ chefe só com a chave; fantasma volta quando a sala é limpa; todos fantasmas = fim (0.726458ms)
+✔ 4 bots Difícil avançam pela masmorra (pegam a chave e chegam longe) (84.364417ms)
+✔ diário tem dia canônico de Brasília, inclusive à virada UTC (0.218591ms)
+✔ analógico contínuo, diagonal normalizada e eixo inválido neutro (0.472085ms)
+✔ oito centros distintos ao atravessar uma porta (0.297207ms)
+✔ bot fácil com HP2 exatamente coincidente não vira NaN (0.23829ms)
+✔ espada não perde inimigo na sobreposição exata e não divide por zero (0.270148ms)
+✔ bot parado ao alcance mira o inimigo, preservando sua posição e dificuldade (0.493836ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 827.162623
