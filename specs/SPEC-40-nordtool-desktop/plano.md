@@ -723,6 +723,8 @@ Colar limpo ou formatado e atalhos de texto.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, numa tela em Ferramentas → Colar limpo, que funciona no Exe, no Web e no Apk: colar um texto e copiá-lo limpo (sem espaços a mais, caracteres escondidos e espaço duro, com as linhas cortadas de PDF juntas ou tudo numa linha, aspas simples e maiúsculas ou minúsculas) ou com a formatação que veio, já filtrada; e atalhos de texto (;end vira o endereço guardado) que trocam no texto colado e copiam com um clique, guardados só neste aparelho. Parte 2, só no Exe: o atalho global para colar limpo em qualquer programa e a troca dos atalhos enquanto se digita, que pedem o `entrada` e ficam para depois, com cuidado para não ler o que se digita em campo de senha.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E038 — OCR de tela para o clipboard ou uma nota, sem internet
