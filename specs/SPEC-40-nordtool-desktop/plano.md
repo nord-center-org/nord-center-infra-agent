@@ -719,6 +719,8 @@ Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e s
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: o painel do histórico no Web, no Apk e no Exe. Nele, a pessoa guarda o que está copiado com um botão, busca, fixa, etiqueta e copia de volta. Tudo fica cifrado no próprio aparelho, com uma chave que não sai dele. Cada item tem prazo (7 dias por padrão; os fixados não vencem), e o que parece senha, código ou chave não é guardado. Parte 2: no Exe, o histórico passa a guardar sozinho o que for copiado no Windows, com pausa e lista de programas ignorados. Como vigia a área de transferência, essa parte entra com cuidado e precisa de uma rodada no PC do Nicolas.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #682, mesclado (squash `0d81522`) com CI e Codex verdes. A tela Ferramentas > Histórico do clipboard guarda por botão ou por colar. Ela tem busca sem acento, etiquetas, fixar, copiar de volta e apagar. O prazo é de 1, 7 ou 30 dias, e os fixados não vencem. O que parece senha, código, chave ou cartão não é guardado. A lista fica cifrada (AES-GCM) no aparelho, com uma chave não exportável por conta. A etapa segue em andamento até a parte 2 (captura automática no Exe, com rodada no PC).
+
 ## E037 — Colar limpo ou formatado e atalhos de texto
 
 Colar limpo ou formatado e atalhos de texto.
