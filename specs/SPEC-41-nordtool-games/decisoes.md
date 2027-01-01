@@ -192,3 +192,7 @@ Reserva #646 e diagnóstico #647 integrado `5a72574de12e67d0fef74dded0f190a8d68a
 ## Registro de execução E161 — Splef Paf base e direção (01/01/2027, 01h52 BRT)
 
 Reserva #651 e diagnóstico #652 `1ba3ae12e02f3d8d4b62e4b1d36cb8992df5310e` integrados. Desenvolvido diagnóstico sem alterar executável: Queda três camadas, Sumô, solo60s, dash/pulo, Neon/Vulcão/Gelo, P2 preservada. 8 focais, 18 partidas naturais, replay e RNG slot; seis execuções Chromium reproduziram câmera que perde vivos (fixture 7/8 retrato), ausência de WebGL fallback e P1, contato coincidente 0. [Provas/direção](contexto/e161-splef-base.md). Não concluir rede/arte/hardware nas próximas unidades por esta evidência.
+
+## Registro de execução E177 — Hot Potato base e direção (01/01/2027, 02h55 BRT)
+
+Reserva #664 e diagnóstico #665 integrado `5c0fd1a58a01f7d23826a829e8ce4262b4c4a676`. P2 preserva Pega-Pega/Copa90s, pavio aleatório, contato, imunidade36ticks, dash/nova120ticks. 27 partidas naturais e replays, 10 focais, seis pares GPU/2D com 36 resizes e 12 slots. HUD P1, falta recuperação 3D, ambos modos mesma regra e ausência quadro/aplicar registrados para unidades seguintes. [Provas e direção](contexto/e177-hotpotato-base.md). Sem alteração executável ou prova de rede/física.
