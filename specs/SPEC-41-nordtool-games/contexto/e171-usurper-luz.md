@@ -1,6 +1,6 @@
 # E171 — Usurper: iluminação, atmosfera e brilho da coroa
 
-Reserva [#673](https://github.com/nord-center-org/nord-center-infra-agent/pull/673) integrada em `c705cb59004080126321aeefecec180141ff1baa`. Base FE `b1eb00644d7cb42957a31661fb3b6af41560c41d`. Prova local, sem alegação de publicação.
+Reserva [#673](https://github.com/nord-center-org/nord-center-infra-agent/pull/673) integrada em `c705cb59004080126321aeefecec180141ff1baa`. Base FE `b1eb00644d7cb42957a31661fb3b6af41560c41d`. Candidato integrado pelo [#614](https://github.com/nord-center-org/nord-tool-frontend/pull/614) em Develop `b83b9ee71b3722fa344ea63e107eafd2b3d39d74`.
 
 - Três atmosferas originais, com céu de ruído FastNoiseLite determinístico (independente do RNG de jogo), lua/sol com halo atmosférico, estrelas, torres com janelas e ameias, bosque em dois planos e neblina de nuvens. Fundo distante gerado em CanvasTexture uma vez; substitui silhuetas 3D lavadas (brancas nas capturas do castelo/bosque) sem acrescentar assets ao bundle ou alterar plataforma/colisão.
 - Luz/recorte/hemisfério e exposição próprios por arena; contorno luminoso de contato das plataformas, sombra suave de personagens sobre plataformas em Alta/Ultra, corona luminosa localizada, sem estrobo novo. A aura continua visível em Baixa; partículas ambientais desligadas com movimento reduzido. NordRender e pós por qualidade; cap GPU 1,13M, HUD 2M, sombra até 1024. Preservamos geometria de colisão, câmera frontal, nomes, posição e regras P2. Composição retrato e remodelagem de plataformas/personagens E172/E173 são separadas.
@@ -9,3 +9,8 @@ Reserva [#673](https://github.com/nord-center-org/nord-center-infra-agent/pull/6
 - Três blobs candidatos: CenaUsurper `86ab79655ab6fd476560eac558e27b36cdb64857`, luzUsurper `1c2d794cd6284e0ae672cfadc00e2d760ec0d425`, coroa.test `88e6cb34fd7a71427869af812cc899daf6ec8ac3`.
 - Provas: [desktop](provas-e171-luz/desktop.jpg), [celular](provas-e171-luz/mobile.jpg), [coroa](provas-e171-luz/coroa.jpg), [log](provas-e171-luz/browser.txt), [harness](provas-e171-luz/ensaio-browser.txt), [runner](provas-e171-luz/runner-browser.txt), [suite](provas-e171-luz/suite.txt), [hash antes](provas-e171-luz/antes.sha256), [hash depois](provas-e171-luz/depois.sha256). Runner sobre mesma base/candidato com RUN=baseline/candidate. Para executar: copiar harness para qa-e171.ts e HTML com div #caixa ocupando 100% da janela; Vite porta 5197.
 - Aceite físico: medir FPS nos três aparelhos do plano, não concluído. E171 continua em andamento, E172 depende dela.
+
+
+## Publicação em Develop
+
+CI PR Pipeline53103770418 cinco jobs verdes/CD do PR skipped; documentação53103770458 e limite53103770411 verdes, Codex exato `ea3cd4a2aeac70756f53d051953f00520077bebd` completo/sem apontamentos e sem threads. CD anterior #612 seis verdes; [Pipeline pós-merge 53104362223](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53104362223) todos seis verdes incluindo Railway, confirmado 01/01/2027 04h10 BRT. Três blobs conferidos exatos no commit integrado. Sem medição física FPS3, E171 continua em andamento.

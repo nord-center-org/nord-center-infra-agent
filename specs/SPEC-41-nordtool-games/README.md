@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 9%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 10%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -204,14 +204,14 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E175 | Usurper — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E176 | Usurper — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E177 | Hot Potato — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e177-hotpotato-base` | [nord-center-infra-agent#665](https://github.com/nord-center-org/nord-center-infra-agent/pull/665) | 2027-01-01 |
-| E178 | Hot Potato — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e178-hotpotato-jogo` | — | 2027-01-01 |
-| E179 | Hot Potato — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E178 | Hot Potato — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e178-hotpotato-jogo` | [nord-tool-frontend#612](https://github.com/nord-center-org/nord-tool-frontend/pull/612), [nord-center-infra-agent#675](https://github.com/nord-center-org/nord-center-infra-agent/pull/675) | 2027-01-01 |
+| E179 | Hot Potato — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e179-hotpotato-luz` | — | 2027-01-01 |
 | E180 | Hot Potato — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E181 | Hot Potato — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E182 | Hot Potato — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E183 | Hot Potato — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E184 | Hot Potato — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E185 | Parkour — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E185 | Parkour — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e185-parkour-base` | — | 2027-01-01 |
 | E186 | Parkour — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E187 | Parkour — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E188 | Parkour — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
