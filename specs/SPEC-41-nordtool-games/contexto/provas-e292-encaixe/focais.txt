@@ -1,0 +1,20 @@
+✔ saco de 7: as 7 peças aparecem a cada 7, e todos recebem a mesma sequência (4.23666ms)
+✔ queda rápida trava a peça no fundo e chama a próxima (1.504202ms)
+✔ girar com chute de parede encostado na parede (0.420819ms)
+✔ segurar troca a peça e só uma vez por peça (0.337336ms)
+✔ tabela de ataque do gênero (0.216078ms)
+✔ limpar 4 linhas manda lixo para o rival, que sobe quando ele encaixa sem limpar (1.113988ms)
+✔ topo cheio é nocaute e o último vivo vence (0.569848ms)
+✔ heurística: prefere completar linha e evitar buraco (8.023067ms)
+✔ Sprint: quem chega a 40 linhas vence; sozinho, Versus vira Maratona (0.450632ms)
+✔ bots jogam sozinhos e limpam linhas (Difícil limpa mais que o Fácil) (77.344284ms)
+✔ fantasma mostra onde a peça cai (0.446627ms)
+✔ visão de encaixe: TV preserva as 8 vagas e o celular dedica o palco à própria (0.579312ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 285.900345

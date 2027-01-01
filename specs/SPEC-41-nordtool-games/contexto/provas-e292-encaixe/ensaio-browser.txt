@@ -1,0 +1,22 @@
+import {criarMotorEncaixe} from './src/react-app/components/games/jogos/encaixe/motorEncaixe';
+import {distribuirTetris} from './src/react-app/components/games/jogos/encaixe/CenaTetris';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import type {EstadoEncaixe,ModoEncaixe} from './src/react-app/utils/games/encaixe';
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'versus') as ModoEncaixe,n=Number(q.get('n')||8),privada=Number(q.get('privada')??'-1');
+const vagas=Array.from({length:n},(_,i)=>({nome:'Nome de jogador de teste '+(i+1),avatar:avatarDaVaga(i,null),bot:'dificil' as const}));
+const ganchos={morte:()=>{},vibrarLocal:()=>{},privado:()=>{}};
+const original=Math.random;Math.random=()=>93/2**31;
+let textos:string[]=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(s,x,y,max){textos.push(s);if(max===undefined)fill.call(this,s,x,y);else fill.call(this,s,x,y,max);};
+try {
+const host=privada>=0?criarMotorEncaixe(document.createElement('div'),vagas,modo,'noite',ganchos):null;
+host?.iniciarRodada();for(let k=0;k<600;k++)host?.passo([]);
+const m=criarMotorEncaixe(box,vagas.map((v,i)=>({...v,privada:i===privada})),modo,'noite',ganchos);m.iniciarRodada();Math.random=original;
+if(host)m.aplicar!(host.quadro!(privada),[]);
+else for(let k=0;k<600;k++)m.passo([]);
+const draw=()=>{textos=[];m.desenhar(1,1/60,'jogando',null)};
+const attrs=()=>{const c=box.querySelector<HTMLCanvasElement>('canvas[aria-label]')!,r=c.getBoundingClientRect(),q=Number(c.dataset.tabuleiros),paineis=distribuirTetris(r.width,r.height,q);return {visual:c.dataset.visual,label:c.getAttribute('aria-label'),n:q,vaga:c.dataset.vaga,celula:paineis[0]?.t,placar:m.placar().jogadores.length,nomes:textos.filter(t=>t.startsWith('Nome de jogador')),p:textos.filter(t=>/^P\d+$/.test(t)),slot:!!m.slot}};
+const mirror=()=>{const a=JSON.stringify(m.quadro!(privada));m.passo([{direcao:'cima',a:true,b:true}]);const b=JSON.stringify(m.quadro!(privada));return {igual:a===b,host:host?JSON.stringify(host.quadro!(privada))===a:null}};
+const slot=()=>{if(!m.slot)return null;const s=m.slot.salvar() as {corpo:string};for(let i=0;i<300;i++)m.passo([]);const depois=JSON.stringify(m.slot.salvar());const ok=m.slot.carregar(s);for(let i=0;i<300;i++)m.passo([]);return{ok,replay:depois===JSON.stringify(m.slot.salvar()),estado:!!decodificarEstadoNativo(s.corpo)}};
+draw();Object.assign(window,{qa:{attrs,draw,mirror,slot,destroy:()=>{host?.destruir();m.destruir()}}});
+}catch(e){Math.random=original;Object.assign(window,{qaErro:String(e)})}
