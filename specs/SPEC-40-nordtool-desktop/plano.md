@@ -1281,6 +1281,8 @@ Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à o
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #647, mesclado (squash `712403b`) com CI e Codex verdes. No Visualizador DXF, Nota marca pontos numerados com comentário e foto, Guardar medida leva a distância ou a área para as notas, e Baixar PDF gera a vista da tela com a lista das notas e as fotos. A etapa segue em andamento até a parte 2. O teste com uma planta e fotos reais de obra segue pendente.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #648, mesclado (squash `3fd08d6`) com CI e Codex verdes. A obra guarda fotos no Diário de obra, então o painel Notas ganhou Enviar ao diário de obra de hoje: com uma obra escolhida e permissão de escrita no diário, e depois de uma confirmação, a vista da planta e as fotos das notas viram fotos do dia, com as notas na legenda. Se o dia já está fechado, avisa e não envia, e respeita o limite de 40 fotos por dia. Com as duas partes, a etapa fica concluída. O teste com uma obra real segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E080 — Visualizador IFC com as propriedades dos elementos
