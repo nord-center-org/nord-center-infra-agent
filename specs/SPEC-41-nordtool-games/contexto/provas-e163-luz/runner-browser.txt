@@ -1,0 +1,33 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('e163-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ def run(cen,modo,profile,base=False,nivel='alta',reduced=False):
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--enable-unsafe-swiftshader','--use-angle=swiftshader','--single-process'])
+  w,h=(390,844) if profile=='mobile' else (1280,800)
+  pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1,has_touch=profile=='mobile',reduced_motion='reduce' if reduced else 'no-preference')
+  errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.goto(f'http://127.0.0.1:5197/qa-e163.html?cenario={cen}&modo={modo}&base={int(base)}&nivel={nivel}');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+  init=pg.evaluate('qa.quadro()');pg.evaluate('qa.step(180)');pg.evaluate('qa.draw()');state=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()')
+  assert a['visual']=='3d' and a['rotulos']==a['vivos'] and a['fora']==a['sobreposicoes']==0 and a['hud']<=2002000 and a['pixels']<=1132000 and a['glError']==0,a
+  if not base: assert a['qualidade']==nivel,a
+  path=out/f'{cen}-{profile}-{"base" if base else nivel+("-reduce" if reduced else "")}.png';pg.screenshot(path=str(path))
+  if not base:
+   for ww,hh in [(844,390),(700,700),(w,h)]:
+    pg.set_viewport_size({'width':ww,'height':hh});pg.evaluate('qa.resize()');assert pg.evaluate('qa.quadro()')==state
+    az=pg.evaluate('qa.attrs()');assert az['rotulos']==az['vivos'] and az['fora']==az['sobreposicoes']==0 and az['glError']==0,az
+   if cen=='neon' and nivel=='alta' and not reduced:
+    pg.evaluate('qa.lose()');pg.wait_for_timeout(350);pg.evaluate('qa.draw()');lost=pg.evaluate('qa.attrs()');assert lost['visual']=='2d' and pg.evaluate('qa.quadro()')==state,lost
+    pg.evaluate('qa.restore()');pg.wait_for_function("(()=>{qa.draw();return qa.attrs().visual==='3d'})()",timeout=20000);restored=pg.evaluate('qa.attrs()');assert pg.evaluate('qa.quadro()')==state and restored['glError']==0,restored
+    print('loss/restore',profile,lost,restored,flush=True)
+  pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+  pg.close();b.close();print(cen,modo,profile,base,nivel,reduced,a,'sha',hashlib.sha256(path.read_bytes()).hexdigest(),flush=True)
+  return init,state,a
+ for cen,modo in [('neon','queda'),('lava','sumo'),('gelo','queda')]:
+  for prof in ['mobile','desktop']:
+   x=run(cen,modo,prof,True);y=run(cen,modo,prof);assert x[:2]==y[:2],(cen,prof)
+   print('state equal',cen,prof,hashlib.sha256(y[1].encode()).hexdigest(),flush=True)
+ x=run('neon','queda','mobile',False,'baixa',True);y=run('neon','queda','mobile',False,'alta')
+ assert x[:2]==y[:2] and x[2]['pixels']<y[2]['pixels'],(x[2],y[2])
+ print('low/reduced and high identical state',x[2],y[2],flush=True)
