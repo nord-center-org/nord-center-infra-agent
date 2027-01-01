@@ -1,0 +1,5 @@
+ℹ tests 1952
+ℹ pass 1952
+ℹ fail 0
+ℹ duration_ms 36802.823698
+TSC app/lint 4 arquivos: zero erros; perfil local CPU.
