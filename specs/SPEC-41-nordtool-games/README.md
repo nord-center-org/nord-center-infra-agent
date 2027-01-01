@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 16%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 17%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -317,7 +317,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E288 | Worms (Artilharia por turnos) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E289 | Worms (Artilharia por turnos) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E290 | Worms (Artilharia por turnos) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e291-encaixe-base` | — | 2027-01-01 |
+| E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e291-encaixe-base` | [nord-center-infra-agent#835](https://github.com/nord-center-org/nord-center-infra-agent/pull/835) | 2027-01-01 |
 | E292 | Tetris (Puzzle de encaixe) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E293 | Tetris (Puzzle de encaixe) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E294 | Tetris (Puzzle de encaixe) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
