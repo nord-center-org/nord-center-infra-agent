@@ -9,3 +9,7 @@ Primeiro lote recupera scripts e 4 entradas de testes; head FE e08a727, sem alte
 ## Revalidação 31/12 22h43 BRT
 
 Head FE `731e951f36c6ce3a7fdf28fbedd2278e9d7ed759` sobre Develop `ffc50e2` (E098), 430 inserções em 10 arquivos (9 scripts e 4 linhas na lista), nenhum binário ou gate alterado. 20/20 focais e 1881/1881 suíte UTC; TSC/build `npm run build -- --manifest` API QA verdes; scanner inventário 48 mídias, 4.017.542 bytes, 1 fonte não distribuída, 33 consumidores, 3.952.634–4.012.586 bytes conservadores e zero erro de descoberta. Merge-file do pin: mesmos três conflitos byte a byte, só quatro linhas novas de teste fora deles. Não implica aprovação do conteúdo nem E005 concluída; manifesto ainda diagnóstico, gate estrito não ativado.
+
+## Publicação parcial — 31/12 22h57 BRT
+
+FE [#589](https://github.com/nord-center-org/nord-tool-frontend/pull/589) head 731e951, Pipeline 53070738563, documentação, limite e Codex exato verdes. Squash d6bf060a83202cc60af6bd26b0227a6cbc56834b; CD 53071295188 todos seis jobs verdes. Diagnóstico/validador publicado, nenhuma mídia nova/gate liberado. Etapa E005 continua em andamento.
