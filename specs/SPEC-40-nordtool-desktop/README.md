@@ -61,7 +61,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | frontend | planejada | — | — | — | — |
 | E037 | Colar limpo ou formatado e atalhos de texto | frontend | planejada | — | — | — | — |
 | E038 | OCR de tela para o clipboard ou uma nota, sem internet | frontend | planejada | — | — | — | — |
-| E039 | Captura de região ou janela com anotação | frontend | planejada | — | — | — | — |
+| E039 | Captura de região ou janela com anotação | frontend | em-andamento | zzNICK | `feature-spec-40-e039-captura-anotada` | — | 2027-01-01 |
 | E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | planejada | — | — | — | — |
 | E041 | Gravação curta da tela em MP4 ou GIF | frontend | planejada | — | — | — | — |
 | E042 | Fixar janela no topo com atalho | frontend | concluida | zzNICK | `feature-spec-40-e042-fixar-topo` | [nord-tool-frontend#616](https://github.com/nord-center-org/nord-tool-frontend/pull/616) | 2027-01-01 |
