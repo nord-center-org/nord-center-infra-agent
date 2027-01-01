@@ -18,3 +18,7 @@ Aceite depende de E104–E106, revisão/merge autorizado, Develop e validação 
 ## Recuperação controlada — 31/12 21h11 BRT
 
 E107 candidato 92ee35b: CenaSpaceRun, motorEspacial e arquivos movimentoSpaceRun novos, preservando blobs originais. A lista de testes atual e o pin integral divergiram desde a prova antiga; não copiar a lista antiga. Acrescentar só `src/react-app/components/games/jogos/espacial/movimentoSpaceRun.test.ts` junto de `espacial.test.ts`, no contexto idêntico de Develop e #556, e comprovar merge-tree sem conflito adicional no arquivo. Validar testes no estado atual antes PR, manter E107 parcial até dependências/aceite físico.
+
+## Publicação parcial — 31/12 21h29 BRT
+
+FE #579 head `e9099439232dd69ec0b040cfab9b24f8c615504c`, revalidação atual 4/4 focais e 1850/1850 suite UTC. `git merge-file` base 73c8d93, Develop ea289c5, pin #556: três conflitos preexistentes idênticos antes/depois, única diferença entrada do teste adicionada fora de conflito; não significa paridade livre. Pipeline 53060551728, Documentação 53060551769, Limite 53060551799 e Codex exatos verdes. Squash `d31e7384d958466e84ca12ee9c25e51d33c76bdf`; Pipeline push 53061455232 completo verde, CD Railway. E107 permanece em andamento por dependências/aceite físico; não contar como concluída.
