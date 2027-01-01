@@ -200,3 +200,7 @@ Reserva #664 e diagnóstico #665 integrado `5c0fd1a58a01f7d23826a829e8ce4262b4c4
 ## Registro de execução E170 — Usurper jogabilidade (01/01/2027, 03h17 BRT)
 
 Reserva #659, FE #607 integrado `278c4fe58c59a4484c97c71bf844a69ddde7cf5c`, CD 53096404139 seis verdes e provas infra #666 `16a4a9c5229df29b2a1fbb210552a069f71f3f19`. P2 preserva Coroa/Pega-Pega/solo; relógio próxima bomba, evento moeda, nomes/rótulos e recuperação WebGL corrigidos. 9 focais, 1918 suíte, 18 partidas idênticas, seis pares Chromium e 4 fixtures com oito rótulos sem sobrepor. Sem atribuir aceite de arte, câmera de pulos, rede ou física. [Provas](contexto/e170-usurper-jogo.md).
+
+## Registro de execução E178 — Hot Potato jogabilidade (01/01/2027, 03h55 BRT)
+
+Reserva #671, FE #612 integrado `b1eb00644d7cb42957a31661fb3b6af41560c41d`, CD 53102722256 seis verdes e provas infra #675 `ad928842923f096ae4aa5cef89679a9574a34951`. P2 preserva Pega-Pega/Copa90s e contato; HUD/nomes e estado de pavio/nova batata, entrada inválida, restauração WebGL e slot corrigidos. 19 focais, 1930 suíte, 27 naturais/replays iguais, seis pares Chromium, 36 resizes e 12 slots. Sem atribuir aceite de rede, física, arte ou câmera E179–184. [Provas](contexto/e178-hotpotato-jogo.md).
