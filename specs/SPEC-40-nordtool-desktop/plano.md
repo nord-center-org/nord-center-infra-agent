@@ -1585,7 +1585,7 @@ Catálogo local de ISOs com verificação de hash.
 
 **Plano da entrega (01/01, zzNICK):** Ferramentas → Catálogo de ISOs confere imagens do próprio aparelho (Exe, Web e Apk) pelo SHA-256, lido em partes para não pedir a ISO inteira na memória, e compara com a soma que o site de origem publica, colada na tela ou lida de um arquivo de somas (SHA256SUMS, .sha256). O catálogo guarda nome, tamanho, soma calculada, soma esperada, resultado e uma nota, só neste aparelho, avisa quando a mesma imagem aparece com nomes diferentes e sai em CSV. Só lê os arquivos: nada é enviado, movido ou apagado; o `arq.escrever` fica só no download do CSV, um arquivo novo. Soma em SHA-1 ou MD5 é reconhecida e explicada, sem conferência. Gravar a ISO em pendrive fica para a E103.
 
-**Entrega (01/01, zzNICK):** frontend #644, em revisão. Ferramentas → Catálogo de ISOs calcula o SHA-256 em partes de 8 MB, com avanço e Cancelar, e compara com a soma colada ou com o arquivo de somas (formatos GNU e BSD). O catálogo guarda soma, soma esperada, resultado e nota só neste aparelho, avisa a mesma imagem com nomes diferentes e sai em CSV. O teste com ISOs reais no PC segue pendente.
+**Entrega (01/01, zzNICK):** frontend #644, mesclado (squash `27020c4`) com CI e Codex verdes. Ferramentas → Catálogo de ISOs calcula o SHA-256 em partes de 8 MB, com avanço e Cancelar, e compara com a soma colada ou com o arquivo de somas (formatos GNU e BSD). O catálogo guarda soma, soma esperada, resultado e nota só neste aparelho, avisa a mesma imagem com nomes diferentes e sai em CSV. O teste com ISOs reais no PC segue pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
