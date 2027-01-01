@@ -18,3 +18,7 @@ Comparação de frame final em tick180, mesmas entradas e estado confirmado byte
 - viaduto-alta-960 [antes](e097-micro-provas/viaduto-alta-960-antes.png) a9979a0ab3647e56c7d2dc25e97c92fd709f5d98eb28a46e6299fbb684023860; [depois](e097-micro-provas/viaduto-alta-960-depois.png) c0f206d642a16393f55539bf463867bd311acae83e7342bece29afb9dd984829
 
 Candidato FE [ab5e96f](https://github.com/nord-center-org/nord-tool-frontend/tree/test-spec-41-e097-micro-luz-prep), gate final 1751/1751 testes, lint 0 erros/10 avisos existentes, build e orçamento micro 641/220 KiB gzip (limite 1200/300), Gitleaks zero. 12 capturas de prova somam 933875 bytes, não são assets do jogo. Validação local e documentação preservadas, não publicar antes das dependências.
+
+## Recuperação controlada — 31/12 21h32 BRT
+
+Candidato ab5e96f validado historicamente com E096. Conteúdos base MicroAbertura3d, VisualMicro3d idênticos a Develop e pin #556; MotorMicro base da E096 `8d7cb540fc45407d7398ef8374f035282882089e` está em Develop e E096, pin preserva original `2b8a86f27ac349a8628cd182d9567ee14dbf8a17` igual a 73c8d93. Promover os 5 blobs finais e acrescentar somente teste `luzMicro.test.ts` em âncora comum da lista atual, sem copiar lista histórica. Conferir merge-file antes/depois e rodar suíte atual. Manter etapa parcial até prova física, sem contar simulação nem alterar pin #556.
