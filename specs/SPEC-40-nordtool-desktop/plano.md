@@ -1695,6 +1695,8 @@ Painel de monitor seguro: resolução, escala, frequência e perfis por monitor.
 
 **Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, só leitura (`sistema.ler`): o Exe mostra cada monitor ligado, com o nome, qual é o principal, a posição, a resolução, a frequência e a escala atuais, e a lista das resoluções e frequências que ele aceita. Nada é trocado. Parte 2: trocar com segurança (volta sozinho em 15 segundos se ninguém confirmar) e perfis por monitor, com a permissão `sistema.alterar` e registro.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #663, mesclado (squash `d78a565`) com CI, o job do Exe Windows e o Codex verdes. Ferramentas → Monitores, no Exe, mostra a resolução, a frequência, a escala e a posição de cada monitor, o que ele aceita e avisos quando dá para usar mais. O comando `monitores_ler` só lê (`sistema.ler`, módulo `monitores` no `ponte.json`). Falta rodar no PC do Nicolas. A etapa segue em andamento até a parte 2.
+
 ## E107 — Resolução personalizada, com backup e restauração
 
 Resolução personalizada, com backup e restauração.
