@@ -541,6 +541,8 @@ Analisador de disco visual com mapa e maiores arquivos.
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e024-analisador-disco`, adiantada porque só lê (`arq.ler`) e não depende da escrita do explorador. A tela percorre uma pasta escolhida dentro das pastas da pessoa, com teto de itens e de tempo e botão Parar, e mostra o mapa por tamanho e a lista dos maiores arquivos. Não mexe em nada: apagar ou mover pelo analisador fica para depois que a escrita do explorador voltar.
 
+**Entrega, parte 1 (01/01, zzNICK):** frontend, branch `feature-spec-40-e024-analisador-disco`. Ferramentas → Analisador de disco, no Exe: módulo `analisador` com `arq.ler` e os comandos `analisador_raizes`, `analisador_analisar` e `analisador_parar`. O mapa guarda três níveis de pasta e os 40 maiores itens de cada uma (o resto vira "outros"), e a lista mostra os 50 maiores arquivos. Para em 500 mil itens ou 2 minutos, e a tela avisa que os tamanhos são o mínimo.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E025 — Cliente FTP e SFTP com fila, retomada e favoritos
