@@ -1,6 +1,6 @@
 # E179 — Hot Potato: luz da Arena Neon e pavio
 
-Reserva [#677](https://github.com/nord-center-org/nord-center-infra-agent/pull/677) integrada `f5672a6b7c3f0f150a138c6ddb96f18831177489`. Base FE após Usurper #614 `b83b9ee71b3722fa344ea63e107eafd2b3d39d74` (somente três arquivos de Coroa alterados; nenhum arquivo Batata difere da base dos pares Chromium `b1eb00644d7cb42957a31661fb3b6af41560c41d`). Prova local, não publicação.
+Reserva [#677](https://github.com/nord-center-org/nord-center-infra-agent/pull/677) integrada `f5672a6b7c3f0f150a138c6ddb96f18831177489`. Base FE após Usurper #614 `b83b9ee71b3722fa344ea63e107eafd2b3d39d74` (somente três arquivos de Coroa alterados; nenhum arquivo Batata difere da base dos pares Chromium `b1eb00644d7cb42957a31661fb3b6af41560c41d`). Candidato integrado pelo [#615](https://github.com/nord-center-org/nord-tool-frontend/pull/615) em Develop `678acfae6dd2281da36a7360af497650d585e648`.
 
 - Arena Neon com exposição 1.05, iluminação de recorte fria e principal quente, luz de piso procedural FastNoiseLite e vinheta discretas. Sombras suaves dos personagens em Alta/Ultra, pós adaptativo e cap GPU 1,13M/HUD 2M, mapa sombra até 1024. Fallback 2D recebe iluminação graduada e mesmo aviso visual do pavio.
 - Faísca no pavio, brilho e tremor **local da batata** ligados ao tempo restante real (urgência de 0 a 100%, amarelo/âmbar/laranja). Não treme câmera/HUD nem muda posição de jogo, contato ou duração. Baixa limita faíscas; movimento reduzido mantém cor estática e aviso, sem tremor/faíscas. Quando explodir, a batata antiga e faíscas desaparecem; HUD NOVA 2 s. P2 preserve regras e modos, câmera E181 e rede E183/184 separadas.
@@ -9,3 +9,8 @@ Reserva [#677](https://github.com/nord-center-org/nord-center-infra-agent/pull/6
 - Quatro blobs: arenaBatata3d `52c1a0c99c68be326e7dceb0c0e7e7b175796ea1`, motorBatata `aeed83a00d8522144ecf9a6342e753e719482136`, luzBatata `7d862fc2285fee89d02fa63ecdeaa18f3b930227`, batataQuente.test `f833358e745a227edcab73e797091bb768568a78`. Sem mídia externa, dependência, mudança de catálogo, saves, custo ou ranking.
 - Provas: [desktop](provas-e179-luz/desktop.jpg), [mobile](provas-e179-luz/mobile.jpg), [pavio](provas-e179-luz/pavio.jpg), [log](provas-e179-luz/browser.txt), [harness](provas-e179-luz/ensaio-browser.txt), [runner](provas-e179-luz/runner-browser.txt), [explosão](provas-e179-luz/runner-explosao.txt), [suite](provas-e179-luz/suite.txt), [antes](provas-e179-luz/antes.sha256), [depois](provas-e179-luz/depois.sha256). Vite porta5199, harness qa-e179.ts e HTML com #caixa em 100% da janela.
 - FPS físico nos três aparelhos ainda não medido. Não concluir E179/E180 por esta prova.
+
+
+## Publicação em Develop
+
+CI PR Pipeline53104740336 cinco jobs verdes/CD skipped, documentação53104740322, limite53104740364 verdes; Codex exact `c820db2dd8e1dca4a8c6707792d96d28892ec4eb` completo/sem apontamentos e sem threads. CD anterior #614 seis verdes; [Pipeline pós-merge 53105370260](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53105370260) todos os seis jobs verdes incluindo Railway, confirmado 01/01/2027 04h19 BRT. Quatro blobs conferidos exatos no commit integrado. Sem medição física FPS3, E179 continua em andamento.

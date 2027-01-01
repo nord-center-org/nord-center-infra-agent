@@ -1,0 +1,37 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {criarEstadoParkour,passoParkour,pensarBotParkour,entradaParkour,PARKOUR_TEMPO,type CursoParkour,type ModoParkour} from "./src/react-app/utils/games/parkour.ts";
+type Diff="facil"|"medio"|"dificil";
+const hash=(v:unknown)=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
+function exec(curso:CursoParkour,modo:ModoParkour,diff:Diff,n:number) {
+ let e=criarEstadoParkour({jogadores:n,modo,curso,bots:[null,...Array(n-1).fill(diff)]});
+ let penal=0,checks=0;const entrada:Parameters<typeof passoParkour>[1][]=[];
+ for(let tick=0;tick<PARKOUR_TEMPO&&!e.terminou;tick++){
+  const humano=pensarBotParkour(e,{...e.jogadores[0],bot:"medio"});
+  const ins=[humano];entrada.push(ins);const next=passoParkour(e,ins);
+  for(let i=0;i<n;i++){if(next.jogadores[i].penalidade>e.jogadores[i].penalidade)penal++;if(next.jogadores[i].checkpoint>e.jogadores[i].checkpoint)checks++;}
+  e=next;
+ }
+ assert.ok(e.terminou);
+ let replay=criarEstadoParkour({jogadores:n,modo,curso,bots:[null,...Array(n-1).fill(diff)]});
+ for(const a of entrada)replay=passoParkour(replay,a);
+ assert.deepEqual(e,replay);
+ assert.ok(e.jogadores.every(j=>Number.isFinite(j.x)&&j.x>=0&&j.x<=1));
+ return {curso,modo,diff,n,ticks:e.passo,chegaram:e.jogadores.filter(j=>j.terminou).length,vencedor:e.vencedor,penal,checks,hash:hash(e)};
+}
+const casos=[];
+for(const c of ["templo","canyon","fabrica"] as const)for(const m of ["corrida","copa","coop"] as const)for(const d of ["facil","medio","dificil"] as const)for(const n of [1,8])casos.push(exec(c,m,d,n));
+for(const r of casos)console.log(JSON.stringify(r));
+const criar=()=>criarEstadoParkour({jogadores:1,modo:"corrida",curso:"templo"});
+const P={x:1,jump:false,dash:false},J={...P,jump:true};
+let e=criar(); e.passo=20;e.jogadores[0].altura=.02;e.jogadores[0].vy=-.025;e.jogadores[0].ultimaTerra=0;
+e=passoParkour(e,[J]);assert.equal(e.jogadores[0].altura,0);assert.equal(e.jogadores[0].bufferSalto,8);e=passoParkour(e,[P]);assert.ok(e.jogadores[0].altura>0);
+let limites=[];for(const atraso of [5,6]){let e=criar();e.passo=20;let j=e.jogadores[0];j.altura=.05;j.vy=-.001;j.ultimaTerra=20-atraso;e=passoParkour(e,[J]);limites.push(e.jogadores[0].vy>0);}assert.deepEqual(limites,[true,false]);
+e=criar();e.jogadores[0].x=.299;e.jogadores[0].altura=.2;e=passoParkour(e,[P]);assert.equal(e.jogadores[0].checkpoint,.3);
+let q=criar();q.jogadores[0].x=.179; q=passoParkour(q,[P]);assert.equal(q.jogadores[0].penalidade,120);assert.ok(Math.abs(q.jogadores[0].x-.11)<1e-9);assert.equal(q.jogadores[0].checkpoint,0);
+let m=criar();m.jogadores[0].x=.359;m.jogadores[0].checkpoint=.3;m=passoParkour(m,[P]);assert.equal(m.jogadores[0].x,.3);assert.equal(m.jogadores[0].penalidade,120);
+let s=criar();s.jogadores[0].x=.51;s=passoParkour(s,[P]);assert.equal(s.jogadores[0].penalidade,0);assert.ok(s.jogadores[0].x<.52);
+let nan=passoParkour(criar(),[entradaParkour(null,NaN,false,false)]);assert.ok(Number.isNaN(nan.jogadores[0].x));
+let dash=passoParkour(criar(),[{...P,dash:true}]);assert.ok(dash.jogadores[0].dashAte>dash.passo);
+console.log("fixtures",{buffer:8,coyote:limites,checkpoint:m.jogadores[0].checkpoint,fossoRetorno:q.jogadores[0].x,serraAntesCentro:s.jogadores[0].x,nanReproduzido:Number.isNaN(nan.jogadores[0].x),dashNoChao:dash.jogadores[0].dashAte-dash.passo});
+console.log("TOTAL",casos.length,"replays",casos.length,"chegadas",casos.reduce((s,r)=>s+r.chegaram,0),"penalidades",casos.reduce((s,r)=>s+r.penal,0),"checkpoints",casos.reduce((s,r)=>s+r.checks,0),"maxTicks",Math.max(...casos.map(r=>r.ticks)));

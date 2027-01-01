@@ -1,0 +1,42 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib,os
+out=Path('/tmp/e171-'+os.environ.get('RUN','candidate'));out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for arena,modo,n in [('castelo','coroa',8),('floresta','pegapega',8),('nuvens','moedas',1)]:
+  for profile,(w,h) in [('mobile',(390,844)),('desktop',(1280,800))]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1,has_touch=profile=='mobile');errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.add_init_script('''(()=>{let h=2166136261;for(const c of navigator.userAgent+'|'+Math.max(screen.width,screen.height)+'x'+Math.min(screen.width,screen.height)+'@'+devicePixelRatio){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}localStorage.setItem('nordgames:qualidade:'+(h>>>0).toString(36),JSON.stringify({nivel:'LOWHIGH',manual:true}))})()'''.replace('LOWHIGH','baixa' if profile=='mobile' else 'alta'))
+   if profile=='mobile': pg.emulate_media(reduced_motion='reduce')
+   pg.goto(f'http://127.0.0.1:5197/qa-e169.html?arena={arena}&modo={modo}&n={n}');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+   init=pg.evaluate('qa.quadro()');pg.evaluate('qa.step(180)');pg.evaluate('qa.draw()');state=pg.evaluate('qa.quadro()')
+   a=pg.evaluate('qa.attrs()');assert a['gle']==0 and a['visual']=='3d' and a['rotulos']==a['vivos'] and a['fora']==a['sobreposicoes']==0 and a['hud'][0]*a['hud'][1]<=2002000 and a['gl'][0]*a['gl'][1]<=1132000,a
+   if os.environ.get('RUN')!='baseline': assert a['qualidade']==('baixa' if profile=='mobile' else 'alta'),a
+   assert any(t.startswith('Nicolas') for t in a['textos']) and not any('@' in t or t in ('P1','P2','P3') for t in a['textos']),a
+   assert sum(t.endswith(' ↑') for t in a['textos'])==a['acima'],a
+   path=out/f'{arena}-{profile}.png';pg.screenshot(path=str(path));(out/f'{arena}-{profile}.json').write_text(init+'\n'+state)
+   for ww,hh in [(844,390),(700,700),(w,h)]:
+    pg.set_viewport_size({'width':ww,'height':hh});pg.evaluate('qa.resize()');assert pg.evaluate('qa.quadro()')==state
+    az=pg.evaluate('qa.attrs()');assert az['rotulos']==az['vivos'] and az['fora']==az['sobreposicoes']==0,az
+   if arena=='castelo':
+    pg.evaluate('qa.lose()');pg.wait_for_timeout(350);pg.evaluate('qa.draw()');lost=pg.evaluate('qa.attrs()');assert lost['visual']=='2d' and lost['rotulos']==lost['vivos'] and lost['fora']==lost['sobreposicoes']==0 and pg.evaluate('qa.quadro()')==state,lost
+    pp=out/f'{arena}-{profile}-fallback.png';pg.screenshot(path=str(pp))
+    pg.evaluate('qa.restore()');pg.wait_for_function("(()=>{qa.draw();return qa.attrs().visual==='3d'})()",timeout=20000);restored=pg.evaluate('qa.attrs()');assert pg.evaluate('qa.quadro()')==state
+    print('loss/restore',profile,lost,restored,flush=True)
+   r=pg.evaluate('qa.reload()');assert r=={'ok':True,'igual':True},r
+   if n==8:
+    pg.evaluate('qa.apertar()');c=pg.evaluate('qa.attrs()');assert c['rotulos']==8 and c['fora']==c['sobreposicoes']==0,c;assert 'Helena Silva · 1' in c['textos'] and 'Helena Silva · 2' in c['textos'],c
+    pp=out/f'{arena}-{profile}-apertado.png';pg.screenshot(path=str(pp));print('fixture oito coincidentes',arena,profile,c,flush=True)
+   if arena=='castelo':
+    pg.evaluate('qa.coroaVisivel()');pg.screenshot(path=str(out/f'{arena}-{profile}-coroa.png'))
+   pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+   print(arena,modo,n,profile,a,'180 ticks / 3 resizes, slot:',r,'sha',hashlib.sha256(path.read_bytes()).hexdigest(),flush=True);b.close()
+ b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+ pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+ pg.add_init_script('''(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...p){return t.startsWith("webgl")?null:f.call(this,t,...p)}})()''')
+ pg.goto('http://127.0.0.1:5197/qa-e169.html?arena=castelo&modo=coroa&n=8');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+ pg.evaluate('qa.step(180)');pg.evaluate('qa.draw()');s=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()');assert a['visual']=='2d' and a['rotulos']==a['vivos'] and a['fora']==a['sobreposicoes']==0 and s==(out/'castelo-mobile.json').read_text().splitlines()[1],a
+ r=pg.evaluate('qa.reload()');assert r=={'ok':True,'igual':True}
+ pg.evaluate('qa.destroy()');assert not errs,errs
+ print('no WebGL, state equals GPU',a,r,flush=True);b.close()

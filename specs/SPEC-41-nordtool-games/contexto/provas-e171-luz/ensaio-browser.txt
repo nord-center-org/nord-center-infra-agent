@@ -1,0 +1,21 @@
+import {criarMotorCoroa} from "./src/react-app/components/games/jogos/coroa/motorCoroa";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import type {Arena,ModoCoroa} from "./src/react-app/utils/games/coroa";
+import type {Entrada} from "./src/react-app/utils/games/bombas";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,arena=(q.get("arena")||"castelo") as Arena,modo=(q.get("modo")||"coroa") as ModoCoroa;
+const n=Number(q.get("n")||8);
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas Muito Longo","Helena Silva","Helena Silva","QA Teste","fixture@example.invalid","Bento","Tomás","Clara"][i],avatar:avatarDaVaga(i,null),bot:i?"medio" as const:null}));
+const original=Math.random;Math.random=()=>1945/1e9;
+try{
+let textos:string[]=[];const fill=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){textos.push(t);return Reflect.apply(fill,this,[t,...a]);};
+let m=criarMotorCoroa(caixa,vagas,modo,arena,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});m.iniciarRodada();Math.random=original;
+const P:Entrada={direcao:null,a:false,b:false};let tick=0;
+const draw=()=>{textos=[];m.desenhar(1,1/60,"jogando",null);};
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++,tick++){m.passo(vagas.map((_,j)=>j?P:{direcao:tick%120<60?"direita":"esquerda",a:tick%66===0,b:tick%80===0}));if(tick%10===0)draw();}};
+const attrs=()=>{const hud=caixa.querySelector<HTMLCanvasElement>("canvas[aria-label]")!,gl=caixa.querySelector<HTMLCanvasElement>("canvas[aria-hidden]");return {textos:[...textos],acima:Number(hud.dataset.acima),rotulos:Number(hud.dataset.rotulos),vivos:Number(hud.dataset.vivos),fora:Number(hud.dataset.fora),sobreposicoes:Number(hud.dataset.sobreposicoes),visual:hud.dataset.visual,hud:[hud.width,hud.height],gl:gl?[gl.width,gl.height]:null,qualidade:gl?.dataset.qualidade??null,clima:gl?.dataset.clima??null,gle:gl?.style.display==="block"?gl.getContext("webgl2")?.getError():null,display:gl?.style.display??null,rect:[hud.getBoundingClientRect().width,hud.getBoundingClientRect().height]};};
+let ext:WEBGL_lose_context|null=null;
+const reload=()=>{const s=m.slot?.salvar(),before=JSON.stringify(m.quadro?.(0));m.destruir();m=criarMotorCoroa(caixa,vagas,modo,arena,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});const ok=m.slot?.carregar(s);draw();return {ok,igual:before===JSON.stringify(m.quadro?.(0))}};
+const coroaVisivel=()=>{const e=m.quadro?.(0) as import("./src/react-app/utils/games/coroa").EstadoCoroa;e.dono=0;e.protegidoAte=0;e.jogadores[0].x=12;e.jogadores[0].y=8;m.aplicar?.(e,[]);draw();};
+const apertar=()=>{const e=m.quadro?.(0) as import("./src/react-app/utils/games/coroa").EstadoCoroa;e.jogadores.forEach(j=>{j.x=12;j.y=4.5;j.vx=j.vy=0;j.fora=false;});m.aplicar?.(e,[]);draw();};
+draw();Object.assign(window,{qa:{attrs,step,draw,reload,coroaVisivel,apertar,placar:()=>m.placar(),quadro:()=>JSON.stringify(m.quadro?.(0)),resize:()=>{m.redimensionar();draw()},destroy:()=>{m.destruir();CanvasRenderingContext2D.prototype.fillText=fill;},lose:()=>{const c=caixa.querySelector<HTMLCanvasElement>("canvas[aria-hidden]")!,gl=c.getContext("webgl2")!;ext=gl.getExtension("WEBGL_lose_context")!;ext.loseContext()},restore:()=>ext!.restoreContext()}});
+}catch(e){Math.random=original;Object.assign(window,{qaErro:String(e)})}
