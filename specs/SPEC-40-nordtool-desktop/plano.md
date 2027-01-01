@@ -916,6 +916,8 @@ Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #675, mesclado (squash `c931ac5`) com CI e Codex verdes. A paleta acha os perfis de trabalho pelo nome ou por um programa ou uma tela deles (até 3), e escolher um leva à prévia do perfil, que ainda pede confirmação. A etapa segue em andamento até a parte 2, e a rodada no PC do Nicolas continua pendente.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #676, mesclado (squash `05224cf`) com CI e Codex verdes. A paleta também acha as obras da conta pelo nome. Escolher uma troca para ela e abre a prévia do perfil de engenharia, que ainda pede confirmação. As duas partes do código estão entregues, e a etapa segue em andamento só pela rodada no PC do Nicolas (passo 2).
+
 ## E051 — Painel de hardware com CPU, memória, placa e GPU
 
 Painel de hardware com CPU, memória, placa e GPU.
