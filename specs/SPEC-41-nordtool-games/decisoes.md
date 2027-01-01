@@ -188,3 +188,7 @@ Reserva #639, FE #602 integrado `2d554003ba3a53e548d28f955e553d856a95a91f`, CD 5
 ## Registro de execução E153 — Bombardeio base e direção (01/01/2027, 01h34 BRT)
 
 Reserva #646 e diagnóstico #647 integrado `5a72574de12e67d0fef74dded0f190a8d68a2acc`. Base 2.5D com fallback 2D, preservadas as regras vigentes: cruz, cadeia, três modos de arena, campanha 9/3, controles/revanche/montarias. 38 testes, 27 partidas naturais e campanha 9 fases por fixture, 3 pares GPU/2D e 3 chefes conferidos. Luz lavada, perda definitiva de 3D e rótulos P1 registrados; [provas e direção](contexto/e153-bombardeio-base.md). Sem alteração de executáveis, pin, dados ou alegação de rede/física.
+
+## Registro de execução E161 — Splef Paf base e direção (01/01/2027, 01h52 BRT)
+
+Reserva #651 e diagnóstico #652 `1ba3ae12e02f3d8d4b62e4b1d36cb8992df5310e` integrados. Desenvolvido diagnóstico sem alterar executável: Queda três camadas, Sumô, solo60s, dash/pulo, Neon/Vulcão/Gelo, P2 preservada. 8 focais, 18 partidas naturais, replay e RNG slot; seis execuções Chromium reproduziram câmera que perde vivos (fixture 7/8 retrato), ausência de WebGL fallback e P1, contato coincidente 0. [Provas/direção](contexto/e161-splef-base.md). Não concluir rede/arte/hardware nas próximas unidades por esta evidência.
