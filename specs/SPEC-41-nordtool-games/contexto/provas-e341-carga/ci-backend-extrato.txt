@@ -1,0 +1,6 @@
+2026-12-31T18:18:55.2700849Z [INFO] Running br.com.nord_tool_backend.service.impl.GameSalaServiceImplTest
+2026-12-31T18:18:57.4740537Z carga-salas (em série): 210000 mensagens em 1207 ms de tempo de processamento medido (5.8 us por mensagem, 1.21 ms por sala por segundo simulado)
+2026-12-31T18:18:58.2238284Z carga-salas (concorrente, 7 linhas): 56000 mensagens em 228 ms de tempo de processamento medido
+2026-12-31T18:18:58.2595778Z [INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.989 s -- in br.com.nord_tool_backend.service.impl.GameSalaServiceImplTest
+2026-12-31T18:19:13.2923288Z [INFO] Tests run: 1437, Failures: 0, Errors: 0, Skipped: 0
+2026-12-31T18:19:16.5940091Z [INFO] BUILD SUCCESS

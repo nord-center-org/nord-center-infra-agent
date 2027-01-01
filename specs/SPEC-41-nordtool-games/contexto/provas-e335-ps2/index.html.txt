@@ -1,0 +1,1 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Play! — prova dos cartões</title><meta name="viewport" content="width=device-width,initial-scale=1"><h1>Play! — MC0 e MC1</h1><pre id="result">Executando…</pre><script type="module" src="./cards.mjs"></script></html>

@@ -1,0 +1,18 @@
+✔ WASM distribuído não importa funções do host (4.528197ms)
+✔ ROM detecta Multitap e lê cinco controles distintos mais a soltura (166.43859ms)
+✔ leitura automática passa P1/P2/P3 e não avança a leitura manual P4/P5 (81.063146ms)
+✔ modo padrão mantém P1/P2 e não finge um Multitap (68.058198ms)
+✔ reprodução online entrega P3/P4/P5, rejeita fila inválida e solta ao encerrar (1.100187ms)
+✔ duas instâncias reais produzem as mesmas leituras com quadros da sala (148.725615ms)
+✔ estado nativo restaura dois núcleos e continua a emulação de modo idêntico (186.63656ms)
+✔ cada um dos 12 botões de cada porta funciona sem vazar entre jogadores (392.780321ms)
+✔ P1/P2 leem as mesmas máscaras com ou sem Multitap e rejeitam índices inválidos (107.958746ms)
+✔ save de duas portas não é confundido com estado de cinco portas (67.174245ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1325.093806

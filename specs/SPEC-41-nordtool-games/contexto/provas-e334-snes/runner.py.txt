@@ -1,0 +1,23 @@
+import asyncio, json
+from playwright.async_api import async_playwright
+async def main():
+ async with async_playwright() as p:
+  for name,wh,mobile in [('desktop',(1024,700),False),('mobile',(390,844),True)]:
+   b=await p.chromium.launch(executable_path='/tmp/chromium',args=['--no-sandbox','--single-process','--disable-dev-shm-usage','--disable-gpu','--no-zygote'])
+   try:
+    page=await b.new_page(viewport={'width':wh[0],'height':wh[1]},is_mobile=mobile,has_touch=mobile)
+    errors=[]; outside=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    async def guard(route):
+     if route.request.url.startswith('http://127.0.0.1:18742/'): await route.continue_()
+     else: outside.append(route.request.url);await route.abort()
+    await page.route('**/*',guard)
+    await page.goto('http://127.0.0.1:18742/.qa-e334/index.html')
+    await page.wait_for_function("document.body.dataset.result",timeout=30000)
+    status=await page.locator('body').get_attribute('data-result')
+    lines=(await page.locator('#result').inner_text()).splitlines()
+    print(json.dumps({'profile':name,'status':status,'rows':lines,'pageerrors':errors,'externalRequests':outside},ensure_ascii=False))
+    assert status=='pass' and len(lines)==7 and not errors and not outside
+    await page.screenshot(path='/tmp/e334-'+name+'.png')
+   finally: await b.close()
+asyncio.run(main())

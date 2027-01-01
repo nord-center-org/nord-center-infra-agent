@@ -347,3 +347,19 @@ Reserva #872, FE #687 squash `351779f02aa2a805c6815021210d0b2f9d32a629`, CD53207
 ## Registro de execução E342 — QA automatizado (01/01/2027, 19h29 BRT)
 
 Reserva #875, FE #688 squash `b2ccc416d390bfb9a55f5bd2377cb53c84e655ef`, CD53208507422 seis verdes, infra #883 `9a9da0bed02be73c282ba2f5d2e76224fa85a5b2`. 33 jogos com regressões dedicadas registradas, 23 núcleos no replay comum (17 novos), validação de invariantes, manifesto e dependências do pipeline. 20 focais, 2207/2207 UTC TSC/lint0; paridade isolada 3670/3670. [Provas](contexto/e342-qa-automatizado.md). Sem alterar regras ou gates; rede/carga/hardware e paridade integral separados.
+
+## Registro de execução E334 — SNES (01/01/2027, 19h47 BRT)
+
+Reserva #879, FE #689 squash `ddf6e70774bc1b3b03d1a4d8bccb614abbe15954`, CD53210342653 seis verdes, infra #886 `bdf02d1e64dd1b822ada6d2de72c5242127a78f0`. 10 focais no WASM LakeSnes com programa 65C816 original, P1/P2 e cinco Multitap, 12 botões por porta e soltura sem cruzamento; 2 Chromium, 2210/2210 UTC e paridade isolada 3673/3673. [Provas](contexto/e334-snes.md). Sem ROM/BIOS externa, sem afirmar dispositivo físico ou compatibilidade universal. E336/E337/E338 separados.
+
+## Registro de execução E341 — Carga das salas (01/01/2027, 19h55 BRT)
+
+Reserva #889, BE #275 squash `70e9754687da5175bf3897e4c4436fce7b885292`; Develop `1de33ef360153073a344a372dcc5a4d988767f28`, pipeline 53015649238 sete verdes, job real 51/51 serviço e 1437/1437 backend. 210 mil mensagens em 1207ms (1,21 ms/sala por segundo simulado); 56 mil concorrentes em 228ms, 100 salas abertas, 501ª rejeitada; FE atual 6/6 simulador. Infra #890 `b1afebf3932df3edec85855eb3ed1f7f7f101af3` [provas](contexto/e341-carga-salas.md). Sem carga externa, custo computacional do serviço conforme #275, não fatura nem rede física. E049/E343 separados.
+
+## Registro parcial E335 — PS2 (01/01/2027, 20h02 BRT)
+
+Reserva #882, FE #690 squash `c436e8f6dc54b58661616e77e3faced83f65e907`, CD53211819901 seis verdes; infra #893 `e75561fb8d6614add08bde0c682a22b78ec27300`. Boot real de homebrew original em dois perfis, MC0/MC1 isolados e quatro slots de estado nativo com retrocesso e reabertura. 2213/2213 UTC, TSC/lint0, paridade isolada 3676/3676. [Provas](contexto/e335-ps2.md). **Parcial**: interface Play! ainda não comprova segunda porta ou Multitap A-D; não concluir antes disso. Sem ROM/BIOS externa, sem teste físico.
+
+## Registro parcial E343 — Playtest físico (01/01/2027, 20h10 BRT)
+
+Reserva #897, [roteiro e matriz de pendências](contexto/e343-playtest-fisico.md). Kit real indisponível para ensaio no momento; plano de 20 min, 8 vagas, 3 reaberturas, dois controles, dois celulares, tablet, TV, calor e Bluetooth preparado. Não afirmar simulação como físico; etapa continua em andamento até a execução no kit.
