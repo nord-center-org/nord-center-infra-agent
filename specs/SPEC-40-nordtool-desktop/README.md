@@ -91,7 +91,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E066 | Painel de periféricos de mouse, teclado e headset | frontend | planejada | — | — | — | — |
 | E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | planejada | — | — | — | — |
 | E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
-| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | em-andamento | zzNICK | `feature-spec-40-e069-visualizador-office` | — | 2027-01-01 |
+| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | concluida | zzNICK | `feature-spec-40-e069-visualizador-office` | [nord-tool-frontend#629](https://github.com/nord-center-org/nord-tool-frontend/pull/629) | 2027-01-01 |
 | E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | planejada | — | — | — | — |
 | E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | planejada | — | — | — | — |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
@@ -99,7 +99,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | planejada | — | — | — | — |
 | E075 | Gravador de tela, webcam e microfone, com cenas básicas e replay | frontend | planejada | — | — | — | — |
 | E076 | Integração com o OBS instalado para o uso avançado | frontend | planejada | — | — | — | — |
-| E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | planejada | — | — | — | — |
+| E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | em-andamento | zzNICK | `feature-spec-40-e077-visualizador-dxf` | — | 2027-01-01 |
 | E078 | Leitura de DWG no mesmo visualizador | frontend | planejada | — | — | — | — |
 | E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | frontend | planejada | — | — | — | — |
 | E080 | Visualizador IFC com as propriedades dos elementos | frontend | planejada | — | — | — | — |

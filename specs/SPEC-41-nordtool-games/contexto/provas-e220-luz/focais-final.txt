@@ -1,0 +1,10 @@
+✔ climas têm cores e texturas próprias, borda difusa e núcleo legível (36.39515ms)
+✔ pulso é suave, determinístico e limitado no tempo (1.555016ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.961188
