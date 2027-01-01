@@ -168,3 +168,7 @@
 ## Registro de execução E136 — Pixel Shot base e direção (01/01/2027, 00h23 BRT)
 
 Reserva #625 integrada, diagnóstico #627 `fd603bcc330ecffb2325099ac8bb47cfb988c4d1` com CI/revisão verdes. Preservar os quatro modos FPS, três mapas, velocidade arcade, slide/bunny hop e oito vagas. Base Develop sem executáveis alterados; 36/36 ensaios, replay determinístico, 9 instâncias Chromium, 27 resizes de estado idêntico. Ficha e provas [E136](contexto/e136-fps-base.md) congelam lacunas reais (sem WebGL, mapa/arte, leitura da câmera e rede), que devem ser tratadas nas unidades seguintes; não equivalem à prova física/online.
+
+## Registro de execução E129 — Last Horde jogabilidade (01/01/2027, 00h27 BRT)
+
+Reserva #624, FE #599 integrado `24df7ac0f10f7694f0fede402ce84a7249a2067e`, CD 53081279126 seis jobs verdes; provas infra #630 `d74164a3a0c72f1e41f8aafd898cea199c8db542`. Contrato FPS independe da GPU; suprimentos/HUD/nomes no mesmo mapa, 240 ticks ativos e 120 neutros iguais com/sem GPU, teto 26, revive 8 vagas, quatro portas fixas, nenhum uso de câmera do aparelho. P2 preserva quatro modos e todas as regras; divergências da ficha documentadas [E129](contexto/e129-horda-jogabilidade.md). Unidades de arte/câmera, rede e prova física continuam separadas.
