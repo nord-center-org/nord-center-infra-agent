@@ -1403,6 +1403,8 @@ Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação.
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e091-wifi`, adiantada porque só lê. O Exe lista as redes Wi-Fi ao redor pela API nativa do Windows (WLAN), sem programa de fora: nome, sinal, canal, faixa (2,4 ou 5 GHz) e segurança, marcando a rede conectada. A tela mostra a ocupação de cada canal e recomenda o menos disputado de cada faixa. Não conecta, não muda nada e não guarda senha; como não há motor externo, o teste de contrato do motor não se aplica, e o teste de falha cobre o Wi-Fi desligado ou ausente.
 
+**Entrega (01/01, zzNICK):** frontend #613. Módulo `wifi` da ponte só com `sistema.ler` e comando `wifi_ler`; tela em Ferramentas → Analisador de Wi-Fi. No Windows 11 24H2 o Wi-Fi pede a permissão de localização; sem ela, a tela diz onde ligar. A sugestão de trocar de canal só aparece com diferença clara.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E092 — Teste de rede com ping, velocidade, histórico e diagnóstico guiado
