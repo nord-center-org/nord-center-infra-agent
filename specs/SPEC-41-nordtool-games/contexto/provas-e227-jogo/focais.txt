@@ -1,0 +1,21 @@
+✔ nomes reais, homônimos, info de tensão e oxigênio (1.442521ms)
+✔ oito rótulos aglomerados cabem sem sobrepor HUD e faixa (2.985388ms)
+✔ orçamento de mensagens agrega duplicatas e protege aviso crítico (0.372778ms)
+✔ pescaria: peixe no anzol fica fisgado; puxar com calma traz o peixe e dá os pontos (2.490371ms)
+✔ pescaria: puxar sem parar enquanto o peixe briga arrebenta a linha; largar a linha deixa escapar (4.23788ms)
+✔ mergulho: oxigênio acaba no fundo e enche na superfície; tesouro vira carga e só pontua entregue (12.017635ms)
+✔ mergulho: o arpão caça o peixe (atum leva 2) e vira carga (1.95248ms)
+✔ só bots, de 1 a 8, nos dois modos: pontuam e a partida acaba no tempo (611.288428ms)
+✔ linha se liga ao peixe na mesma fisgada, sem lag no anzol; barco raso respeita fundo (0.408661ms)
+✔ peixes inicializados ou atraídos não passam pelo fundo (1.317216ms)
+✔ eixos contínuos em ambos modos, inválidos neutros e diagonal limitada (0.430633ms)
+✔ impulso custa ar uma vez, decai mesmo com B segurado e carga limita velocidade (1.281193ms)
+✔ dano fatal afoga na mesma atualização, perde carga e encerra arpões antigos (0.554014ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 876.009049
