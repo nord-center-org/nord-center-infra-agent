@@ -1,0 +1,23 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(e.vazas.every(v=>new Set(v.jogadas.map(j=>j.jogador)).size===v.jogadas.length&&v.jogadas.length<=e.jogadores))
+
+    at validar (file:///tmp/nordgames/e243-current/qa-e251-matriz.ts:14:10)
+    at sim (file:///tmp/nordgames/e243-current/qa-e251-matriz.ts:21:5)
+    at file:///tmp/nordgames/e243-current/qa-e251-matriz.ts:48:48
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

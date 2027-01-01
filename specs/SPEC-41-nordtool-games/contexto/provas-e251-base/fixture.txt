@@ -1,0 +1,3 @@
+{"variante":"paulista","primeira":1,"pediu":0,"aceitou":1,"depoisAceite":1,"vezEsperada":0,"vaza":[1,1],"lacuna":"mesmo jogador duas vezes na mesma vaza"}
+{"variante":"mineiro","primeira":1,"pediu":0,"aceitou":1,"depoisAceite":1,"vezEsperada":0,"vaza":[1,1],"lacuna":"mesmo jogador duas vezes na mesma vaza"}
+Paulista: força máxima 104; motor botStep exige 106 para pedir/aceitar espontaneamente.
