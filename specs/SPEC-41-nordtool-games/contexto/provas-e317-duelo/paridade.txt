@@ -1,0 +1,20 @@
+Candidata paridade isolada 83686e3c39bd964458307d0e1936804f89d08ab7 árvore 913a13c87e4977bbb57a4f65cfc6cf2188e98651
+ℹ tests 2017
+ℹ pass 2017
+ℹ fail 0
+ℹ tests 182
+ℹ pass 182
+ℹ fail 0
+ℹ tests 498
+ℹ pass 498
+ℹ fail 0
+ℹ tests 929
+ℹ pass 929
+ℹ fail 0
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+suite=0
+app=0
+node=0
+lint=0
