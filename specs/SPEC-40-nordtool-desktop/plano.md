@@ -1545,6 +1545,8 @@ Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL.
 
 **Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, sem conectar em banco nenhum: montar o SQL com prévia a partir de um CSV (tipos das colunas deduzidos e ajustáveis, CREATE TABLE e INSERT em lotes, para MySQL ou PostgreSQL, com nomes e textos escapados), o diagrama das tabelas a partir de um SQL colado (tabelas, colunas, chaves e ligações) e o SQL de criar usuário com permissões, tudo para copiar ou baixar. Parte 2: rodar esse SQL e exportar tabelas em CSV direto no banco, junto com o cliente SQL da E094.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #660, mesclado (squash `2dd6b3b`) com CI e Codex verdes. Ferramentas → CSV e SQL monta o CREATE TABLE e os INSERT de um CSV (tipos deduzidos e ajustáveis, PostgreSQL ou MySQL), desenha o diagrama das tabelas de um SQL colado (PK, FK e ligações, baixa em SVG) e prepara o SQL de criar usuário com a senha como marcador. Nada conecta em banco. A etapa segue em andamento até a parte 2.
+
 ## E096 — Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar
 
 Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar.
