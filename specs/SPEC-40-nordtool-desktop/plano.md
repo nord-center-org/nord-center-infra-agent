@@ -1236,6 +1236,8 @@ Visualizador DXF com camadas, zoom e medição de distância e área.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** leitor de DXF próprio, em TypeScript e sem biblioteca nova, que abre o arquivo no próprio aparelho (Exe, Web e Apk) e desenha linhas, polilinhas, círculos, arcos e textos. A tela lista as camadas com a cor de cada uma, para ligar e desligar, e tem zoom pela roda ou pelos botões, arrastar e enquadrar tudo. A medição de distância soma os trechos clicados e a de área fecha o polígono, as duas na unidade do desenho ($INSUNITS) e puxando para a ponta mais próxima. Só mostra: nada é gravado. DWG fica para a E078, e blocos (INSERT) e cotas ficam para uma parte 2 se a primeira não bastar nos arquivos reais.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E078 — Leitura de DWG no mesmo visualizador
