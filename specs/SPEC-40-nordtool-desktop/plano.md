@@ -1277,6 +1277,8 @@ Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à o
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1: no Visualizador DXF, Nota marca pontos numerados da planta com comentário e foto (tirada na hora no celular ou escolhida do aparelho, reduzida a 1280 px), Guardar medida leva a distância ou a área medida para as notas, e Baixar PDF gera a vista da tela numa A4 deitada seguida da lista das notas com as fotos. Tudo no aparelho, sem `nuvem`, e a planta original não muda. Parte 2: ligar o PDF e as notas à obra no NordTool, com o `nuvem`, depois de ver onde a obra guarda arquivos hoje.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E080 — Visualizador IFC com as propriedades dos elementos
