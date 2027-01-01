@@ -325,7 +325,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E296 | Tetris (Puzzle de encaixe) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E297 | Tetris (Puzzle de encaixe) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E298 | Tetris (Puzzle de encaixe) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E299 | Arkanoid (Quebra-blocos) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e299-arkanoid-base` | — | 2027-01-01 |
+| E299 | Arkanoid (Quebra-blocos) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e299-arkanoid-base` | [nord-center-infra-agent#843](https://github.com/nord-center-org/nord-center-infra-agent/pull/843) | 2027-01-01 |
 | E300 | Arkanoid (Quebra-blocos) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E301 | Arkanoid (Quebra-blocos) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E302 | Arkanoid (Quebra-blocos) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
