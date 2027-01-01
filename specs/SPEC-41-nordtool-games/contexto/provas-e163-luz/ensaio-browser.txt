@@ -1,0 +1,22 @@
+import {criarMotorHexagonos as novo} from "./src/react-app/components/games/jogos/hexagonos/motorHexagonos";
+import {criarMotorHexagonos as antigo} from "./src/react-app/components/games/jogos/hexagonos/qaBaseHex";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import {chaveAparelho} from "./src/react-app/components/games/render/qualidadeNordRender";
+import type {ModoHex} from "./src/react-app/utils/games/hexagonos";
+import type {Entrada} from "./src/react-app/utils/games/bombas";
+import type {CenarioHex} from "./src/react-app/components/games/jogos/hexagonos/motorHexagonos";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,cenario=(q.get("cenario")||"neon") as CenarioHex,modo=(q.get("modo")||"queda") as ModoHex;
+const nivel=q.get("nivel");if(nivel)localStorage.setItem(chaveAparelho(navigator.userAgent,screen.width,screen.height,window.devicePixelRatio||1),JSON.stringify({nivel,manual:true}));
+const vagas=Array.from({length:8},(_,i)=>({nome:["Nicolas Muito Longo","Helena Silva","Helena Silva","QA Teste","fixture@example.invalid","Bento","Tomás","Clara"][i],avatar:avatarDaVaga(i,null),bot:i?"medio" as const:null}));
+const create=q.get("base")==="1"?antigo:novo,original=Math.random;
+try{
+const fabrica=()=>create(caixa,vagas,modo,cenario,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});
+let m=fabrica();Math.random=()=>1945/1e9;m.iniciarRodada();Math.random=original;
+const P:Entrada={direcao:null,a:false,b:false};let tick=0;
+const draw=()=>m.desenhar(1,1/60,"jogando",null);
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++,tick++){m.passo(vagas.map((_,j)=>j?P:{direcao:tick%120<60?"direita":"esquerda",a:tick%66===0,b:tick%80===0}));if(tick%10===0)draw();}};
+const attrs=()=>{const h=caixa.querySelector<HTMLCanvasElement>("canvas[data-visual]")!,c=caixa.querySelector<HTMLCanvasElement>("canvas[data-renderer=hex]");const gl=h.dataset.visual==="3d"?c?.getContext("webgl2"):null;return {visual:h.dataset.visual,rotulos:Number(h.dataset.rotulos),vivos:Number(h.dataset.vivos),fora:Number(h.dataset.fora),sobreposicoes:Number(h.dataset.sobreposicoes),pixels:c?c.width*c.height:0,hud:h.width*h.height,qualidade:c?.dataset.qualidade,clima:c?.dataset.clima,glError:gl?.getError()??null};};
+let ext:WEBGL_lose_context|null=null;
+const quadro=()=>JSON.stringify(m.quadro?.(0));
+draw();Object.assign(window,{qa:{attrs,step,draw,quadro,resize:()=>{m.redimensionar();draw()},destroy:()=>m.destruir(),lose:()=>{const c=caixa.querySelector<HTMLCanvasElement>("canvas[data-renderer=hex]")!;ext=c.getContext("webgl2")!.getExtension("WEBGL_lose_context")!;ext.loseContext()},restore:()=>ext!.restoreContext()}});
+}catch(e){Math.random=original;Object.assign(window,{qaErro:String(e)})}
