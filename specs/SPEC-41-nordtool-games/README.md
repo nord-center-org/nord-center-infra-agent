@@ -260,7 +260,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E231 | Deep fishing — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E232 | Deep fishing — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E233 | Deep fishing — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E234 | Dynamike Rush (Dinamite Rush) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e234-mineracao-base` | — | 2027-01-01 |
+| E234 | Dynamike Rush (Dinamite Rush) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e234-mineracao-base` | [nord-center-infra-agent#737](https://github.com/nord-center-org/nord-center-infra-agent/pull/737) | 2027-01-01 |
 | E235 | Dynamike Rush (Dinamite Rush) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E236 | Dynamike Rush (Dinamite Rush) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E237 | Dynamike Rush (Dinamite Rush) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
