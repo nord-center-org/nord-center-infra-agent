@@ -294,22 +294,22 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E265 | Dominó — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E266 | Dominó — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E267 | Banco imobiliário (New Business) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e267-tycoon-base` | [nord-center-infra-agent#805](https://github.com/nord-center-org/nord-center-infra-agent/pull/805) | 2027-01-01 |
-| E268 | Banco imobiliário (New Business) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e268-tycoon-jogo` | — | 2027-01-01 |
-| E269 | Banco imobiliário (New Business) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E268 | Banco imobiliário (New Business) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e268-tycoon-jogo` | [nord-tool-frontend#669](https://github.com/nord-center-org/nord-tool-frontend/pull/669), [nord-center-infra-agent#817](https://github.com/nord-center-org/nord-center-infra-agent/pull/817) | 2027-01-01 |
+| E269 | Banco imobiliário (New Business) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e269-tycoon-luz` | — | 2027-01-01 |
 | E270 | Banco imobiliário (New Business) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E271 | Banco imobiliário (New Business) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E272 | Banco imobiliário (New Business) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E273 | Banco imobiliário (New Business) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E274 | Banco imobiliário (New Business) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E275 | Naval war — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e275-naval-base` | [nord-center-infra-agent#814](https://github.com/nord-center-org/nord-center-infra-agent/pull/814) | 2027-01-01 |
-| E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e276-naval-jogo` | — | 2027-01-01 |
 | E277 | Naval war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E278 | Naval war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E279 | Naval war — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E280 | Naval war — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E281 | Naval war — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E282 | Naval war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E283 | Worms (Artilharia por turnos) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E283 | Worms (Artilharia por turnos) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e283-torres-base` | — | 2027-01-01 |
 | E284 | Worms (Artilharia por turnos) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E285 | Worms (Artilharia por turnos) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E286 | Worms (Artilharia por turnos) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |

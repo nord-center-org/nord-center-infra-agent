@@ -1,0 +1,20 @@
+✔ compra e aluguel movimentam saldo e patrimônio (1.617519ms)
+✔ construção só ocorre em terreno próprio (0.359839ms)
+✔ Speed distribui três terrenos exclusivos a cada jogador (0.229717ms)
+✔ leilão escolhe maior lance válido e hipoteca libera saldo (0.331457ms)
+✔ troca transfere imóveis e dinheiro em uma operação (0.377094ms)
+✔ cartas aplicam bônus, imposto e prisão com saída por dados duplos (0.479795ms)
+✔ patrimônio dobra o aluguel ao completar um monopólio e paga ao passar do início (0.275245ms)
+✔ Aliança compartilha saldo e patrimônio entre parceiros (0.349594ms)
+✔ construção exige grupo completo e mantém casas equilibradas (0.370044ms)
+✔ dados inválidos, troca negativa/NaN e operações após fim não alteram estado (1.481468ms)
+✔ aliança compartilha falência e termina por equipe, não jogador; protege o mínimo de dois pares (0.819525ms)
+✔ dados por estado variam, permitem duplas e repetem a trajetória pelo seed (4.819847ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 293.109086

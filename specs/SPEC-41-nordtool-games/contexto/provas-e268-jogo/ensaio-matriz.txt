@@ -1,0 +1,45 @@
+import assert from "node:assert/strict";
+import { criarTycoon, jogarDados, construir, negociar, aplicarCarta, hipotecar, leiloar, patrimonio, type EstadoTycoon } from "/tmp/nordgames/e268-current/src/react-app/utils/games/tycoon.ts";
+import { celulaTy, plantaTy, centroTy, animarTrajetoTy } from "/tmp/nordgames/e268-current/src/react-app/components/games/jogos/tycoon/MapaTycoon.ts";
+const modos=["tabuleiro","speed","alianca"] as const;
+let estados=0,layouts=0,rotas=0;
+for(const modo of modos)for(const n of [2,4,6,8])for(let seed=1;seed<=50;seed++){
+ const e=criarTycoon(n,modo,seed);assert.deepEqual(e,criarTycoon(n,modo,seed));assert.equal(e.lotes.length,40);assert.equal(new Set(e.lotes.map(x=>x.id)).size,40);assert.equal(e.jogadores.length,modo==="alianca"?Math.max(4,n):n);
+ if(modo==="speed"){assert.equal(e.restante,10800);for(const j of e.jogadores)assert.equal(e.lotes.filter(l=>l.dono===j.id).length,3);}
+ estados++;
+}
+assert.equal(new Set(Array.from({length:40},(_,i)=>JSON.stringify(celulaTy(i)))).size,40);
+for(const [w,h] of [[844,480],[390,844],[844,390],[1280,800],[320,240]]){
+ const p=plantaTy(w,h);
+ for(let i=0;i<40;i++){const a=centroTy(i,p);assert.ok(a.x>=0&&a.x<=w&&a.y>=0&&a.y<=h);layouts++;
+ for(let d=2;d<=12;d++)for(const t of [0,.2,.5,.8,1]){const q=animarTrajetoTy(i,(i+d)%40,t,p);assert.ok(q.x>=0&&q.x<=w&&q.y>=0&&q.y<=h);rotas++;}
+ }
+}
+let partidas=0,finalizadas=0,acoes=0,falhaAliança=0,indef=0;
+for(const modo of modos)for(const n of [2,4,6,8]){
+ let concluidas=0,vezes=0,divergencias=0;
+ for(let seed=1;seed<=10;seed++){
+  let e=criarTycoon(n,modo,seed),x=seed;partidas++;
+  for(let t=0;t<1200&&!e.terminou;t++){
+   x=(Math.imul(x,1664525)+1013904223)>>>0;const d1=x%6+1;
+   x=(Math.imul(x,1664525)+1013904223)>>>0;const d2=x%6+1;
+   const id=e.turno;e=jogarDados(e,id,d1,d2,true);vezes++;acoes++;
+   assert.ok(e.jogadores.every(p=>p.pos>=0&&p.pos<40&&Number.isFinite(p.saldo)&&Number.isFinite(patrimonio(e,p.id))));
+   assert.ok(e.lotes.every(l=>l.dono===null||(Number.isInteger(l.dono)&&l.dono>=0&&l.dono<e.jogadores.length)));
+   if(modo==="alianca")for(let j=0;j<e.jogadores.length;j+=2){assert.equal(e.jogadores[j].saldo,e.jogadores[j+1].saldo);if(e.jogadores[j].falido!==e.jogadores[j+1].falido)divergencias++,falhaAliança++;assert.equal(e.jogadores[j].falido,e.jogadores[j+1].falido);}
+  }
+  if(e.terminou){concluidas++;finalizadas++;if(e.vencedor===null)indef++;}
+ }
+ console.log(JSON.stringify({modo,n,concluidas,limitadas:10-concluidas,vezes,divergencias}));
+}
+console.log(JSON.stringify({estados,layouts,rotas,partidas,finalizadas,acoes,falhaAliança,indef}));
+const e=criarTycoon(4,"alianca",1);
+e.jogadores[0].saldo=e.jogadores[1].saldo=1;e.lotes[2].dono=2;
+const r=jogarDados(e,0,1,1,true);
+const alias={saldo:r.jogadores.slice(0,2).map(x=>x.saldo),falido:r.jogadores.slice(0,2).map(x=>x.falido)};
+let n=criarTycoon(2,"tabuleiro",1);n.lotes[0].dono=0;
+const negativo=negociar(n,{de:0,para:1,terrenosDe:[],terrenosPara:[],dinheiroDe:-100,dinheiroPara:0});
+const nan=negociar(n,{de:0,para:1,terrenosDe:[],terrenosPara:[],dinheiroDe:NaN,dinheiroPara:0});
+n.terminou=true;const hipotecaApos=hipotecar(n,0,0);
+let dadoInvalido="aceito";try{const d=criarTycoon(2,"tabuleiro",2);dadoInvalido=jogarDados(d,0,-1,0,true)===d?"rejeitado sem alteração":"aceito"}catch(e){dadoInvalido=String(e)}
+console.log(JSON.stringify({fixtures:{alias,negativo:[negativo.jogadores[0].saldo,negativo.jogadores[1].saldo],nan:nan.jogadores.map(x=>String(x.saldo)),hipotecaApos:hipotecaApos.lotes[0].hipotecado,dadoInvalido}}));

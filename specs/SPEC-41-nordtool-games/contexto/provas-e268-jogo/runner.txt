@@ -1,0 +1,25 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('/tmp/e268-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for modo,n in [('tabuleiro',2),('speed',4),('alianca',8)]:
+  for name,w,h,gpu in [('desktop',844,480,True),('mobile',390,844,False)]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader']+(['--use-gl=angle','--use-angle=swiftshader'] if gpu else ['--disable-webgl']))
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5193') or r.request.url.startswith(('data:','blob:')) else r.abort())
+   try:
+    pg.goto(f'http://127.0.0.1:5193/qa-e267.html?modo={modo}&n={n}',wait_until='domcontentloaded')
+    pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None
+    a=pg.evaluate('qa.attrs()');assert a['visual']==('3d' if gpu else '2d') and a['lotes']=='40'
+    primeira=pg.evaluate('qa.base()');slot=pg.evaluate('qa.slot()');assert slot['ok'] and slot['identico'] and slot['replay'],slot
+    fn=f'{modo}-{name}.jpg';pg.screenshot(path=str(out/fn),type='jpeg',quality=85)
+    play=pg.evaluate('qa.play()') if not gpu else None
+    print(json.dumps({'modo':modo,'n':n,'attrs':a,'primeira':primeira,'slot':slot,'play':play,'hash':hashlib.sha256((out/fn).read_bytes()).hexdigest(),'pageerrors':errs},ensure_ascii=False),flush=True)
+    pg.evaluate('qa.destroy()');assert not errs and pg.locator('#caixa canvas').count()==0
+   finally:b.close()
+ b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-webgl'])
+ pg=b.new_page(viewport={'width':390,'height':844});pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5193') else r.abort())
+ try:
+  pg.goto('http://127.0.0.1:5193/qa-e267.html?modo=tabuleiro&n=1&solo=1',wait_until='domcontentloaded');pg.wait_for_function('window.qa||window.qaErro');a=pg.evaluate('qa.base()');play=pg.evaluate('qa.play()');print(json.dumps({'fixture':'motor com única vaga humana, sem bot explícito','primeira':a,'play':play},ensure_ascii=False),flush=True)
+ finally:b.close()

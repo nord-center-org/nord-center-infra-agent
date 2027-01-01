@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+import json
+with sync_playwright() as p:
+ for qual in ['baixa','media','alta','ultra','auto']:
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
+  pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5195') or r.request.url.startswith(('data:','blob:')) else r.abort())
+  try:
+   pg.goto(f'http://127.0.0.1:5195/qa-e261.html?tema=madeira&qual={qual}',wait_until='domcontentloaded');pg.wait_for_function('window.qa||window.qaErro');assert not pg.evaluate('window.qaErro||null')
+   pg.wait_for_timeout(100);pg.evaluate('qa.draw(2)');state=pg.evaluate('qa.state()');before=pg.evaluate('qa.attrs()')
+   if qual=='auto':pg.evaluate('qa.draw(90,.05)')
+   after=pg.evaluate('qa.attrs()');assert after['qualidade']==('baixa' if qual=='auto' else qual)
+   assert after['gpu']['sombras']==('0' if after['qualidade']=='baixa' else '512' if after['qualidade']=='media' else '1024')
+   assert after['pixels']<={'baixa':520000,'media':850000,'alta':1130000,'ultra':1800000}[after['qualidade']]+1000
+   recovery=None
+   if qual=='media':
+    assert pg.evaluate('qa.contexto()');pg.wait_for_timeout(100);pg.evaluate('qa.draw(1)');lost=pg.evaluate('qa.attrs()')['visual'];pg.wait_for_timeout(850);pg.evaluate('qa.draw(3)');restored=pg.evaluate('qa.attrs()')['visual'];recovery=[lost,restored];assert recovery==['2d','3d'],recovery
+   assert state==pg.evaluate('qa.state()') and not errs
+   print(json.dumps({'qual':qual,'antes':before,'depois':after,'recovery':recovery,'stateIdentico':True,'pageerrors':errs}),flush=True)
+   pg.evaluate('qa.destroy()')
+  finally:b.close()
