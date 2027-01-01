@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 11%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 12%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -228,16 +228,16 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E199 | Fifa Street (Street Soccer) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E200 | Fifa Street (Street Soccer) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E201 | Metal Slug (Stray Bullet) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e201-straybullet-base` | [nord-center-infra-agent#694](https://github.com/nord-center-org/nord-center-infra-agent/pull/694) | 2027-01-01 |
-| E202 | Metal Slug (Stray Bullet) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e202-straybullet-jogo` | — | 2027-01-01 |
-| E203 | Metal Slug (Stray Bullet) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E202 | Metal Slug (Stray Bullet) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e202-straybullet-jogo` | [nord-tool-frontend#621](https://github.com/nord-center-org/nord-tool-frontend/pull/621), [nord-center-infra-agent#705](https://github.com/nord-center-org/nord-center-infra-agent/pull/705) | 2027-01-01 |
+| E203 | Metal Slug (Stray Bullet) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e203-straybullet-luz` | — | 2027-01-01 |
 | E204 | Metal Slug (Stray Bullet) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E205 | Metal Slug (Stray Bullet) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E206 | Metal Slug (Stray Bullet) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E207 | Metal Slug (Stray Bullet) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E208 | Metal Slug (Stray Bullet) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E209 | Fechar lote 3 | frontend | planejada | — | — | — | — |
-| E210 | Dungeon Knight — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e210-dungeon-base` | — | 2027-01-01 |
-| E211 | Dungeon Knight — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E210 | Dungeon Knight — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e210-dungeon-base` | [nord-center-infra-agent#704](https://github.com/nord-center-org/nord-center-infra-agent/pull/704) | 2027-01-01 |
+| E211 | Dungeon Knight — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e211-dungeon-jogo` | — | 2027-01-01 |
 | E212 | Dungeon Knight — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E213 | Dungeon Knight — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E214 | Dungeon Knight — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
