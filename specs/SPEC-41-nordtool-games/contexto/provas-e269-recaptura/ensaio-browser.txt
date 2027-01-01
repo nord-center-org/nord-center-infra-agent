@@ -1,0 +1,14 @@
+import {criarVisualTycoon as depois} from './src/react-app/components/games/jogos/tycoon/VisualTycoon';
+import {criarVisualTycoon as antes} from './src/react-app/components/games/jogos/tycoon/qaVisualAntes';
+import {criarTycoon,rolarDadosTycoon,jogarDados,type EstadoTycoon} from './src/react-app/utils/games/tycoon';
+import {chaveAparelho} from './src/react-app/components/games/render/qualidadeNordRender';
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'tabuleiro') as EstadoTycoon['modo'],a=q.get('a')==='1',perfil=q.get('perfil');
+if(perfil)localStorage.setItem(chaveAparelho(navigator.userAgent,screen.width,screen.height,window.devicePixelRatio||1),JSON.stringify({nivel:perfil,manual:true}));
+try{
+ let e=criarTycoon(4,modo,93);
+ for(let i=0;i<20&&!e.terminou;i++){const d=rolarDadosTycoon(e);e.seed=d.seed;e=jogarDados(e,e.turno,d.d1,d.d2,true);}
+ const canon=JSON.stringify(e),canvas=document.createElement('canvas'),v=(a?antes:depois)(box,canvas,i=>'QA '+(i+1));
+ const draw=()=>v.pintar(e,1/60);const attrs=()=>({visual:canvas.dataset.visual,lotes:canvas.dataset.lotes,qualidade:canvas.dataset.qualidade||null,clima:canvas.dataset.clima||null,pixels:canvas.width*canvas.height,estadoIgual:canon===JSON.stringify(e)});
+ for(let i=0;i<75;i++)draw();
+ Object.assign(window,{qa:{attrs,state:()=>canon,draw,auto:()=>{for(let i=0;i<190;i++)draw();return attrs()},destroy:()=>v.destruir()}});
+}catch(e){Object.assign(window,{qaErro:String(e)})}
