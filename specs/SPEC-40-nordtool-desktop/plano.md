@@ -875,6 +875,8 @@ Widgets na área de trabalho: relógio, clima e monitores.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: a tela de widgets no Web, no Apk e no Exe. Ela tem o relógio com a hora daqui e de até quatro outros lugares. No Exe, mostra também o uso do processador e da memória e o espaço livre do disco, lidos pelos módulos que já existem (processos, hardware e saúde), e a leitura pausa quando a tela não está à vista. Parte 2: o clima, que precisa buscar fora do NordTool e por isso depende de decidir por onde passa (o backend do NordTool como intermediário, para não abrir a política de segurança do site a outro domínio). Parte 3: no Exe, os widgets viram janelinhas fixas na área de trabalho, com rodada no PC do Nicolas.
+
 ## E048 — Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto…
 
 Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto certo, liberam memória e restauram ao sair. Monitor e periféricos entram quando as etapas 66 e 106 estiverem prontas.
