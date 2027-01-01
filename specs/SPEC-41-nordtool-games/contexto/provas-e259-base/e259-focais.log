@@ -1,0 +1,19 @@
+✔ conjunto duplo-seis tem 28 peças únicas (1.601224ms)
+✔ mãos e monte recebem distribuição correta e reproduzível (1.542228ms)
+✔ inicia quem tem a maior bucha (0.215067ms)
+✔ duplas são cruzadas (0.268865ms)
+✔ salas grandes mantêm times alternados e mãos menores (6.420739ms)
+✔ detecta peça compatível em qualquer ponta (0.357937ms)
+✔ sem peças na mesa existe jogada e a maior bucha abre a partida (0.519995ms)
+✔ ação fora da vez não altera o estado (0.203019ms)
+✔ encaixe na ponta esquerda atualiza valor aberto e pode fechar a rodada (0.475819ms)
+✔ compra para quando a peça comprada permite jogar (6.424265ms)
+✔ próxima rodada preserva o placar (0.348743ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 401.26149
