@@ -102,7 +102,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | concluida | zzNICK | `feature-spec-40-e077-visualizador-dxf` | [nord-tool-frontend#631](https://github.com/nord-center-org/nord-tool-frontend/pull/631) | 2027-01-01 |
 | E078 | Leitura de DWG no mesmo visualizador | frontend | planejada | — | — | — | — |
 | E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | frontend | planejada | — | — | — | — |
-| E080 | Visualizador IFC com as propriedades dos elementos | frontend | planejada | — | — | — | — |
+| E080 | Visualizador IFC com as propriedades dos elementos | frontend | em-andamento | zzNICK | `feature-spec-40-e080-visualizador-ifc` | — | 2027-01-01 |
 | E081 | Comparar revisões de planta, sobrepondo versões e destacando a diferença | frontend | concluida | zzNICK | `feature-spec-40-e081-comparar-revisoes` | [nord-tool-frontend#633](https://github.com/nord-center-org/nord-tool-frontend/pull/633) | 2027-01-01 |
 | E082 | Croqui 2D leve sobre a planta, para medição | frontend | concluida | zzNICK | `feature-spec-40-e082-croqui` | [nord-tool-frontend#635](https://github.com/nord-center-org/nord-tool-frontend/pull/635) | 2027-01-01 |
 | E083 | Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões | frontend | planejada | — | — | — | — |
