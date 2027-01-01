@@ -1818,6 +1818,8 @@ Modo “só NordTool”: revisão do que já foi substituído, do que continua e
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: a revisão em [contexto/so-nordtool.md](contexto/so-nordtool.md). Ela cruza cada programa do inventário da E015 com a etapa em que entra e a situação dessa etapa no registro: já tem no NordTool, em andamento, ainda externo ou fora. Cada programa vem com o porquê, e uma lista separada traz os que o Nicolas pode decidir aposentar. Parte 2: o painel no NordTool, com a mesma revisão e um botão para abrir o programa externo que continua. A etapa fecha depois do passo 2 (rodada do Nicolas).
 
+**Entrega da parte 1 (01/01, zzNICK):** [contexto/so-nordtool.md](contexto/so-nordtool.md) com 57 programas. 4 já têm a função no NordTool (CrystalDiskInfo, ISOs de Linux, WinRAR e DeskPins), 3 estão em andamento, 49 continuam externos (atalho ou etapa planejada) e 1 fica fora (RDP Wrapper). A lista para o Nicolas decidir o que aposentar traz os três programas já substituídos, com a resposta pendente. A etapa segue em andamento até a parte 2 (painel) e o passo 2.
+
 ## E114 — Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e…
 
 Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e serviço de acessibilidade só para gestos
