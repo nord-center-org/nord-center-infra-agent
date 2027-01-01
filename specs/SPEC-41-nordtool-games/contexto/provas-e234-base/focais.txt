@@ -1,0 +1,15 @@
+✔ o mapa tem céu, chão de terra, minérios e rocha dura no fundo (2.002324ms)
+✔ picareta: terra sai com 1 golpe, pedra com 2; minério vai para a carga e é entregue no carrinho (4.984478ms)
+✔ carga cheia não pega mais minério e deixa o mineiro mais lento (1.755711ms)
+✔ dinamite abre buraco, poupa minério e rocha dura, e atordoa quem estiver perto (3.041652ms)
+✔ cascalho sem apoio cai; em cima de alguém, atordoa e esfarela (1.771524ms)
+✔ caminhos: a rocha dura bloqueia e cavar custa mais que andar no ar (1.557629ms)
+✔ só bots, de 1 a 8, nos dois modos: cavam, entregam e a lava sobe na sobrevivência (26819.396007ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27075.073816
