@@ -1,0 +1,21 @@
+import {criarMotorParkour} from "./src/react-app/components/games/jogos/parkour/MotorParkour";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import {decodificarEstadoNativo,codificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo";
+import type {Entrada} from "./src/react-app/utils/games/bombas";
+import type {CursoParkour,ModoParkour} from "./src/react-app/utils/games/parkour";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,n=Number(q.get("n")||8),curso=(q.get("curso")||"templo") as CursoParkour,modo=(q.get("modo")||"corrida") as ModoParkour;
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas Muito Longo","Helena Silva","Helena Silva","QA Teste","fixture@example.invalid","Bento","Tomás","Clara"][i],avatar:avatarDaVaga(i,null),bot:i?"medio" as const:null}));
+try{
+let textos:string[]=[];const f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){textos.push(t);return Reflect.apply(f,this,[t,...a]);};
+const fabrica=()=>criarMotorParkour(caixa,vagas,modo,curso,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});
+let m=fabrica();m.iniciarRodada();const P:Entrada={direcao:null,a:false,b:false};let tick=0;
+const draw=()=>{textos=[];m.desenhar(1,1/60,"jogando",null)};
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++,tick++){m.passo(vagas.map((_,j)=>j?P:{direcao:"direita",a:tick%48===0,b:tick%83===0}));if(tick%10===0)draw();}};
+const hud=()=>caixa.querySelector<HTMLCanvasElement>("canvas[data-visual]")!,gl=()=>caixa.querySelector<HTMLCanvasElement>("canvas[aria-hidden]");
+const quadro=()=>{const s=m.slot!.salvar() as {corpo:string};return JSON.stringify((decodificarEstadoNativo(s.corpo) as {estado:unknown}).estado)};
+const attrs=()=>{const h=hud(),c=gl();return {textos:[...textos],rotulos:Number(h.dataset.rotulos),fora:Number(h.dataset.fora),sobreposicoes:Number(h.dataset.sobreposicoes),visual:h.dataset.visual,qualidade:c?.dataset.qualidade,hud:h.width*h.height,pixels:c?c.width*c.height:0,rect:[h.getBoundingClientRect().width,h.getBoundingClientRect().height],glError:h.dataset.visual==="3d"?c?.getContext("webgl2")?.getError():null,quadro:typeof m.quadro,aplicar:typeof m.aplicar};};
+let ext:WEBGL_lose_context|null=null;
+const timeoutFixture=()=>{const s=m.slot!.salvar() as {corpo:string;checksum:number};const d=decodificarEstadoNativo(s.corpo) as {estado:{restante:number;terminou:boolean;vencedor:number|null;jogadores:{terminou:boolean;x:number}[]}};d.estado.restante=1;d.estado.terminou=false;d.estado.vencedor=null;d.estado.jogadores.forEach(j=>{j.terminou=false;});s.corpo=codificarEstadoNativo(d);let h=0x811c9dc5;for(let i=0;i<s.corpo.length;i++)h=Math.imul(h^s.corpo.charCodeAt(i),0x01000193);s.checksum=h>>>0;const ok=m.slot!.carregar(s);const resultado=m.passo(vagas.map(()=>P));draw();return {ok,resultado};};
+const reload=()=>{const s=m.slot!.salvar(),before=quadro();m.destruir();m=fabrica();const ok=m.slot!.carregar(s);draw();return {ok,igual:before===quadro()}};
+draw();Object.assign(window,{qa:{attrs,step,draw,quadro,reload,timeoutFixture,resize:()=>{m.redimensionar();draw()},destroy:()=>{m.destruir();CanvasRenderingContext2D.prototype.fillText=f;},lose:()=>{ext=gl()!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!;ext.loseContext()},restore:()=>ext!.restoreContext()}});
+}catch(e){Object.assign(window,{qaErro:String(e)})}
