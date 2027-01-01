@@ -1,0 +1,4 @@
+centro PASS estado idêntico ao núcleo, render [{'mode': '3d', 'w': 1232, 'h': 689}] descarte
+porto PASS estado idêntico ao núcleo, render [{'mode': '3d', 'w': 382, 'h': 836}] descarte
+noite PASS estado idêntico ao núcleo, render [{'mode': '3d', 'w': 836, 'h': 382}] descarte
+fallback PASS estado idêntico ao núcleo, render [{'mode': '2d', 'w': 382, 'h': 836}] descarte
