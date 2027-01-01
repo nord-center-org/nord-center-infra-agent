@@ -1,0 +1,15 @@
+✔ partitura: mesma semente, mesma música; mais notas no andamento rápido; trilha repetida com folga (5.694003ms)
+✔ janelas de acerto: perfeito, ótimo, bom e erro quebra o combo (2.660702ms)
+✔ nota que passa sem toque conta erro e o público cai; zerado, é vaiado (4.599713ms)
+✔ nota longa: segurar soma pontos; Show dobra; ataque no Duelo vai para o líder (3.058367ms)
+✔ espelho troca as trilhas (0.688662ms)
+✔ bots tocam a música inteira nos três modos, de 1 a 8 (41.533793ms)
+✔ ritmo: CPU dificil nao toca com perfeicao mecanica, mas supera o facil (11.770346ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 369.496063
