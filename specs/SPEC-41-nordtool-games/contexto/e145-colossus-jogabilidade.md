@@ -24,4 +24,4 @@ maquina rush False 8 vagas, 3 resizes, teardown zero pageerror 82060 783d6d835d5
 maquina estado igual com/sem GPU e recuperação
 ```
 
-Pendente suíte final/TSC/lint, candidato exato, CI/revisão/CD. Física/online e direções de arte não concluídas.
+Candidato FE `d56ad7734a421e717dc7b7772b6f1375be375b9a`, 1908/1908 UTC, TSC -b e lint focais verdes; 5 blobs locais/remotos idênticos. Pendente CI/revisão/CD. Física/online e direções de arte não concluídas.
