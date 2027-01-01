@@ -117,7 +117,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E092 | Teste de rede com ping, velocidade, histórico e diagnóstico guiado | frontend | concluida | zzNICK | `feature-spec-40-e092-teste-rede` | [nord-tool-frontend#620](https://github.com/nord-center-org/nord-tool-frontend/pull/620), [nord-tool-frontend#623](https://github.com/nord-center-org/nord-tool-frontend/pull/623) | 2027-01-01 |
 | E093 | Telefonia SIP embutida | frontend | planejada | — | — | — | — |
 | E094 | Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar | frontend | planejada | — | — | — | — |
-| E095 | Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL | frontend | planejada | — | — | — | — |
+| E095 | Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL | frontend | em-andamento | zzNICK | `feature-spec-40-e095-csv-sql` | — | 2027-01-01 |
 | E096 | Painel dos servidores MySQL e PostgreSQL locais: instalar, iniciar e parar | frontend | planejada | — | — | — | — |
 | E097 | Git visual: status, commit, branch, histórico e diferenças | frontend | planejada | — | — | — | — |
 | E098 | Terminal com perfis PowerShell e WSL e servidores SSH salvos | frontend | planejada | — | — | — | — |
