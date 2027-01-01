@@ -367,7 +367,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E338 | Aceite de emulação | frontend | planejada | — | — | — | — |
 | E339 | Telemetria com consentimento | backend, frontend | planejada | — | — | — | — |
 | E340 | Peso e carga | frontend | planejada | — | — | — | — |
-| E341 | Teste de carga das salas | backend, frontend | planejada | — | — | — | — |
+| E341 | Teste de carga das salas | backend, frontend | em-andamento | Bento | `feature-spec-41-e341-carga-salas` | — | 2027-01-01 |
 | E342 | QA automatizado | frontend | concluida | Bento | `feature-spec-41-e342-qa-automatizado` | [nord-tool-frontend#688](https://github.com/nord-center-org/nord-tool-frontend/pull/688), [nord-center-infra-agent#883](https://github.com/nord-center-org/nord-center-infra-agent/pull/883) | 2027-01-01 |
 | E343 | Playtest físico | frontend | planejada | — | — | — | — |
 | E344 | Validação visual e acessibilidade | frontend | planejada | — | — | — | — |

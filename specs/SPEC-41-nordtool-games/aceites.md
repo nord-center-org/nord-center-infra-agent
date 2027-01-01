@@ -2,7 +2,7 @@
 
 <!-- Gerado por scripts/specs/games-aceites.mjs a partir da ficha, plano, matriz e aceites-dados.json. Não editar à mão. -->
 
-**73/353 etapas concluídas** · 74 em andamento · 0 descartadas (353 cadastradas).
+**73/353 etapas concluídas** · 75 em andamento · 0 descartadas (353 cadastradas).
 
 A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livres são históricos e datados; o status atual vem da ficha. Evidência parcial não conta como etapa final; PR de reserva, teste simulado ou candidato local não é publicação. Dependências, critérios e rollback previsto não significam rollback executado. A [matriz E007](../../features/games/inventario-33-jogos.md) liga nomes aos IDs estáveis.
 
@@ -350,7 +350,7 @@ A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livr
 | E338 | Aceite de emulação | Fase 7 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: matriz pública de compatibilidade. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E339 | Telemetria com consentimento | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: painel com números reais por jogo. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E340 | Peso e carga | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: rota quente até 2 s e fria até 8 s no aparelho real. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
-| E341 | Teste de carga das salas | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: sem queda; custo por sala conhecido. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
+| E341 | Teste de carga das salas | Fase 8 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: sem queda; custo por sala conhecido. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E342 | QA automatizado | Fase 8 | plataforma | concluida | Bento | —; Gate CI preservado, não substitui aprovação/revisão, teste de rede/carga, prova física nem paridade integral. | [nord-tool-frontend#688](https://github.com/nord-center-org/nord-tool-frontend/pull/688), [nord-center-infra-agent#883](https://github.com/nord-center-org/nord-center-infra-agent/pull/883); Registro histórico (2027-01-01 19h29 BRT): FE #688 b2ccc41 CD53208507422 6/6; infra #883 9a9da0b [provas](contexto/e342-qa-automatizado.md). | Critério: suíte verde antes de cada PR.; 20 focais, 2207/2207 UTC, TSC app/node/lint0; 33 IDs com regressões dedicadas, 23 núcleos no replay comum (17 novos), paridade isolada 3670/3670. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E343 | Playtest físico | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: pendência anotada quando faltar aparelho. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E344 | Validação visual e acessibilidade | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: Nicolas aprova por amostra. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
