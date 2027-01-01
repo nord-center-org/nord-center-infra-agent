@@ -22,3 +22,5 @@ Candidato FE [ab5e96f](https://github.com/nord-center-org/nord-tool-frontend/tre
 ## Recuperação controlada — 31/12 21h32 BRT
 
 Candidato ab5e96f validado historicamente com E096. Conteúdos base MicroAbertura3d, VisualMicro3d idênticos a Develop e pin #556; MotorMicro base da E096 `8d7cb540fc45407d7398ef8374f035282882089e` está em Develop e E096, pin preserva original `2b8a86f27ac349a8628cd182d9567ee14dbf8a17` igual a 73c8d93. Promover os 5 blobs finais e acrescentar somente teste `luzMicro.test.ts` em âncora comum da lista atual, sem copiar lista histórica. Conferir merge-file antes/depois e rodar suíte atual. Manter etapa parcial até prova física, sem contar simulação nem alterar pin #556.
+
+Revalidação 31/12 21h35: candidato promovível `67e3a1f90df4bdf61b258c49a5cb1babce074f95`, checkout sobre `d0ebeb9` E108. 18/18 focais luz+microCorrida, 1854/1854 suíte UTC. Comparação `git merge-file` com base 73c8d93, Develop d0ebeb9 e pin #556: três conflitos preexistentes idênticos antes/depois, única diferença entrada `luzMicro.test.ts` adicionada fora de conflito. Não afirmar paridade integral nem aceite físico. Aguardando PR/CI/CD.
