@@ -1,0 +1,14 @@
+✔ pontos de obra ficam ao lado da estrada, sem encostar nela; a estrada termina na base (5.998441ms)
+✔ sem torres, os inimigos chegam na base e a vida dela cai até o fim de jogo (71.968578ms)
+✔ B no ponto de obra ergue a torre escolhida e depois melhora; fora dele troca a escolha (2.450053ms)
+✔ torre derruba o inimigo que passa e o ouro vai para o time; cristal coletado também (5.337609ms)
+✔ só bots, de 1 a 8: constroem torres e aguentam ondas; no cooperativo a 8 terminam com MVP (3789.238251ms)
+✔ Infinito: a cada 5 ondas vem um chefão e o fim fica com quem mais pontuou (631.892904ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5010.788106

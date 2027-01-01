@@ -1,0 +1,21 @@
+import {criarMotorDefesa,type MapaDefesa} from "./src/react-app/components/games/jogos/defesa/motorDefesa";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import {decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado";
+import type {EstadoDefesa,ModoDefesa} from "./src/react-app/utils/games/defesa";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,n=Number(q.get("n")||8),curso=(q.get("curso")||"campo") as MapaDefesa,modo=(q.get("modo")||"cooperativo") as ModoDefesa;
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas Muito Longo","Helena Silva","Helena Silva","QA Teste","fixture@example.invalid","Bento","Tomás","Clara"][i],avatar:avatarDaVaga(i,null),bot:"dificil" as const}));
+try{
+let textos:string[]=[];const f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){textos.push(t);return Reflect.apply(f,this,[t,...a]);};
+const fabrica=()=>criarMotorDefesa(caixa,vagas,modo,curso,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});
+let m=fabrica();const random=Math.random;Math.random=()=>6/1e9;m.iniciarRodada();Math.random=random;
+const draw=()=>{textos=[];m.desenhar(1,1/60,"jogando",null)};
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++){m.passo([]);if(i%20===0)draw();}};
+const hud=()=>caixa.querySelector<HTMLCanvasElement>("canvas[data-visual]")!,gl=()=>caixa.querySelector<HTMLCanvasElement>("canvas[aria-hidden]");
+const quadro=()=>{const s=m.slot!.salvar() as {corpo:string};const e=(decodificarEstadoNativo(s.corpo) as {estado:EstadoDefesa}).estado;return JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)});};
+const attrs=()=>{const h=hud(),c=gl(),e=JSON.parse(quadro());return {textos:[...textos],visual:h.dataset.visual,onda:e.onda,ouro:e.ouro,vida:e.vidaBase,torres:e.torres.length,inimigos:e.inimigos.length,jogadores:e.jogadores.length,passo:e.passo,hud:h.width*h.height,pixels:c?c.width*c.height:0,rect:[h.getBoundingClientRect().width,h.getBoundingClientRect().height],glError:h.dataset.visual==="3d"?c?.getContext("webgl2")?.getError():null,quadro:typeof m.quadro,aplicar:typeof m.aplicar};};
+let ext:WEBGL_lose_context|null=null;
+const reload=()=>{const s=m.slot!.salvar(),before=quadro();m.destruir();m=fabrica();const ok=m.slot!.carregar(s);draw();return {ok,igual:before===quadro()}};
+const slotReplay=()=>{const s=m.slot!.salvar();step(240);const final=quadro();m.destruir();m=fabrica();const ok=m.slot!.carregar(s);step(240);return {ok,igual:final===quadro()};};
+draw();Object.assign(window,{qa:{attrs,step,draw,quadro,reload,slotReplay,resize:()=>{m.redimensionar();draw()},destroy:()=>{m.destruir();CanvasRenderingContext2D.prototype.fillText=f;},lose:()=>{ext=gl()!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!;ext.loseContext()},restore:()=>ext!.restoreContext()}});
+}catch(e){Object.assign(window,{qaErro:String(e)})}

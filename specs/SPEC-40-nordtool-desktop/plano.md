@@ -925,6 +925,8 @@ Saúde SMART dos discos com alerta para fazer backup.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** adiantada porque só lê. Parte 1, sem administrador: o exe abre cada disco físico sem pedir leitura nem escrita e pergunta ao próprio Windows o modelo, o tipo de ligação (NVMe, SATA, USB), o aviso de falha que o disco dá e, quando o Windows entrega sem privilégio, a tabela SMART (SATA) ou o registro de saúde (NVMe). A tela diz por disco Tudo certo, Atenção ou Faça backup agora, com uma frase simples: aviso de falha do disco, setores remanejados, pendentes ou sem correção, desgaste acima de 90% ou reserva abaixo do limite pedem backup ou atenção; sem dados nunca vira alarme. Número de série não aparece. Parte 2, se a parte 1 não ler o suficiente nos PCs reais: leitura completa pelo auxiliar de administrador (E008), com a confirmação do Windows.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E054 — Teste de velocidade do disco com perfis
@@ -1430,6 +1432,8 @@ Teste de rede com ping, velocidade, histórico e diagnóstico guiado.
 - **Parte 2, velocidade:** depende de um servidor para baixar e subir dados. Pela recomendação da equipe (autorização do Nicolas de 2026-12-18 para decisões de dono): usar um endpoint público e gratuito de teste de velocidade, sem conta e sem custo, dizendo na tela qual serviço recebe o teste e só rodando quando a pessoa apertar o botão; nunca o servidor do NordTool, para não gerar custo de tráfego. O serviço escolhido entra no PR da parte 2, com o motivo.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #620. Módulo `rede` da ponte só com `rede` e comando `rede_diagnosticar`; tela em Ferramentas → Teste de rede. O ping vai ao roteador e ao DNS da placa ligada e a 1.1.1.1 (ou 8.8.8.8, se o primeiro não responder), e o tempo de resolver um nome mede o DNS. O diagnóstico não culpa o roteador que não responde ping quando a internet responde. Os últimos 20 testes ficam só no aparelho. A etapa segue em andamento até a parte 2 (velocidade). O teste num PC real segue pendente.
+
+**Entrega da parte 2 (01/01, zzNICK):** frontend #623. A velocidade de download e upload usa o teste gratuito da Cloudflare (`speed.cloudflare.com`), sem conta e sem custo: é o serviço público mais usado para isso, aceita chamadas do navegador e não depende de chave. Nunca passa pelo servidor do NordTool. O teste baixa e envia cerca de 17 MB, só roda no botão e a tela diz qual serviço recebe o tráfego. Funciona no Web, no Apk e no Exe.
 
 ## E093 — Telefonia SIP embutida
 
