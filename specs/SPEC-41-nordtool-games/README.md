@@ -171,7 +171,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E142 | Krunker (Pixel Shot) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E143 | Krunker (Pixel Shot) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E144 | Big Boss (Great Colossus) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e144-colossus-base` | [nord-center-infra-agent#636](https://github.com/nord-center-org/nord-center-infra-agent/pull/636) | 2027-01-01 |
-| E145 | Big Boss (Great Colossus) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E145 | Big Boss (Great Colossus) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e145-colossus-jogo` | — | 2027-01-01 |
 | E146 | Big Boss (Great Colossus) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E147 | Big Boss (Great Colossus) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E148 | Big Boss (Great Colossus) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
