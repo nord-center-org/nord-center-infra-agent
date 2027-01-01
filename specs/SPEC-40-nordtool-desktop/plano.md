@@ -495,6 +495,7 @@ Fica a correção 5, a reativação, só com a revisão dele.
 - **Disco:** sem resposta do Windows sobre o espaço livre, a operação não começa; durante a operação, pouco espaço livre para o tar.
 - **Uma por vez:** só uma operação com arquivo compactado roda no programa de cada vez.
 
+- **Mesmo conteúdo do começo ao fim:** o arquivo é copiado para um temporário próprio e travado só para leitura. A listagem, a listagem detalhada e a extração leem essa cópia, nunca o caminho original, e o resumo da cópia é conferido de novo antes de publicar.
 Os testes rodaram com o tar GNU e com o libarchive, que é o tar do Windows. A contenção segue ligada.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
