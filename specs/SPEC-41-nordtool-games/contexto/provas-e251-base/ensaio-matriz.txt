@@ -1,0 +1,52 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {aplicarAcaoTruco,criarEstadoTruco,proximaMaoTruco,forcaCartaTruco,criarBaralhoTruco,timeDoJogador,type EstadoTruco} from "./src/react-app/utils/games/truco.ts";
+const modes=[["paulista","paulista",12],["mineiro","mineiro",12],["rapido","paulista",6]] as const;
+const ns=[2,4,6,8] as const;
+const hash=(e:EstadoTruco)=>createHash("sha256").update(JSON.stringify(e)).digest("hex");
+let states=0,acoes=0,mao=0,partidas=0,empates=0,corridas=0,pedidos=0;
+function validar(e:EstadoTruco){
+  assert.ok(e.jogadores>=2&&e.jogadores<=8);
+  assert.ok(e.proximo>=0&&e.proximo<e.jogadores);
+  assert.ok(e.vazas.length<=3);
+  const cartas=[e.vira,...e.maos.flat(),...e.vazas.flatMap(v=>v.jogadas.flatMap(j=>j.carta?[j.carta]:[]))];
+  assert.equal(new Set(cartas.map(c=>c.id)).size,cartas.length);
+  assert.ok(e.vazas.every(v=>new Set(v.jogadas.map(j=>j.jogador)).size===v.jogadas.length&&v.jogadas.length<=e.jogadores));
+  assert.ok(e.placar.every(p=>p>=0&&Number.isInteger(p)));
+}
+function sim(seed:number,variant:"paulista"|"mineiro",n:2|4|6|8,alvo:number,contar:boolean){
+  let e=criarEstadoTruco({semente:seed,variante:variant,jogadores:n,alvo});let tick=0;
+  while(e.vencedor===null&&tick<4000){
+    tick++;
+    validar(e);
+    if(e.encerrada){if(contar)mao++; e=proximaMaoTruco(e,(seed*31+tick*7919)>>>0);continue;}
+    const antes=e;const i=e.proximo;
+    assert.equal(aplicarAcaoTruco(e,{tipo:"jogar",jogador:(i+1)%n,indice:0}),e);
+    if(e.pendente){
+      const t=(tick+seed)%4;
+      const tipo=t===0?"correr":t===1&&e.valorAposta<12?"pedir":"aceitar";
+      if(contar){if(tipo==="correr")corridas++;if(tipo==="pedir")pedidos++;}
+      e=aplicarAcaoTruco(e,{tipo,jogador:i});
+    } else {
+      const pode=false; // Base sem aposta: fixture separada reproduz avanço incorreto da vez ao aceitar.
+      if(pode&&(tick+seed)%9===0){if(contar)pedidos++;e=aplicarAcaoTruco(e,{tipo:"pedir",jogador:i});}
+      else e=aplicarAcaoTruco(e,{tipo:"jogar",jogador:i,indice:(tick+seed)%e.maos[i].length,coberta:(tick+seed)%17===0});
+    }
+    assert.notEqual(e,antes,`ação recusada seed ${seed} tick ${tick}`);if(contar)acoes++;
+    if(e.encerrada){
+      if(contar&&e.ultimoEvento.includes("empatada"))empates++;
+      const delta=e.placar.map((v,k)=>v-antes.placar[k]);
+      assert.equal(delta[0]+delta[1],e.valorAceito);
+    } else assert.deepEqual(e.placar,antes.placar);
+  }
+  assert.notEqual(e.vencedor,null,`não terminou seed ${seed}`);assert.ok(e.placar[e.vencedor!]>=alvo);validar(e);
+  if(contar)partidas++;
+  return hash(e);
+}
+for(const [modo,variante,alvo] of modes)for(const n of ns){
+  for(let seed=1;seed<=200;seed++){const e=criarEstadoTruco({semente:seed,variante,jogadores:n,alvo});validar(e);assert.equal(hash(e),hash(criarEstadoTruco({semente:seed,variante,jogadores:n,alvo})));states++;}
+  for(let seed=1;seed<=40;seed++){assert.equal(sim(seed,variante,n,alvo,true),sim(seed,variante,n,alvo,false));}
+  console.log(modo,n,"200 estados e 40 partidas/replays OK");
+}
+const deck=criarBaralhoTruco();console.log("força máxima Paulista",Math.max(...deck.map(c=>forcaCartaTruco(c,"paulista","4"))));
+console.log(JSON.stringify({states,partidas,replays:partidas,acoes,mao,empates,corridas,pedidos}));
