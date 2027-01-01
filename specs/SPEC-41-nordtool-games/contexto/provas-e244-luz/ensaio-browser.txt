@@ -1,0 +1,32 @@
+import {criarMotorCozinha} from "./src/react-app/components/games/jogos/cozinha/motorCozinha";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import {codificarEstadoNativo,decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado";
+import {chaveAparelho} from "./src/react-app/components/games/render/qualidadeNordRender";
+import type {EstadoCozinha,ModoCozinha,TemaCozinha} from "./src/react-app/utils/games/cozinha";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,tema=(q.get("tema")||"bistro") as TemaCozinha,modo=(q.get("modo")||"duelo") as ModoCozinha,n=modo==="duelo"?8:4,qual=q.get("qual")||"alta";
+const key=chaveAparelho(navigator.userAgent,screen.width,screen.height,devicePixelRatio);
+localStorage.setItem(key,JSON.stringify({nivel:qual,manual:true}));
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas QA","Helena QA","Bento QA","Rodolfo QA","Clara QA","Tomás QA","Lívia QA","Gael QA"][i],avatar:avatarDaVaga(i,null),bot:"dificil" as const}));
+try{
+ const m=criarMotorCozinha(caixa,vagas,modo,tema,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{},acessibilidade:()=>({flash:q.get("reduzido")==="1"})});
+ const random=Math.random;Math.random=()=>93/1e9;m.iniciarRodada();Math.random=random;
+ for(let i=0;i<120;i++)m.passo([]);
+ const s=m.slot!.salvar() as {corpo:string;checksum:number};
+ const l=decodificarEstadoNativo(s.corpo) as {estado:EstadoCozinha;tempo:number};const e=l.estado;
+ // Fixture synthetic: 3 representative stove conditions, one spreading fire. No game logic modified.
+ for(let k=0;k<e.cozinhas;k++){const fogoes=e.celulas.filter(c=>c.tipo==="fogao"&&c.cozinha===k);
+   if(fogoes[0]){fogoes[0].item={k:"panela",tomates:3,carne:false,coz:.65,queimado:false};}
+   if(fogoes[1]){fogoes[1].item={k:"frigideira",tomates:0,carne:true,coz:1,queimado:false};}
+   if(fogoes[2]){fogoes[2].item={k:"frigideira",tomates:0,carne:true,coz:1.6,queimado:true};fogoes[2].fogo=75;}
+ }
+ const corpo=codificarEstadoNativo(l);let h=0x811c9dc5;for(let i=0;i<corpo.length;i++)h=Math.imul(h^corpo.charCodeAt(i),0x01000193);
+ if(!m.slot!.carregar({...s,corpo,checksum:h>>>0}))throw Error("fixture");
+ const draw=(dt=1/60)=>m.desenhar(1,dt,"jogando",null);
+ const quadro=()=>{const s=m.slot!.salvar() as {corpo:string};const e=(decodificarEstadoNativo(s.corpo) as {estado:EstadoCozinha}).estado;return JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)});};
+ const attrs=()=>{const overlay=caixa.querySelector<HTMLCanvasElement>('canvas[aria-label="Chaotic Kitchen"]')!,gpu=caixa.querySelector<HTMLCanvasElement>("canvas:not([aria-label])"),a=JSON.parse(quadro());
+ return {visual:overlay.dataset.visual,layout:overlay.dataset.layout,pixels:Math.max(overlay.width*overlay.height,gpu?gpu.width*gpu.height:0),gl:gpu?.getContext("webgl2")?.getError()??0,qualidade:gpu?.dataset.qualidade??overlay.dataset.qualidade??null,clima:overlay.dataset.clima??gpu?.dataset.clima??null,efeitos:overlay.dataset.efeitos??gpu?.dataset.efeitos??null,luzes:gpu?.dataset.luzes??null,fogo:a.celulas.filter((c:any)=>c.fogo>0).length,pedidos:a.pedidos.length};};
+ let ext:WEBGL_lose_context|null=null;
+ const contexto=(perder:boolean)=>{const gpu=caixa.querySelector<HTMLCanvasElement>("canvas:not([aria-label])");if(perder)ext=gpu?.getContext("webgl2")?.getExtension("WEBGL_lose_context")??null;if(!ext)return false;perder?ext.loseContext():ext.restoreContext();return true;};
+ draw();Object.assign(window,{qa:{attrs,draw,quadro,contexto,destroy:()=>m.destruir()}});
+}catch(e){Object.assign(window,{qaErro:String(e)})}

@@ -1,0 +1,28 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+from PIL import Image,ImageStat
+import sys,json,hashlib
+phase=sys.argv[1];out=Path('/tmp/e244-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for tema in ['bistro','food','navio']:
+  for visual,w,h in [('3d',844,480),('2d',390,844)]:
+   args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader']+(['--use-gl=angle','--use-angle=swiftshader'] if visual=='3d' else ['--disable-webgl'])
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=args)
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5192') or r.request.url.startswith(('data:','blob:')) else r.abort())
+   try:
+    pg.goto(f'http://127.0.0.1:5192/qa-e244.html?tema={tema}&modo=duelo&qual=alta',wait_until='domcontentloaded')
+    pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro||null')
+    pg.wait_for_timeout(100);pg.evaluate('for(let i=0;i<30;i++)qa.draw()');state=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()');assert a['visual']==visual and a['gl']==0 and a['fogo']==2,a
+    name=f'{phase}-{tema}-{visual}';pg.screenshot(path=str(out/f'{name}.png'))
+    assert max(ImageStat.Stat(Image.open(out/f'{name}.png').convert('RGB')).stddev)>5
+    if phase=="after" and visual=="3d":
+     assert a['clima'] and a['efeitos'] and a['qualidade']=="alta",a
+     if tema=="navio":
+      assert pg.evaluate('qa.contexto(true)');pg.wait_for_timeout(250);pg.evaluate('qa.draw()');assert pg.evaluate('qa.attrs().visual')=='2d'
+      assert pg.evaluate('qa.quadro()')==state
+      assert pg.evaluate('qa.contexto(false)');pg.wait_for_timeout(750);pg.evaluate('qa.draw()');assert pg.evaluate('qa.attrs().visual')=='3d'
+      assert pg.evaluate('qa.quadro()')==state
+    print(json.dumps({'name':name,'attrs':a,'state':hashlib.sha256(state.encode()).hexdigest(),'hash':hashlib.sha256((out/f'{name}.png').read_bytes()).hexdigest(),'errors':errs}),flush=True)
+    pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+   finally:b.close()
