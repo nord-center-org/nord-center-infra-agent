@@ -1238,6 +1238,8 @@ Visualizador DXF com camadas, zoom e medição de distância e área.
 
 **Plano da entrega (01/01, zzNICK):** leitor de DXF próprio, em TypeScript e sem biblioteca nova, que abre o arquivo no próprio aparelho (Exe, Web e Apk) e desenha linhas, polilinhas, círculos, arcos e textos. A tela lista as camadas com a cor de cada uma, para ligar e desligar, e tem zoom pela roda ou pelos botões, arrastar e enquadrar tudo. A medição de distância soma os trechos clicados e a de área fecha o polígono, as duas na unidade do desenho ($INSUNITS) e puxando para a ponta mais próxima. Só mostra: nada é gravado. DWG fica para a E078, e blocos (INSERT) e cotas ficam para uma parte 2 se a primeira não bastar nos arquivos reais.
 
+**Entrega (01/01, zzNICK):** frontend #631, mesclado (squash `2b4f0dd`) com CI e Codex verdes. Tela em Ferramentas → Visualizador DXF (`/ferramentas/visualizador-dxf`), no Exe, no Web e no Apk, com o leitor próprio `utils/dxf.ts`: linhas, polilinhas, círculos, arcos e textos, camadas para ligar e desligar, zoom, arrastar, Ver tudo e medição de distância, área e perímetro na unidade do $INSUNITS. Blocos, cotas e hachuras ainda não aparecem, e a tela conta quantos itens ficaram de fora. O teste com uma planta real de obra segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E078 — Leitura de DWG no mesmo visualizador
