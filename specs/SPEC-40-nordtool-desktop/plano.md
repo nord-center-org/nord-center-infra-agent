@@ -683,6 +683,8 @@ Saúde do PC em uma tela: disco, inicialização, atualizações e Defender.
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e034-saude-pc`, adiantada porque só lê. Uma tela junta o espaço livre dos discos (da E055), os programas que abrem com o Windows, se há reinício pendente de atualização ou atualizações pausadas, e a idade das definições do Defender e se a proteção em tempo real está ligada, lidos do registro sem programa de fora. Cada área diz Tudo certo, Atenção ou Sem dados, com uma frase simples do que fazer; nada é mudado pela tela. A rodada no PC do Nicolas (passo 2) fica pendente.
 
+**Entrega (01/01, zzNICK):** frontend #611. Módulo `saude` da ponte só com `sistema.ler` e comando `saude_ler`; tela em Ferramentas → Saúde do PC. Regras da tela: disco fixo com menos de 10% livre, mais de 15 programas ligados na inicialização, reinício pendente ou pausa no futuro, tempo real desligado ou definições com mais de 7 dias pedem atenção; sem dados nunca vira alarme. Desligar programa da inicialização fica para a E031, que grava.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E035 — Gerenciador de processos em linguagem simples, com prévia ao encerrar
