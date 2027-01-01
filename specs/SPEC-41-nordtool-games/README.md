@@ -196,7 +196,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E167 | Splef (Splef Paf) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E168 | Splef (Splef Paf) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E169 | Usurper — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e169-usurper-base` | [nord-center-infra-agent#657](https://github.com/nord-center-org/nord-center-infra-agent/pull/657) | 2027-01-01 |
-| E170 | Usurper — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E170 | Usurper — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e170-usurper-jogo` | — | 2027-01-01 |
 | E171 | Usurper — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E172 | Usurper — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E173 | Usurper — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
