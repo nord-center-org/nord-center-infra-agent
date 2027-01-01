@@ -94,7 +94,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | concluida | zzNICK | `feature-spec-40-e069-visualizador-office` | [nord-tool-frontend#629](https://github.com/nord-center-org/nord-tool-frontend/pull/629) | 2027-01-01 |
 | E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | em-andamento | zzNICK | `feature-spec-40-e070-exportar-acabamento` | — | 2027-01-01 |
 | E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | concluida | zzNICK | `feature-spec-40-e071-capas-imagem` | [nord-tool-frontend#649](https://github.com/nord-center-org/nord-tool-frontend/pull/649) | 2027-01-01 |
-| E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
+| E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | em-andamento | zzNICK | `feature-spec-40-e072-player-midia` | — | 2027-01-01 |
 | E073 | Conversor de mídia com predefinições e fila | frontend | planejada | — | — | — | — |
 | E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | concluida | zzNICK | `feature-spec-40-e074-player-estudo` | [nord-tool-frontend#643](https://github.com/nord-center-org/nord-tool-frontend/pull/643) | 2027-01-01 |
 | E075 | Gravador de tela, webcam e microfone, com cenas básicas e replay | frontend | planejada | — | — | — | — |
