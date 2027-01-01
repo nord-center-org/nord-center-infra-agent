@@ -787,6 +787,8 @@ Fixar janela no topo com atalho.
 
 **Plano (01/01, zzNICK):** módulo `topo` da ponte com `atalho` e `janelas`. O atalho Win+Ctrl+T fixa ou solta a janela da frente (área de trabalho e barra de tarefas ficam de fora); se outro programa já usa o atalho, a tela avisa. Ferramentas → Fixar no topo lista as janelas fixadas pelo NordTool e solta cada uma. Cada troca entra no registro da ponte. Nada é gravado no programa da janela: ela só fica por cima enquanto aberta ou até ser solta.
 
+**Entrega (01/01, zzNICK):** frontend #616. Módulo `topo` da ponte com `atalho` e `janelas`, comandos `topo_estado` e `topo_soltar`, tela em Ferramentas → Fixar no topo. Depois da revisão cruzada do Bento: ao fixar, o NordTool põe na janela uma marca única (propriedade do Windows, tirada ao soltar) e confere dono e marca logo antes de mexer, para nunca soltar uma janela nova que herdou o identificador. Se o Windows não deixar marcar (programa aberto como administrador), a janela não é fixada e o aviso fica no registro. Sem a permissão `janelas`, a tela não lê título nenhum, e desligar a permissão `atalho` solta o Win+Ctrl+T na hora. O teste num PC real segue pendente.
+
 ## E043 — Zonas de janela e áreas de trabalho que abrem um conjunto de apps
 
 Zonas de janela e áreas de trabalho que abrem um conjunto de apps.

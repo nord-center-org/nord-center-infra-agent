@@ -216,3 +216,11 @@ Reserva #684 e diagnóstico #686 integrado `da41e7d85caea6717f3b359f044fcb42e998
 ## Registro de execução E186 — Parkour jogabilidade (01/01/2027, 04h49 BRT)
 
 Reserva #685, FE #617 integrada `6b9c259b73f0ef9167fa77216ad78638c86ffd0f`, CD53108098120 seis verdes e provas infra #691 `b1df0f4acd7896dfa7a613a5639e5268b0b7be22`. HUD nomes, entrada inválida, timeout solo/coop e recuperação GPU; P2 preserva buffer/coyote/dash/checkpoints, modos, câmera e geometria. 9 focais,1940 suíte,54 naturais/replays idênticos, seis pares Chromium,36+4 resizes,12 slots,2 restores,8 fixtures sem falsa vitória. [Provas](contexto/e186-parkour-jogo.md). Não atribuir rede, física ou arte.
+
+## Registro de execução E201 — Stray Bullet base e direção (01/01/2027, 04h57 BRT)
+
+Reserva #689 e diagnóstico #694 integrado `e9781c8c981801f51791bdebb766f5cd53c60784`. P2 luta 2.5D, Versus/Copa99s, três vidas, ring-out, elementos/energia/forma suprema. 6 focais,54 partidas/replays, seis pares Chromium com 1/4/8 vagas e 12 slots. Spawn duplicado, NaN, invulnerabilidade pela metade, projétil ignora altura, fallback com corpos de 1 pixel e rótulos Pn/e-mail documentados. Cinco blobs iguais Develop/pin; nenhuma alteração executável. [Provas](contexto/e201-straybullet-base.md). Rede, física e propostas de novos modos separadas.
+
+## Registro de execução E194 — Street Soccer jogabilidade (01/01/2027, 05h06 BRT)
+
+Reserva #688, FE #618 integrada `db2d3f28786a22f3d1ab982d54c94e53b7ffd77f`, CD53109559751 seis verdes, infra #697 `2b06eb2c68b4273faca1fd0d87220634402f22e4`. P2 preserva regras de Partida/Copa/Time Coop, goleiros, ouro, chute e carrinho. Corrigidos defesa dos dois lados, gol único, spawn de até16 atletas, eixos inválidos, nomes e recuperação GPU. 12 focais,1947 suíte,54 naturais/replays,6 pares Chromium,36+4 resizes,12 slots,2 restores. [Provas](contexto/e194-soccer-jogo.md). Rede, arte e física separadas.
