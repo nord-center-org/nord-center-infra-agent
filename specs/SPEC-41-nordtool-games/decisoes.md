@@ -196,3 +196,7 @@ Reserva #651 e diagnóstico #652 `1ba3ae12e02f3d8d4b62e4b1d36cb8992df5310e` inte
 ## Registro de execução E177 — Hot Potato base e direção (01/01/2027, 02h55 BRT)
 
 Reserva #664 e diagnóstico #665 integrado `5c0fd1a58a01f7d23826a829e8ce4262b4c4a676`. P2 preserva Pega-Pega/Copa90s, pavio aleatório, contato, imunidade36ticks, dash/nova120ticks. 27 partidas naturais e replays, 10 focais, seis pares GPU/2D com 36 resizes e 12 slots. HUD P1, falta recuperação 3D, ambos modos mesma regra e ausência quadro/aplicar registrados para unidades seguintes. [Provas e direção](contexto/e177-hotpotato-base.md). Sem alteração executável ou prova de rede/física.
+
+## Registro de execução E170 — Usurper jogabilidade (01/01/2027, 03h17 BRT)
+
+Reserva #659, FE #607 integrado `278c4fe58c59a4484c97c71bf844a69ddde7cf5c`, CD 53096404139 seis verdes e provas infra #666 `16a4a9c5229df29b2a1fbb210552a069f71f3f19`. P2 preserva Coroa/Pega-Pega/solo; relógio próxima bomba, evento moeda, nomes/rótulos e recuperação WebGL corrigidos. 9 focais, 1918 suíte, 18 partidas idênticas, seis pares Chromium e 4 fixtures com oito rótulos sem sobrepor. Sem atribuir aceite de arte, câmera de pulos, rede ou física. [Provas](contexto/e170-usurper-jogo.md).
