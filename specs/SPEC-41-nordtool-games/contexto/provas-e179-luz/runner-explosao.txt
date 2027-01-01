@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+with sync_playwright() as p:
+ for profile,w,h in [('mobile',390,844),('desktop',1280,800)]:
+  for webgl in [True,False]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1);err=[];pg.on('pageerror',lambda e:err.append(str(e)))
+   if not webgl:pg.add_init_script('''(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...p){return t.startsWith("webgl")?null:f.call(this,t,...p)}})()''')
+   pg.add_init_script('''(()=>{let h=2166136261;for(const c of navigator.userAgent+'|'+Math.max(screen.width,screen.height)+'x'+Math.min(screen.width,screen.height)+'@'+devicePixelRatio){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}localStorage.setItem('nordgames:qualidade:'+(h>>>0).toString(36),JSON.stringify({nivel:'LOWHIGH',manual:true}))})()'''.replace('LOWHIGH','baixa' if profile=='mobile' else 'alta'))
+   if profile=='mobile':pg.emulate_media(reduced_motion='reduce')
+   pg.goto('http://127.0.0.1:5199/qa-e177.html?n=8');pg.wait_for_function('!!qa||!!window.qaErro');assert pg.evaluate('window.qaErro||null') is None
+   pg.evaluate('qa.step(180);qa.draw()');assert pg.evaluate('qa.fixture(1)')
+   before=json.loads(pg.evaluate('qa.quadro()'));pg.evaluate('qa.step(1);qa.draw()');after=json.loads(pg.evaluate('qa.quadro()'));a=pg.evaluate('qa.attrs()')
+   assert after['explosoes']==before['explosoes']+1 and after['portador'] is None and a['rotulos']=='7' and a['fora']==a['sobreposicoes']=='0',a
+   if webgl:assert a['faiscas']=='0' and a['pavio']=='0' and a['glError']==0,a
+   assert not err,err;pg.screenshot(path=f'/tmp/e179-cand/{profile}-explosao-{webgl}.png')
+   print(profile,webgl,'explosoes',after['explosoes'],a,flush=True);b.close()
