@@ -1,0 +1,19 @@
+import {criarMotorNaval} from './src/react-app/components/games/jogos/naval/motorNaval';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {decodificarEstadoNativo} from './src/react-app/components/games/comum/estadoSlotNativo';
+import type {EstadoNaval,ModoNaval} from './src/react-app/utils/games/naval';
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!,modo=(q.get('modo')||'classico') as ModoNaval,n=Number(q.get('n')||4),tema=(q.get('tema')||'oceano') as 'oceano'|'noite'|'artico',remoto=q.get('remoto')==='1';
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:n===1?null:'dificil' as const,...(remoto?{controle:i}: {})}));
+const original=Math.random;Math.random=()=>.000000093;let sorteios=0;const gc=crypto.getRandomValues.bind(crypto);crypto.getRandomValues=((array:Uint32Array)=>{sorteios++;return gc(array)}) as typeof crypto.getRandomValues;
+try{
+const m=criarMotorNaval(box,vagas,modo,tema,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});m.iniciarRodada();Math.random=original;
+const save=()=>m.slot!.salvar() as {corpo:string};
+const state=()=> (decodificarEstadoNativo(save().corpo) as {estado:EstadoNaval}).estado;
+const draw=()=>m.desenhar(1,1/60,'jogando',null);
+const attrs=()=>{const c=box.querySelector<HTMLCanvasElement>('canvas[aria-label="Mar da Naval war"]')!;return{visual:c.dataset.visual,frotas:c.dataset.frotas,pixels:c.width*c.height}};
+const quadro=()=>{const f=(p:number)=>(m.quadro!(p) as EstadoNaval);return {tv:f(-1).frotas.map(f=>f.navios.flatMap(n=>n.casas).length),privados:Array.from({length:n},(_,i)=>f(i).frotas.map(f=>f.navios.flatMap(n=>n.casas).length)),sorteios,slot:!!m.slot};};
+const passos=(n:number)=>{let fim=null;for(let i=0;i<n&&!fim;i++)fim=m.passo([]);draw();return fim};
+const slot=()=>{if(!m.slot)return null;const s=save();passos(120);const depois=JSON.stringify(save());const ok=m.slot.carregar(s);const identico=JSON.stringify(save())===JSON.stringify(s);passos(120);return{ok,identico,replay:JSON.stringify(save())===depois,bytes:JSON.stringify(s).length};};
+const play=()=>{const fim=passos(21600);const e=state();return{fim,passos:e.passo,terminou:e.terminado,tiros:e.jogadores.map(j=>j.tiros),vivas:e.frotas.map(f=>f.viva)}};
+draw();Object.assign(window,{qa:{attrs,quadro,slot,play,destroy:()=>m.destruir()}});
+}catch(e){Math.random=original;Object.assign(window,{qaErro:String(e)})}

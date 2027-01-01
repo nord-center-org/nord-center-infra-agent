@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 15%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 16%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -286,8 +286,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E257 | Truco — Conferência visual (checklist) | frontend | planejada | — | — | — | — |
 | E258 | Truco — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E259 | Dominó — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e259-domino-base` | [nord-center-infra-agent#797](https://github.com/nord-center-org/nord-center-infra-agent/pull/797) | 2027-01-01 |
-| E260 | Dominó — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e260-domino-jogo` | — | 2027-01-01 |
-| E261 | Dominó — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E260 | Dominó — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e260-domino-jogo` | [nord-tool-frontend#665](https://github.com/nord-center-org/nord-tool-frontend/pull/665), [nord-tool-frontend#667](https://github.com/nord-center-org/nord-tool-frontend/pull/667), [nord-center-infra-agent#809](https://github.com/nord-center-org/nord-center-infra-agent/pull/809), [nord-center-infra-agent#812](https://github.com/nord-center-org/nord-center-infra-agent/pull/812) | 2027-01-01 |
+| E261 | Dominó — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e261-domino-luz` | — | 2027-01-01 |
 | E262 | Dominó — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E263 | Dominó — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E264 | Dominó — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
@@ -301,7 +301,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E272 | Banco imobiliário (New Business) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E273 | Banco imobiliário (New Business) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E274 | Banco imobiliário (New Business) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E275 | Naval war — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E275 | Naval war — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e275-naval-base` | [nord-center-infra-agent#814](https://github.com/nord-center-org/nord-center-infra-agent/pull/814) | 2027-01-01 |
 | E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E277 | Naval war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E278 | Naval war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |

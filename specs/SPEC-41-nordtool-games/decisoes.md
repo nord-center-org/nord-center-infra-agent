@@ -262,3 +262,13 @@ Reserva #794, diagnóstico #797 integrado `94293192d3075598518fce7a3871195142401
 ## Registro de execução E267 — New Business base e direção (01/01/2027, 14h30 BRT)
 
 Reserva #804 e diagnóstico #805 integrado `cbdbb2a0b728945b7e990056b36b02a0f44d9578`. P2 preserva 40 casas, compra, aluguel, Speed 180s, Aliança, leilão, troca, hipoteca, prisão. 9 focais, 600 estados, 120 ensaios delimitados, 135.902 ações, 6 Chromium/slots, falências Aliança divergentes, dados/turno repetitivos, entradas inválidas, ausência de quadro/aplicar documentadas. [Provas](contexto/e267-tycoon-base.md). E268 corrige lacunas sem mudar regras; rede e prova física separadas. Registros E244/E252 são parciais já publicados, sem concluir etapas físicas.
+
+
+## Registro de execução E260 — Dominó jogabilidade (01/01/2027, 14h55 BRT)
+
+FE #665 e #667 publicadas em Develop, CDs 53173121896 e 53175061888 verdes; infra #809 e #812 provas. Bots deixam de travar, arrasto por toque, rejeição de cancelamento/encaixe inválido, sorteio privado no host e seis slots/replay +240 locais. 2.114/2.114 testes, paridade separada 3.618/3.618. P2 preservado; não implica servidor autoritativo ou aparelho físico.
+
+
+## Registro de execução E275 — Naval War base e direção (01/01/2027, 15h01 BRT)
+
+Reserva #810, diagnóstico #814 integrado `ab43ae1197dba8ee6cd186ac36efd53381d39d45`. P2 modos e 10×10 preservados; 1.000 frotas, 90 partidas/replays, 8 Chromium/slots, três partidas motor concluídas. Diagnóstico reproduz execução direta fora da janela, falta seleção direta do campo, slot remoto com estado inteiro e zero CSPRNG no Develop, com candidato integral já contendo parte das correções. E276 corrige sem alterar regras; E281 autoridade servidor e E282 física separados. [Provas](contexto/e275-naval-base.md).
