@@ -220,8 +220,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E191 | Parkour — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E192 | Parkour — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E193 | Fifa Street (Street Soccer) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e193-soccer-base` | [nord-center-infra-agent#686](https://github.com/nord-center-org/nord-center-infra-agent/pull/686) | 2027-01-01 |
-| E194 | Fifa Street (Street Soccer) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e194-soccer-jogo` | — | 2027-01-01 |
-| E195 | Fifa Street (Street Soccer) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E194 | Fifa Street (Street Soccer) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e194-soccer-jogo` | [nord-tool-frontend#618](https://github.com/nord-center-org/nord-tool-frontend/pull/618), [nord-center-infra-agent#697](https://github.com/nord-center-org/nord-center-infra-agent/pull/697) | 2027-01-01 |
+| E195 | Fifa Street (Street Soccer) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e195-soccer-luz` | — | 2027-01-01 |
 | E196 | Fifa Street (Street Soccer) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E197 | Fifa Street (Street Soccer) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E198 | Fifa Street (Street Soccer) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
@@ -236,7 +236,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E207 | Metal Slug (Stray Bullet) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E208 | Metal Slug (Stray Bullet) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E209 | Fechar lote 3 | frontend | planejada | — | — | — | — |
-| E210 | Dungeon Knight — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E210 | Dungeon Knight — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e210-dungeon-base` | — | 2027-01-01 |
 | E211 | Dungeon Knight — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E212 | Dungeon Knight — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E213 | Dungeon Knight — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
