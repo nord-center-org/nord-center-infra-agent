@@ -1,0 +1,14 @@
+✔ sorteio previsível pela semente (2.499086ms)
+✔ atraso dentro da faixa do perfil e perda perto da taxa (9.833826ms)
+✔ variação embaralha a ordem de chegada (0.634623ms)
+✔ rede boa: exatamente uma subida por toque e solto no fim, em todas as sementes (9.70046ms)
+✔ sem sequência, o atraso variável da rede média duplica toques (0.532353ms)
+✔ com sequência, nenhum perfil e nenhuma semente duplica toque, e a rede média conta exatamente (5.770148ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 294.984015

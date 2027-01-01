@@ -347,3 +347,7 @@ Reserva #872, FE #687 squash `351779f02aa2a805c6815021210d0b2f9d32a629`, CD53207
 ## Registro de execução E342 — QA automatizado (01/01/2027, 19h29 BRT)
 
 Reserva #875, FE #688 squash `b2ccc416d390bfb9a55f5bd2377cb53c84e655ef`, CD53208507422 seis verdes, infra #883 `9a9da0bed02be73c282ba2f5d2e76224fa85a5b2`. 33 jogos com regressões dedicadas registradas, 23 núcleos no replay comum (17 novos), validação de invariantes, manifesto e dependências do pipeline. 20 focais, 2207/2207 UTC TSC/lint0; paridade isolada 3670/3670. [Provas](contexto/e342-qa-automatizado.md). Sem alterar regras ou gates; rede/carga/hardware e paridade integral separados.
+
+## Registro de execução E334 — SNES (01/01/2027, 19h47 BRT)
+
+Reserva #879, FE #689 squash `ddf6e70774bc1b3b03d1a4d8bccb614abbe15954`, CD53210342653 seis verdes, infra #886 `bdf02d1e64dd1b822ada6d2de72c5242127a78f0`. 10 focais no WASM LakeSnes com programa 65C816 original, P1/P2 e cinco Multitap, 12 botões por porta e soltura sem cruzamento; 2 Chromium, 2210/2210 UTC e paridade isolada 3673/3673. [Provas](contexto/e334-snes.md). Sem ROM/BIOS externa, sem afirmar dispositivo físico ou compatibilidade universal. E336/E337/E338 separados.

@@ -95,3 +95,12 @@ Os que estão em andamento só entram nesta lista quando a etapa fechar, porque 
 As imagens ISO não entram na lista: são os arquivos que o catálogo da E102 organiza, não um programa.
 
 Os programas proprietários que ficam como atalho não são candidatos: o NordTool abre a cópia oficial, e aposentar um deles é tirar o atalho, não trocar por função própria.
+
+## Respostas do Nicolas (01/01)
+
+Respostas às perguntas acima; as linhas de cima ficam como estavam, e estas valem por cima delas.
+
+| Programa | Resposta |
+|---|---|
+| CrystalDiskInfo | aposentar no plano: o NordTool substitui (Saúde dos discos, E053). Nada foi desinstalado; tirar do PC fica com o Nicolas, quando ele quiser. |
+| DeskPins | aposentar no plano: o NordTool substitui (Fixar no topo, E042). Nada foi desinstalado; tirar do PC fica com o Nicolas, quando ele quiser. |
