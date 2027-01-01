@@ -318,7 +318,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E289 | Worms (Artilharia por turnos) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E290 | Worms (Artilharia por turnos) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e291-encaixe-base` | [nord-center-infra-agent#835](https://github.com/nord-center-org/nord-center-infra-agent/pull/835) | 2027-01-01 |
-| E292 | Tetris (Puzzle de encaixe) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E292 | Tetris (Puzzle de encaixe) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e292-encaixe-jogo` | — | 2027-01-01 |
 | E293 | Tetris (Puzzle de encaixe) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E294 | Tetris (Puzzle de encaixe) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E295 | Tetris (Puzzle de encaixe) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
