@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {AR,CASCALHO,CHAO,LW,TERRA,novaPartidaMineracao,passoMineracao,bloco,OURO,CARGA_MAX,alvoDaPicareta} from "./src/react-app/utils/games/mineracao.ts";
+const P={direcao:null,a:false,b:false} as const;
+const por=(e:ReturnType<typeof novaPartidaMineracao>,x:number,y:number,b:number)=>{e.blocos[y*LW+x]=b;e.danos[y*LW+x]=0;};
+const e=novaPartidaMineracao({modo:"corrida",semente:6,jogadores:[{bot:null}]});const j=e.jogadores[0];
+for(let x=18;x<=21;x++)for(let y=CHAO;y<CHAO+7;y++)por(e,x,y,AR);
+for(let x=18;x<=21;x++)por(e,x,CHAO+7,TERRA);
+j.x=20.05;j.y=CHAO+6.57;j.vy=0;j.carga=[OURO];j.noChao=true;
+por(e,19,CHAO+5,CASCALHO);e.passo=7;passoMineracao(e,[P]);
+assert.equal(bloco(e,19,CHAO+6),CASCALHO);assert.equal(j.carga.length,1);assert.equal(j.atordoado,0);
+assert.ok(bloco(e,Math.floor(j.x-.318),Math.floor(j.y+.418))===CASCALHO);
+console.log("fixture: cascalho intersecta borda da hitbox sem atordoar; coluna central",Math.floor(j.x),"bloco vizinho",19,"posição",j.x,j.y);
+const a=novaPartidaMineracao({modo:"corrida",semente:6,jogadores:[{bot:null}]});const k=a.jogadores[0];k.carga=Array(CARGA_MAX).fill(OURO);const pos=alvoDaPicareta(k);por(a,pos.x,pos.y,OURO);passoMineracao(a,[{...P,direcao:"baixo",a:true}]);assert.equal(bloco(a,pos.x,pos.y),OURO);assert.equal(k.carga.length,CARGA_MAX);assert.ok(a.eventos.some(ev=>ev.tipo==="cheio"));console.log("fixture carga cheia preserva minério");

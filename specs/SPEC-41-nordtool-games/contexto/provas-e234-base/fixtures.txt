@@ -1,0 +1,2 @@
+fixture: cascalho intersecta borda da hitbox sem atordoar; coluna central 20 bloco vizinho 19 posição 20.05 9.579
+fixture carga cheia preserva minério

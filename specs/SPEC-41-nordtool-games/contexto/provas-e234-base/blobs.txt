@@ -1,0 +1,12 @@
+06d7a571086189ee65072a368b373d7083e05afe
+100644 blob 9b37b17a863fc935b799c34f354237db80c6eef2	src/react-app/components/games/jogos/mineracao/CorridaOuro.tsx
+100644 blob aacf3d1406c8e65b95b9c5aecba730074f64970b	src/react-app/components/games/jogos/mineracao/Mina3D.ts
+100644 blob 0917e217449fe89c4b282b517da06cac9b8b7a02	src/react-app/components/games/jogos/mineracao/motorMineracao.ts
+100644 blob e7be5e34ac0ec5a653dee547a30dd6e9b6e35a57	src/react-app/utils/games/mineracao.test.ts
+100644 blob e15b41e5720935ca467ff931f1fde5c9295cb776	src/react-app/utils/games/mineracao.ts
+53982de8ae63be18bc9aa4c35d49e2f294e68881
+100644 blob 9b37b17a863fc935b799c34f354237db80c6eef2	src/react-app/components/games/jogos/mineracao/CorridaOuro.tsx
+100644 blob aacf3d1406c8e65b95b9c5aecba730074f64970b	src/react-app/components/games/jogos/mineracao/Mina3D.ts
+100644 blob 0917e217449fe89c4b282b517da06cac9b8b7a02	src/react-app/components/games/jogos/mineracao/motorMineracao.ts
+100644 blob e7be5e34ac0ec5a653dee547a30dd6e9b6e35a57	src/react-app/utils/games/mineracao.test.ts
+100644 blob e15b41e5720935ca467ff931f1fde5c9295cb776	src/react-app/utils/games/mineracao.ts
