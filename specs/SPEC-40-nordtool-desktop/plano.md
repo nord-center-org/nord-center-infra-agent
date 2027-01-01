@@ -1847,6 +1847,8 @@ Auto click no app Android: gestos, script, variação aleatória, Parar sempre v
 
 **Ajuste (31/12, zzNICK):** pela P10, o auto click funciona em qualquer tela, sem desligar quando um jogo abre, e serve também para automações; o Parar continua sempre visível. Junta as funções da E062 (gravar, editar, repetir e reconhecer imagem) num programa só para o Apk e o Exe.
 
+**Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Apk, o serviço de acessibilidade `ServicoAutoClick`, que só despacha gestos (não lê a tela nem recebe eventos, pela D4), roda um roteiro de toques, deslizes e esperas com repetições e variação aleatória de posição e tempo, e mostra o botão Parar sempre na tela; sem o Parar, o roteiro não começa. A ponte da página ganha `autoClickLigado`, `autoClickRodando`, `autoClickAbrirAjustes`, `autoClickIniciar` e `autoClickParar`, e o APK sobe para o versionCode 24. Parte 2: a tela Ferramentas > Auto click, que monta o roteiro e liga o serviço. Parte 3: marcar os pontos tocando na tela e gravar o que a pessoa faz. Parte 4: reconhecer uma imagem na tela para decidir a ação, junto com a E062 do Exe.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E115 — Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e…
