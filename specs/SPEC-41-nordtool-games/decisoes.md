@@ -311,3 +311,7 @@ Reserva #842, diagnóstico #843 `d5bd29ee20c1afba47b4ebe476e6a94acaee8854`. Seis
 ## Registro de execução E292 — Puzzle de encaixe (01/01/2027, 17h33 BRT)
 
 Reserva #840, FE #678 squash `47b8e1261b287b5669c8509f8958e64ed6f9bf58`, CD53194655200 seis verdes, infra #846 `3067596780a53eaa6a2c3b11ef621500d0e8b277`. Telefone mostra próprio campo, TV/local mostra todas as vagas; espelho não simula nem salva. P2 preservada. 2155/2155 local rebase, 27 partidas determinísticas, 8 Chromium; candidata paridade 3632/3632 isolada, sem repin. [Provas](contexto/e292-encaixe-jogo.md). E297 rede e E298 aparelho físico separados.
+
+## Registro de execução E307 — Fire Pick (01/01/2027, 17h43 BRT)
+
+Reserva #848, diagnóstico #849 `d933ecf60d11d6367d85a20ce4fa078478246711`. Cinco blobs iguais na candidata isolada. 300 configurações, 81 partidas naturais/replays, 490.869 passos, 8 Chromium/slots e quatro finais do motor. Áudio desligado; sem faixa externa ou alteração executável. Solo já efetivo, alias no registro; P2 Duelo/Banda e BPM preservados. Débitos HUD, sustentação e quadro remoto registrados. [Provas](contexto/e307-firepick-base.md).
