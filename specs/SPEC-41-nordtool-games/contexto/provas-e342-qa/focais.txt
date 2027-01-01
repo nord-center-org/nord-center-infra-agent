@@ -1,0 +1,28 @@
+✔ QA NordGames: os 33 IDs, inclusive ocultos, têm teste específico no gate npm test (1.987153ms)
+✔ QA NordGames: manifesto sem duplicata ou entrada inexistente e regressões transversais cadastradas (2.760049ms)
+✔ QA NordGames: workflow de PR conserva lint, TypeScript/build, testes, segurança e a dependência do CD (0.713359ms)
+✔ bombas: avanço real, slot grafo e continuidade determinística e checksum (16.07834ms)
+✔ hexagonos: avanço real, slot grafo e continuidade determinística e checksum (17.263824ms)
+✔ encaixe: avanço real, slot grafo e continuidade determinística e checksum (4.978884ms)
+✔ duelo: avanço real, slot grafo e continuidade determinística e checksum (1.892293ms)
+✔ cartas: avanço real, slot grafo e continuidade determinística e checksum (3.455292ms)
+✔ caos: avanço real, slot grafo e continuidade determinística e checksum (8.867342ms)
+✔ chefao: avanço real, slot grafo e continuidade determinística e checksum (2.653864ms)
+✔ cozinha: avanço real, slot grafo e continuidade determinística e checksum (7.347177ms)
+✔ mineracao: avanço real, slot grafo e continuidade determinística e checksum (7.864989ms)
+✔ pescaria: avanço real, slot grafo e continuidade determinística e checksum (9.78969ms)
+✔ defesa: avanço real, slot grafo e continuidade determinística e checksum (3.688565ms)
+✔ torres: avanço real, slot grafo e continuidade determinística e checksum (9.186132ms)
+✔ espacial: avanço real, slot grafo e continuidade determinística e checksum (2.191654ms)
+✔ coroa: avanço real, slot grafo e continuidade determinística e checksum (3.152787ms)
+✔ masmorra: avanço real, slot grafo e continuidade determinística e checksum (5.159238ms)
+✔ naval: avanço real, slot grafo e continuidade determinística e checksum (3.2159ms)
+✔ micro: avanço real, slot grafo e continuidade determinística e checksum (4.203103ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.81599

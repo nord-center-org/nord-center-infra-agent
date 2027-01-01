@@ -1,0 +1,17 @@
+ℹ tests 2038
+ℹ pass 2038
+ℹ fail 0
+ℹ tests 187
+ℹ pass 187
+ℹ fail 0
+ℹ tests 494
+ℹ pass 494
+ℹ fail 0
+ℹ tests 927
+ℹ pass 927
+ℹ fail 0
+ℹ tests 24
+ℹ pass 24
+ℹ fail 0
+
+Paridade 3670/3670, TSC app/node/lint0. 20 focais.
