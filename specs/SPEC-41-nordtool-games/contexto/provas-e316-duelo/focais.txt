@@ -1,0 +1,25 @@
+✔ 33 jogos, ids únicos, 1 a 8 jogadores (2.246673ms)
+✔ os 31 jogos públicos usam exclusivamente os nomes escolhidos, sem sufixo Nord-Edition (0.989215ms)
+✔ SPEC-37: os nomes antigos do lote liberado não voltam ao catálogo, à busca nem às novidades (36.104798ms)
+✔ filtros da Central: busca sem acento, jogadores, 2D/3D, favoritos e disponíveis primeiro (1.0343ms)
+✔ ativos dos jogos gerados por código, salvo atlas autoral pinado do Wilddraw (9.738436ms)
+✔ a biblioteca oculta apenas os dois títulos retirados da vitrine sem apagar seus IDs (0.583198ms)
+✔ a curadoria nunca recomenda um título ausente ou indisponível (0.248045ms)
+✔ todos os jogos da vitrine têm capa local presente no bundle (4.40088ms)
+✔ Wilddraw usa a capa nova e o selo Recomp sem mudar os nomes (1.243658ms)
+✔ nome oficial é o mesmo no catálogo e no título da partida (0.87733ms)
+✔ capas e selos usam versão derivada dos bytes distribuídos (18.614976ms)
+✔ atirar antes do sinal queima a largada; o rival vence o duelo (4.200124ms)
+✔ o mais rápido depois do sinal vence; vento exige a seta contra o vento (1.125384ms)
+✔ fintas aparecem antes do sinal de verdade (0.428851ms)
+✔ treino sozinho: 5 sinais; média abaixo de 450 ms cumpre o desafio (4.316656ms)
+✔ torneio: chaveamento 1 × 1 até sobrar o campeão (4.364136ms)
+✔ bots: o Difícil saca mais rápido que o Fácil (10.555948ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 350.0261

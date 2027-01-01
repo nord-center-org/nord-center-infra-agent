@@ -1,0 +1,23 @@
+✔ inicia até oito pistas com vidas e formação de blocos (2.263448ms)
+✔ ação lança bola e a barra move dentro dos limites (0.668033ms)
+✔ o limite rápido é de 120 segundos e desempata pela pontuação (0.571811ms)
+✔ o estado final não muda depois da partida (0.179414ms)
+✔ bot prevê retorno com rebote e reage sem seguir cada frame (3.193676ms)
+✔ Arkanoid: celular recebe somente sua pista e preserva a vaga original (4.234506ms)
+✔ Copa mantém relógio após limpar o campo; bônus único, vidas e placar congelados (1.225081ms)
+✔ Duelo encerra ao limpar e Muralha preserva formação sincronizada (0.745015ms)
+✔ Copa desempata por vidas no relógio e encerra se todos ficam sem esferas (0.754259ms)
+✔ eixo não finito não corrompe raquete e mantém fallback de teclado (0.883028ms)
+✔ telefone mantém uma pista; TV e múltiplos controles locais mostram todos (0.636046ms)
+✔ naoVistas: tudo antes da última vista (1.859524ms)
+✔ NOVIDADES: ids únicos, datas válidas e da mais nova para a mais antiga (1.132285ms)
+✔ última vista por usuário, tolerando armazenamento indisponível (0.403333ms)
+✔ dataCurta (0.235015ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 463.89304

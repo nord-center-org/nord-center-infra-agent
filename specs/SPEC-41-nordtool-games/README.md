@@ -326,7 +326,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E297 | Tetris (Puzzle de encaixe) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E298 | Tetris (Puzzle de encaixe) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E299 | Arkanoid (Quebra-blocos) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e299-arkanoid-base` | [nord-center-infra-agent#843](https://github.com/nord-center-org/nord-center-infra-agent/pull/843) | 2027-01-01 |
-| E300 | Arkanoid (Quebra-blocos) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e300-arkanoid-jogo` | — | 2027-01-01 |
+| E300 | Arkanoid (Quebra-blocos) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e300-arkanoid-jogo` | [nord-tool-frontend#680](https://github.com/nord-center-org/nord-tool-frontend/pull/680), [nord-center-infra-agent#854](https://github.com/nord-center-org/nord-center-infra-agent/pull/854) | 2027-01-01 |
 | E301 | Arkanoid (Quebra-blocos) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E302 | Arkanoid (Quebra-blocos) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E303 | Arkanoid (Quebra-blocos) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
@@ -342,8 +342,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E313 | Guitar hero (Fire Pick) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E314 | Guitar hero (Fire Pick) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E315 | Fechar lote 5 | frontend | planejada | — | — | — | — |
-| E316 | Duelo ao Meio-Dia — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
-| E317 | Duelo ao Meio-Dia — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E316 | Duelo ao Meio-Dia — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e316-duelo-base` | [nord-center-infra-agent#857](https://github.com/nord-center-org/nord-center-infra-agent/pull/857) | 2027-01-01 |
+| E317 | Duelo ao Meio-Dia — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e317-duelo-jogo` | — | 2027-01-01 |
 | E318 | Duelo ao Meio-Dia — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E319 | Duelo ao Meio-Dia — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E320 | Duelo ao Meio-Dia — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
