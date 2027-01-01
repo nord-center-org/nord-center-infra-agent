@@ -14,3 +14,8 @@ Aguardando promoção após E097 e revisão/CI/CD. Sem alterar pin integral.
 ## Validação atual 31/12 21h50 BRT — parte 1
 
 Head FE `f949f6b92e06c59ba471c51c2ba502177b0fce2c`: 491 linhas acrescidas em 11 arquivos, 118264 bytes totais incluindo lista de testes já existente; licença fonte/distribuição idêntica blob `253332f0`. Regeneração isolada: os sete grafos reproduziram exatamente os hashes originais; água 5645ec13, couro 0fed1aee, tecido b7e09ed, madeira 9b684ef, metal 432ea24, pedra 0472f2c, vidro b43be5f. Merge-file de lista de testes sobre Develop atual `3d424a5` e pin #556: os três conflitos preexistentes mantidos byte a byte, só a linha materialNordRender.test.ts fora dos conflitos; integração integral ainda bloqueada. Focais 12/12, suíte UTC 1855/1855. Bancada WebGL Chromium SwiftShader isolada desktop 1280x720 e mobile simulado 390x844: sete materiais × duas sementes em cada perfil, 28/28 caminho GPU Material Maker, nível 128, duas imagens diferentes por tipo, contagem de texturas 1→4→1 após descarte, zero pageerror. Falha de inicialização do Chromium do sistema e segunda janela no mesmo processo single-process contornadas com executável isolado e novo processo; não falhas de shader. Não é prova de FPS físico nem de acabamento numa cena final. Partes seguintes ainda necessárias.
+
+
+## Publicação parcial — 31/12 22h15 BRT
+
+FE [#584](https://github.com/nord-center-org/nord-tool-frontend/pull/584) head f949f6b, Pipeline 53064993345, documentação/limite e Codex exato verdes. Squash b2ecb1bbe42661236d2971a5ef51caf10cffe298; push 53065474447 todos seis jobs verdes, inclusive CD Railway. TSC, lint 0 erros e build QA aprovados além dos testes acima. Parte 1 de 4 publicada: demais fontes e uso no jogo ainda pendentes; não concluir E016.
