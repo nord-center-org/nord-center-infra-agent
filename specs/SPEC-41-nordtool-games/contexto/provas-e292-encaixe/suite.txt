@@ -1,0 +1,13 @@
+ℹ tests 2150
+ℹ pass 2150
+ℹ fail 0
+app
+0
+node
+0
+lint
+0
+ℹ tests 2150
+ℹ pass 2150
+ℹ fail 0
+0
