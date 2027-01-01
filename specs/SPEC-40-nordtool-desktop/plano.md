@@ -701,6 +701,8 @@ Gerenciador de processos em linguagem simples, com prévia ao encerrar.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, só leitura (`sistema.ler`): o Exe lista os programas abertos agrupados por nome, com uma frase simples do que cada um é, a memória e o uso do processador, a busca e a marca dos processos do Windows que não devem ser mexidos. Nada é encerrado. Parte 2: encerrar com prévia (o que fecha junto, aviso de trabalho não salvo, confirmação e registro), com a permissão `processos`.
+
 ## E036 — Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar…
 
 Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar senhas.
