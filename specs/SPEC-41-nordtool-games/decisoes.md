@@ -164,3 +164,7 @@
 
 - **Resultado:** infra #619 1e26fb5 integrado, CI/Codex verdes. 11/11 focais, 36 ensaios delimitados, 3/3 vistas FPS/mapa e 9/9 redimensionamentos com estado idêntico.
 - **Escopo:** diagnóstico sem alteração de regras; diferença de inicialização com/sem WebGL reproduzida, demais lacunas e direção artística em [E128](contexto/e128-horda-base.md). Não declara FPS físico ou rede concluídos.
+
+## Registro de execução E136 — Pixel Shot base e direção (01/01/2027, 00h23 BRT)
+
+Reserva #625 integrada, diagnóstico #627 `fd603bcc330ecffb2325099ac8bb47cfb988c4d1` com CI/revisão verdes. Preservar os quatro modos FPS, três mapas, velocidade arcade, slide/bunny hop e oito vagas. Base Develop sem executáveis alterados; 36/36 ensaios, replay determinístico, 9 instâncias Chromium, 27 resizes de estado idêntico. Ficha e provas [E136](contexto/e136-fps-base.md) congelam lacunas reais (sem WebGL, mapa/arte, leitura da câmera e rede), que devem ser tratadas nas unidades seguintes; não equivalem à prova física/online.
