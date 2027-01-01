@@ -1,0 +1,9 @@
+ℹ tests 2074
+ℹ suites 3
+ℹ pass 2074
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51264.831686
+TSC app/node, ESLint: 0/0/0.
