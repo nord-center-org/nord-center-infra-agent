@@ -224,3 +224,11 @@ Reserva #689 e diagnóstico #694 integrado `e9781c8c981801f51791bdebb766f5cd53c6
 ## Registro de execução E194 — Street Soccer jogabilidade (01/01/2027, 05h06 BRT)
 
 Reserva #688, FE #618 integrada `db2d3f28786a22f3d1ab982d54c94e53b7ffd77f`, CD53109559751 seis verdes, infra #697 `2b06eb2c68b4273faca1fd0d87220634402f22e4`. P2 preserva regras de Partida/Copa/Time Coop, goleiros, ouro, chute e carrinho. Corrigidos defesa dos dois lados, gol único, spawn de até16 atletas, eixos inválidos, nomes e recuperação GPU. 12 focais,1947 suíte,54 naturais/replays,6 pares Chromium,36+4 resizes,12 slots,2 restores. [Provas](contexto/e194-soccer-jogo.md). Rede, arte e física separadas.
+
+## Registro de execução E202 — Stray Bullet jogabilidade (01/01/2027, 05h26 BRT)
+
+Reserva #698, FE #621 integrada `dac62d6d2e814987497b9f0a23b466816a8f26fc`, CD53111940659 seis verdes e provas infra #705 `db28f7a0cacc76e7929e223cf984b98a17a75dec`. P2 luta2.5D/3 vidas/99s/elementos/forma. Spawn, eixo, proteção absoluta, projétil por altura/respawn, nomes e fallback recuperados. 11 focais,1959 suíte,54 naturais/replays, seis pares Chromium,36+4 resizes,12 slots e2 restores. [Provas](contexto/e202-straybullet-jogo.md). Rede, câmera, arte e física próprias.
+
+## Registro de execução E210 — Dungeon Knight base e direção (01/01/2027, 05h26 BRT)
+
+Reserva #703 e diagnóstico #704 integrado `39859837e13312583262d2c130dc49a0db572066`. P2 Fuga/Diário, geração de salas, chave/baús, espada/esquiva, fantasma e guardião. 5 focais,500 mapas,54 naturais/replays (0 vitórias,45 derrotas,9 limite do ensaio; NaN reproduzido), seis pares Chromium com 12 slots e mais240 ticks RNG após retomada. Fuso diário divergente, eixo analógico ignorado, spawn repetido, NaN no bot, falta retorno GPU e nomes registrados. Cinco blobs Develop/pin idênticos; não mudou executável. [Provas](contexto/e210-dungeon-base.md).
