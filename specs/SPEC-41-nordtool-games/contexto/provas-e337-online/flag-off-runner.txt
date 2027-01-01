@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+import json
+with sync_playwright() as p:
+ for device,w,h in [('desktop',1024,700),('mobile',390,844)]:
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-webgl'])
+  try:
+   pg=b.new_page(viewport={'width':w,'height':h});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith(('http://127.0.0.1:5198','blob:','data:')) else r.abort())
+   pg.goto('http://127.0.0.1:5198/qa-e333.html');pg.wait_for_function('window.qa')
+   pg.get_by_role('button',name='Ver Cartucho QA',exact=True).click()
+   dlg=pg.get_by_role('dialog');dlg.wait_for()
+   assert dlg.get_by_text('Online desativado neste ambiente',exact=True).count()==1
+   assert dlg.get_by_role('button',name='Jogar agora',exact=True).count()==0
+   assert not any(v.startswith('sala:') or v=='listar-salas' for v in pg.evaluate('qa.calls'))
+   assert not errs
+   pg.screenshot(path='/tmp/e337-proof/flag-off-'+device+'.jpg',type='jpeg',quality=82)
+   print(json.dumps({'device':device,'flag':'false','calls':pg.evaluate('qa.calls'),'pageerrors':errs}),flush=True)
+  finally:b.close()

@@ -1,0 +1,69 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json, hashlib
+out=Path('/tmp/e337-parity-proof')
+with sync_playwright() as p:
+ for device,w,h in [('desktop',1024,700),('mobile',390,844)]:
+  for case,title,param in [('snes','Cartucho QA',''),('local-ps2','Disco local',''),('recentes','','?recentes=1'),('online','','?online=1')]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-webgl'])
+   try:
+    pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);errs=[];routes=[]
+    pg.on('pageerror',lambda e:errs.append(str(e)))
+    def route(r):
+     u=r.request.url
+     if '/games-player/ps2/index.html?' in u:
+      routes.append(u);r.fulfill(status=200,content_type='text/html',body='<p>Fixture de navegação, sem mídia</p>')
+     elif u.startswith('http://127.0.0.1:5200') or u.startswith(('data:','blob:')):r.continue_()
+     else:r.abort()
+    pg.route('**/*',route)
+    pg.goto('http://127.0.0.1:5200/qa-e333.html'+param,wait_until='domcontentloaded')
+    pg.wait_for_function('window.qa',timeout=30000)
+    pg.wait_for_timeout(300)
+    if case=='restricted':
+     assert pg.get_by_role('button',name='Ver Cartucho QA',exact=True).count()==0
+     assert pg.evaluate('qa.calls')==[]
+    elif case=='recentes':
+     pg.get_by_role('button',name='Ver Disco local',exact=True).wait_for()
+     assert pg.get_by_role('button',name='Ver Cartucho QA',exact=True).count()==0
+    elif case=='online':
+     pg.get_by_role('button',name='Ver Cartucho QA',exact=True).wait_for()
+     assert pg.get_by_role('button',name='Ver Disco local',exact=True).count()==0
+     assert pg.get_by_role('button',name='Ver Disco QA',exact=True).count()==0
+    elif case=='solo':
+     pg.get_by_role('button',name='Ver Cartucho QA',exact=True).wait_for()
+     assert pg.get_by_role('button',name='Ver Cartucho local',exact=True).count()==0
+     pg.get_by_role('button',name='Ver Disco local',exact=True).wait_for()
+    elif case=='native':
+     pg.get_by_role('button',name='Jogar agora',exact=True).click();assert 'nativo' in pg.evaluate('qa.calls')
+    else:
+     pg.get_by_role('button',name='Ver '+title,exact=True).click()
+     dlg=pg.get_by_role('dialog');dlg.wait_for()
+     play=dlg.get_by_role('button',name='Jogar agora',exact=True)
+     if case=='local-snes':
+      assert play.count()==0
+      assert dlg.get_by_text('Sala: catálogo',exact=True).count()==1
+     elif case=='busy':assert play.is_disabled()
+     else:
+      assert play.count()==1 and play.is_enabled()
+      if case=='snes':
+       assert dlg.get_by_text('Coop · até 5*',exact=True).count()==1
+       assert dlg.get_by_text('Online disponível',exact=True).count()==1
+       assert dlg.get_by_role('button',name='Criar nova sala',exact=True).count()==0
+      else:
+       assert dlg.get_by_text('Solo · 1 controle',exact=True).count()==1
+       assert dlg.get_by_text('Online incompatível',exact=True).count()==1
+     if case in ['snes','ps2','local-ps2','local-snes']:
+      fn=f'{case}-{device}.jpg';pg.screenshot(path=str(out/fn),type='jpeg',quality=82)
+     if case in ['snes','ps2','local-ps2']:
+      play.click()
+      if case=='snes':assert 'sala:11111111-1111-1111-1111-111111111111' in pg.evaluate('qa.calls')
+      else:
+       pg.wait_for_url('**/games-player/ps2/index.html?jogo=*')
+       assert routes and 'jogo=44444444-4444-4444-4444-444444444444' in routes[0]
+       calls=json.loads(pg.evaluate("sessionStorage.getItem('qa-calls')"))
+       assert any(v.startswith('recente:') for v in calls)
+       assert any(v.startswith('preparar:99:') for v in calls)==(case=='ps2')
+    assert not errs,(case,errs)
+    print(json.dumps(dict(device=device,case=case,routes=routes,errors=errs),ensure_ascii=False),flush=True)
+    pg.close()
+   finally:b.close()

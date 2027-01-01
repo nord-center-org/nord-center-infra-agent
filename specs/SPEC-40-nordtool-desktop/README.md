@@ -76,7 +76,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E051 | Painel de hardware com CPU, memória, placa e GPU | frontend | concluida | zzNICK | `feature-spec-40-e051-painel-hardware` | [nord-tool-frontend#609](https://github.com/nord-center-org/nord-tool-frontend/pull/609) | 2027-01-01 |
 | E052 | Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | frontend | planejada | — | — | — | — |
 | E053 | Saúde SMART dos discos com alerta para fazer backup | frontend | concluida | zzNICK | `feature-spec-40-e053-smart` | [nord-tool-frontend#626](https://github.com/nord-center-org/nord-tool-frontend/pull/626) | 2027-01-01 |
-| E054 | Teste de velocidade do disco com perfis | frontend | planejada | — | — | — | — |
+| E054 | Teste de velocidade do disco com perfis | frontend | em-andamento | zzNICK | `feature-spec-40-e054-velocidade-disco` | — | 2027-01-01 |
 | E055 | Inventário completo exportável em HTML e CSV | frontend | concluida | zzNICK | `feature-spec-40-e055-inventario` | [nord-tool-frontend#610](https://github.com/nord-center-org/nord-tool-frontend/pull/610) | 2027-01-01 |
 | E056 | Sobreposição de desempenho e alertas de temperatura | frontend | planejada | — | — | — | — |
 | E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | planejada | — | — | — | — |

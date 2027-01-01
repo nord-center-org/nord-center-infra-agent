@@ -359,3 +359,11 @@ Reserva #889, BE #275 squash `70e9754687da5175bf3897e4c4436fce7b885292`; Develop
 ## Registro parcial E335 — PS2 (01/01/2027, 20h02 BRT)
 
 Reserva #882, FE #690 squash `c436e8f6dc54b58661616e77e3faced83f65e907`, CD53211819901 seis verdes; infra #893 `e75561fb8d6614add08bde0c682a22b78ec27300`. Boot real de homebrew original em dois perfis, MC0/MC1 isolados e quatro slots de estado nativo com retrocesso e reabertura. 2213/2213 UTC, TSC/lint0, paridade isolada 3676/3676. [Provas](contexto/e335-ps2.md). **Parcial**: interface Play! ainda não comprova segunda porta ou Multitap A-D; não concluir antes disso. Sem ROM/BIOS externa, sem teste físico.
+
+## Registro parcial E343 — Playtest físico (01/01/2027, 20h10 BRT)
+
+Reserva #897, [roteiro e matriz de pendências](contexto/e343-playtest-fisico.md). Kit real indisponível para ensaio no momento; plano de 20 min, 8 vagas, 3 reaberturas, dois controles, dois celulares, tablet, TV, calor e Bluetooth preparado. Não afirmar simulação como físico; etapa continua em andamento até a execução no kit.
+
+## Registro de execução E337 — Compatibilidade online da emulação (01/01/2027, 20h20 BRT)
+
+Reserva #885, FE #692 squash `20ee839f9aa1338594a2213cc889a19b33a4f438`, CD53214161020 seis verdes, infra #899 `03e818f20ae92f181ec12a02f1d07c202a585ddc`. PS2 explícito online incompatível e Solo preservado; SNES catálogo disponível sob flag, local/desativado indisponível. 5 focais, 18 Chromium UI simulados e 8 paridade, 2218/2218 UTC TSC/lint0 e paridade 3678/3678. [Provas](contexto/e337-emulacao-online.md). E334 determinismo real; E336/E343 físico e E338 matriz separados.
