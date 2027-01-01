@@ -154,3 +154,8 @@
 
 - **Resultado:** infra #611 integrado (3c88ad4), CI Specs/MCP e Codex exatos verdes. Ficha preservada e verificações 10/10 focais, 54/54 partidas determinísticas, 3/3 vistas WebGL simuladas, 9/9 resizes sem mudar estado.
 - **Escopo:** diagnóstico sem alteração de regra ou código executável; lacunas e direção de arte documentadas em [E119](contexto/e119-1945-base.md). Não afirma aprovação física ou conclusão das unidades seguintes.
+
+## Registro de execução E120 — 1945 jogabilidade (31/12/2026, 23h53 BRT)
+
+- **Resultado:** frontend #596 b4e7803 e infra #620 a49ed1c integrados, CI/Codex e CD Railway 53077660395 verdes. Identidade segura e combo sem mudança de regras; 16/16 focais, 1892/1892 suíte, partidas completas e replay determinístico.
+- **Escopo:** P2 preserva Develop, divergências como propostas e provas em [E120](contexto/e120-1945-jogabilidade.md). Não afirma aceite físico, rede ou arte das próximas unidades.
