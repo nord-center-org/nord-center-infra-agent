@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 7%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 8%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -164,15 +164,15 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E135 | Call of zombie (Last Horde) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E136 | Krunker (Pixel Shot) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e136-fps-base` | [nord-center-infra-agent#627](https://github.com/nord-center-org/nord-center-infra-agent/pull/627) | 2027-01-01 |
 | E137 | Krunker (Pixel Shot) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e137-fps-jogabilidade` | [nord-tool-frontend#600](https://github.com/nord-center-org/nord-tool-frontend/pull/600), [nord-center-infra-agent#635](https://github.com/nord-center-org/nord-center-infra-agent/pull/635) | 2027-01-01 |
-| E138 | Krunker (Pixel Shot) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E138 | Krunker (Pixel Shot) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e138-fps-luz` | — | 2027-01-01 |
 | E139 | Krunker (Pixel Shot) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E140 | Krunker (Pixel Shot) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E141 | Krunker (Pixel Shot) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E142 | Krunker (Pixel Shot) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E143 | Krunker (Pixel Shot) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E144 | Big Boss (Great Colossus) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e144-colossus-base` | [nord-center-infra-agent#636](https://github.com/nord-center-org/nord-center-infra-agent/pull/636) | 2027-01-01 |
-| E145 | Big Boss (Great Colossus) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e145-colossus-jogo` | — | 2027-01-01 |
-| E146 | Big Boss (Great Colossus) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E145 | Big Boss (Great Colossus) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e145-colossus-jogo` | [nord-tool-frontend#602](https://github.com/nord-center-org/nord-tool-frontend/pull/602), [nord-center-infra-agent#642](https://github.com/nord-center-org/nord-center-infra-agent/pull/642) | 2027-01-01 |
+| E146 | Big Boss (Great Colossus) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e146-colossus-luz` | — | 2027-01-01 |
 | E147 | Big Boss (Great Colossus) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E148 | Big Boss (Great Colossus) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E149 | Big Boss (Great Colossus) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
