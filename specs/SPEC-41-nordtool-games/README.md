@@ -269,7 +269,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E240 | Dynamike Rush (Dinamite Rush) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E241 | Dynamike Rush (Dinamite Rush) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E242 | Overcooked (Chaotic Kitchen) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e242-cozinha-base` | [nord-center-infra-agent#747](https://github.com/nord-center-org/nord-center-infra-agent/pull/747) | 2027-01-01 |
-| E243 | Overcooked (Chaotic Kitchen) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e243-cozinha-jogo` | — | 2027-01-01 |
+| E243 | Overcooked (Chaotic Kitchen) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e243-cozinha-jogo` | [nord-tool-frontend#658](https://github.com/nord-center-org/nord-tool-frontend/pull/658), [nord-center-infra-agent#784](https://github.com/nord-center-org/nord-center-infra-agent/pull/784) | 2027-01-01 |
 | E244 | Overcooked (Chaotic Kitchen) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E245 | Overcooked (Chaotic Kitchen) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E246 | Overcooked (Chaotic Kitchen) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
