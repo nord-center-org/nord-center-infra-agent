@@ -1423,6 +1423,10 @@ Teste de rede com ping, velocidade, histórico e diagnóstico guiado.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
+**Plano (01/01, zzNICK):** em duas partes, para cada uma caber em um PR.
+- **Parte 1, diagnóstico guiado e ping (Exe):** módulo `rede` da ponte só com `rede`. O Exe mede o ping (ICMP do próprio Windows, sem programa de fora) até o roteador, o servidor de DNS e um endereço público, confere se um nome resolve e diz em palavras simples onde a conexão para (Wi-Fi ou cabo, roteador, DNS ou internet). O histórico fica só no aparelho, no armazenamento local do app, com as últimas medições.
+- **Parte 2, velocidade:** depende de um servidor para baixar e subir dados. Pela recomendação da equipe (autorização do Nicolas de 2026-12-18 para decisões de dono): usar um endpoint público e gratuito de teste de velocidade, sem conta e sem custo, dizendo na tela qual serviço recebe o teste e só rodando quando a pessoa apertar o botão; nunca o servidor do NordTool, para não gerar custo de tráfego. O serviço escolhido entra no PR da parte 2, com o motivo.
+
 ## E093 — Telefonia SIP embutida
 
 Telefonia SIP embutida.
