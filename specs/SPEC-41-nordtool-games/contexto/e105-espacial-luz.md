@@ -18,3 +18,7 @@ Aceite formal mantém pendências: E104 integrada/publicada, revisão do código
 ## Promoção de candidato — 31/12 20h58 BRT
 
 O candidato foi recuperado sem alterações de conteúdo: blob `c251d7b22745515b41f6979b51e11c695b842e7c`, base original E104 `bca3edbf65bedf91af9aa2d8ef2bf9a30de01444` idêntica ao Develop e ao candidato integral #556. PR FE #576, head `418ccdeba97def9145a9d2584b4e8f767bd7fdb7`. Registro histórico e capturas já presentes na infra; esta atualização documenta o PR de promoção, que segue aguardando CI, revisão e CD. E105 permanece em andamento; não há medição física.
+
+## Publicação parcial — 31/12 21h09 BRT
+
+FE #576 head `418ccdeba97def9145a9d2584b4e8f767bd7fdb7` com CI e revisão Codex exatos verdes; primeira tentativa do Pipeline 53058389614 falhou por conexão npm ci no Docker, rerun verde. Documentação 53058389707 e Limite 53058389576 verdes. Revalidação atual 1846/1846 testes UTC com base E018 e blob exato. Squash `e0eab1fe9bcb64518aab91f75342b4adf4936a4b`; Pipeline push 53059213830 completo verde, CD Railway. Lote visual publicado; E105 continua em andamento, FPS físico ainda não aferido. Não contabilizar como conclusão.
