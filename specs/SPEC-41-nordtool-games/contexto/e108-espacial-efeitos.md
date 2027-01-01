@@ -14,3 +14,7 @@ Reserva #555, squash fffd394. Candidato frontend 24ee4b98822d04b6f3f07cdf2cdafdd
 - [Corrida 3D](provas-e108-efeitos/desktop-corrida.png), [fallback](provas-e108-efeitos/desktop-corrida-2d.png), [Asteroides](provas-e108-efeitos/landscape-asteroides.png). Perfis 5/5: [Baixa](provas-e108-efeitos/perfil-baixa.png) 81.748/520.000, Média 507.300/850.000, Alta 1.129.349/1.130.000, [Ultra](provas-e108-efeitos/perfil-ultra.png) 2.397.465/2.400.000, automático baixa 93.203/520.000 pixels; hash igual e gl.getError=0. Não equivale ao benchmark físico.
 
 Aceite depende de E104–E107, revisão/merge autorizado, Develop e validação física. Não contabilizar como concluída ou publicada.
+
+## Recuperação controlada — 31/12 21h15 BRT
+
+E108 candidato 24ee4b9 será promovido após E107. Sintetizador original `d6950aa1815553abb45c5e20df6360cd2219ca5f` idêntico ao Develop, E107 e candidato integral #556. Cena e motor precisam coincidir com blobs finais E107 antes promoção. Preservar a lista atual de testes e acrescentar apenas `efeitosSpaceRun.test.ts` junto de `movimentoSpaceRun.test.ts`, fora dos conflitos antigos do pin. Repetir comparação git merge-file e suíte atual. A música/efeitos são originais procedurais, sem copiar áudio externo. Manter E108 parcial até dependências e aceite físico.
