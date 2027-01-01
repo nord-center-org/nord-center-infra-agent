@@ -89,7 +89,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E064 | Remapear o teclado com backup e desfazer | frontend | planejada | — | — | — | — |
 | E065 | Botões do mouse por programa, com camadas e macros | frontend | planejada | — | — | — | — |
 | E066 | Painel de periféricos de mouse, teclado e headset | frontend | planejada | — | — | — | — |
-| E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | planejada | — | — | — | — |
+| E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | em-andamento | zzNICK | `feature-spec-40-e067-caixa-pdf` | — | 2027-01-01 |
 | E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
 | E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | concluida | zzNICK | `feature-spec-40-e069-visualizador-office` | [nord-tool-frontend#629](https://github.com/nord-center-org/nord-tool-frontend/pull/629) | 2027-01-01 |
 | E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | planejada | — | — | — | — |
