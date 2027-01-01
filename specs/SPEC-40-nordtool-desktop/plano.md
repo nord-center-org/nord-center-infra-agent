@@ -1822,6 +1822,8 @@ Modo “só NordTool”: revisão do que já foi substituído, do que continua e
 
 **Respostas (01/01, zzNICK):** pela autorização do Nicolas de 2026-12-18 ("Use as recomendações e continue"), repassada pelo Rodolfo, o CrystalDiskInfo e o DeskPins ficam aposentados no plano, porque o NordTool já tem as funções (E053 e E042). Nada foi desinstalado, e tirar os dois do PC fica com o Nicolas, quando ele quiser. A resposta está em [contexto/so-nordtool.md](contexto/so-nordtool.md), seção "Respostas do Nicolas (01/01)".
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #691, mesclado (squash `800ba14`) com CI e Codex verdes. A tela Ferramentas > Só NordTool mostra a revisão em quatro grupos, com o porquê de cada programa, os dois aposentados primeiro e o botão para a tela do NordTool que faz a função. No Exe, mostra também Abrir o programa instalado. Os dados vêm de [contexto/so-nordtool.md](contexto/so-nordtool.md), e o arquivo `utils/soNordtoolDados.ts` do frontend é gerado dela e refeito quando a revisão mudar. Falta o passo 2 (rodada do Nicolas).
+
 ## E114 — Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e…
 
 Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e serviço de acessibilidade só para gestos
