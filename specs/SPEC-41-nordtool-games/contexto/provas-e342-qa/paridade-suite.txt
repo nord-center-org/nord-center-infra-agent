@@ -14,4 +14,4 @@
 ℹ pass 24
 ℹ fail 0
 
-Paridade 3670/3670, TSC app/node0 e lint em andamento. 20 focais.
+Paridade 3670/3670, TSC app/node/lint0. 20 focais.
