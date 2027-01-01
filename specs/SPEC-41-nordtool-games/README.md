@@ -302,14 +302,14 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E273 | Banco imobiliário (New Business) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E274 | Banco imobiliário (New Business) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E275 | Naval war — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e275-naval-base` | [nord-center-infra-agent#814](https://github.com/nord-center-org/nord-center-infra-agent/pull/814) | 2027-01-01 |
-| E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e276-naval-jogo` | — | 2027-01-01 |
+| E276 | Naval war — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e276-naval-jogo` | [nord-tool-frontend#673](https://github.com/nord-center-org/nord-tool-frontend/pull/673), [nord-center-infra-agent#826](https://github.com/nord-center-org/nord-center-infra-agent/pull/826) | 2027-01-01 |
 | E277 | Naval war — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E278 | Naval war — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E279 | Naval war — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E280 | Naval war — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E281 | Naval war — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E282 | Naval war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E283 | Worms (Artilharia por turnos) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E283 | Worms (Artilharia por turnos) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e283-torres-base` | [nord-center-infra-agent#825](https://github.com/nord-center-org/nord-center-infra-agent/pull/825) | 2027-01-01 |
 | E284 | Worms (Artilharia por turnos) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E285 | Worms (Artilharia por turnos) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E286 | Worms (Artilharia por turnos) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
@@ -317,7 +317,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E288 | Worms (Artilharia por turnos) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E289 | Worms (Artilharia por turnos) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E290 | Worms (Artilharia por turnos) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E291 | Tetris (Puzzle de encaixe) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e291-encaixe-base` | — | 2027-01-01 |
 | E292 | Tetris (Puzzle de encaixe) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E293 | Tetris (Puzzle de encaixe) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E294 | Tetris (Puzzle de encaixe) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |

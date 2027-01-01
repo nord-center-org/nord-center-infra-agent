@@ -72,7 +72,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E047 | Widgets na área de trabalho: relógio, clima e monitores | frontend | planejada | — | — | — | — |
 | E048 | Perfis Modo Engenharia, Dev e Edição ligados às permissões do NordTool: abrem o conjunto… | frontend | em-andamento | zzNICK | `feature-spec-40-e048-perfis` | — | 2027-01-01 |
 | E049 | Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DWG, PDF e… | frontend | planejada | — | — | — | — |
-| E050 | Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo | frontend | planejada | — | — | — | — |
+| E050 | Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo | frontend | em-andamento | zzNICK | `feature-spec-40-e050-launcher` | — | 2027-01-01 |
 | E051 | Painel de hardware com CPU, memória, placa e GPU | frontend | concluida | zzNICK | `feature-spec-40-e051-painel-hardware` | [nord-tool-frontend#609](https://github.com/nord-center-org/nord-tool-frontend/pull/609) | 2027-01-01 |
 | E052 | Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | frontend | planejada | — | — | — | — |
 | E053 | Saúde SMART dos discos com alerta para fazer backup | frontend | concluida | zzNICK | `feature-spec-40-e053-smart` | [nord-tool-frontend#626](https://github.com/nord-center-org/nord-tool-frontend/pull/626) | 2027-01-01 |
@@ -137,4 +137,4 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E112 | Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | frontend | planejada | — | — | — | — |
 | E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | frontend | planejada | — | — | — | — |
 | E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | frontend (Apk) | planejada | — | — | — | — |
-| E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | frontend | planejada | — | — | — | — |
+| E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | frontend | em-andamento | zzNICK | `feature-spec-40-e115-offline` | — | 2027-01-01 |

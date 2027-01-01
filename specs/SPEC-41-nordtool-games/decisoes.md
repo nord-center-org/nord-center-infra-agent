@@ -277,3 +277,21 @@ Reserva #810, diagnóstico #814 integrado `ab43ae1197dba8ee6cd186ac36efd53381d39
 ## Registro de execução E268 — New Business jogabilidade (01/01/2027, 15h09 BRT)
 
 Reserva #807, FE #669 publicada `73ae648036b932b9d23d81ebf9a84a0bdfb10f09`, CD53176055775 6/6, infra #817 `81c3a28af67fbc195a29fbf403f09f92fc8198d1`. Dados seed, um turno por quadro, CPU implícita, Aliança coerente, entradas inválidas e operações pós-fim bloqueadas. 12 focais, 2.115/2.115 suíte, 120 ensaios, 6 Chromium/slots. Paridade 3.621/3.621 não promovida. P2 mantém tabuleiro e rejeita simulador de empresa como substituição. E273 autoridade de saldo/compra/rede e E274 física distintos.
+
+
+## Registro parcial E261 — Dominó luz (01/01/2027, 15h34 BRT)
+
+Reserva #816, FE #671 publicada `3ffec94d2197fd1cefa912703add7820f2b1ccc1`, CD53180271625 seis verdes. Feltro/Madeira distintos em 3D/2D, NordRender 4 níveis/auto, sombra contato e retorno WebGL sem alterar estado ou save. 2129/2129 local, seis pares de capturas e cinco perfis; paridade separada 3623/3623. [Provas](contexto/e261-domino-luz.md). Não conclui E261: FPS em três aparelhos físicos pendente.
+
+
+## Registro de execução E283 — Artilharia por turnos base (01/01/2027, 15h43 BRT)
+
+Reserva #823, diagnóstico #825 integrado `15d611867ac436ed149d563d6b019e2afac97e45`. P2 preserva jogo fictício de torres e reis, Campo/Deserto/Neve, solo 5 alvos/12 oportunidades. 360 estados, 27 partidas/replays, 8 Chromium/slots, 8 espelhos locais, três finais de motor. Débitos: viewport retrato pequeno, rótulo legado e direção visual, sem alterar regras. E284 melhorias locais, E289 rede e E290 prova física. [Provas](contexto/e283-torres-base.md).
+
+## Registro de execução E276 — Naval War (01/01/2027, 16h26 BRT)
+
+Reserva #821, FE #673 publicado 2b49b31, CD53181187159 seis jobs verdes; prova #826 integrada a26364e. P2 preservado. Seleção local, confirmação única, projeção explícita por vaga, host remoto sem slot/seed/plano e CSPRNG. 2137/2137, 90 partidas, 8 slots e 11 fixtures Chromium. Paridade 3629/3629 preservada separadamente. [Provas](contexto/e276-naval-jogo.md). E281 rede e E282 prova em aparelho físico não concluídas.
+
+## Registro parcial E269 — New Business (01/01/2027, 16h29 BRT)
+
+Reserva #822, FE #674 squash 328d012, CD53182121816 seis jobs verdes. Iluminação, sombras, contraste, perfis e retorno 2D; regras, preços, turnos e save preservados. [Registro parcial](contexto/e269-tycoon-luz.md). Prova física pendente; capturas anteriores indisponíveis no ambiente recriado, refazer antes do aceite final.
