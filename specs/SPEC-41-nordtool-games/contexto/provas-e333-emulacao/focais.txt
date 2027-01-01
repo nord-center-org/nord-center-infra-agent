@@ -1,0 +1,22 @@
+✔ 33 jogos, ids únicos, 1 a 8 jogadores (1.070594ms)
+✔ os 31 jogos públicos usam exclusivamente os nomes escolhidos, sem sufixo Nord-Edition (1.934915ms)
+✔ SPEC-37: os nomes antigos do lote liberado não voltam ao catálogo, à busca nem às novidades (22.095988ms)
+✔ filtros da Central: busca sem acento, jogadores, 2D/3D, favoritos e disponíveis primeiro (0.977777ms)
+✔ ativos dos jogos gerados por código, salvo atlas autoral pinado do Wilddraw (5.594136ms)
+✔ a biblioteca oculta apenas os dois títulos retirados da vitrine sem apagar seus IDs (0.487456ms)
+✔ a curadoria nunca recomenda um título ausente ou indisponível (0.242737ms)
+✔ todos os jogos da vitrine têm capa local presente no bundle (1.508909ms)
+✔ Wilddraw usa a capa nova e o selo Recomp sem mudar os nomes (0.394089ms)
+✔ nome oficial é o mesmo no catálogo e no título da partida (0.500726ms)
+✔ capas e selos usam versão derivada dos bytes distribuídos (4.745778ms)
+✔ inventário SNES compartilhado identifica motor e sala, mas condiciona Multitap ao cartucho (1.213044ms)
+✔ SNES restrito ao catálogo e ambiente com sala desligada não têm botão de jogo (0.282716ms)
+✔ PS2 local e catálogo usam a entrada existente sem anunciar coop ou portas não comprovadas (0.186885ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 198.018555

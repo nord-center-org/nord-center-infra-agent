@@ -1,0 +1,5 @@
+ℹ tests 2178
+ℹ pass 2178
+ℹ fail 0
+
+TSC app/node/lint: 0/0/0
