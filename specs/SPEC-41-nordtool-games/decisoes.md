@@ -282,3 +282,8 @@ Reserva #807, FE #669 publicada `73ae648036b932b9d23d81ebf9a84a0bdfb10f09`, CD53
 ## Registro parcial E261 — Dominó luz (01/01/2027, 15h34 BRT)
 
 Reserva #816, FE #671 publicada `3ffec94d2197fd1cefa912703add7820f2b1ccc1`, CD53180271625 seis verdes. Feltro/Madeira distintos em 3D/2D, NordRender 4 níveis/auto, sombra contato e retorno WebGL sem alterar estado ou save. 2129/2129 local, seis pares de capturas e cinco perfis; paridade separada 3623/3623. [Provas](contexto/e261-domino-luz.md). Não conclui E261: FPS em três aparelhos físicos pendente.
+
+
+## Registro de execução E283 — Artilharia por turnos base (01/01/2027, 15h43 BRT)
+
+Reserva #823, diagnóstico #825 integrado `15d611867ac436ed149d563d6b019e2afac97e45`. P2 preserva jogo fictício de torres e reis, Campo/Deserto/Neve, solo 5 alvos/12 oportunidades. 360 estados, 27 partidas/replays, 8 Chromium/slots, 8 espelhos locais, três finais de motor. Débitos: viewport retrato pequeno, rótulo legado e direção visual, sem alterar regras. E284 melhorias locais, E289 rede e E290 prova física. [Provas](contexto/e283-torres-base.md).

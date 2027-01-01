@@ -3,7 +3,7 @@
 Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (implementações e correções)", de 26/11/2026), com a situação e o progresso de cada uma. As SPEC-25 a SPEC-38 são propostas do [plano unificado](plano-unificado/README.md) (dezembro de 2026) e aguardam a aprovação do responsável; a SPEC-39 veio de um pedido de Nicolas em 27/12/2026, e as SPEC-40 (NordTool Desktop/Apk) e SPEC-41 (NordTool Games) são os dois planos que ele pediu para acompanhar aqui em 30/12/2026. O nome de cada spec mostra o progresso em porcentagem. Cada spec tem a sua pasta, com a ficha (`README.md`) e a spec (`spec.md`); quando começa, ganha também plano, decisões e contexto. As regras estão em [policies/specs.md](../policies/specs.md).
 
 <!-- resumo:inicio -->
-**Progresso geral:** 🟢 0 concluídas · 🟡 16 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 133 de 740 concluídas, 136 em andamento.
+**Progresso geral:** 🟢 0 concluídas · 🟡 16 em aberto · 🔴 24 bloqueadas · ⚪ 1 fora do plano. Etapas: 134 de 740 concluídas, 135 em andamento.
 <!-- resumo:fim -->
 
 | Sinal | Situação | Significa |
@@ -55,7 +55,7 @@ Painel de todas as specs do plano de evolução ("NordTool — Plano de specs (i
 | SPEC-38 | E-mail transacional · 33% | implementacao | P1 | item 14 (avisos de cobrança) | 🟡 Em aberto | ▰▰▰▱▱▱▱▱▱▱ 2/6 · 3 em andamento | [SPEC-38-email-transacional](SPEC-38-email-transacional/README.md) |
 | SPEC-39 | Gestão financeira pessoal automática · 81% | implementacao | P1 | não | 🟡 Em aberto | ▰▰▰▰▰▰▰▰▱▱ 13/16 · 3 em andamento | [SPEC-39-financeiro-pessoal-automatico](SPEC-39-financeiro-pessoal-automatico/README.md) |
 | SPEC-40 | NordTool Desktop/Apk: Web, Apk e Exe · 31% | implementacao | P2 | não | 🟡 Em aberto | ▰▰▰▱▱▱▱▱▱▱ 36/115 · 17 em andamento | [SPEC-40-nordtool-desktop](SPEC-40-nordtool-desktop/README.md) |
-| SPEC-41 | NordTool Games: plataforma e os 33 jogos · 16% | implementacao | P1 | não | 🟡 Em aberto | ▰▰▱▱▱▱▱▱▱▱ 58/353 · 74 em andamento | [SPEC-41-nordtool-games](SPEC-41-nordtool-games/README.md) |
+| SPEC-41 | NordTool Games: plataforma e os 33 jogos · 16% | implementacao | P1 | não | 🟡 Em aberto | ▰▰▱▱▱▱▱▱▱▱ 59/353 · 73 em andamento | [SPEC-41-nordtool-games](SPEC-41-nordtool-games/README.md) |
 
 ## Como começar uma spec
 
