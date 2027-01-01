@@ -59,7 +59,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | em-andamento | zzNICK | `feature-spec-40-e034-saude-pc` | — | 2027-01-01 |
 | E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | frontend | planejada | — | — | — | — |
 | E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | frontend | planejada | — | — | — | — |
-| E037 | Colar limpo ou formatado e atalhos de texto | frontend | planejada | — | — | — | — |
+| E037 | Colar limpo ou formatado e atalhos de texto | frontend | em-andamento | zzNICK | `feature-spec-40-e037-colar-limpo` | — | 2027-01-01 |
 | E038 | OCR de tela para o clipboard ou uma nota, sem internet | frontend | planejada | — | — | — | — |
 | E039 | Captura de região ou janela com anotação | frontend | concluida | zzNICK | `feature-spec-40-e039-captura-anotada` | [nord-tool-frontend#645](https://github.com/nord-center-org/nord-tool-frontend/pull/645) | 2027-01-01 |
 | E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | planejada | — | — | — | — |
