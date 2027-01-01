@@ -1,0 +1,10 @@
+2b49b31b2ed017cbb337cbe1f71a053ee023ccbf
+05224cf80eb0ed700c5e240f4687d8ffade601da
+d775c0b29e0e5b856fd7cc9a7baff485eb272893
+e87d797b7031b85042ed8b4bd1d326c87488ff1b
+100644 blob d775c0b29e0e5b856fd7cc9a7baff485eb272893	src/react-app/components/games/jogos/tycoon/CidadeTycoon.ts
+100644 blob e87d797b7031b85042ed8b4bd1d326c87488ff1b	src/react-app/components/games/jogos/tycoon/VisualTycoon.ts
+100644 blob 23fcd55c9e5dccaad1ce1cea682835f39f9d5cbc	src/react-app/components/games/jogos/tycoon/CidadeTycoon.ts
+100644 blob dc61f9d1aa4b46910ba37d6edda8584e1ebd651b	src/react-app/components/games/jogos/tycoon/VisualTycoon.ts
+Após: hashes CidadeTycoon/VisualTycoon/climaTycoon/MapaTycoon iguais a squash 328d012, conferidos pelo GitHub.
+Antes: cópias dos blobs 2b49b31, apenas import relativo VisualTycoon→qaCidadeAntes para coexistência no ensaio.

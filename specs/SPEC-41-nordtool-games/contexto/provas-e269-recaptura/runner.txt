@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('/tmp/e269-recap')
+with sync_playwright() as p:
+ for modo in ['tabuleiro','speed','alianca']:
+  for device,w,h,gpu in [('desktop',1024,640,True),('tablet',800,600,True),('mobile',390,844,False)]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader']+(['--use-gl=angle','--use-angle=swiftshader'] if gpu else ['--disable-webgl']))
+   try:
+    states=[];results=[]
+    pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5195') or r.request.url.startswith(('data:','blob:')) else r.abort())
+    for a in [1,0]:
+     pg.goto(f'http://127.0.0.1:5195/qa-e269.html?modo={modo}&a={a}&perfil=media',wait_until='domcontentloaded');pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert not pg.evaluate('window.qaErro||null')
+     pg.wait_for_timeout(100);pg.evaluate('qa.draw()');attrs=pg.evaluate('qa.attrs()');assert attrs['estadoIgual'] and attrs['visual']==('3d' if gpu else '2d') and attrs['lotes']=='40'
+     states.append(pg.evaluate('qa.state()'));fn=f'{modo}-{device}-{"antes" if a else "depois"}.jpg';pg.screenshot(path=str(out/fn),type='jpeg',quality=82);assert not errs
+     results.append(dict(a=a,attrs=attrs,sha=hashlib.sha256((out/fn).read_bytes()).hexdigest(),pageerrors=errs))
+     pg.evaluate('qa.destroy()')
+    assert states[0]==states[1];assert results[0]['sha']!=results[1]['sha']
+    print(json.dumps(dict(modo=modo,device=device,estado=hashlib.sha256(states[0].encode()).hexdigest(),pares=results),ensure_ascii=False),flush=True)
+   finally:b.close()
