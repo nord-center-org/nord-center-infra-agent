@@ -113,7 +113,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E088 | Acesso aos PCs do Nicolas sem ninguém do outro lado, só com aparelhos pareados, dois… | frontend | planejada | — | — | — | — |
 | E089 | Transferência de arquivos e chat dentro da sessão remota | frontend | planejada | — | — | — | — |
 | E090 | Clientes OpenVPN e WireGuard com perfis importados e painel do Tailscale | frontend | planejada | — | — | — | — |
-| E091 | Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação | frontend | planejada | — | — | — | — |
+| E091 | Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação | frontend | em-andamento | zzNICK | `feature-spec-40-e091-wifi` | — | 2027-01-01 |
 | E092 | Teste de rede com ping, velocidade, histórico e diagnóstico guiado | frontend | planejada | — | — | — | — |
 | E093 | Telefonia SIP embutida | frontend | planejada | — | — | — | — |
 | E094 | Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar | frontend | planejada | — | — | — | — |
