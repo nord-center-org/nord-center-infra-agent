@@ -24,4 +24,4 @@ maquina rush False 8 vagas, 3 resizes, teardown zero pageerror 82060 783d6d835d5
 maquina estado igual com/sem GPU e recuperação
 ```
 
-Candidato FE `d56ad7734a421e717dc7b7772b6f1375be375b9a`, 1908/1908 UTC, TSC -b e lint focais verdes; 5 blobs locais/remotos idênticos. Pendente CI/revisão/CD. Física/online e direções de arte não concluídas.
+Candidato FE `d56ad7734a421e717dc7b7772b6f1375be375b9a`, 1908/1908 UTC, TSC -b e lint focais verdes; 5 blobs locais/remotos idênticos. FE [#602](https://github.com/nord-center-org/nord-tool-frontend/pull/602) integrado em `2d554003ba3a53e548d28f955e553d856a95a91f`, revisão Codex exata sem apontamentos, Pipeline/limite/documentação verdes; [CD Railway 53086055524](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53086055524) seis jobs verdes. Cinco blobs integrados conferidos: `f402465a23a03b68ebef06ded986c347122a244f` ChefaoColossal, `df741fd0778c5dd76b99e096b24864ac5f0a4ced` motorChefao, `86fb6f521d22ba13e096bea8ac27a520b91139d2` chefao.test, `b32e188055b347127ca68e16b4b8e41d58d5b66a` chefao, `8f66def4a0085d69ef60b108e89bd7550f0e45ba` registroJogos. Física/online e direções de arte não concluídas.
