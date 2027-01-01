@@ -725,6 +725,8 @@ Colar limpo ou formatado e atalhos de texto.
 
 **Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, numa tela em Ferramentas → Colar limpo, que funciona no Exe, no Web e no Apk: colar um texto e copiá-lo limpo (sem espaços a mais, caracteres escondidos e espaço duro, com as linhas cortadas de PDF juntas ou tudo numa linha, aspas simples e maiúsculas ou minúsculas) ou com a formatação que veio, já filtrada; e atalhos de texto (;end vira o endereço guardado) que trocam no texto colado e copiam com um clique, guardados só neste aparelho. Parte 2, só no Exe: o atalho global para colar limpo em qualquer programa e a troca dos atalhos enquanto se digita, que pedem o `entrada` e ficam para depois, com cuidado para não ler o que se digita em campo de senha.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #652, mesclado (squash `67dbf89`) com CI e Codex verdes. Ferramentas → Colar limpo mostra o texto colado e como vai sair, com as opções de limpeza, Copiar limpo e Copiar formatado, e os atalhos de texto guardados só neste aparelho. A etapa segue em andamento até a parte 2.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E038 — OCR de tela para o clipboard ou uma nota, sem internet
