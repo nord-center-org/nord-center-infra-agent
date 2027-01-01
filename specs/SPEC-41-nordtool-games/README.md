@@ -147,7 +147,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E118 | Tank war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E119 | 1945 — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e119-1945-base` | [nord-center-infra-agent#611](https://github.com/nord-center-org/nord-center-infra-agent/pull/611) | 2026-12-31 |
 | E120 | 1945 — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e120-1945-jogabilidade` | [nord-tool-frontend#596](https://github.com/nord-center-org/nord-tool-frontend/pull/596), [nord-center-infra-agent#620](https://github.com/nord-center-org/nord-center-infra-agent/pull/620) | 2026-12-31 |
-| E121 | 1945 — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E121 | 1945 — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e121-1945-luz` | — | 2026-12-31 |
 | E122 | 1945 — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E123 | 1945 — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E124 | 1945 — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
