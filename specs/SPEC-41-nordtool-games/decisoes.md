@@ -154,3 +154,21 @@
 
 - **Resultado:** infra #611 integrado (3c88ad4), CI Specs/MCP e Codex exatos verdes. Ficha preservada e verificações 10/10 focais, 54/54 partidas determinísticas, 3/3 vistas WebGL simuladas, 9/9 resizes sem mudar estado.
 - **Escopo:** diagnóstico sem alteração de regra ou código executável; lacunas e direção de arte documentadas em [E119](contexto/e119-1945-base.md). Não afirma aprovação física ou conclusão das unidades seguintes.
+
+## Registro de execução E120 — 1945 jogabilidade (31/12/2026, 23h53 BRT)
+
+- **Resultado:** frontend #596 b4e7803 e infra #620 a49ed1c integrados, CI/Codex e CD Railway 53077660395 verdes. Identidade segura e combo sem mudança de regras; 16/16 focais, 1892/1892 suíte, partidas completas e replay determinístico.
+- **Escopo:** P2 preserva Develop, divergências como propostas e provas em [E120](contexto/e120-1945-jogabilidade.md). Não afirma aceite físico, rede ou arte das próximas unidades.
+
+## Registro de execução E128 — Last Horde base e direção (31/12/2026, 23h56 BRT)
+
+- **Resultado:** infra #619 1e26fb5 integrado, CI/Codex verdes. 11/11 focais, 36 ensaios delimitados, 3/3 vistas FPS/mapa e 9/9 redimensionamentos com estado idêntico.
+- **Escopo:** diagnóstico sem alteração de regras; diferença de inicialização com/sem WebGL reproduzida, demais lacunas e direção artística em [E128](contexto/e128-horda-base.md). Não declara FPS físico ou rede concluídos.
+
+## Registro de execução E136 — Pixel Shot base e direção (01/01/2027, 00h23 BRT)
+
+Reserva #625 integrada, diagnóstico #627 `fd603bcc330ecffb2325099ac8bb47cfb988c4d1` com CI/revisão verdes. Preservar os quatro modos FPS, três mapas, velocidade arcade, slide/bunny hop e oito vagas. Base Develop sem executáveis alterados; 36/36 ensaios, replay determinístico, 9 instâncias Chromium, 27 resizes de estado idêntico. Ficha e provas [E136](contexto/e136-fps-base.md) congelam lacunas reais (sem WebGL, mapa/arte, leitura da câmera e rede), que devem ser tratadas nas unidades seguintes; não equivalem à prova física/online.
+
+## Registro de execução E129 — Last Horde jogabilidade (01/01/2027, 00h27 BRT)
+
+Reserva #624, FE #599 integrado `24df7ac0f10f7694f0fede402ce84a7249a2067e`, CD 53081279126 seis jobs verdes; provas infra #630 `d74164a3a0c72f1e41f8aafd898cea199c8db542`. Contrato FPS independe da GPU; suprimentos/HUD/nomes no mesmo mapa, 240 ticks ativos e 120 neutros iguais com/sem GPU, teto 26, revive 8 vagas, quatro portas fixas, nenhum uso de câmera do aparelho. P2 preserva quatro modos e todas as regras; divergências da ficha documentadas [E129](contexto/e129-horda-jogabilidade.md). Unidades de arte/câmera, rede e prova física continuam separadas.

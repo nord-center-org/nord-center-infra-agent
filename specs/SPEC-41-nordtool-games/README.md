@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 6%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 7%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -146,31 +146,31 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E117 | Tank war — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E118 | Tank war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E119 | 1945 — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e119-1945-base` | [nord-center-infra-agent#611](https://github.com/nord-center-org/nord-center-infra-agent/pull/611) | 2026-12-31 |
-| E120 | 1945 — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e120-1945-jogabilidade` | — | 2026-12-31 |
-| E121 | 1945 — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E120 | 1945 — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e120-1945-jogabilidade` | [nord-tool-frontend#596](https://github.com/nord-center-org/nord-tool-frontend/pull/596), [nord-center-infra-agent#620](https://github.com/nord-center-org/nord-center-infra-agent/pull/620) | 2026-12-31 |
+| E121 | 1945 — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e121-1945-luz` | — | 2026-12-31 |
 | E122 | 1945 — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E123 | 1945 — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E124 | 1945 — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E125 | 1945 — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E126 | 1945 — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E127 | Fechar lote 1 | frontend | planejada | — | — | — | — |
-| E128 | Call of zombie (Last Horde) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
-| E129 | Call of zombie (Last Horde) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
-| E130 | Call of zombie (Last Horde) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E128 | Call of zombie (Last Horde) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e128-horda-base` | [nord-center-infra-agent#619](https://github.com/nord-center-org/nord-center-infra-agent/pull/619) | 2026-12-31 |
+| E129 | Call of zombie (Last Horde) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e129-horda-jogabilidade` | [nord-tool-frontend#599](https://github.com/nord-center-org/nord-tool-frontend/pull/599), [nord-center-infra-agent#630](https://github.com/nord-center-org/nord-center-infra-agent/pull/630) | 2027-01-01 |
+| E130 | Call of zombie (Last Horde) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e130-horda-luz` | — | 2027-01-01 |
 | E131 | Call of zombie (Last Horde) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E132 | Call of zombie (Last Horde) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E133 | Call of zombie (Last Horde) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E134 | Call of zombie (Last Horde) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E135 | Call of zombie (Last Horde) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E136 | Krunker (Pixel Shot) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
-| E137 | Krunker (Pixel Shot) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E136 | Krunker (Pixel Shot) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e136-fps-base` | [nord-center-infra-agent#627](https://github.com/nord-center-org/nord-center-infra-agent/pull/627) | 2027-01-01 |
+| E137 | Krunker (Pixel Shot) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e137-fps-jogabilidade` | — | 2027-01-01 |
 | E138 | Krunker (Pixel Shot) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E139 | Krunker (Pixel Shot) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E140 | Krunker (Pixel Shot) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E141 | Krunker (Pixel Shot) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E142 | Krunker (Pixel Shot) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E143 | Krunker (Pixel Shot) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E144 | Big Boss (Great Colossus) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E144 | Big Boss (Great Colossus) — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e144-colossus-base` | — | 2027-01-01 |
 | E145 | Big Boss (Great Colossus) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E146 | Big Boss (Great Colossus) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E147 | Big Boss (Great Colossus) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
