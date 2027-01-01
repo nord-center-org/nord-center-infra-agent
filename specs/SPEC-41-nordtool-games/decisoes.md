@@ -303,3 +303,7 @@ Reserva #833; prova #835 squash cdd47d3. Preservados Sprint 40, Maratona 50, Ver
 ## Recaptura E269 (01/01/2027, 16h35 BRT)
 
 Recuperada evidência visual com novo ensaio: 9 pares/18 capturas, semente 93, 40 lotes e estado idêntico; 3 modos, desktop/tablet WebGL e mobile 2D simulados. [Prova](contexto/e269-tycoon-luz.md). Ainda não conclui a etapa: FPS físico pendente.
+
+## Registro de execução E299 — Quebra-blocos (01/01/2027, 17h25 BRT)
+
+Reserva #842, diagnóstico #843 `d5bd29ee20c1afba47b4ebe476e6a94acaee8854`. Seis blobs idênticos à candidata isolada, sem alterar regras P2. 36 partidas naturais/replays, 160.286 passos, 45 quadros privados, 8 Chromium e quatro finais no motor. Copa encerra antes de 120 s, bônus Muralha assimétrico e quadro antigo aceita regressão; E300 e E305 tratam separadamente. [Provas](contexto/e299-arkanoid-base.md).
