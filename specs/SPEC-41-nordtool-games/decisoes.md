@@ -295,3 +295,7 @@ Reserva #821, FE #673 publicado 2b49b31, CD53181187159 seis jobs verdes; prova #
 ## Registro parcial E269 — New Business (01/01/2027, 16h29 BRT)
 
 Reserva #822, FE #674 squash 328d012, CD53182121816 seis jobs verdes. Iluminação, sombras, contraste, perfis e retorno 2D; regras, preços, turnos e save preservados. [Registro parcial](contexto/e269-tycoon-luz.md). Prova física pendente; capturas anteriores indisponíveis no ambiente recriado, refazer antes do aceite final.
+
+## Registro de execução E291 — Puzzle de encaixe (01/01/2027, 16h32 BRT)
+
+Reserva #833; prova #835 squash cdd47d3. Preservados Sprint 40, Maratona 50, Versus e as 8 vagas. 360 estados, 27 partidas completas com slots/replay byte idênticos, 8 Chromium/slots/espelhos e três finais. [Diagnóstico e provas](contexto/e291-encaixe-base.md). E292 legibilidade/nome; E297 privacidade/remoto; E298 físico. Treino sem game over permanece proposta P2.
