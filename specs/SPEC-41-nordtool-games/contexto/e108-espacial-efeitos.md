@@ -18,3 +18,7 @@ Aceite depende de E104–E107, revisão/merge autorizado, Develop e validação 
 ## Recuperação controlada — 31/12 21h15 BRT
 
 E108 candidato 24ee4b9 será promovido após E107. Sintetizador original `d6950aa1815553abb45c5e20df6360cd2219ca5f` idêntico ao Develop, E107 e candidato integral #556. Cena e motor precisam coincidir com blobs finais E107 antes promoção. Preservar a lista atual de testes e acrescentar apenas `efeitosSpaceRun.test.ts` junto de `movimentoSpaceRun.test.ts`, fora dos conflitos antigos do pin. Repetir comparação git merge-file e suíte atual. A música/efeitos são originais procedurais, sem copiar áudio externo. Manter E108 parcial até dependências e aceite físico.
+
+## Publicação parcial — 31/12 21h38 BRT
+
+FE #580 head `3ab821275d0ab80196658933a5e7491e57c029d4`, 3/3 focais e 1853/1853 suite UTC atual. `git merge-file` base 73c8d93/Develop d31e738/pin #556: os mesmos três conflitos preexistentes, nova entrada de teste fora de conflito. Pipeline 53061725074, Documentação 53061725032, Limite 53061725062 e Codex verdes. Squash `d0ebeb9f8c15c529e17cf6da92aa80b2a765c8dc`; push Pipeline 53062350837 completo verde, CD Railway. Efeitos e SFX originais publicados; E108 ainda em andamento por dependências e aceite físico. Não contabilizar oficialmente como concluída.
