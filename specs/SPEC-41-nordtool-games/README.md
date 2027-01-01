@@ -237,7 +237,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E208 | Metal Slug (Stray Bullet) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E209 | Fechar lote 3 | frontend | planejada | — | — | — | — |
 | E210 | Dungeon Knight — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e210-dungeon-base` | [nord-center-infra-agent#704](https://github.com/nord-center-org/nord-center-infra-agent/pull/704) | 2027-01-01 |
-| E211 | Dungeon Knight — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E211 | Dungeon Knight — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e211-dungeon-jogo` | — | 2027-01-01 |
 | E212 | Dungeon Knight — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E213 | Dungeon Knight — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E214 | Dungeon Knight — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
