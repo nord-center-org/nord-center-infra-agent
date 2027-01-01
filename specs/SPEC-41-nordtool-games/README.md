@@ -246,7 +246,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E217 | Dungeon Knight — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E218 | Tower Defense — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e218-towerdefense-base` | [nord-center-infra-agent#714](https://github.com/nord-center-org/nord-center-infra-agent/pull/714) | 2027-01-01 |
 | E219 | Tower Defense — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e219-towerdefense-jogo` | [nord-tool-frontend#627](https://github.com/nord-center-org/nord-tool-frontend/pull/627), [nord-center-infra-agent#724](https://github.com/nord-center-org/nord-center-infra-agent/pull/724) | 2027-01-01 |
-| E220 | Tower Defense — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E220 | Tower Defense — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e220-towerdefense-luz` | — | 2027-01-01 |
 | E221 | Tower Defense — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E222 | Tower Defense — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E223 | Tower Defense — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
