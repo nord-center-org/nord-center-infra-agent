@@ -1,0 +1,35 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('/tmp/e195-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for curso,modo,n in [('gramado','partida',1),('society','copa',4),('praia','coop',8)]:
+  for profile,w,h in [('mobile',390,844),('desktop',1280,800)]:
+   std=[]
+   for gpu in [True,False]:
+    b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader'])
+    pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2 if profile=='mobile' else 1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    if gpu and n==8:
+     level='baixa' if profile=='mobile' else 'alta'
+     pg.add_init_script("""(()=>{let h=2166136261;const d=window.devicePixelRatio||1;for(const c of navigator.userAgent+'|'+Math.max(screen.width,screen.height)+'x'+Math.min(screen.width,screen.height)+'@'+d){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}localStorage.setItem('nordgames:qualidade:'+(h>>>0).toString(36),JSON.stringify({nivel:'LEVEL',manual:true}));})()""".replace('LEVEL',level))
+    if not gpu: pg.add_init_script('''(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...p){return t.startsWith("webgl")?null:f.call(this,t,...p)}})()''')
+    pg.goto(f'http://127.0.0.1:5198/qa-e195.html?curso={curso}&modo={modo}&n={n}');pg.wait_for_function('!!window.qa||!!window.qaErro',timeout=60000);assert pg.evaluate('window.qaErro||null') is None
+    init=pg.evaluate('qa.quadro()');pg.evaluate('qa.step(180);qa.draw()');state=pg.evaluate('qa.quadro()');a=pg.evaluate('qa.attrs()');assert a['visual']==('3d' if gpu else '2d'),a;std.append((init,state))
+    if gpu and n==8:assert a['qualidade']==level,a
+    assert a['atletas']==str(16 if modo=='coop' else max(2,n)),a
+    assert a['rotulos']==str(n) and a['fora']=='0' and a['sobreposicoes']=='0',a
+    assert not any(t.startswith('P') and t[1:].isdigit() for t in a['textos']) and not any('@' in t for t in a['textos']),a
+    assert a['pixels']<=1132000 and a['hud']<=2000000 and a['glError'] in (0,None),a
+    name=f'{curso}-{profile}-{"gpu" if gpu else "2d"}';pg.screenshot(path=str(out/f'{name}.png'));(out/f'{name}.json').write_text(init+'\n'+state)
+    for ww,hh in [(844,390),(700,700),(w,h)]:
+     pg.set_viewport_size({'width':ww,'height':hh});pg.evaluate('qa.resize()');assert pg.evaluate('qa.quadro()')==state
+    if gpu and n==8:
+     pg.set_viewport_size({'width':1920,'height':1080});pg.evaluate('qa.resize()');big=pg.evaluate('qa.attrs()');assert big['pixels']<=1132000 and big['hud']<=2000000,big;print('pixels cap',profile,big,flush=True);pg.set_viewport_size({'width':w,'height':h});pg.evaluate('qa.resize()')
+     pg.evaluate('qa.lose()');pg.wait_for_timeout(350);pg.evaluate('qa.draw()');lost=pg.evaluate('qa.attrs()');assert lost['visual']=='2d' and state==pg.evaluate('qa.quadro()')
+     pg.evaluate('qa.restore()');pg.wait_for_function("(()=>{qa.draw();return qa.attrs().visual==='3d'})()",timeout=20000);pg.evaluate('qa.draw()');restored=pg.evaluate('qa.attrs()');assert state==pg.evaluate('qa.quadro()');print('perda e retorno',profile,lost,restored,flush=True)
+    assert (out/f'{name}.json').read_bytes()==(Path('/tmp/e194-capturas')/f'{name}.json').read_bytes(),name
+    r=pg.evaluate('qa.reload()');assert r=={'ok':True,'igual':True},r
+    pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs
+    print(name,a,'180 ticks, 3 resizes, slot',r,hashlib.sha256((out/f'{name}.png').read_bytes()).hexdigest(),flush=True);b.close()
+   assert std[0]==std[1],(curso,profile)
+   print('estado GPU/2D idêntico',curso,profile,hashlib.sha256(std[0][1].encode()).hexdigest(),flush=True)

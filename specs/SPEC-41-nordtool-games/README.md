@@ -229,7 +229,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E200 | Fifa Street (Street Soccer) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E201 | Metal Slug (Stray Bullet) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e201-straybullet-base` | [nord-center-infra-agent#694](https://github.com/nord-center-org/nord-center-infra-agent/pull/694) | 2027-01-01 |
 | E202 | Metal Slug (Stray Bullet) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e202-straybullet-jogo` | [nord-tool-frontend#621](https://github.com/nord-center-org/nord-tool-frontend/pull/621), [nord-center-infra-agent#705](https://github.com/nord-center-org/nord-center-infra-agent/pull/705) | 2027-01-01 |
-| E203 | Metal Slug (Stray Bullet) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E203 | Metal Slug (Stray Bullet) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e203-straybullet-luz` | — | 2027-01-01 |
 | E204 | Metal Slug (Stray Bullet) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E205 | Metal Slug (Stray Bullet) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E206 | Metal Slug (Stray Bullet) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
@@ -244,7 +244,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E215 | Dungeon Knight — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E216 | Dungeon Knight — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E217 | Dungeon Knight — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E218 | Tower Defense — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E218 | Tower Defense — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e218-towerdefense-base` | [nord-center-infra-agent#714](https://github.com/nord-center-org/nord-center-infra-agent/pull/714) | 2027-01-01 |
 | E219 | Tower Defense — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E220 | Tower Defense — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E221 | Tower Defense — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |

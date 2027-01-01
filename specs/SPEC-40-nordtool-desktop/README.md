@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 18%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 19%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -114,7 +114,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E089 | Transferência de arquivos e chat dentro da sessão remota | frontend | planejada | — | — | — | — |
 | E090 | Clientes OpenVPN e WireGuard com perfis importados e painel do Tailscale | frontend | planejada | — | — | — | — |
 | E091 | Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação | frontend | concluida | zzNICK | `feature-spec-40-e091-wifi` | [nord-tool-frontend#613](https://github.com/nord-center-org/nord-tool-frontend/pull/613) | 2027-01-01 |
-| E092 | Teste de rede com ping, velocidade, histórico e diagnóstico guiado | frontend | em-andamento | zzNICK | `feature-spec-40-e092-teste-rede` | — | 2027-01-01 |
+| E092 | Teste de rede com ping, velocidade, histórico e diagnóstico guiado | frontend | concluida | zzNICK | `feature-spec-40-e092-teste-rede` | [nord-tool-frontend#620](https://github.com/nord-center-org/nord-tool-frontend/pull/620), [nord-tool-frontend#623](https://github.com/nord-center-org/nord-tool-frontend/pull/623) | 2027-01-01 |
 | E093 | Telefonia SIP embutida | frontend | planejada | — | — | — | — |
 | E094 | Cliente SQL para MySQL e PostgreSQL, com navegação e editor com autocompletar | frontend | planejada | — | — | — | — |
 | E095 | Importar e exportar CSV, diagrama de tabelas e usuários com prévia do SQL | frontend | planejada | — | — | — | — |
