@@ -2,7 +2,7 @@
 
 <!-- Gerado por scripts/specs/games-aceites.mjs a partir da ficha, plano, matriz e aceites-dados.json. Não editar à mão. -->
 
-**73/353 etapas concluídas** · 75 em andamento · 0 descartadas (353 cadastradas).
+**73/353 etapas concluídas** · 76 em andamento · 0 descartadas (353 cadastradas).
 
 A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livres são históricos e datados; o status atual vem da ficha. Evidência parcial não conta como etapa final; PR de reserva, teste simulado ou candidato local não é publicação. Dependências, critérios e rollback previsto não significam rollback executado. A [matriz E007](../../features/games/inventario-33-jogos.md) liga nomes aos IDs estáveis.
 
@@ -347,7 +347,7 @@ A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livr
 | E335 | PS2 | Fase 7 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: memory cards separados; teste com homebrew autorizado. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E336 | Ponte de inputs | Fase 7 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: Bluetooth com eixos e gatilhos reconhecidos. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E337 | Coop e online na emulação | Fase 7 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: sem suporte confiável, online marcado como incompatível. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
-| E338 | Aceite de emulação | Fase 7 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: matriz pública de compatibilidade. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
+| E338 | Aceite de emulação | Fase 7 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: matriz pública de compatibilidade. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E339 | Telemetria com consentimento | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: painel com números reais por jogo. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E340 | Peso e carga | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: rota quente até 2 s e fria até 8 s no aparelho real. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E341 | Teste de carga das salas | Fase 8 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: sem queda; custo por sala conhecido. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
