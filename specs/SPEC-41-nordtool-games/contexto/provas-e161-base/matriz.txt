@@ -1,0 +1,23 @@
+queda 1 7 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":1800,"vencedor":null,"evs":{"dash":0,"pulo":8,"caiu":73,"morte":1,"borda":0,"empurrao":0},"hash":"3d7185a82ea2"}
+queda 1 1945 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":2887,"vencedor":null,"evs":{"dash":0,"pulo":19,"caiu":124,"morte":1,"borda":0,"empurrao":0},"hash":"2ca04012370f"}
+queda 1 2026 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":2669,"vencedor":null,"evs":{"dash":0,"pulo":17,"caiu":104,"morte":1,"borda":0,"empurrao":0},"hash":"b6abad94df29"}
+queda 4 7 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":781,"vencedor":0,"evs":{"dash":4,"pulo":18,"caiu":106,"morte":3,"borda":0,"empurrao":2},"hash":"467f1bdbb788"}
+queda 4 1945 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":1003,"vencedor":0,"evs":{"dash":4,"pulo":35,"caiu":122,"morte":3,"borda":0,"empurrao":2},"hash":"ab6143598b03"}
+queda 4 2026 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":681,"vencedor":3,"evs":{"dash":4,"pulo":12,"caiu":92,"morte":3,"borda":0,"empurrao":2},"hash":"366718920793"}
+queda 8 7 {"atual":"queda","pisos":381,"camadas":3,"terminado":true,"ticks":1243,"vencedor":3,"evs":{"dash":14,"pulo":56,"caiu":242,"morte":7,"borda":0,"empurrao":7},"hash":"bad08007f09a"}
+queda 8 1945 {"atual":"queda","pisos":381,"camadas":3,"terminado":true,"ticks":1029,"vencedor":0,"evs":{"dash":15,"pulo":42,"caiu":199,"morte":7,"borda":0,"empurrao":4},"hash":"5f19b4500402"}
+queda 8 2026 {"atual":"queda","pisos":381,"camadas":3,"terminado":true,"ticks":793,"vencedor":1,"evs":{"dash":15,"pulo":29,"caiu":183,"morte":7,"borda":0,"empurrao":7},"hash":"6b3b7a2f6fe3"}
+sumo 1 7 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":1800,"vencedor":null,"evs":{"dash":0,"pulo":8,"caiu":73,"morte":1,"borda":0,"empurrao":0},"hash":"3d7185a82ea2"}
+sumo 1 1945 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":2887,"vencedor":null,"evs":{"dash":0,"pulo":19,"caiu":124,"morte":1,"borda":0,"empurrao":0},"hash":"2ca04012370f"}
+sumo 1 2026 {"atual":"queda","pisos":273,"camadas":3,"terminado":true,"ticks":2669,"vencedor":null,"evs":{"dash":0,"pulo":17,"caiu":104,"morte":1,"borda":0,"empurrao":0},"hash":"b6abad94df29"}
+sumo 4 7 {"atual":"sumo","pisos":127,"camadas":1,"terminado":true,"ticks":2117,"vencedor":2,"evs":{"dash":91,"pulo":0,"caiu":108,"morte":3,"borda":5,"empurrao":71},"hash":"101baa55a913"}
+sumo 4 1945 {"atual":"sumo","pisos":127,"camadas":1,"terminado":true,"ticks":2076,"vencedor":0,"evs":{"dash":87,"pulo":1,"caiu":108,"morte":3,"borda":4,"empurrao":72},"hash":"ff7e996b555c"}
+sumo 4 2026 {"atual":"sumo","pisos":127,"camadas":1,"terminado":true,"ticks":2058,"vencedor":2,"evs":{"dash":88,"pulo":0,"caiu":108,"morte":3,"borda":4,"empurrao":65},"hash":"7e7d189d9c41"}
+sumo 8 7 {"atual":"sumo","pisos":169,"camadas":1,"terminado":true,"ticks":3151,"vencedor":7,"evs":{"dash":247,"pulo":0,"caiu":162,"morte":7,"borda":6,"empurrao":201},"hash":"8838ce9636c2"}
+sumo 8 1945 {"atual":"sumo","pisos":169,"camadas":1,"terminado":true,"ticks":2796,"vencedor":6,"evs":{"dash":251,"pulo":0,"caiu":162,"morte":7,"borda":6,"empurrao":202},"hash":"90b033d92eb5"}
+sumo 8 2026 {"atual":"sumo","pisos":169,"camadas":1,"terminado":true,"ticks":2749,"vencedor":7,"evs":{"dash":232,"pulo":1,"caiu":162,"morte":7,"borda":6,"empurrao":183},"hash":"d3465eb8d8e1"}
+TOTAL {"total":18,"encerradas":18,"soloVitorias":0,"soloDerrotas":6,"dash":1052,"pulo":282,"caiu":2356,"mortes":66,"borda":31,"empurrao":818}
+replay1800 20e727955eb3bac3df6d3de2a72fd3f9955e836a52ae71c3782559f732b2e3a8
+slot RNG 240+240 01731e968f6b196a529a3ba08f0dc3263b4af8a28c2936eb9880444a502e3380 bytes 52945
+lacuna contato coincidente 0 diâmetro esperado 0.76
+empate simultâneo validado
