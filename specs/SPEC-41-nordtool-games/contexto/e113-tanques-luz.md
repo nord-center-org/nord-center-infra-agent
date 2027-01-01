@@ -28,3 +28,7 @@ fabrica 390 depois 61456 1a0ac7cce9e4f232fda99d7036522670f95616a81b2265e0a334fc6
 
 ## Pendente
 Revalidar sobre Develop atual depois de E099 e E005; revisão exata, CI e CD. Medir FPS e legibilidade em três dispositivos de referência físicos, sem confundir Chrome simulado com aceite físico. A etapa permanece em andamento.
+
+
+## Integração verificada
+Frontend #594 mesclado em Develop (`e928eb9cf51e21862736da43f82390f0e011cc34`), CI e Codex exatos verdes, pipeline de push [53076055119](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53076055119) com seis jobs concluídos, inclusive CD Railway. Árvore cumulativa pós E099, 1889/1889 suíte UTC, TSC, blobs idênticos, conflitos históricos do pin preservados. Entrega parcial: E113 não encerrada por FPS/legibilidade físicos pendentes.
