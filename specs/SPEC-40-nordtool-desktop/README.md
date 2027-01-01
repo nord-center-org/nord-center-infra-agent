@@ -62,7 +62,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E037 | Colar limpo ou formatado e atalhos de texto | frontend | em-andamento | zzNICK | `feature-spec-40-e037-colar-limpo` | — | 2027-01-01 |
 | E038 | OCR de tela para o clipboard ou uma nota, sem internet | frontend | planejada | — | — | — | — |
 | E039 | Captura de região ou janela com anotação | frontend | concluida | zzNICK | `feature-spec-40-e039-captura-anotada` | [nord-tool-frontend#645](https://github.com/nord-center-org/nord-tool-frontend/pull/645) | 2027-01-01 |
-| E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | planejada | — | — | — | — |
+| E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | em-andamento | zzNICK | `feature-spec-40-e040-historico-captura` | — | 2027-01-01 |
 | E041 | Gravação curta da tela em MP4 ou GIF | frontend | concluida | zzNICK | `feature-spec-40-e041-gravacao-tela` | [nord-tool-frontend#646](https://github.com/nord-center-org/nord-tool-frontend/pull/646) | 2027-01-01 |
 | E042 | Fixar janela no topo com atalho | frontend | concluida | zzNICK | `feature-spec-40-e042-fixar-topo` | [nord-tool-frontend#616](https://github.com/nord-center-org/nord-tool-frontend/pull/616) | 2027-01-01 |
 | E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | planejada | — | — | — | — |

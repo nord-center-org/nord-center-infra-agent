@@ -769,6 +769,8 @@ Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em duas partes, sobre a Captura anotada da E039. Parte 1: histórico das capturas guardado só no aparelho e separado por conta (as 30 últimas, com reabrir, apagar uma e apagar todas) e envio direto ao diário de obra de hoje da obra escolhida, com legenda e confirmação na tela, só para quem pode escrever no diário. Parte 2: captura com rolagem no Exe (janela que rola e vira uma imagem só) e envio a uma tarefa do NordTool.
+
 ## E041 — Gravação curta da tela em MP4 ou GIF
 
 Gravação curta da tela em MP4 ou GIF.
