@@ -909,6 +909,8 @@ Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DW
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, a tela Projetos e modelos procura nas pastas da pessoa (as mesmas da busca de arquivos da E017) os arquivos do AutoCAD, ZWCAD, Revit, SketchUp, ArchiCAD, Rhino e IFC e os modelos de cada programa, com os PDFs que estão ao lado. Ela junta tudo por pasta de projeto, marca a última revisão pelo nome e abre no programa ou na pasta pelo `arquivos_abrir` que já existe. O módulo novo `projetos` só lê (`arq.ler`). Parte 2: a prévia rápida de DWG, PDF e IFC dentro da tela, que depende do motor de DWG da E078 para o DWG. Como o módulo é novo no Exe, a etapa só fecha depois de uma rodada no PC do Nicolas.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #685, mesclado (squash `3bbb376`) com CI, o exe de teste e o Codex verdes. O módulo `projetos` (`projetos_listar`, `arq.ler`) fica registrado no ponte.json, no exe.toml e na capacidade. A tela Ferramentas > Projetos e modelos junta os arquivos por pasta, marca a última revisão e abre pelo `arquivos_abrir`. Falta a rodada no PC do Nicolas: abrir a tela e conferir que acha os desenhos das obras, que Abrir chama o programa certo e que Mostrar na pasta marca o arquivo. A prévia rápida (parte 2) depende da E078.
+
 ## E050 — Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo
 
 Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo.
