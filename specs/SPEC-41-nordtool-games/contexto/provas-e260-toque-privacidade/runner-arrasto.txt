@@ -1,0 +1,55 @@
+from playwright.sync_api import sync_playwright
+import json,math
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-webgl'])
+ pg=b.new_page(viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True,is_mobile=True)
+ errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+ pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5193') or r.request.url.startswith(('data:','blob:')) else r.abort())
+ cd=pg.context.new_cdp_session(pg)
+ def center(l):
+  x=l.bounding_box();return x['x']+x['width']/2,x['y']+x['height']/2
+ def drag(orig,alvo,cancel=False):
+  x,y=center(orig);xx,yy=center(alvo)
+  cd.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+  for k in range(1,5):
+   cd.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-8*k}]});pg.wait_for_timeout(12)
+  y-=32
+  for k in range(1,13):
+   t=k/12
+   cd.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x+(xx-x)*t,'y':y+(yy-y)*t}]})
+   pg.wait_for_timeout(8)
+  cd.send('Input.dispatchTouchEvent',{'type':'touchCancel' if cancel else 'touchEnd','touchPoints':[]})
+  pg.evaluate('qa.draw()')
+ try:
+  pg.goto('http://127.0.0.1:5193/qa-e260-v2.html?modo=duplas&n=4',wait_until='domcontentloaded')
+  pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None
+  pc=pg.evaluate('qa.primeira()');o=pg.get_by_role('button',name=f'Peça {pc["a"]} e {pc["b"]}',exact=True);a=pg.get_by_role('button',name='Jogar peça inicial',exact=True)
+  drag(o,a,True);assert pg.evaluate('qa.jogadas().length')==0
+  pg.evaluate("""()=>{window.evlog=[];for(const t of ['pointerdown','pointermove','pointerup','pointercancel','gotpointercapture','lostpointercapture']) document.addEventListener(t,e=>window.evlog.push({t,target:e.target?.outerHTML?.slice(0,140),x:e.clientX,y:e.clientY,b:e.button,primary:e.isPrimary}),true)}""")
+  drag(o,a)
+  if pg.evaluate('qa.jogadas().length')!=1: print(json.dumps(pg.evaluate('window.evlog'),ensure_ascii=False),flush=True)
+  assert pg.evaluate('qa.jogadas().length')==1
+  pg.evaluate('qa.fixture()');o=pg.get_by_role('button',name='Peça 2 e 6',exact=True);a=pg.get_by_role('button',name='Jogar na ponta esquerda (6)',exact=True)
+  drag(o,a)
+  assert pg.evaluate('qa.jogadas().at(-1).peca.id')=='2-6' and pg.evaluate('qa.jogadas().at(-1).ponta')=='esquerda'
+  pg.evaluate('qa.fixture()');o=pg.get_by_role('button',name='Peça 2 e 6',exact=True);a=pg.get_by_role('button',name='Jogar na ponta direita (3)',exact=True)
+  pg.evaluate("""()=>{window.evlog=[];for(const t of ['pointerdown','pointermove','pointerup','pointercancel','gotpointercapture','lostpointercapture']) document.addEventListener(t,e=>window.evlog.push({t,target:e.target?.outerHTML?.slice(0,140),x:e.clientX,y:e.clientY,b:e.button,primary:e.isPrimary}),true)}""")
+  drag(o,a)
+  if pg.evaluate('qa.jogadas().length')!=1: print(json.dumps(pg.evaluate('window.evlog'),ensure_ascii=False),flush=True)
+  assert pg.evaluate('qa.jogadas().length')==1
+  print(json.dumps({'touch':'arrasto abertura/encaixe esquerda, cancelamento e ponta inválida rejeitados','erro':errs},ensure_ascii=False),flush=True)
+  pg.evaluate('qa.destroy()');assert not errs
+ finally:b.close()
+ b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-webgl'])
+ pg=b.new_page(viewport={'width':390,'height':844})
+ pg.add_init_script('''(()=>{window.sorteios=0;const orig=crypto.getRandomValues.bind(crypto);Object.defineProperty(crypto,'getRandomValues',{value(a){window.sorteios++;return orig(a)}})})()''')
+ errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+ pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5193') else r.abort())
+ try:
+  pg.goto('http://127.0.0.1:5193/qa-e260-v2.html?modo=duplas&n=4&tv=1',wait_until='domcontentloaded')
+  pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None
+  pr=pg.evaluate('qa.priv()');assert pr['tv']==[0]*4 and pr['monte']==0 and all(v==[7 if i==j else 0 for j in range(4)] for i,v in enumerate(pr['vagas']))
+  s=pg.evaluate('window.sorteios');assert s>=54 and not pg.evaluate('qa.slotDisponivel()')
+  print(json.dumps({'remoteHost':'CSPRNG em montagem e início (54 trocas mínimas), projeção por vaga, slot bloqueado','sorteios':s,'tv':pr['tv'],'maos':pr['vagas'],'erro':errs},ensure_ascii=False),flush=True)
+  pg.evaluate('qa.destroy()');assert not errs
+ finally:b.close()
