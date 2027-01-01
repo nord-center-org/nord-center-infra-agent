@@ -1,0 +1,23 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib
+out=Path('/tmp/e317-proof')
+with sync_playwright() as p:
+ for modo,n,cenario in [('treino',1,'meiodia'),('duelo',2,'poente'),('torneio',4,'lua'),('torneio',8,'meiodia')]:
+  for device,w,h in [('desktop',1024,640),('mobile',390,844)]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--disable-webgl'])
+   try:
+    pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+    pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5194') or r.request.url.startswith(('data:','blob:')) else r.abort())
+    pg.goto(f'http://127.0.0.1:5194/qa-e317.html?modo={modo}&n={n}&cenario={cenario}',wait_until='domcontentloaded');pg.wait_for_function('window.qa||window.qaErro',timeout=30000)
+    assert pg.evaluate('window.qaErro||null') is None,pg.evaluate('window.qaErro')
+    pg.evaluate('qa.draw()');a=pg.evaluate('qa.attrs()');assert a['semCorte'],a
+    s=pg.evaluate('qa.slot()');assert s['ok'] and s['identico'] and s['replay'],s
+    e=pg.evaluate('qa.espelho()');assert e['igual'] and e['todos']==n and not e['slotDisponivel'] and e['inerte'],e; rs=pg.evaluate('qa.resize(280,500)'); assert rs['semCorte'] and rs['width']==272,rs
+    pg.evaluate('qa.draw()');fn=f'{modo}-{n}-{device}.jpg';pg.screenshot(path=str(out/fn),type='jpeg',quality=82)
+    final=pg.evaluate('qa.play()') if device=='mobile' else None
+    if final: assert final['terminou'] and final['fim'],final
+    pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0
+    assert not errs,errs
+    print(json.dumps(dict(modo=modo,n=n,device=device,cenario=cenario,attrs=a,slot=s,espelho=e,final=final,sha256=hashlib.sha256((out/fn).read_bytes()).hexdigest(),pageerrors=errs),ensure_ascii=False),flush=True)
+   finally:b.close()

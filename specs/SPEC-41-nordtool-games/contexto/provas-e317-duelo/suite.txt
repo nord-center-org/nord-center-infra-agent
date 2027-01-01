@@ -1,0 +1,15 @@
+✔ trivyignore exige justificativa e validade de até 30 dias (1365.874509ms)
+✔ uso errado sai com 2 (328.064671ms)
+ℹ tests 2165
+ℹ suites 3
+ℹ pass 2165
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77967.13101
+app=0
+node=0
+final-lint=0
+final-suite=0
+browser=0
