@@ -155,7 +155,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E126 | 1945 — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E127 | Fechar lote 1 | frontend | planejada | — | — | — | — |
 | E128 | Call of zombie (Last Horde) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e128-horda-base` | [nord-center-infra-agent#619](https://github.com/nord-center-org/nord-center-infra-agent/pull/619) | 2026-12-31 |
-| E129 | Call of zombie (Last Horde) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
+| E129 | Call of zombie (Last Horde) — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e129-horda-jogabilidade` | — | 2027-01-01 |
 | E130 | Call of zombie (Last Horde) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E131 | Call of zombie (Last Horde) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E132 | Call of zombie (Last Horde) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
