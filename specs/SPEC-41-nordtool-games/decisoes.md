@@ -277,3 +277,8 @@ Reserva #810, diagnóstico #814 integrado `ab43ae1197dba8ee6cd186ac36efd53381d39
 ## Registro de execução E268 — New Business jogabilidade (01/01/2027, 15h09 BRT)
 
 Reserva #807, FE #669 publicada `73ae648036b932b9d23d81ebf9a84a0bdfb10f09`, CD53176055775 6/6, infra #817 `81c3a28af67fbc195a29fbf403f09f92fc8198d1`. Dados seed, um turno por quadro, CPU implícita, Aliança coerente, entradas inválidas e operações pós-fim bloqueadas. 12 focais, 2.115/2.115 suíte, 120 ensaios, 6 Chromium/slots. Paridade 3.621/3.621 não promovida. P2 mantém tabuleiro e rejeita simulador de empresa como substituição. E273 autoridade de saldo/compra/rede e E274 física distintos.
+
+
+## Registro parcial E261 — Dominó luz (01/01/2027, 15h34 BRT)
+
+Reserva #816, FE #671 publicada `3ffec94d2197fd1cefa912703add7820f2b1ccc1`, CD53180271625 seis verdes. Feltro/Madeira distintos em 3D/2D, NordRender 4 níveis/auto, sombra contato e retorno WebGL sem alterar estado ou save. 2129/2129 local, seis pares de capturas e cinco perfis; paridade separada 3623/3623. [Provas](contexto/e261-domino-luz.md). Não conclui E261: FPS em três aparelhos físicos pendente.

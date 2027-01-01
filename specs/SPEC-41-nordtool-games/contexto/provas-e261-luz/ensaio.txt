@@ -1,0 +1,18 @@
+import {criarMotorDomino} from './src/react-app/components/games/jogos/domino/motorDomino';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {chaveAparelho} from './src/react-app/components/games/render/qualidadeNordRender';
+const q=new URLSearchParams(location.search),box=document.querySelector<HTMLDivElement>('#caixa')!, n=Number(q.get('n')||4),modo=(q.get('modo')||'duplas') as 'individual'|'duplas'|'rapido',tema=q.get('tema')||'feltro',qual=q.get('qual')||'media';
+const key=chaveAparelho(navigator.userAgent,screen.width,screen.height,window.devicePixelRatio||1);
+if(qual!=='auto')localStorage.setItem(key,JSON.stringify({nivel:qual,manual:true}));else localStorage.removeItem(key);
+const vagas=Array.from({length:n},(_,i)=>({nome:'Jogador QA '+(i+1),avatar:avatarDaVaga(i,null),bot:'dificil' as const}));
+const old=Date.now;Date.now=()=>93;
+try {
+const m=(criarMotorDomino as (...args:any[])=>ReturnType<typeof criarMotorDomino>)(box,vagas,modo,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}},tema);
+m.iniciarRodada();Date.now=old;
+for(let i=0;i<600;i++)m.passo([]);
+const draw=(n=1,dt=1/60)=>{for(let i=0;i<n;i++)m.desenhar(1,dt,'jogando',null)};
+const state=()=>JSON.stringify(m.slot!.salvar());
+const attrs=()=>{const c=box.querySelector<HTMLCanvasElement>('canvas[aria-label="Mesa de Dominó"]')!,gl=Array.from(box.querySelectorAll('canvas')).find(x=>x!==c);return{visual:c.dataset.visual,qualidade:c.dataset.qualidade,tema:c.dataset.tema,pixels:c.width*c.height,gpu:gl?{pixels:gl.width*gl.height,sombras:gl.dataset.sombras,pos:gl.dataset.pos}:null,escolha:localStorage.getItem(key)}};
+const contexto=()=>{const c=Array.from(box.querySelectorAll('canvas')).find(x=>x.getAttribute('aria-hidden')==='true');const gl=c?.getContext('webgl2');const ext=gl?.getExtension('WEBGL_lose_context');if(!ext)return false;ext.loseContext();setTimeout(()=>ext.restoreContext(),350);return true};
+draw(22);Object.assign(window,{qa:{draw,state,attrs,contexto,destroy:()=>m.destruir()}});
+}catch(e){Date.now=old;Object.assign(window,{qaErro:String(e)})}
