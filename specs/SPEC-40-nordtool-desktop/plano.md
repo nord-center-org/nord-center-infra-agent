@@ -909,6 +909,8 @@ Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DW
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, a tela Projetos e modelos procura nas pastas da pessoa (as mesmas da busca de arquivos da E017) os arquivos do AutoCAD, ZWCAD, Revit, SketchUp, ArchiCAD, Rhino e IFC e os modelos de cada programa, com os PDFs que estão ao lado. Ela junta tudo por pasta de projeto, marca a última revisão pelo nome e abre no programa ou na pasta pelo `arquivos_abrir` que já existe. O módulo novo `projetos` só lê (`arq.ler`). Parte 2: a prévia rápida de DWG, PDF e IFC dentro da tela, que depende do motor de DWG da E078 para o DWG. Como o módulo é novo no Exe, a etapa só fecha depois de uma rodada no PC do Nicolas.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #685, mesclado (squash `3bbb376`) com CI, o exe de teste e o Codex verdes. O módulo `projetos` (`projetos_listar`, `arq.ler`) fica registrado no ponte.json, no exe.toml e na capacidade. A tela Ferramentas > Projetos e modelos junta os arquivos por pasta, marca a última revisão e abre pelo `arquivos_abrir`. Falta a rodada no PC do Nicolas: abrir a tela e conferir que acha os desenhos das obras, que Abrir chama o programa certo e que Mostrar na pasta marca o arquivo. A prévia rápida (parte 2) depende da E078.
+
 ## E050 — Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo
 
 Launcher de contexto: buscar um programa ou projeto e abrir já no perfil certo.
@@ -1813,6 +1815,8 @@ Modo “só NordTool”: revisão do que já foi substituído, do que continua e
 2. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: a revisão em [contexto/so-nordtool.md](contexto/so-nordtool.md). Ela cruza cada programa do inventário da E015 com a etapa em que entra e a situação dessa etapa no registro: já tem no NordTool, em andamento, ainda externo ou fora. Cada programa vem com o porquê, e uma lista separada traz os que o Nicolas pode decidir aposentar. Parte 2: o painel no NordTool, com a mesma revisão e um botão para abrir o programa externo que continua. A etapa fecha depois do passo 2 (rodada do Nicolas).
 
 ## E114 — Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e…
 

@@ -1,6 +1,6 @@
-# E333 — Inventário real e entrada comum da emulação (candidato)
+# E333 — Inventário real e entrada comum da emulação
 
-Reserva [#872](https://github.com/nord-center-org/nord-center-infra-agent/pull/872), squash `1ef93ac88b5520862f698b0339497fc34a3dfc15`. FE candidato rebase `84ab1c6f0e67daf03ceb94f370e18ec23a5b24b6`, árvore `d40cb14eebcb51151524414beae555e7f803ef29`, base `670e6f26d658d55be95d372d7d708be1c0bbc5fb`. Não publicado ainda. Rebase preservou Projetos Desktop e Relíquias, manifesto regenerado e seis blobs funcionais iguais; 2187/2187 UTC no rebase, TSC/lint em validação.
+Reserva [#872](https://github.com/nord-center-org/nord-center-infra-agent/pull/872), squash `1ef93ac88b5520862f698b0339497fc34a3dfc15`. FE [#687](https://github.com/nord-center-org/nord-tool-frontend/pull/687), head rebase `84ab1c6f0e67daf03ceb94f370e18ec23a5b24b6`, árvore `d40cb14eebcb51151524414beae555e7f803ef29`, base `670e6f26d658d55be95d372d7d708be1c0bbc5fb`. Mesclado em Develop no squash `351779f02aa2a805c6815021210d0b2f9d32a629` com árvore idêntica, [pipeline CD 53207409901](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53207409901) 6/6 jobs verdes, Railway job 164770045127 concluído às 22:17:42 UTC de 01/01/2027. Rebase preservou Projetos Desktop e Relíquias, manifesto regenerado e seis blobs funcionais iguais; 2187/2187 UTC no rebase, TSC app/node/lint0.
 
 ## Inventário real (sem nova mídia)
 | Plataforma | Núcleo versionado e entrada | Capacidade que a interface anuncia |
