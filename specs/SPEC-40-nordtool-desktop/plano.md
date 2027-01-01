@@ -1173,6 +1173,8 @@ Exportar relatórios e planilhas em XLSX e PDF com acabamento.
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: um formato único para exportar tabelas, reaproveitado por qualquer tela. O PDF sai em A4 deitado com título, subtítulo e data de geração, cabeçalho repetido em cada página, linhas zebradas, números à direita no jeito brasileiro e "página x de y". A planilha sai com o título na primeira linha, filtro no cabeçalho, largura das colunas pelo conteúdo e formato de número, moeda, porcentagem e data. Entra primeiro no Painel de hardware (inventário) e no Catálogo de ISOs, ao lado do CSV que já existia. O Controle de chaves já tinha o seu PDF e a sua planilha e fica como está. Parte 2: levar o mesmo formato às outras telas que hoje só exportam CSV, uma a uma.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #654, mesclado (squash `f0468e5`) com CI e Codex verdes. O formato único de PDF e planilha está em `utils/tabelaExportar.ts` e `utils/tabelaXlsx.ts`, e o Painel de hardware e o Catálogo de ISOs já exportam em PDF e XLSX. A etapa segue em andamento até a parte 2.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E071 — Editor de imagem com camadas, para anotar foto de obra e fazer capas
