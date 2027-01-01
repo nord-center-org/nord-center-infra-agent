@@ -1137,6 +1137,8 @@ Visualizador de DOCX, XLSX e PPTX dentro do NordTool.
 
 **Plano da entrega (01/01, zzNICK):** pela P8, só visualizar e com bibliotecas de licença aberta que o NordTool já usa: mammoth (BSD-2) para o Word, SheetJS Community (Apache-2.0) para Excel, ODS e CSV, e JSZip (MIT) para abrir o PowerPoint. Uma tela em Ferramentas abre o arquivo escolhido no próprio aparelho, sem mandar para servidor nenhum, no Exe, no Web e no Apk: o Word aparece com a formatação limpa, a planilha aba por aba em tabela, e cada slide do PowerPoint com o texto na ordem. Arquivo antigo (.doc, .ppt), com senha ou quebrado mostra uma frase simples em vez de travar. Não há motor externo, então o teste de falha é o do arquivo estragado ou grande demais.
 
+**Entrega (01/01, zzNICK):** frontend #629, mesclado (squash `4522511`) com CI e Codex verdes. Tela em Ferramentas → Visualizador de Office (`/ferramentas/visualizador-office`), no Exe, no Web e no Apk, sem permissão nova da ponte, porque o arquivo vem do seletor da própria janela. O Word passa pelo mesmo filtro de HTML do Bloco de notas; a planilha mostra até 1000 linhas e 60 colunas por aba, com aviso; o PowerPoint mostra o texto de cada slide, sem imagens. Arquivos acima de 50 MB, antigos (.doc, .ppt), com senha ou quebrados mostram uma frase simples. O teste no navegador real segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E070 — Exportar relatórios e planilhas em XLSX e PDF com acabamento
