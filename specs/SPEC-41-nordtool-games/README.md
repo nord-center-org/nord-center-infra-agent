@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 5%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 6%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -145,7 +145,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E116 | Tank war — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E117 | Tank war — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E118 | Tank war — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E119 | 1945 — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e119-1945-base` | — | 2026-12-31 |
+| E119 | 1945 — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e119-1945-base` | [nord-center-infra-agent#611](https://github.com/nord-center-org/nord-center-infra-agent/pull/611) | 2026-12-31 |
 | E120 | 1945 — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E121 | 1945 — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E122 | 1945 — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
