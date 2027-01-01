@@ -1429,6 +1429,8 @@ Teste de rede com ping, velocidade, histórico e diagnóstico guiado.
 - **Parte 1, diagnóstico guiado e ping (Exe):** módulo `rede` da ponte só com `rede`. O Exe mede o ping (ICMP do próprio Windows, sem programa de fora) até o roteador, o servidor de DNS e um endereço público, confere se um nome resolve e diz em palavras simples onde a conexão para (Wi-Fi ou cabo, roteador, DNS ou internet). O histórico fica só no aparelho, no armazenamento local do app, com as últimas medições.
 - **Parte 2, velocidade:** depende de um servidor para baixar e subir dados. Pela recomendação da equipe (autorização do Nicolas de 2026-12-18 para decisões de dono): usar um endpoint público e gratuito de teste de velocidade, sem conta e sem custo, dizendo na tela qual serviço recebe o teste e só rodando quando a pessoa apertar o botão; nunca o servidor do NordTool, para não gerar custo de tráfego. O serviço escolhido entra no PR da parte 2, com o motivo.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #620. Módulo `rede` da ponte só com `rede` e comando `rede_diagnosticar`; tela em Ferramentas → Teste de rede. O ping vai ao roteador e ao DNS da placa ligada e a 1.1.1.1 (ou 8.8.8.8, se o primeiro não responder), e o tempo de resolver um nome mede o DNS. O diagnóstico não culpa o roteador que não responde ping quando a internet responde. Os últimos 20 testes ficam só no aparelho. A etapa segue em andamento até a parte 2 (velocidade). O teste num PC real segue pendente.
+
 ## E093 — Telefonia SIP embutida
 
 Telefonia SIP embutida.
