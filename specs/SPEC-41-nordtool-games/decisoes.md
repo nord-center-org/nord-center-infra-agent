@@ -208,3 +208,7 @@ Reserva #671, FE #612 integrado `b1eb00644d7cb42957a31661fb3b6af41560c41d`, CD 5
 ## Registro de execução E185 — Parkour base e direção (01/01/2027, 04h16 BRT)
 
 Reserva #679 e diagnóstico #681 integrado `de5230876a517d7828668c899d308499d810b13d`. Base lateral 2.5D e fallback 2D, corrida/Copa/coop, buffer8, coyote6, dash18, checkpoints; 54 naturais/replays, 6 focais, 6 pares Chromium em 1/4/8 vagas. NaN, HUD P1, cap e restauração GPU reproduzidos; discrepâncias da ficha preservadas P2. Cinco blobs idênticos à base/pin e nenhum código executável alterado. [Provas](contexto/e185-parkour-base.md). Rede/física e novas propostas separadas.
+
+## Registro de execução E193 — Street Soccer base e direção (01/01/2027, 04h31 BRT)
+
+Reserva #684 e diagnóstico #686 integrado `da41e7d85caea6717f3b359f044fcb42e998fd29`. P2 preserva Partida/Copa120s/Time Coop, goleiros IA, posse, chute e carrinho, gol de ouro. 54 naturais/replays, 7 focais, 6 pares Chromium GPU/2D. Goleiro do lado errado, NaN, spawn coincidente, nomes P1 e cap reproduzidos; 9 Copa ainda no ouro após180s simulados. Cinco blobs iguais Develop/pin; sem alteração executável. [Provas](contexto/e193-soccer-base.md). Rede e física separadas.
