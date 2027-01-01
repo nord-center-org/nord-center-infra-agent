@@ -1,0 +1,23 @@
+import {chaveAparelho} from "./src/react-app/components/games/render/qualidadeNordRender";
+import {criarMotorTruco} from "./src/react-app/components/games/jogos/truco/motorTruco";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import type {EstadoTruco} from "./src/react-app/utils/games/truco";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,modo=(q.get("modo")??"paulista") as "paulista"|"mineiro"|"rapido",n=Number(q.get("n")??8),tv=q.get("tv")==="1";
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas QA","Helena QA","Bento QA","Rodolfo QA","Clara QA","Tomás QA","Lívia QA","Gael QA"][i],avatar:avatarDaVaga(i,null),bot:tv?("dificil" as const):i===0?null:("dificil" as const),...(tv?{controle:i}:i===0?{}:{})}));
+const tema=q.get("tema")??"feltro",qual=q.get("qual")??"alta";
+localStorage.setItem(chaveAparelho(navigator.userAgent,screen.width,screen.height,devicePixelRatio||1),JSON.stringify({nivel:qual,manual:true}));
+const original=Date.now;Date.now=()=>93;
+try{
+ const privados:unknown[]=[];const m=criarMotorTruco(caixa,vagas,modo,{morte:()=>{},vibrarLocal:()=>{},privado:(i,d)=>privados.push({i,d})},tema);
+ m.iniciarRodada();Date.now=original;
+ const quadro=(i:number)=>m.quadro!(i) as EstadoTruco;
+ const priv=()=>({tv:quadro(-1).maos.map(m=>m.length),vagas:vagas.map((_,i)=>quadro(i).maos.map(m=>m.length)),privados});
+ const estado=()=>JSON.stringify(vagas.map((_,i)=>quadro(i)));
+ const draw=()=>m.desenhar(1,1/60,"jogando",null);
+ const play=()=>{let fim=null,passos=0,duplicadas=0,erro="",ultimo=quadro(-1);try{
+  for(;passos<10800&&!fim;passos++){fim=m.passo([]);const e=quadro(-1);if(e.vazas.some(v=>new Set(v.jogadas.map(j=>j.jogador)).size<v.jogadas.length))duplicadas++;ultimo=e;}
+ }catch(e){erro=String(e)}
+ draw();return{fim,passos,duplicadas,erro,placar:ultimo.placar,vencedor:ultimo.vencedor,variante:ultimo.variante,alvo:ultimo.alvo};};
+ const attrs=()=>{const c=caixa.querySelector<HTMLCanvasElement>('canvas[aria-label="Mesa de Truco"]')!;return{visual:c.dataset.visual,vagas:c.dataset.vagas,pixels:c.width*c.height,clima:c.dataset.clima,qualidade:c.dataset.qualidade,pos:c.dataset.pos,gl:[...caixa.querySelectorAll("canvas")].find(x=>x!==c)?.width??0};};
+ draw();Object.assign(window,{qa:{draw,play,priv,attrs,estado,resize:()=>{m.redimensionar();draw()},destroy:()=>m.destruir()}});
+}catch(e){Date.now=original;Object.assign(window,{qaErro:String(e)})}

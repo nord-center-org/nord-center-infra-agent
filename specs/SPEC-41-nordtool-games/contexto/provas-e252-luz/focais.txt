@@ -1,0 +1,21 @@
+✔ ambas mesas do catálogo têm iluminação própria e cenário legado é seguro (1.219813ms)
+✔ perfis limitam os buffers nos dois formatos sem remover cartas (0.465204ms)
+✔ o baralho tem 40 cartas únicas (2.079287ms)
+✔ vira determina a próxima manilha e volta de 3 para 4 (0.352559ms)
+✔ manilhas paulistas vencem cartas comuns e desempate usa naipe (0.268064ms)
+✔ manilhas fixas mineiras têm força superior (0.22477ms)
+✔ seed repete distribuição e forma duplas cruzadas (1.887786ms)
+✔ ação fora da vez não altera estado (1.951389ms)
+✔ jogar remove uma carta, avança a vez e preserva o estado anterior (0.40187ms)
+✔ pedido de Truco pode ser aceito ou corrido pelo valor previamente aceito (0.237429ms)
+✔ Truco Mineiro parte de dois tentos e sobe para quatro (0.304287ms)
+✔ aposta aceita vira o novo valor mínimo da mão (0.502539ms)
+✔ terceira vaza aceita cartas dos jogadores restantes e a partida chega ao alvo (13.58174ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.832237

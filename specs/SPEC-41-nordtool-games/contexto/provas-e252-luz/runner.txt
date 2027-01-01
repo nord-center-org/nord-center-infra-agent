@@ -1,0 +1,26 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,hashlib,sys
+etapa=sys.argv[1]; out=Path('/tmp/e252-capturas');out.mkdir(exist_ok=True)
+with sync_playwright() as p:
+ for tema,modo,n in [('feltro','paulista',8),('noite','mineiro',8)]:
+  for profile,w,h,tv in [('desktop',844,480,False),('mobile',390,844,True)]:
+   visual='3d' if not tv else '2d';args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader']+(['--use-gl=angle','--use-angle=swiftshader'] if visual=='3d' else ['--disable-webgl'])
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=args)
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2);errs=[];gl=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:gl.append(m.text) if 'GL_INVALID' in m.text else None)
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5193') or r.request.url.startswith(('data:','blob:')) else r.abort())
+   try:
+    pg.goto(f'http://127.0.0.1:5193/qa-e252.html?modo={modo}&n={n}&tv={int(tv)}&tema={tema}',wait_until='domcontentloaded')
+    pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None
+    pg.wait_for_timeout(100);pg.evaluate('qa.draw()')
+    pr=pg.evaluate('qa.priv()');assert pr['tv']==[0]*n;assert all(v==[3 if i==j else 0 for j in range(n)] for i,v in enumerate(pr['vagas']))
+    a=pg.evaluate('qa.attrs()');assert a['visual']==visual
+    name=f'{etapa}-{tema}-{profile}-{visual}';pg.screenshot(path=str(out/f'{name}.jpg'),type='jpeg',quality=85)
+    state=hashlib.sha256(pg.evaluate('qa.estado()').encode()).hexdigest()
+    result=pg.evaluate('qa.play()') if tv else None
+    if tv:
+     after=pg.evaluate('qa.priv()');assert after['tv']==[0]*n
+     assert all(all(k==0 or i==j for j,k in enumerate(v)) for i,v in enumerate(after['vagas']))
+    print(json.dumps({'name':name,'attrs':a,'state':state,'play':result,'image':hashlib.sha256((out/f'{name}.jpg').read_bytes()).hexdigest(),'pageerrors':errs,'gl':gl},ensure_ascii=False),flush=True)
+    pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs and not gl,(errs,gl)
+   finally:b.close()
