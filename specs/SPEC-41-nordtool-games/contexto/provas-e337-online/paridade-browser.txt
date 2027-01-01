@@ -1,0 +1,8 @@
+{"device": "desktop", "case": "snes", "routes": [], "errors": []}
+{"device": "desktop", "case": "local-ps2", "routes": ["http://127.0.0.1:5200/games-player/ps2/index.html?jogo=44444444-4444-4444-4444-444444444444"], "errors": []}
+{"device": "desktop", "case": "recentes", "routes": [], "errors": []}
+{"device": "desktop", "case": "online", "routes": [], "errors": []}
+{"device": "mobile", "case": "snes", "routes": [], "errors": []}
+{"device": "mobile", "case": "local-ps2", "routes": ["http://127.0.0.1:5200/games-player/ps2/index.html?jogo=44444444-4444-4444-4444-444444444444"], "errors": []}
+{"device": "mobile", "case": "recentes", "routes": [], "errors": []}
+{"device": "mobile", "case": "online", "routes": [], "errors": []}

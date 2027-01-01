@@ -1,0 +1,2 @@
+{"device": "desktop", "flag": "false", "calls": ["listar-ps2", "listar-snes"], "pageerrors": []}
+{"device": "mobile", "flag": "false", "calls": ["listar-ps2", "listar-snes"], "pageerrors": []}
