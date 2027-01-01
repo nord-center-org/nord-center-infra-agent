@@ -138,3 +138,8 @@
 
 - **Resultado:** E018 integrada pelo frontend #575 (20bd617), CI/revisão e CD Railway 53058350171 verdes. Revalidação 13/13 no merge comprova o critério: colisão e navegação numéricas independem do aspecto visual; entradas degeneradas e raios fora do orçamento são recusados.
 - **Escopo:** kit comum, não remodelagem completa dos 33 jogos nem FPS físico; não altera dados/saves. Provas em [E018](contexto/e018-terreno.md).
+
+## Registro de execução E036 — save local e retomada (31/12/2026, 21h43 BRT)
+
+- **Resultado:** FE #581 e2651d8, CI/revisão e CD Railway 53063213272 verdes. Motor real Bombardeio + IndexedDB QA comprovou fechar/reabrir/recarregar, offline e isolamento por conta, rejeição da corrupção e restauração tardia.
+- **Escopo:** save local versionado, não sincronização entre aparelhos; sem dados reais. Provas em [E036](contexto/e036-slots.md).
