@@ -1433,6 +1433,8 @@ Teste de rede com ping, velocidade, histórico e diagnóstico guiado.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #620. Módulo `rede` da ponte só com `rede` e comando `rede_diagnosticar`; tela em Ferramentas → Teste de rede. O ping vai ao roteador e ao DNS da placa ligada e a 1.1.1.1 (ou 8.8.8.8, se o primeiro não responder), e o tempo de resolver um nome mede o DNS. O diagnóstico não culpa o roteador que não responde ping quando a internet responde. Os últimos 20 testes ficam só no aparelho. A etapa segue em andamento até a parte 2 (velocidade). O teste num PC real segue pendente.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #623. A velocidade de download e upload usa o teste gratuito da Cloudflare (`speed.cloudflare.com`), sem conta e sem custo: é o serviço público mais usado para isso, aceita chamadas do navegador e não depende de chave. Nunca passa pelo servidor do NordTool. O teste baixa e envia cerca de 17 MB, só roda no botão e a tela diz qual serviço recebe o tráfego. Funciona no Web, no Apk e no Exe.
+
 ## E093 — Telefonia SIP embutida
 
 Telefonia SIP embutida.

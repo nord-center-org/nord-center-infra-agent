@@ -1,0 +1,5 @@
+100644 blob 2e1ffac2c5c50c0bc707e715901a1ba4cf8e2a12	src/react-app/components/games/jogos/defesa/CenaTowerDefense.ts
+100644 blob 4d8647b44acce839236d1688357c0504849e1f39	src/react-app/components/games/jogos/defesa/DefesaBase.tsx
+100644 blob fe7c6e143ea6b61d74470f7fa41d7e58cbc2de24	src/react-app/components/games/jogos/defesa/motorDefesa.ts
+100644 blob 15b36a56f749f5298340bba147ee7beed7af3047	src/react-app/utils/games/defesa.test.ts
+100644 blob de03bc4885d7194e59bbf9d751d676b47a92918b	src/react-app/utils/games/defesa.ts
