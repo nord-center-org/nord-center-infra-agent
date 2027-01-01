@@ -1,0 +1,16 @@
+100644 blob 3fc342bf8610fc9a409dad578e886a7873fe6b69	src/react-app/components/games/jogos/arkanoid/ArkanoidDuel.tsx
+100644 blob 8e888107dff99f038ec172f1c7f4267c23b0f57f	src/react-app/components/games/jogos/arkanoid/CenaArkanoid.ts
+100644 blob aa83b90e766029df5ecb2f49ecaa6111d07a9151	src/react-app/components/games/jogos/arkanoid/motorArkanoid.ts
+100644 blob 82659a739b98810377c8cfd7e3901360e2d1d3b8	src/react-app/utils/games/arkanoid.test.ts
+100644 blob 82cf53fd54ceb56a37524ec2d337301e434367c6	src/react-app/utils/games/arkanoid.ts
+100644 blob c8d61bbd3bbb7a711040bedd2b47b45dc7b3c920	src/react-app/utils/games/visaoArk.ts
+100644 blob 3fc342bf8610fc9a409dad578e886a7873fe6b69	src/react-app/components/games/jogos/arkanoid/ArkanoidDuel.tsx
+100644 blob 8e888107dff99f038ec172f1c7f4267c23b0f57f	src/react-app/components/games/jogos/arkanoid/CenaArkanoid.ts
+100644 blob aa83b90e766029df5ecb2f49ecaa6111d07a9151	src/react-app/components/games/jogos/arkanoid/motorArkanoid.ts
+100644 blob 82659a739b98810377c8cfd7e3901360e2d1d3b8	src/react-app/utils/games/arkanoid.test.ts
+100644 blob 82cf53fd54ceb56a37524ec2d337301e434367c6	src/react-app/utils/games/arkanoid.ts
+100644 blob c8d61bbd3bbb7a711040bedd2b47b45dc7b3c920	src/react-app/utils/games/visaoArk.ts
+52f0dab1c4fd0ab9db58220c12438bc0d88083c9
+59bc197128c023de77b8bc10b26ba255faf5cd7c
+c7bc613dadb591a0380932d3f18933ba50054c15
+7907d9cc83dd696e8db2d5f21864930be4ca70fa
