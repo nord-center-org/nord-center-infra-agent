@@ -1,0 +1,17 @@
+from playwright.sync_api import sync_playwright
+import json
+with sync_playwright() as p:
+ for modo,n in [('individual',2),('duplas',4),('rapido',8)]:
+  for w,h,gpu in [(844,480,True),(390,844,False)]:
+   b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader']+(['--use-gl=angle','--use-angle=swiftshader'] if gpu else ['--disable-webgl']))
+   pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5193') or r.request.url.startswith(('data:','blob:')) else r.abort())
+   try:
+    pg.goto(f'http://127.0.0.1:5193/qa-e260-slot.html?modo={modo}&n={n}&bots=1',wait_until='domcontentloaded')
+    pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None
+    a=pg.evaluate('qa.attrs()');assert a['visual']==('3d' if gpu else '2d')
+    r=pg.evaluate('qa.slotTeste()')
+    assert all(r[k] for k in ['voltou','identico','replay','outroVoltou','outroReplay','rejeitouSemAlterar']),r
+    print(json.dumps({'modo':modo,'vagas':n,'visual':a['visual'],'slot':r,'pageerrors':errs},ensure_ascii=False),flush=True)
+    pg.evaluate('qa.destroy()');assert not errs and pg.locator('#caixa canvas').count()==0
+   finally:b.close()
