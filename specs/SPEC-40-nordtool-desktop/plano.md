@@ -1407,6 +1407,8 @@ Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação.
 
 **Entrega (01/01, zzNICK):** frontend #613. Módulo `wifi` da ponte só com `sistema.ler` e comando `wifi_ler`; tela em Ferramentas → Analisador de Wi-Fi. No Windows 11 24H2 o Wi-Fi pede a permissão de localização; sem ela, a tela diz onde ligar. A sugestão de trocar de canal só aparece com diferença clara.
 
+**Revisão (01/01, zzNICK):** depois da revisão cruzada do Bento, só o ponto com o BSSID da conexão atual aparece conectado, e a segurança é afirmada apenas no ponto aberto e no conectado (pelos atributos da conexão). Os outros pontos mostram "(estimada pelo nome)" ou "Protegida, não confirmada". Busca negada pelo Windows vira aviso de que a lista é a última. O teste com uma placa Wi-Fi real segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E092 — Teste de rede com ping, velocidade, histórico e diagnóstico guiado
