@@ -137,4 +137,4 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E112 | Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | frontend | planejada | — | — | — | — |
 | E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | frontend | planejada | — | — | — | — |
 | E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | frontend (Apk) | planejada | — | — | — | — |
-| E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | frontend | planejada | — | — | — | — |
+| E115 | Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e… | frontend | em-andamento | zzNICK | `feature-spec-40-e115-offline` | — | 2027-01-01 |
