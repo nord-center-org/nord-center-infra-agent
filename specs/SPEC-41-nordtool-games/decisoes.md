@@ -204,3 +204,7 @@ Reserva #659, FE #607 integrado `278c4fe58c59a4484c97c71bf844a69ddde7cf5c`, CD 5
 ## Registro de execução E178 — Hot Potato jogabilidade (01/01/2027, 03h55 BRT)
 
 Reserva #671, FE #612 integrado `b1eb00644d7cb42957a31661fb3b6af41560c41d`, CD 53102722256 seis verdes e provas infra #675 `ad928842923f096ae4aa5cef89679a9574a34951`. P2 preserva Pega-Pega/Copa90s e contato; HUD/nomes e estado de pavio/nova batata, entrada inválida, restauração WebGL e slot corrigidos. 19 focais, 1930 suíte, 27 naturais/replays iguais, seis pares Chromium, 36 resizes e 12 slots. Sem atribuir aceite de rede, física, arte ou câmera E179–184. [Provas](contexto/e178-hotpotato-jogo.md).
+
+## Registro de execução E185 — Parkour base e direção (01/01/2027, 04h16 BRT)
+
+Reserva #679 e diagnóstico #681 integrado `de5230876a517d7828668c899d308499d810b13d`. Base lateral 2.5D e fallback 2D, corrida/Copa/coop, buffer8, coyote6, dash18, checkpoints; 54 naturais/replays, 6 focais, 6 pares Chromium em 1/4/8 vagas. NaN, HUD P1, cap e restauração GPU reproduzidos; discrepâncias da ficha preservadas P2. Cinco blobs idênticos à base/pin e nenhum código executável alterado. [Provas](contexto/e185-parkour-base.md). Rede/física e novas propostas separadas.
