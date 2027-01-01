@@ -1,0 +1,56 @@
+golem coop 1 94 5890 vitória dano 260 fases 1/2/3 chefes golem
+golem coop 2 95 3692 vitória dano 377 fases 1/2/3 chefes golem
+golem coop 4 97 3089 vitória dano 611 fases 1/2/3 chefes golem
+golem coop 8 101 2512 vitória dano 1079 fases 1/2/3 chefes golem
+golem competitivo 1 94 5890 vitória dano 260 fases 1/2/3 chefes golem
+golem competitivo 2 95 3692 vitória dano 377 fases 1/2/3 chefes golem
+golem competitivo 4 97 3014 vitória dano 611 fases 1/2/3 chefes golem
+golem competitivo 8 101 2512 vitória dano 1079 fases 1/2/3 chefes golem
+golem rush 1 94 9690 derrota dano 477 fases 1/2/3 chefes golem/hidra
+golem rush 2 95 6844 derrota dano 691 fases 1/2/3 chefes golem/hidra
+golem rush 4 97 10792 derrota dano 2284 fases 1/2/3 chefes golem/hidra/maquina
+golem rush 8 101 9291 vitória dano 4047 fases 1/2/3 chefes golem/hidra/maquina
+hidra coop 1 94 5799 vitória dano 260 fases 1/2/3 chefes hidra
+hidra coop 2 95 3156 derrota dano 252 fases 1/2/3 chefes hidra
+hidra coop 4 97 2976 vitória dano 611 fases 1/2/3 chefes hidra
+hidra coop 8 101 2506 vitória dano 1079 fases 1/2/3 chefes hidra
+hidra competitivo 1 94 5799 vitória dano 260 fases 1/2/3 chefes hidra
+hidra competitivo 2 95 3839 vitória dano 377 fases 1/2/3 chefes hidra
+hidra competitivo 4 97 3128 vitória dano 611 fases 1/2/3 chefes hidra
+hidra competitivo 8 101 2558 vitória dano 1079 fases 1/2/3 chefes hidra
+hidra rush 1 94 9509 derrota dano 469 fases 1/2/3 chefes hidra/maquina
+hidra rush 2 95 3156 derrota dano 252 fases 1/2/3 chefes hidra
+hidra rush 4 97 10442 vitória dano 2292 fases 1/2/3 chefes hidra/maquina/golem
+hidra rush 8 101 9568 derrota dano 3949 fases 1/2/3 chefes hidra/maquina/golem
+maquina coop 1 94 5392 vitória dano 260 fases 1/2/3 chefes maquina
+maquina coop 2 95 3535 vitória dano 377 fases 1/2/3 chefes maquina
+maquina coop 4 97 2992 vitória dano 611 fases 1/2/3 chefes maquina
+maquina coop 8 101 2376 vitória dano 1079 fases 1/2/3 chefes maquina
+maquina competitivo 1 94 5392 vitória dano 260 fases 1/2/3 chefes maquina
+maquina competitivo 2 95 3535 vitória dano 377 fases 1/2/3 chefes maquina
+maquina competitivo 4 97 2929 vitória dano 611 fases 1/2/3 chefes maquina
+maquina competitivo 8 101 2377 vitória dano 1079 fases 1/2/3 chefes maquina
+maquina rush 1 94 18850 vitória dano 975 fases 1/2/3 chefes maquina/golem/hidra
+maquina rush 2 95 10980 derrota dano 1195 fases 1/2/3 chefes maquina/golem/hidra
+maquina rush 4 97 9824 derrota dano 2113 fases 1/2/3 chefes maquina/golem/hidra
+maquina rush 8 101 8774 derrota dano 3890 fases 1/2/3 chefes maquina/golem/hidra
+{"runs":36,"wins":26,"loses":10,"all3":3,"maxTicks":18850,"phases":[1,2,3],"maxPerigos":9,"maxBalas":61,"maxLacaios":4,"events":{"tiro":21564,"aviso":2332,"pilar":482,"esquiva":1404,"acertou":38298,"golpe":778,"fase":108,"caiu":156,"levantou":92,"derrotado":45,"fim":36},"replay3600":"igual"}
+7 golem 4 2 false 11344
+7 golem 8 3 true 8505
+7 hidra 4 3 true 11765
+7 hidra 8 3 true 9117
+7 maquina 4 2 false 10243
+7 maquina 8 3 true 9438
+23 golem 4 3 true 10082
+23 golem 8 3 true 9910
+23 hidra 4 3 true 9952
+23 hidra 8 3 true 8841
+23 maquina 4 2 false 10131
+23 maquina 8 2 false 8743
+2026 golem 4 3 true 10069
+2026 golem 8 3 true 9408
+2026 hidra 4 3 true 10620
+2026 hidra 8 2 false 9213
+2026 maquina 4 2 false 9408
+2026 maquina 8 2 false 8750
+rush supplemental 11 18
