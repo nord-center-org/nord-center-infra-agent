@@ -1,0 +1,13 @@
+✔ inventário SNES compartilhado identifica motor e sala, mas condiciona Multitap ao cartucho (1.228747ms)
+✔ SNES restrito ao catálogo e ambiente com sala desligada não têm botão de jogo (0.185873ms)
+✔ PS2 local e catálogo usam a entrada existente sem anunciar coop ou portas não comprovadas (1.281524ms)
+✔ online incompatível no PS2 não desativa Solo nem depende da flag SNES (0.189939ms)
+✔ SNES distingue suporte da sala, cartucho local e ambiente desativado (0.244179ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.054279
