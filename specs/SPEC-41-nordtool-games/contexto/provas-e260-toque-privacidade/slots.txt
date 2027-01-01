@@ -1,0 +1,6 @@
+{"modo": "individual", "vagas": 2, "visual": "3d", "slot": {"voltou": true, "identico": true, "replay": true, "outroVoltou": true, "outroReplay": true, "rejeitouSemAlterar": true, "bytes": 4174}, "pageerrors": []}
+{"modo": "individual", "vagas": 2, "visual": "2d", "slot": {"voltou": true, "identico": true, "replay": true, "outroVoltou": true, "outroReplay": true, "rejeitouSemAlterar": true, "bytes": 4174}, "pageerrors": []}
+{"modo": "duplas", "vagas": 4, "visual": "3d", "slot": {"voltou": true, "identico": true, "replay": true, "outroVoltou": true, "outroReplay": true, "rejeitouSemAlterar": true, "bytes": 4168}, "pageerrors": []}
+{"modo": "duplas", "vagas": 4, "visual": "2d", "slot": {"voltou": true, "identico": true, "replay": true, "outroVoltou": true, "outroReplay": true, "rejeitouSemAlterar": true, "bytes": 4168}, "pageerrors": []}
+{"modo": "rapido", "vagas": 8, "visual": "3d", "slot": {"voltou": true, "identico": true, "replay": true, "outroVoltou": true, "outroReplay": true, "rejeitouSemAlterar": true, "bytes": 3976}, "pageerrors": []}
+{"modo": "rapido", "vagas": 8, "visual": "2d", "slot": {"voltou": true, "identico": true, "replay": true, "outroVoltou": true, "outroReplay": true, "rejeitouSemAlterar": true, "bytes": 3976}, "pageerrors": []}
