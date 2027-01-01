@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {PORTA,SH,SW,gerarMasmorra,novaPartidaMasmorra,passoMasmorra,decisaoDoBotM,sementeDoDia,type EstadoMasmorra,type Lado,type ModoMasmorra} from "./src/react-app/utils/games/masmorra.ts";
+import {rng,sementeDoRng} from "./src/react-app/utils/games/rngEstado.ts";
+import {codificarEstadoNativo,decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo.ts";
+const V={n:[0,-1],s:[0,1],l:[-1,0],o:[1,0]} as const,O={n:"s",s:"n",l:"o",o:"l"} as const,lados=Object.keys(V) as Lado[];
+const P={direcao:null,a:false,b:false} as const;
+let salasTotal=0;
+for(let seed=1;seed<=500;seed++){
+ const s=gerarMasmorra(rng(seed));assert.ok(s.length>=6&&s.length<=10);salasTotal+=s.length;
+ assert.equal(s.filter(x=>x.tipo==="chave").length,1);assert.equal(s.filter(x=>x.tipo==="chefe").length,1);
+ const vistos=new Set<number>([0]),fila=[0];while(fila.length){const i=fila.shift()!,a=s[i];for(const l of lados)if(a.portas[l]){const [dx,dy]=V[l],k=s.findIndex(b=>b.gx===a.gx+dx&&b.gy===a.gy+dy);assert.ok(k>=0&&s[k].portas[O[l]]);if(!vistos.has(k)){vistos.add(k);fila.push(k);}}}
+ assert.equal(vistos.size,s.length);assert.deepEqual(s,gerarMasmorra(rng(seed)));
+}
+console.log("mapas",500,"salas",salasTotal,"conectados, portas recíprocas e replay");
+const hash=(e:EstadoMasmorra)=>createHash("sha256").update(JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)})).digest("hex");
+function sim(modo:ModoMasmorra,dif:"facil"|"medio"|"dificil",n:number,seed:number){
+ const op={modo,semente:seed,jogadores:Array.from({length:n},()=>({bot:dif}))},a=novaPartidaMasmorra(op);let visitas=0,bau=0,fantasmas=0,voltas=0,abates=0,coletas=0,naoFinitos=0;
+ for(let i=0;i<21600&&!a.terminado;i++){passoMasmorra(a,[]);for(const j of a.jogadores){assert.ok(j.hp>=0&&j.hp<=j.hpMax);if(!Number.isFinite(j.x)||!Number.isFinite(j.y))naoFinitos++;}
+  visitas+=a.eventos.filter(x=>x.tipo==="sala").length;bau+=a.eventos.filter(x=>x.tipo==="bau").length;fantasmas+=a.eventos.filter(x=>x.tipo==="fantasma").length;voltas+=a.eventos.filter(x=>x.tipo==="voltou").length;abates+=a.eventos.filter(x=>x.tipo==="abate").length;coletas+=a.eventos.filter(x=>x.tipo==="pegou").length;
+ }
+ const b=novaPartidaMasmorra(op);for(let i=0;i<a.passo;i++)passoMasmorra(b,[]);assert.equal(hash(a),hash(b));
+ return {modo,dif,n,seed:a.semente,ticks:a.passo,terminado:a.terminado,venceu:a.venceram,chave:a.temChave,visitas,bau,fantasmas,voltas,abates,coletas,naoFinitos,hash:hash(a)};
+}
+const casos=[];for(const seed of [3,6,42])for(const modo of ["fuga","diario"] as const)for(const dif of ["facil","medio","dificil"] as const)for(const n of [1,4,8])casos.push(sim(modo,dif,n,seed));
+casos.forEach(c=>console.log(JSON.stringify(c)));
+console.log("TOTAL",casos.length,"replays",casos.length,"vitorias",casos.filter(c=>c.venceu).length,"derrotas",casos.filter(c=>c.terminado&&!c.venceu).length,"limite",casos.filter(c=>!c.terminado).length,"chaves",casos.filter(c=>c.chave).length,"abates",casos.reduce((s,c)=>s+c.abates,0),"visitas",casos.reduce((s,c)=>s+c.visitas,0),"fantasmas",casos.reduce((s,c)=>s+c.fantasmas,0),"voltas",casos.reduce((s,c)=>s+c.voltas,0),"coletas",casos.reduce((s,c)=>s+c.coletas,0),"naoFinitos",casos.reduce((s,c)=>s+c.naoFinitos,0));
+const e=novaPartidaMasmorra({modo:"fuga",semente:6,jogadores:Array.from({length:8},()=>({bot:null}))});
+const l=lados.find(x=>e.salas[0].portas[x])!,p=PORTA[l];Object.assign(e.jogadores[0],{x:p.x+(l==="l"?-.5:l==="o"?.5:0),y:p.y+(l==="n"?-.5:l==="s"?.5:0)});
+passoMasmorra(e,e.jogadores.map(()=>P));assert.notEqual(e.atual,0);const unicos=new Set(e.jogadores.map(j=>j.x+"/"+j.y)).size;assert.equal(unicos,4);
+const coin=novaPartidaMasmorra({modo:"fuga",semente:6,jogadores:[{bot:"facil"}]});const j=coin.jogadores[0];j.hp=2;coin.inimigos=[{id:1,tipo:"slime",x:j.x,y:j.y,hp:2,hpMax:2,vx:0,vy:0,tiroEm:0,atordoadoAte:0,fase:0}];const dec=decisaoDoBotM(coin,j);assert.ok(Number.isNaN(dec.dir.x));passoMasmorra(coin,[]);assert.ok(Number.isNaN(j.x));
+const anal=novaPartidaMasmorra({modo:"fuga",semente:42,jogadores:[{bot:null}]});const x=anal.jogadores[0].x;passoMasmorra(anal,[{...P,eixoX:1,eixoY:0}]);assert.equal(anal.jogadores[0].x,x);
+const save=novaPartidaMasmorra({modo:"fuga",semente:6,jogadores:Array.from({length:4},()=>({bot:"dificil"}))});for(let i=0;i<1200;i++)passoMasmorra(save,[]);const ret=decodificarEstadoNativo(codificarEstadoNativo(save)) as EstadoMasmorra;assert.equal(hash(save),hash(ret));for(let i=0;i<240;i++){passoMasmorra(save,[]);passoMasmorra(ret,[]);}assert.equal(hash(save),hash(ret));
+console.log("fixtures",{spawnTransicao8Unicos:unicos,botCoincidenteNaN:true,eixoAnalogicoSemDirecaoIgnorado:true,slotRng240:true,dia:sementeDoDia(new Date("2027-01-01T01:30:00Z"))});
