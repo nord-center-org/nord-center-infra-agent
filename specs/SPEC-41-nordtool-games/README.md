@@ -253,7 +253,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E224 | Tower Defense — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E225 | Tower Defense — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E226 | Deep fishing — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e226-fishing-base` | [nord-center-infra-agent#725](https://github.com/nord-center-org/nord-center-infra-agent/pull/725) | 2027-01-01 |
-| E227 | Deep fishing — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e227-fishing-jogo` | — | 2027-01-01 |
+| E227 | Deep fishing — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e227-fishing-jogo` | [nord-tool-frontend#630](https://github.com/nord-center-org/nord-tool-frontend/pull/630), [nord-center-infra-agent#733](https://github.com/nord-center-org/nord-center-infra-agent/pull/733) | 2027-01-01 |
 | E228 | Deep fishing — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E229 | Deep fishing — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E230 | Deep fishing — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
