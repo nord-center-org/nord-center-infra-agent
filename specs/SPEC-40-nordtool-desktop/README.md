@@ -133,7 +133,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E108 | Voz e vídeo no chat da equipe do NordTool | backend, frontend | planejada | — | — | — | — |
 | E109 | Compartilhar a tela em reunião da equipe a partir do exe | backend, frontend | planejada | — | — | — | — |
 | E110 | IA local opcional para resumir notas e PDFs e responder sobre arquivos, sem custo por uso | frontend | planejada | — | — | — | — |
-| E111 | Painéis de integração: Defender, cofre de senhas e contas conectadas | frontend | planejada | — | — | — | — |
+| E111 | Painéis de integração: Defender, cofre de senhas e contas conectadas | frontend | em-andamento | zzNICK | `feature-spec-40-e111-integracoes` | — | 2027-01-01 |
 | E112 | Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação… | frontend | planejada | — | — | — | — |
 | E113 | Modo “só NordTool”: revisão do que já foi substituído, do que continua externo e por quê… | frontend | planejada | — | — | — | — |
 | E114 | Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e… | frontend (Apk) | planejada | — | — | — | — |
