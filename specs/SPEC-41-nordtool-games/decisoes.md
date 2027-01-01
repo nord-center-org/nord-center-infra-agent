@@ -240,3 +240,7 @@ Reserva #713, diagnóstico #714 integrado `7a5cb8e0062c22111068af42f71399df9fd11
 ## Registro de execução E211 — Dungeon Knight jogabilidade (01/01/2027, 06h01 BRT)
 
 Reserva #708, FE #624 integrada `82894cd024b5d72da24a0b08f035467a10f01af2`, CD53115495281 seis verdes e provas infra #717 `41b7c18f992997d879177cd625dbc2db4f55af7f`. P2 preserva modos, salas e chefe; eixos, spawn de 8, mira do bot e NaN, HUD, fuso de Brasília e retorno GPU corrigidos. 13 focais,1977 suíte,54 naturais/replays,15 vitórias contra zero, nenhum NaN contra925.751 amostras, seis pares Chromium e 12 slots. [Provas](contexto/e211-dungeon-jogo.md). Não atribuir prova física, arte ou rede.
+
+## Registro de execução E219 — Tower Defense jogabilidade (01/01/2027, 06h23 BRT)
+
+Reserva #716, FE #627 integrada `263a828a7efe68d65a36ad93fbcc8d41c38ff372`, CD53117790941 seis verdes e provas infra #724 `5d7b94c8c969772ea8b7748d8779d77f85d4b41b`. P2 Coop/Infinito/engenheiros/ouro. Uma ação por ponto/tick, eixos e mira, prévia, nomes, cap e retorno GPU. 12 focais,1987 suíte,54 naturais/replays byte iguais E218,2.262.519 ticks ouro reconciliado, seis pares Chromium e 12 slots. [Provas](contexto/e219-towerdefense-jogo.md). Não atribuir rede ou física.
