@@ -1305,6 +1305,8 @@ Croqui 2D leve sobre a planta, para medição.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** dentro do Visualizador DXF da E077. Duas ferramentas de croqui, Linha e Retângulo, desenham por cima da planta com dois cliques que encostam nas pontas do desenho, e cada traço mostra a medida na unidade do desenho (o retângulo mostra os dois lados e a área). A lista do croqui soma os comprimentos e as áreas, e dá para apagar um traço ou o croqui inteiro. Baixar croqui gera um DXF novo só com os traços e as medidas, na camada NORDTOOL_CROQUI e na mesma unidade, para abrir no CAD por cima da planta; a planta original nunca é alterada. O croqui fica só na tela até ser baixado.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E083 — Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões
