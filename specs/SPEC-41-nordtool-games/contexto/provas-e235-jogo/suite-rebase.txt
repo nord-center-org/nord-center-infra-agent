@@ -1,0 +1,28 @@
+✔ audit com saída ilegível reprova (62.165213ms)
+✔ excecoes sem arquivos ou só com modelos passa (140.610644ms)
+✔ excecoes aceita validade de hoje até 30 dias (106.867421ms)
+✔ excecoes reprova validade vencida, longa, ausente ou inválida (247.856762ms)
+✔ excecoes reprova identificador inválido, JSON inválido e lista ausente (251.099325ms)
+✔ trivyignore exige justificativa e validade de até 30 dias (332.434147ms)
+✔ uso errado sai com 2 (147.362816ms)
+ℹ tests 2026
+ℹ suites 0
+ℹ pass 2026
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 41227.222645
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+100644 blob 8e7cfdb529b1e9f178c46c0bdea149cfa3806eba	scripts/testar-suite.txt
+100644 blob 9b37b17a863fc935b799c34f354237db80c6eef2	src/react-app/components/games/jogos/mineracao/CorridaOuro.tsx
+100644 blob bbcbfa59f3d92d40ff678fe3346301c5fb3251bf	src/react-app/components/games/jogos/mineracao/Mina3D.ts
+100644 blob b3c832f720315c773e4446d56a4a8e6db2dd467e	src/react-app/components/games/jogos/mineracao/motorMineracao.ts
+100644 blob 6507eb0ebdc8ff5c913dfb9c927529e8fd54783a	src/react-app/components/games/jogos/mineracao/visualMineracao.test.ts
+100644 blob 08f9fa292e34472a4328fa1408b4c276fd593510	src/react-app/components/games/jogos/mineracao/visualMineracao.ts
+100644 blob 637c5cffebf914357a670aa7658147ae6c114a2f	src/react-app/utils/games/mineracao.test.ts
+100644 blob a73c668c7a36618a09024c18323500b52782b88f	src/react-app/utils/games/mineracao.ts

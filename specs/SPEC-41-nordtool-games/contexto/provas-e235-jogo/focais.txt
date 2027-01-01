@@ -1,0 +1,40 @@
+✔ nome real e homônimos, carga e pontos separados (2.520516ms)
+✔ oito rótulos aglomerados cabem sem corte ou sobreposição de HUD (6.285751ms)
+✔ limita textos e preserva alerta crítico (0.416883ms)
+✔ o mapa tem céu, chão de terra, minérios e rocha dura no fundo (2.948775ms)
+✔ picareta: terra sai com 1 golpe, pedra com 2; minério vai para a carga e é entregue no carrinho (4.326811ms)
+✔ carga cheia não pega mais minério e deixa o mineiro mais lento (0.803331ms)
+✔ dinamite abre buraco, poupa minério e rocha dura, e atordoa quem estiver perto (2.280833ms)
+✔ cascalho sem apoio cai; em cima de alguém, atordoa e esfarela (1.681072ms)
+✔ caminhos: a rocha dura bloqueia e cavar custa mais que andar no ar (1.27242ms)
+✔ só bots, de 1 a 8, nos dois modos: cavam, entregam e a lava sobe na sobrevivência (19965.262477ms)
+✔ eixo dominante preserva mira, intensidade e zona morta sem NaN (1.065927ms)
+✔ cascalho que intercepta lado da caixa não fica dentro do mineiro (0.436862ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20190.974358
+✔ mesma célula disputada simultaneamente gera uma única coleta e uma entrega (4.637738ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.93146
+✔ nome real e homônimos, carga e pontos separados (1.495459ms)
+✔ oito rótulos aglomerados cabem sem corte ou sobreposição de HUD (3.357676ms)
+✔ limita textos e preserva alerta crítico (0.314282ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 351.333607
