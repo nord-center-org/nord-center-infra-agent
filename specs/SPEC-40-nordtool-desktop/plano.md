@@ -1816,6 +1816,8 @@ Modo “só NordTool”: revisão do que já foi substituído, do que continua e
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: a revisão em [contexto/so-nordtool.md](contexto/so-nordtool.md). Ela cruza cada programa do inventário da E015 com a etapa em que entra e a situação dessa etapa no registro: já tem no NordTool, em andamento, ainda externo ou fora. Cada programa vem com o porquê, e uma lista separada traz os que o Nicolas pode decidir aposentar. Parte 2: o painel no NordTool, com a mesma revisão e um botão para abrir o programa externo que continua. A etapa fecha depois do passo 2 (rodada do Nicolas).
+
 ## E114 — Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e…
 
 Auto click no app Android: gestos, script, variação aleatória, Parar sempre visível e serviço de acessibilidade só para gestos
