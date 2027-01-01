@@ -103,7 +103,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E078 | Leitura de DWG no mesmo visualizador | frontend | planejada | — | — | — | — |
 | E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | frontend | planejada | — | — | — | — |
 | E080 | Visualizador IFC com as propriedades dos elementos | frontend | planejada | — | — | — | — |
-| E081 | Comparar revisões de planta, sobrepondo versões e destacando a diferença | frontend | planejada | — | — | — | — |
+| E081 | Comparar revisões de planta, sobrepondo versões e destacando a diferença | frontend | em-andamento | zzNICK | `feature-spec-40-e081-comparar-revisoes` | — | 2027-01-01 |
 | E082 | Croqui 2D leve sobre a planta, para medição | frontend | planejada | — | — | — | — |
 | E083 | Abrir no AutoCAD, ZWCad ou SketchUp instalado e sincronizar as revisões | frontend | planejada | — | — | — | — |
 | E084 | Espelhar e controlar o Android no PC, com áudio e gravação | frontend | planejada | — | — | — | — |
