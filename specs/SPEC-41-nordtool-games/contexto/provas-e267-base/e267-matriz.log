@@ -1,0 +1,14 @@
+{"modo":"tabuleiro","n":2,"concluidas":1,"limitadas":9,"vezes":10856,"divergencias":0}
+{"modo":"tabuleiro","n":4,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"tabuleiro","n":6,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"tabuleiro","n":8,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"speed","n":2,"concluidas":6,"limitadas":4,"vezes":5046,"divergencias":0}
+{"modo":"speed","n":4,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"speed","n":6,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"speed","n":8,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"alianca","n":2,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"alianca","n":4,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":6}
+{"modo":"alianca","n":6,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"modo":"alianca","n":8,"concluidas":0,"limitadas":10,"vezes":12000,"divergencias":0}
+{"estados":600,"layouts":200,"rotas":11000,"partidas":120,"finalizadas":7,"acoes":135902,"falhaAliança":6,"indef":0}
+{"fixtures":{"alias":{"saldo":[-25,-25],"falido":[true,false]},"negativo":[1600,1400],"nan":["NaN","NaN"],"hipotecaApos":true,"dadoInvalido":"TypeError: Cannot read properties of undefined (reading 'dono')"}}
