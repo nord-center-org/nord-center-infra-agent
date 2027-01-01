@@ -1,0 +1,24 @@
+✔ Mina: três ambientes originais, feixes determinísticos com bordas transparentes (21.001408ms)
+✔ Mina: lamparinas nunca ocupam rochas ou ficam sem parede de apoio; teto e espaçamento (0.927594ms)
+✔ Mina: reduz efeitos na qualidade baixa e respeita redução de clarão (0.44889ms)
+✔ nome real e homônimos, carga e pontos separados (2.840346ms)
+✔ oito rótulos aglomerados cabem sem corte ou sobreposição de HUD (13.537123ms)
+✔ limita textos e preserva alerta crítico (0.862178ms)
+✔ o mapa tem céu, chão de terra, minérios e rocha dura no fundo (6.872845ms)
+✔ picareta: terra sai com 1 golpe, pedra com 2; minério vai para a carga e é entregue no carrinho (8.585953ms)
+✔ carga cheia não pega mais minério e deixa o mineiro mais lento (2.468048ms)
+✔ dinamite abre buraco, poupa minério e rocha dura, e atordoa quem estiver perto (6.900546ms)
+✔ cascalho sem apoio cai; em cima de alguém, atordoa e esfarela (3.667542ms)
+✔ caminhos: a rocha dura bloqueia e cavar custa mais que andar no ar (1.830942ms)
+✔ só bots, de 1 a 8, nos dois modos: cavam, entregam e a lava sobe na sobrevivência (21802.614471ms)
+✔ eixo dominante preserva mira, intensidade e zona morta sem NaN (1.952551ms)
+✔ cascalho que intercepta lado da caixa não fica dentro do mineiro (0.590358ms)
+✔ mesma célula disputada simultaneamente gera uma única coleta e uma entrega (0.926983ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 22281.733956

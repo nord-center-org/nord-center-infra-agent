@@ -1,0 +1,27 @@
+ANTES (f0468e5)
+{"mina": "classica", "visual": "3d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 686, "h": 472, "label": null, "visual": null, "display": "block", "visibility": "visible"}, {"w": 686, "h": 472, "label": "Mina da Dinamite Rush", "visual": "3d", "display": "block", "visibility": "visible"}], "std": [59.89074059819542, 58.44332177527766, 58.97625832125035], "errors": []}
+{"mina": "cristal", "visual": "3d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 686, "h": 472, "label": null, "visual": null, "display": "block", "visibility": "visible"}, {"w": 686, "h": 472, "label": "Mina da Dinamite Rush", "visual": "3d", "display": "block", "visibility": "visible"}], "std": [60.25975627309898, 54.50788253514786, 67.69081047628384], "errors": []}
+{"mina": "deserto", "visual": "3d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 686, "h": 472, "label": null, "visual": null, "display": "block", "visibility": "visible"}, {"w": 686, "h": 472, "label": "Mina da Dinamite Rush", "visual": "3d", "display": "block", "visibility": "visible"}], "std": [76.07642763778406, 58.894021553839906, 41.93551907516043], "errors": []}
+{"mina": "classica", "visual": "2d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 382, "h": 262, "label": "Mina da Dinamite Rush", "visual": "2d", "display": "block", "visibility": "visible"}], "std": [53.7467335417499, 47.274127571103, 43.83479674927891], "errors": []}
+{"mina": "cristal", "visual": "2d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 382, "h": 262, "label": "Mina da Dinamite Rush", "visual": "2d", "display": "block", "visibility": "visible"}], "std": [48.02099428079326, 40.69161367921109, 65.3516953715264], "errors": []}
+{"mina": "deserto", "visual": "2d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 382, "h": 262, "label": "Mina da Dinamite Rush", "visual": "2d", "display": "block", "visibility": "visible"}], "std": [71.85240295014327, 45.485942537614974, 30.38181299013425], "errors": []}
+{"passed": 6}
+
+DEPOIS (f186fcb)
+{"mina": "classica", "visual": "3d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 686, "h": 472, "label": null, "visual": "Galeria de cobre", "display": "block", "visibility": "visible"}, {"w": 686, "h": 472, "label": "Mina da Dinamite Rush", "visual": "3d", "display": "block", "visibility": "visible"}], "std": [60.45168603723162, 53.86977807525348, 49.87825050917219], "errors": []}
+{"mina": "cristal", "visual": "3d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 686, "h": 472, "label": null, "visual": "Luz entre os cristais", "display": "block", "visibility": "visible"}, {"w": 686, "h": 472, "label": "Mina da Dinamite Rush", "visual": "3d", "display": "block", "visibility": "visible"}], "std": [52.54426438860736, 52.70506025763347, 65.57778128630343], "errors": []}
+{"mina": "deserto", "visual": "3d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 686, "h": 472, "label": null, "visual": "Galeria de \u00e2mbar e poeira", "display": "block", "visibility": "visible"}, {"w": 686, "h": 472, "label": "Mina da Dinamite Rush", "visual": "3d", "display": "block", "visibility": "visible"}], "std": [76.60381726055245, 55.684301315120024, 43.088225673163976], "errors": []}
+{"mina": "classica", "visual": "2d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 382, "h": 262, "label": "Mina da Dinamite Rush", "visual": "2d", "display": "block", "visibility": "visible"}], "std": [50.35522021094063, 45.38750468615501, 42.575233354851505], "errors": []}
+{"mina": "cristal", "visual": "2d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 382, "h": 262, "label": "Mina da Dinamite Rush", "visual": "2d", "display": "block", "visibility": "visible"}], "std": [46.150803811034336, 39.89925439431307, 60.18170343674661], "errors": []}
+{"mina": "deserto", "visual": "2d", "state_sha": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "canvases": [{"w": 382, "h": 262, "label": "Mina da Dinamite Rush", "visual": "2d", "display": "block", "visibility": "visible"}], "std": [66.47498494144064, 43.782348155812684, 29.984971161123674], "errors": []}
+{"passed": 6}
+
+Configuração
+{"width": 844, "toggle_works": true, "no_restart": true, "errors": []}
+{"width": 390, "toggle_works": true, "no_restart": true, "errors": []}
+{"passed": 2}
+
+Qualidade e perda/recuperação WebGL
+{"perfil": "alta", "luzes": 4, "state": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "loss_restore": true, "errors": []}
+{"perfil": "baixa", "luzes": 0, "state": "a44b9c336251ded9b6ce3eb761270da9806a8371b6d69af211c6046c1108bc96", "loss_restore": true, "errors": []}
+{"passed": 2, "same_state": true}
