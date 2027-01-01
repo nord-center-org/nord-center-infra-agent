@@ -1,0 +1,39 @@
+fabrica sobrevivencia 1 {"terminado":true,"passos":8544,"vencedor":0,"time":null,"explosoes":26,"caixas":40,"mortes":0,"moedas":[0],"hash":"8a28dee333b3"}
+fabrica sobrevivencia 4 {"terminado":true,"passos":7548,"vencedor":0,"time":null,"explosoes":126,"caixas":61,"mortes":4,"moedas":[0,0,0,0],"hash":"2be66287b2e2"}
+fabrica sobrevivencia 8 {"terminado":true,"passos":6696,"vencedor":1,"time":null,"explosoes":278,"caixas":70,"mortes":13,"moedas":[0,0,0,0,0,0,0,0],"hash":"2a5544a29714"}
+fabrica times 1 {"terminado":true,"passos":8544,"vencedor":0,"time":null,"explosoes":26,"caixas":40,"mortes":0,"moedas":[0],"hash":"3cb144e28ec7"}
+fabrica times 4 {"terminado":true,"passos":8580,"vencedor":null,"time":0,"explosoes":139,"caixas":61,"mortes":5,"moedas":[0,0,0,0],"hash":"819724bce906"}
+fabrica times 8 {"terminado":true,"passos":8868,"vencedor":null,"time":1,"explosoes":246,"caixas":70,"mortes":8,"moedas":[0,0,0,0,0,0,0,0],"hash":"f722b9a3de02"}
+fabrica moedas 1 {"terminado":true,"passos":7200,"vencedor":null,"time":null,"explosoes":2,"caixas":3,"mortes":0,"moedas":[0],"hash":"c3ff0680825f"}
+fabrica moedas 4 {"terminado":true,"passos":7200,"vencedor":0,"time":null,"explosoes":160,"caixas":61,"mortes":7,"moedas":[8,1,0,0],"hash":"e65ee877040a"}
+fabrica moedas 8 {"terminado":true,"passos":7200,"vencedor":5,"time":null,"explosoes":235,"caixas":70,"mortes":17,"moedas":[1,0,0,2,1,4,2,0],"hash":"0c07746c78d4"}
+gelo sobrevivencia 1 {"terminado":true,"passos":8544,"vencedor":0,"time":null,"explosoes":26,"caixas":40,"mortes":0,"moedas":[0],"hash":"cd354d60b86e"}
+gelo sobrevivencia 4 {"terminado":true,"passos":7548,"vencedor":0,"time":null,"explosoes":126,"caixas":61,"mortes":4,"moedas":[0,0,0,0],"hash":"da6c5c1cdc5e"}
+gelo sobrevivencia 8 {"terminado":true,"passos":6696,"vencedor":1,"time":null,"explosoes":278,"caixas":70,"mortes":13,"moedas":[0,0,0,0,0,0,0,0],"hash":"f31413678a90"}
+gelo times 1 {"terminado":true,"passos":8544,"vencedor":0,"time":null,"explosoes":26,"caixas":40,"mortes":0,"moedas":[0],"hash":"b6f860016060"}
+gelo times 4 {"terminado":true,"passos":8580,"vencedor":null,"time":0,"explosoes":139,"caixas":61,"mortes":5,"moedas":[0,0,0,0],"hash":"5166909a563c"}
+gelo times 8 {"terminado":true,"passos":8868,"vencedor":null,"time":1,"explosoes":246,"caixas":70,"mortes":8,"moedas":[0,0,0,0,0,0,0,0],"hash":"1577e8ab082b"}
+gelo moedas 1 {"terminado":true,"passos":7200,"vencedor":null,"time":null,"explosoes":2,"caixas":3,"mortes":0,"moedas":[0],"hash":"a35bb41854c8"}
+gelo moedas 4 {"terminado":true,"passos":7200,"vencedor":0,"time":null,"explosoes":160,"caixas":61,"mortes":7,"moedas":[8,1,0,0],"hash":"21de7b66be26"}
+gelo moedas 8 {"terminado":true,"passos":7200,"vencedor":5,"time":null,"explosoes":235,"caixas":70,"mortes":17,"moedas":[1,0,0,2,1,4,2,0],"hash":"ee1ff080556e"}
+vulcao sobrevivencia 1 {"terminado":true,"passos":8544,"vencedor":0,"time":null,"explosoes":26,"caixas":40,"mortes":0,"moedas":[0],"hash":"699b6b936206"}
+vulcao sobrevivencia 4 {"terminado":true,"passos":7548,"vencedor":0,"time":null,"explosoes":126,"caixas":61,"mortes":4,"moedas":[0,0,0,0],"hash":"077b50b4368a"}
+vulcao sobrevivencia 8 {"terminado":true,"passos":6696,"vencedor":1,"time":null,"explosoes":278,"caixas":70,"mortes":13,"moedas":[0,0,0,0,0,0,0,0],"hash":"2166015c4d11"}
+vulcao times 1 {"terminado":true,"passos":8544,"vencedor":0,"time":null,"explosoes":26,"caixas":40,"mortes":0,"moedas":[0],"hash":"08027ffe6991"}
+vulcao times 4 {"terminado":true,"passos":8580,"vencedor":null,"time":0,"explosoes":139,"caixas":61,"mortes":5,"moedas":[0,0,0,0],"hash":"77799926b958"}
+vulcao times 8 {"terminado":true,"passos":8868,"vencedor":null,"time":1,"explosoes":246,"caixas":70,"mortes":8,"moedas":[0,0,0,0,0,0,0,0],"hash":"da84dac485a0"}
+vulcao moedas 1 {"terminado":true,"passos":7200,"vencedor":null,"time":null,"explosoes":2,"caixas":3,"mortes":0,"moedas":[0],"hash":"23bc821e6b5c"}
+vulcao moedas 4 {"terminado":true,"passos":7200,"vencedor":0,"time":null,"explosoes":160,"caixas":61,"mortes":7,"moedas":[8,1,0,0],"hash":"eb4af9a76b24"}
+vulcao moedas 8 {"terminado":true,"passos":7200,"vencedor":5,"time":null,"explosoes":235,"caixas":70,"mortes":17,"moedas":[1,0,0,2,1,4,2,0],"hash":"44365a0417d8"}
+TOTAL {"total":27,"encerradas":27,"soloVitorias":6,"soloDerrotas":3,"explosoes":3714,"caixas":1428,"mortes":162}
+replay3600 ab8854b38a4fad3da9d196ebf9cc74ca8d714e85f9a9489bb552565f7c0c7214
+campanha fixture 1 fabrica inimigos 3 chefe - vida -
+campanha fixture 2 fabrica inimigos 5 chefe - vida -
+campanha fixture 3 fabrica inimigos 1 chefe 0 vida 4
+campanha fixture 4 gelo inimigos 5 chefe - vida -
+campanha fixture 5 gelo inimigos 6 chefe - vida -
+campanha fixture 6 gelo inimigos 1 chefe 1 vida 6
+campanha fixture 7 vulcao inimigos 6 chefe - vida -
+campanha fixture 8 vulcao inimigos 8 chefe - vida -
+campanha fixture 9 vulcao inimigos 1 chefe 2 vida 8
+campanha 9/9 montadas, 3/3 chefes, 8/8 portais, entrada consumiu 1 vida e vitória sintética; não vitória natural
