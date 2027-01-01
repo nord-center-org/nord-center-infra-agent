@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 28%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 29%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -93,7 +93,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
 | E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | concluida | zzNICK | `feature-spec-40-e069-visualizador-office` | [nord-tool-frontend#629](https://github.com/nord-center-org/nord-tool-frontend/pull/629) | 2027-01-01 |
 | E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | planejada | — | — | — | — |
-| E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | em-andamento | zzNICK | `feature-spec-40-e071-capas-imagem` | — | 2027-01-01 |
+| E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | concluida | zzNICK | `feature-spec-40-e071-capas-imagem` | [nord-tool-frontend#649](https://github.com/nord-center-org/nord-tool-frontend/pull/649) | 2027-01-01 |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
 | E073 | Conversor de mídia com predefinições e fila | frontend | planejada | — | — | — | — |
 | E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | concluida | zzNICK | `feature-spec-40-e074-player-estudo` | [nord-tool-frontend#643](https://github.com/nord-center-org/nord-tool-frontend/pull/643) | 2027-01-01 |

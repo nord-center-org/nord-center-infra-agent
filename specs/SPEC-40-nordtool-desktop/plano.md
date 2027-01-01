@@ -1173,6 +1173,8 @@ Editor de imagem com camadas, para anotar foto de obra e fazer capas.
 
 **Plano da entrega (01/01, zzNICK):** o Editor de imagem do NordTool (Ferramentas → Editor de imagem, do FUNC-11) já tem camadas, pincel, formas, texto, seleção, ajustes e desfazer, e é o mesmo do relatório fotográfico, das placas e do bloco de notas, então já serve para anotar foto de obra. Falta o começo de uma capa: a entrega acrescenta Começar do zero com a cor de fundo e tamanhos prontos (capa de apresentação 1920×1080, capa de relatório A4 em pé e folha A4 deitada a 150 dpi, post 1080×1080, story 1080×1920 e miniatura de vídeo 1280×720) e um tamanho livre até 4096 px. Tudo no aparelho.
 
+**Entrega (01/01, zzNICK):** frontend #649, mesclado (squash `49d059c`) com CI e Codex verdes. Sem imagem aberta, o Editor de imagem tem Começar do zero com a cor de fundo, os seis tamanhos prontos com a proporção e o uso de cada um, e Outro tamanho até 4096 px. Vale também nas telas que usam o mesmo editor. O teste de uma capa de relatório feita do zero segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E072 — Player de qualquer formato de mídia, com legendas e velocidade
