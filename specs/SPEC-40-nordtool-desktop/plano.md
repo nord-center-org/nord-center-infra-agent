@@ -1118,6 +1118,8 @@ Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteg
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em duas partes, numa tela nova, Ferramentas → Caixa de PDF, ao lado do Editor de PDF atual (que segue para reorganizar páginas e assinar). Parte 1: Juntar PDFs na ordem escolhida, Separar páginas por trechos (1-3, 5, 8-) ou uma por arquivo, Imagens em PDF (cada foto numa página, em A4 com margem ou no tamanho dela, já na orientação certa) e PDF em imagens (um PNG por página, até 200 páginas). Vários resultados saem num .zip. Tudo no aparelho com o pdf-lib e o pdf.js que o NordTool já usa, sem motor externo. Parte 2: comprimir, proteger com senha e aplicar a mesma ação a vários arquivos de uma vez, o que pede um motor de PDF (o `motor` da embalagem) e fica para depois de escolher qual.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E068 — OCR de PDF sem internet e assinatura simples
