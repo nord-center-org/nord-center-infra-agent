@@ -1277,6 +1277,8 @@ Visualizador IFC com as propriedades dos elementos.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** em duas partes, com leitor próprio do IFC em texto (STEP, ISO 10303-21), sem biblioteca nova. Parte 1: Ferramentas → Visualizador IFC abre o arquivo no próprio aparelho (Exe, Web e Apk) e mostra a árvore do modelo (projeto, terreno, edifício, pavimentos e os elementos de cada um, como paredes, lajes, portas e janelas), com busca, contagem por tipo e, ao escolher um elemento, as propriedades e quantidades dele (Pset e Qto). Parte 2, se for pedida: a vista 3D com o three.js que o NordTool já tem. Só mostra: nada é gravado.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E081 — Comparar revisões de planta, sobrepondo versões e destacando a diferença
