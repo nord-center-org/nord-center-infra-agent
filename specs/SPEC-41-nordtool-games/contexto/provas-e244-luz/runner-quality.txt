@@ -1,0 +1,14 @@
+from playwright.sync_api import sync_playwright
+import json,hashlib
+with sync_playwright() as p:
+ results=[]
+ for qual,reduzido,efeitos,luzes in [('baixa',0,6,0),('media',0,12,1),('alta',0,18,2),('ultra',0,24,2),('alta',1,6,2)]:
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
+  pg=b.new_page(viewport={'width':844,'height':480},device_scale_factor=2);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith('http://127.0.0.1:5192') or r.request.url.startswith(('data:','blob:')) else r.abort())
+  pg.goto(f'http://127.0.0.1:5192/qa-e244.html?tema=bistro&modo=duelo&qual={qual}&reduzido={reduzido}',wait_until='domcontentloaded');pg.wait_for_function('window.qa||window.qaErro',timeout=30000);assert pg.evaluate('window.qaErro||null') is None
+  pg.wait_for_timeout(100);pg.evaluate('for(let i=0;i<30;i++)qa.draw()');a=pg.evaluate('qa.attrs()');state=pg.evaluate('qa.quadro()')
+  assert a['qualidade']==qual and int(a['efeitos'])==efeitos and int(a['luzes'])==luzes and a['fogo']==2 and a['gl']==0 and a['visual']=='3d',a
+  results.append(state);print(json.dumps({'qual':qual,'reduzido':reduzido,'attrs':a,'state':hashlib.sha256(state.encode()).hexdigest(),'errors':errs}),flush=True)
+  pg.evaluate('qa.destroy()');assert pg.locator('#caixa canvas').count()==0 and not errs,errs;b.close()
+ assert all(x==results[0] for x in results)

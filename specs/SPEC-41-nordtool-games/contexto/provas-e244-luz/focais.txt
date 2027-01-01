@@ -1,0 +1,12 @@
+✔ três luzes e atmosferas próprias das cozinhas existentes (1.926423ms)
+✔ efeitos só aparecem em fogo, cocção real ou panela queimada (2.04728ms)
+✔ limites por qualidade, prioridade de perigo, posições determinísticas e redução de movimento (4.131985ms)
+✔ fundo procedural sRGB opaco, centro mais claro e cantos preservados (6.00537ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 250.086993

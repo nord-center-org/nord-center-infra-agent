@@ -1,0 +1,9 @@
+9ca1982926becaf1f9f467ddbb0d57a0704d5bf1 src/react-app/components/games/jogos/domino/CenaDomino.ts
+24463b033686b14eb8b41b1a530c5f53afd06cf7 src/react-app/components/games/jogos/domino/MesaDomino.tsx
+8a7101fc609c78fc94c5be290d5762553beaa211 src/react-app/components/games/jogos/domino/TabuleiroDomino.ts
+7922b8dbf6c8b798bffb343173d7b7a2874d7229 src/react-app/components/games/jogos/domino/dominoToque.css
+c3753cc3af631960a44400eb04c0696740fa0957 src/react-app/components/games/jogos/domino/motorDomino.ts
+a46c333d1cbd51cd7b6c649d58ea1781a33e5572 src/react-app/utils/games/domino.ts
+d4841de95fcfa6fef0239bc13b0434c322cb7faa src/react-app/utils/games/domino.test.ts
+4e0bdf65cf4783a6304369718d4a02f949fc9149 src/react-app/utils/games/catalogo.ts
+40a0d006663bfae3839b7c68ab36752261a368d9 src/react-app/utils/games/registroJogos.ts
