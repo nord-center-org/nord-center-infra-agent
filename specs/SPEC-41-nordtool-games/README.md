@@ -221,7 +221,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E192 | Parkour — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E193 | Fifa Street (Street Soccer) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e193-soccer-base` | [nord-center-infra-agent#686](https://github.com/nord-center-org/nord-center-infra-agent/pull/686) | 2027-01-01 |
 | E194 | Fifa Street (Street Soccer) — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e194-soccer-jogo` | [nord-tool-frontend#618](https://github.com/nord-center-org/nord-tool-frontend/pull/618), [nord-center-infra-agent#697](https://github.com/nord-center-org/nord-center-infra-agent/pull/697) | 2027-01-01 |
-| E195 | Fifa Street (Street Soccer) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E195 | Fifa Street (Street Soccer) — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e195-soccer-luz` | — | 2027-01-01 |
 | E196 | Fifa Street (Street Soccer) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E197 | Fifa Street (Street Soccer) — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E198 | Fifa Street (Street Soccer) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
