@@ -714,6 +714,7 @@ Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e s
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** na parte 2, rodar no PC dele a captura automática do clipboard no Exe. Conferir: o que ele copia no Windows entra no histórico, uma senha copiada de um gerenciador não entra, e a pausa e os programas ignorados funcionam. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -872,6 +873,7 @@ Widgets na área de trabalho: relógio, clima e monitores.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** na parte 3, rodar no PC dele as janelinhas dos widgets na área de trabalho. Conferir: ficam fixas no lugar, não atrapalham jogos nem tela cheia e somem ao desligar. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -904,6 +906,7 @@ Gerenciador de projetos e modelos das suítes pesadas, com prévia rápida de DW
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** abrir Projetos e modelos no Exe, no PC dele. Conferir: a tela acha os desenhos e modelos das obras, a marca de última revisão bate com a pasta, Abrir chama o programa certo e Mostrar na pasta marca o arquivo. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -984,8 +987,11 @@ Teste de velocidade do disco com perfis.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodar o teste de velocidade no PC dele, no Rápido e no Padrão, em pelo menos um disco. Conferir: os números aparecem, a pasta `NordTool-teste-velocidade` some do disco no fim e o registro da ponte mostra o teste. **Confirmado:** pendente
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
+
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `velocidade` (`sistema.ler` e `arq.escrever`) grava um arquivo de teste na pasta `NordTool-teste-velocidade` do disco escolhido. O arquivo é aberto sem o cache do Windows e marcado para sumir ao fechar. O módulo mede a gravação e a leitura em sequência (blocos de 1 MB) e a leitura espalhada em blocos de 4 KB por até 3 segundos, apaga o arquivo e a pasta e registra a ação. São três perfis: Rápido (64 MB), Padrão (256 MB) e Completo (1 GB). O teste só roda se o disco ficar com o dobro do arquivo e mais 2 GB livres, um por vez, depois de uma confirmação na tela. Parte 2: gravação espalhada em 4 KB, várias filas e o histórico dos testes por disco. Como grava no disco, a etapa só fecha depois de uma rodada no PC do Nicolas.
 
 ## E055 — Inventário completo exportável em HTML e CSV
 

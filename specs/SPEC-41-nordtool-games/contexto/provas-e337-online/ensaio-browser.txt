@@ -1,0 +1,41 @@
+import React from "react";
+import {createRoot} from "react-dom/client";
+import {MemoryRouter} from "react-router";
+import BibliotecaImportada from "./src/react-app/components/games/central/BibliotecaImportada";
+import FichaJogo from "./src/react-app/components/games/central/FichaJogo";
+import {FILTROS_CENTRAL} from "./src/react-app/utils/games/catalogo";
+import {bibliotecaConta} from "./src/react-app/games-player/bibliotecaConta";
+import {catalogoIso} from "./src/react-app/games-player/catalogoIso";
+import {salasService} from "./src/react-app/services/GamesService";
+import {AuthContext,type AuthContexto} from "./src/react-app/hooks/useAuth";
+import type {SessaoSnes} from "./src/react-app/components/games/rede/useSessaoSnes";
+import "./src/react-app/index.css";
+import "./src/react-app/components/games/central/CentralGamesFixa.css";
+
+const params=new URLSearchParams(location.search),idS="11111111-1111-1111-1111-111111111111",idI="22222222-2222-2222-2222-222222222222",idL="33333333-3333-3333-3333-333333333333",idP="44444444-4444-4444-4444-444444444444";
+const calls:string[]=[];
+const hit=(s:string)=>{calls.push(s);sessionStorage.setItem("qa-calls",JSON.stringify(calls));};
+sessionStorage.removeItem("qa-calls");
+bibliotecaConta.listar=async()=>{hit("listar-snes");return [{id:idS,nome:"Cartucho QA.sfc",bytes:32768,sha256:"0".repeat(64),criadoEm:"2026-01-01",revisaoCapa:0}]};
+catalogoIso.listar=async()=>{hit("listar-ps2");return [{id:idI,nome:"Disco QA.iso",bytes:65536,criadoEm:"2026-01-01"}]};
+catalogoIso.preparar=async(dono,jogo)=>{hit("preparar:"+dono+":"+jogo.id);return {id:idP,nome:jogo.nome,tipo:"ps2",bytes:jogo.bytes};};
+salasService.listarSnes=async()=>{hit("listar-salas");return []};
+const sessao={iniciar:async(jogo)=>{hit("sala:"+jogo.id)},ocupado:params.has("ocupado"),jogoAtivo:"",estado:""} as SessaoSnes;
+async function seed(){
+  await new Promise<void>((ok,erro)=>{
+    const req=indexedDB.open("nordtool-jogos-locais",1);
+    req.onupgradeneeded=()=>req.result.createObjectStore("jogos",{keyPath:"id"}).createIndex("dono","dono");
+    req.onerror=()=>erro(req.error);req.onsuccess=()=>{
+      const db=req.result,tx=db.transaction("jogos","readwrite"),t=tx.objectStore("jogos");
+      t.put({id:idL,dono:"99",nome:"Cartucho local.sfc",tipo:"snes",bytes:32768,criado:1});
+      t.put({id:idP,dono:"99",nome:"Disco local.iso",tipo:"ps2",bytes:65536,criado:2});
+      tx.oncomplete=()=>{db.close();ok();};tx.onabort=()=>erro(tx.error);
+    };
+  });
+}
+await seed();
+const filtro={...FILTROS_CENTRAL,jogadores:params.has("solo")?1:null,soDisponiveis:params.has("disponiveis")};
+const root=createRoot(document.getElementById("root")!);
+if(params.has("nativo"))root.render(<FichaJogo nome="Jogo Nord QA" subtitulo="Nord" descricao="Fixture" aoFechar={()=>{}} aoJogar={()=>hit("nativo")}/>);
+else root.render(<AuthContext.Provider value={{usuario:null,autenticado:false,sessaoEncerrada:false,semInatividade:false, pode:()=>false,entrar:async()=>{},definirSenha:async()=>{},sair:()=>{},atualizarSessao:()=>{},revalidarPermissoes:async()=>{},definirSemInatividade:async()=>{}} as AuthContexto}><MemoryRouter><div style={{height:"100dvh",padding:12}}><BibliotecaImportada dono="99" podeEmular={!params.has("restrito")} podePublicar={false} filtros={filtro} filtrosVisuais={null} jogosNativos={[]} abrirNativo={()=>{}} buscar={()=>{}} renderNativo={()=>null} limpar={()=>{}} sessaoSnes={sessao} onJogarImportado={j=>hit("recente:"+j.chave)}/></div></MemoryRouter></AuthContext.Provider>);
+Object.assign(window,{qa:{calls,ids:{idS,idI,idL,idP}}});

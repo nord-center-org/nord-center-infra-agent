@@ -1,0 +1,4 @@
+import {defineConfig} from "vite";
+import react from "@vitejs/plugin-react";
+import {resolve} from "node:path";
+export default defineConfig({plugins:[react()],resolve:{alias:{"@":resolve(import.meta.dirname,"src")},dedupe:["react","react-dom","react-router","react-router-dom"]},cacheDir:".qa-e333-cache",optimizeDeps:{noDiscovery:true,include:["react","react-dom","react-dom/client","react/jsx-runtime","react-router","lucide-react"]}});
