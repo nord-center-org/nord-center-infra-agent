@@ -1209,6 +1209,8 @@ Player de qualquer formato de mídia, com legendas e velocidade.
 
 **Plano da entrega (01/01, zzNICK):** em duas partes. Parte 1, sem motor novo: player na página para os formatos que o próprio navegador toca (MP4/H.264, WebM, MP3, AAC, OGG, WAV, FLAC), com lista de reprodução, continuar de onde parou, velocidade de 0,25x a 4x, legendas SRT e VTT abertas do aparelho (com acentos de arquivos antigos em Windows-1252, atraso ajustável e tamanho), e aviso claro quando o formato não toca no navegador. Parte 2: os demais formatos (MKV com faixas, AVI, WMV e afins) pelo motor externo, que depende da decisão do motor de mídia junto com a E073.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #657, mesclado (squash `0e398e5`) com CI e Codex verdes. Ferramentas → Player de mídia abre arquivos ou uma pasta em lista de ordem natural, põe sozinha a legenda SRT ou VTT de mesmo nome (com atraso e tamanho ajustáveis e acentos de Windows-1252), tem velocidade de 0,25x a 4x e oferece continuar de onde parou. MKV, AVI, WMV e afins mostram o aviso do motor. A etapa segue em andamento até a parte 2.
+
 ## E073 — Conversor de mídia com predefinições e fila
 
 Conversor de mídia com predefinições e fila.
