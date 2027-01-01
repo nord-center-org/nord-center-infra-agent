@@ -1,0 +1,24 @@
+import {criarMotorBatata} from "./src/react-app/components/games/jogos/batata/motorBatata";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import {decodificarEstadoNativo,codificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo";
+import type {Entrada} from "./src/react-app/utils/games/bombas";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,n=Number(q.get("n")||8);
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas Muito Longo","Helena Silva","Helena Silva","QA Teste","fixture@example.invalid","Bento","Tomás","Clara"][i],avatar:avatarDaVaga(i,null),bot:i?"medio" as const:null}));
+const rand=Math.random;
+try{
+let textos:string[]=[];const f=CanvasRenderingContext2D.prototype.fillText;CanvasRenderingContext2D.prototype.fillText=function(t,...a){textos.push(t);return Reflect.apply(f,this,[t,...a]);};
+let mortes:number[]=[];const fabrica=()=>criarMotorBatata(caixa,vagas,{morte:(i)=>mortes.push(i),vibrarLocal:()=>{},privado:()=>{}});
+let m=fabrica();Math.random=()=>1945/0xffffffff;m.iniciarRodada();Math.random=rand;
+const P:Entrada={direcao:null,a:false,b:false};let tick=0;
+const draw=()=>{textos=[];m.desenhar(1,1/60,"jogando",null)};
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++,tick++){m.passo(vagas.map((_,j)=>j?P:{direcao:tick%120<60?"direita":"esquerda",a:tick%130===0,b:false}));if(tick%10===0)draw();}};
+const hud=()=>caixa.querySelector<HTMLCanvasElement>("canvas[data-visual]")!;
+const glCanvas=()=>[...caixa.querySelectorAll("canvas")].find(c=>c!==hud());
+const state=()=>{const s=m.slot!.salvar() as {corpo:string};return (decodificarEstadoNativo(s.corpo) as {estado:unknown}).estado;};
+const quadro=()=>JSON.stringify(state());
+const fixture=()=>{const s=m.slot!.salvar() as {corpo:string;checksum:number};const d=decodificarEstadoNativo(s.corpo) as {estado:{jogadores:{x:number;y:number;vivo:boolean}[];portador:number;pavio:number};antes:{x:number;y:number}[]};d.estado.jogadores.forEach(j=>{j.x=.53;j.y=.96;j.vivo=true;});d.antes=d.estado.jogadores.map(j=>({x:j.x,y:j.y}));d.estado.portador=0;d.estado.pavio=90;s.corpo=codificarEstadoNativo(d);let h=0x811c9dc5;for(let i=0;i<s.corpo.length;i++)h=Math.imul(h^s.corpo.charCodeAt(i),0x01000193);s.checksum=h>>>0;const ok=m.slot!.carregar(s);draw();return ok;};
+const attrs=()=>{const h=hud(),c=glCanvas();return {visual:h.dataset.visual,textos:[...textos],hud:h.width*h.height,pixels:c?c.width*c.height:0,mortes:[...mortes],rotulos:h.dataset.rotulos??null,sobreposicoes:h.dataset.sobreposicoes??null,fora:h.dataset.fora??null,glError:h.dataset.visual==="3d"?c?.getContext("webgl2")?.getError():null,quadro:typeof m.quadro,aplicar:typeof m.aplicar,rect:[h.getBoundingClientRect().width,h.getBoundingClientRect().height]};};
+let ext:WEBGL_lose_context|null=null;
+const reload=()=>{const s=m.slot!.salvar(),before=quadro();m.destruir();m=fabrica();const ok=m.slot!.carregar(s);draw();return {ok,igual:before===quadro()};};
+draw();Object.assign(window,{qa:{attrs,step,draw,quadro,reload,fixture,resize:()=>{m.redimensionar();draw()},destroy:()=>{m.destruir();CanvasRenderingContext2D.prototype.fillText=f;},lose:()=>{ext=glCanvas()!.getContext("webgl2")!.getExtension("WEBGL_lose_context")!;ext.loseContext()},restore:()=>ext!.restoreContext()}});
+}catch(e){Math.random=rand;Object.assign(window,{qaErro:String(e)})}

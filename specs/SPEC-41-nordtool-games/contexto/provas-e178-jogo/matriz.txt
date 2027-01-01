@@ -1,0 +1,36 @@
+{"seed":7,"n":1,"d":"facil","ticks":420,"pavioInicial":420,"transferencias":0,"explosoes":1,"novas":0,"dashes":4,"vencedor":null,"hash":"f266d0eb4db9f066035c83ede664f1f6852ff4e8a4a468bc5f26ae3554de7926"}
+{"seed":7,"n":1,"d":"medio","ticks":420,"pavioInicial":420,"transferencias":0,"explosoes":1,"novas":0,"dashes":4,"vencedor":null,"hash":"f266d0eb4db9f066035c83ede664f1f6852ff4e8a4a468bc5f26ae3554de7926"}
+{"seed":7,"n":1,"d":"dificil","ticks":420,"pavioInicial":420,"transferencias":0,"explosoes":1,"novas":0,"dashes":4,"vencedor":null,"hash":"f266d0eb4db9f066035c83ede664f1f6852ff4e8a4a468bc5f26ae3554de7926"}
+{"seed":7,"n":4,"d":"facil","ticks":1618,"pavioInicial":420,"transferencias":10,"explosoes":3,"novas":2,"dashes":13,"vencedor":3,"hash":"ecb5de4603329fadd8ed4f4779d4de7817e498cb777df47cdc2b4ddd01712e00"}
+{"seed":7,"n":4,"d":"medio","ticks":1618,"pavioInicial":420,"transferencias":16,"explosoes":3,"novas":2,"dashes":13,"vencedor":3,"hash":"ade5fc88290b82242f5e8ac01dc51b93c43085970ac09d6bf480a0c612d57274"}
+{"seed":7,"n":4,"d":"dificil","ticks":1618,"pavioInicial":420,"transferencias":16,"explosoes":3,"novas":2,"dashes":13,"vencedor":3,"hash":"a53a4ec31a06b13b249eeace65946f9b200be4b4c748c3021ffd6ecbdb037d3f"}
+{"seed":7,"n":8,"d":"facil","ticks":3354,"pavioInicial":420,"transferencias":26,"explosoes":7,"novas":6,"dashes":52,"vencedor":5,"hash":"0e882651c33ad373c4546f05c2064ee5406f2a79d90ab7b6aa6c82d9fa27a6ba"}
+{"seed":7,"n":8,"d":"medio","ticks":3354,"pavioInicial":420,"transferencias":27,"explosoes":7,"novas":6,"dashes":54,"vencedor":4,"hash":"9dd1e9acf228d83fe29069bf5a08b6899901b3424eff68e9c63f7b012f904d9b"}
+{"seed":7,"n":8,"d":"dificil","ticks":3354,"pavioInicial":420,"transferencias":31,"explosoes":7,"novas":6,"dashes":47,"vencedor":1,"hash":"88085ea76561b4f01e10d81f589c79e00f693f54fe22dbfda976b51da11cf01b"}
+{"seed":93,"n":1,"d":"facil","ticks":480,"pavioInicial":480,"transferencias":0,"explosoes":1,"novas":0,"dashes":4,"vencedor":null,"hash":"c6d35ec88fc209eb0b6d91f7270eece7a1b46a170b7ccddf10e82a5975f93f89"}
+{"seed":93,"n":1,"d":"medio","ticks":480,"pavioInicial":480,"transferencias":0,"explosoes":1,"novas":0,"dashes":4,"vencedor":null,"hash":"c6d35ec88fc209eb0b6d91f7270eece7a1b46a170b7ccddf10e82a5975f93f89"}
+{"seed":93,"n":1,"d":"dificil","ticks":480,"pavioInicial":480,"transferencias":0,"explosoes":1,"novas":0,"dashes":4,"vencedor":null,"hash":"c6d35ec88fc209eb0b6d91f7270eece7a1b46a170b7ccddf10e82a5975f93f89"}
+{"seed":93,"n":4,"d":"facil","ticks":1618,"pavioInicial":480,"transferencias":12,"explosoes":3,"novas":2,"dashes":20,"vencedor":0,"hash":"7fde63e43726ad84008cba940f69608c925bbd75224fb1949de591a2e281426f"}
+{"seed":93,"n":4,"d":"medio","ticks":1618,"pavioInicial":480,"transferencias":9,"explosoes":3,"novas":2,"dashes":21,"vencedor":0,"hash":"9de38bfc7bd6f7eb9fd89d22d7e5c11205d45d9c2618c1a87408cf748cd2a377"}
+{"seed":93,"n":4,"d":"dificil","ticks":1618,"pavioInicial":480,"transferencias":11,"explosoes":3,"novas":2,"dashes":22,"vencedor":3,"hash":"e9ceea075f7a677e0a64776b5254baedc7b4e5cbbcf88ecb7773d1a81b7f9280"}
+{"seed":93,"n":8,"d":"facil","ticks":3654,"pavioInicial":480,"transferencias":18,"explosoes":7,"novas":6,"dashes":59,"vencedor":4,"hash":"569e37efda1775b4f5f598b70d1df350d0d40345599655e1b91d4660bb7fc555"}
+{"seed":93,"n":8,"d":"medio","ticks":3654,"pavioInicial":480,"transferencias":33,"explosoes":7,"novas":6,"dashes":60,"vencedor":6,"hash":"34c53d1d658c33857f63374d20e1dd8229553feba2bd76d0e4220012ede1190a"}
+{"seed":93,"n":8,"d":"dificil","ticks":3654,"pavioInicial":480,"transferencias":35,"explosoes":7,"novas":6,"dashes":55,"vencedor":2,"hash":"361f485e92dfee35e956a17cacf1ac964568fccf5d37d8c526601f70af5af8e4"}
+{"seed":2026,"n":1,"d":"facil","ticks":540,"pavioInicial":540,"transferencias":0,"explosoes":1,"novas":0,"dashes":5,"vencedor":null,"hash":"6c7ced3a47d88f4f1c20bbe47de6a054ace21fad05f83899189ce279c3ff8af9"}
+{"seed":2026,"n":1,"d":"medio","ticks":540,"pavioInicial":540,"transferencias":0,"explosoes":1,"novas":0,"dashes":5,"vencedor":null,"hash":"6c7ced3a47d88f4f1c20bbe47de6a054ace21fad05f83899189ce279c3ff8af9"}
+{"seed":2026,"n":1,"d":"dificil","ticks":540,"pavioInicial":540,"transferencias":0,"explosoes":1,"novas":0,"dashes":5,"vencedor":null,"hash":"6c7ced3a47d88f4f1c20bbe47de6a054ace21fad05f83899189ce279c3ff8af9"}
+{"seed":2026,"n":4,"d":"facil","ticks":1798,"pavioInicial":540,"transferencias":17,"explosoes":3,"novas":2,"dashes":20,"vencedor":1,"hash":"239e3262ea8a7df260ec60a29d1f268333ed04b1ac02d986d26e056e1d58385b"}
+{"seed":2026,"n":4,"d":"medio","ticks":1798,"pavioInicial":540,"transferencias":18,"explosoes":3,"novas":2,"dashes":23,"vencedor":0,"hash":"763635c1b12ace9d1e7b0c14cc62df6bc740d69b3c01542cd74d62f173b57846"}
+{"seed":2026,"n":4,"d":"dificil","ticks":1798,"pavioInicial":540,"transferencias":12,"explosoes":3,"novas":2,"dashes":25,"vencedor":3,"hash":"7faaa91aed00346f34a18fc5cb15427f880a7c0902b3a029b6f2c917ebd58eab"}
+{"seed":2026,"n":8,"d":"facil","ticks":3714,"pavioInicial":540,"transferencias":29,"explosoes":7,"novas":6,"dashes":59,"vencedor":0,"hash":"42ff7cb960e05c831a7ae030794239b9afc414bdbb70d2cecfbda03778925d7f"}
+{"seed":2026,"n":8,"d":"medio","ticks":3714,"pavioInicial":540,"transferencias":42,"explosoes":7,"novas":6,"dashes":59,"vencedor":0,"hash":"c751c0e1a6949c7b30c35fd2789f8ef4b9a5f993c961b23cd4f3d44e1ccbe616"}
+{"seed":2026,"n":8,"d":"dificil","ticks":3714,"pavioInicial":540,"transferencias":52,"explosoes":7,"novas":6,"dashes":59,"vencedor":5,"hash":"af3e0f2500cc9f493f40eaecd15c565a2489b1daf513bc9afeda8f76c7ba8d26"}
+{
+  total: 27,
+  transferencias: 414,
+  explosoes: 99,
+  fins: 27,
+  vitorias: 5,
+  derrotas: 22
+}
+fixtures: antidevolucao 36 ticks, reaparece 120 ticks, dash 120 ticks, 27/27 replays iguais
