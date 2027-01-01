@@ -361,7 +361,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E332 | Fechar lote 6 | frontend | planejada | — | — | — | — |
 | E333 | Inventário e interface comum (emulação) | frontend | concluida | Bento | `feature-spec-41-e333-inventario-emulacao` | [nord-tool-frontend#687](https://github.com/nord-center-org/nord-tool-frontend/pull/687), [nord-center-infra-agent#880](https://github.com/nord-center-org/nord-center-infra-agent/pull/880) | 2027-01-01 |
 | E334 | SNES | frontend | em-andamento | Bento | `feature-spec-41-e334-snes` | — | 2027-01-01 |
-| E335 | PS2 | frontend | planejada | — | — | — | — |
+| E335 | PS2 | frontend | em-andamento | Bento | `feature-spec-41-e335-ps2` | — | 2027-01-01 |
 | E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
 | E337 | Coop e online na emulação | frontend | planejada | — | — | — | — |
 | E338 | Aceite de emulação | frontend | planejada | — | — | — | — |
