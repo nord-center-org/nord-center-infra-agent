@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {criarEstadoFut,passoFut,pensarBotFut,entradaFut,FUT_TEMPO,type CampoFut,type ModoFut,type EntradaFut} from "./src/react-app/utils/games/futebolArcade.ts";
+type Diff="facil"|"medio"|"dificil";
+const hash=(v:unknown)=>createHash("sha256").update(JSON.stringify(v)).digest("hex");
+function sim(campo:CampoFut,modo:ModoFut,diff:Diff,n:number){
+ let e=criarEstadoFut({jogadores:n,modo,campo,bots:[null,...Array(n-1).fill(diff)]}),gols=0,ouro=false,poss=0,shot=0;
+ const ins:EntradaFut[][]=[];
+ for(let t=0;t<FUT_TEMPO+3600&&!e.terminou;t++){
+  const a=[pensarBotFut(e,{...e.jogadores[0],bot:"medio"})];ins.push(a);const z=passoFut(e,a);
+  const dif=z.gols[0]+z.gols[1]-e.gols[0]-e.gols[1];assert.ok(dif===0||dif===1);
+  gols+=dif;ouro||=z.golDeOuro;poss+=Number(e.bola.dono!==z.bola.dono);shot+=Number(e.bola.dono!==null&&z.bola.dono===null);e=z;
+ }
+ let replay=criarEstadoFut({jogadores:n,modo,campo,bots:[null,...Array(n-1).fill(diff)]});
+ for(const a of ins)replay=passoFut(replay,a);
+ assert.deepEqual(e,replay);
+ assert.ok(e.jogadores.every(j=>Number.isFinite(j.x)&&Number.isFinite(j.y)));
+ return {campo,modo,diff,vagas:n,atletas:e.jogadores.length,terminou:e.terminou,ticks:e.passo,gols:e.gols,total:gols,ouro,poss,shot,hash:hash(e)};
+}
+const casos=[];
+for(const c of ["gramado","society","praia"] as const)for(const m of ["partida","copa","coop"] as const)for(const d of ["facil","medio","dificil"] as const)for(const n of [2,8])casos.push(sim(c,m,d,n));
+casos.forEach(x=>console.log(JSON.stringify(x)));
+const criar=()=>criarEstadoFut({jogadores:2,modo:"copa",campo:"society"}),N={x:0,y:0,chute:false,carrinho:false};
+let e=criar();e.restante=1;e=passoFut(e,[]);assert.ok(e.golDeOuro&&!e.terminou);e.goleiros=[.48,.62];e.bola={x:.011,y:.48,vx:-.015,vy:0,dono:null};e=passoFut(e,[]);assert.equal(e.gols[1],1);assert.ok(e.terminou);assert.deepEqual(passoFut(e,[]),e);
+let z=criar();z.bola={x:.011,y:.48,vx:-.015,vy:0,dono:null};z.goleiros=[.48,.62];z=passoFut(z,[]);assert.equal(z.gols[1],1);const next=passoFut(z,[]);assert.equal(next.gols[1],1);
+let b=criar();b.bola={x:.5,y:.969,vx:0,vy:.012,dono:null};b=passoFut(b,[]);assert.ok(b.bola.vy<0);
+let a=criar();a.jogadores[0].x=.5;a.jogadores[0].y=.5;a.bola.dono=0;a.jogadores[0].carga=60;a=passoFut(a,[{...N,chute:false}]);assert.ok(a.bola.vx>0&&a.bola.dono===null);
+let nan=passoFut(criar(),[entradaFut(null,NaN,Infinity,false,false)]);assert.ok(Number.isNaN(nan.jogadores[0].x)&&!Number.isFinite(nan.jogadores[0].y));
+let coop=criarEstadoFut({jogadores:8,modo:"coop",campo:"gramado"});assert.equal(coop.jogadores.length,16);assert.equal(new Set(coop.jogadores.map(j=>[j.x,j.y,j.time].join("/"))).size,8);
+console.log("fixtures",{ouroEncerra:e.terminou,golUmaVez:next.gols,goleiroLadoTrocado:"esquerdo .48 não defendeu .48; consulta direito .62",rebote:b.bola.vy,chute:a.bola.vx,nan:true,coop16:coop.jogadores.length,spawnUnicos:8});
+console.log("TOTAL",casos.length,"replays",casos.length,"encerrados",casos.filter(c=>c.terminou).length,"ouro",casos.filter(c=>c.ouro).length,"gols",casos.reduce((s,r)=>s+r.total,0),"trocasPosse",casos.reduce((s,r)=>s+r.poss,0),"soltou",casos.reduce((s,r)=>s+r.shot,0));
