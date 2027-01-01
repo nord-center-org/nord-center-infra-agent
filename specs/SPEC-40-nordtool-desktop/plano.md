@@ -541,7 +541,7 @@ Analisador de disco visual com mapa e maiores arquivos.
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e024-analisador-disco`, adiantada porque só lê (`arq.ler`) e não depende da escrita do explorador. A tela percorre uma pasta escolhida dentro das pastas da pessoa, com teto de itens e de tempo e botão Parar, e mostra o mapa por tamanho e a lista dos maiores arquivos. Não mexe em nada: apagar ou mover pelo analisador fica para depois que a escrita do explorador voltar.
 
-**Entrega, parte 1 (01/01, zzNICK):** frontend, branch `feature-spec-40-e024-analisador-disco`. Ferramentas → Analisador de disco, no Exe: módulo `analisador` com `arq.ler` e os comandos `analisador_raizes`, `analisador_analisar` e `analisador_parar`. O mapa guarda três níveis de pasta e os 40 maiores itens de cada uma (o resto vira "outros"), e a lista mostra os 50 maiores arquivos. Para em 500 mil itens ou 2 minutos, e a tela avisa que os tamanhos são o mínimo.
+**Entrega, parte 1 (01/01, zzNICK):** frontend #595, branch `feature-spec-40-e024-analisador-disco`. O módulo `analisador`, só com `arq.ler`, e os comandos `analisador_raizes`, `analisador_analisar` e `analisador_parar`. A leitura fica presa à identidade de cada pasta: abre sem seguir ponto de nova análise, lista pelo handle e só desce numa subpasta se o objeto aberto for o que a pasta de cima listou. Uma análise por vez, e Parar vale só para o pedido dele. Tetos de 500 mil itens, 64 níveis e 2 minutos; o mapa guarda 3 níveis e os 40 maiores itens por pasta, e a lista os 50 maiores arquivos. A tela vem na parte 2 (`feature-spec-40-e024-analisador-disco-002`).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
