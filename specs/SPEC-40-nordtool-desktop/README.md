@@ -91,7 +91,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E066 | Painel de periféricos de mouse, teclado e headset | frontend | planejada | — | — | — | — |
 | E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | planejada | — | — | — | — |
 | E068 | OCR de PDF sem internet e assinatura simples | frontend | planejada | — | — | — | — |
-| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | em-andamento | zzNICK | `feature-spec-40-e069-visualizador-office` | — | 2027-01-01 |
+| E069 | Visualizador de DOCX, XLSX e PPTX dentro do NordTool | frontend | concluida | zzNICK | `feature-spec-40-e069-visualizador-office` | [nord-tool-frontend#629](https://github.com/nord-center-org/nord-tool-frontend/pull/629) | 2027-01-01 |
 | E070 | Exportar relatórios e planilhas em XLSX e PDF com acabamento | frontend | planejada | — | — | — | — |
 | E071 | Editor de imagem com camadas, para anotar foto de obra e fazer capas | frontend | planejada | — | — | — | — |
 | E072 | Player de qualquer formato de mídia, com legendas e velocidade | frontend | planejada | — | — | — | — |
