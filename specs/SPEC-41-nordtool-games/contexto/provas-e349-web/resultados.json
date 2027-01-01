@@ -1,0 +1,866 @@
+[
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 92.70000000018626,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "canvas": [
+      1272,
+      712
+    ],
+    "updates": 147,
+    "ticks": 162,
+    "frameMs": {
+      "n": 60,
+      "p50": 19.700000000186265,
+      "p95": 102.59999999962747,
+      "max": 1316.8999999994412
+    },
+    "stepMs": {
+      "n": 147,
+      "p50": 0,
+      "p95": 0.30000000074505806,
+      "max": 1.3999999994412065
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.8000000007450581,
+      "p95": 2,
+      "max": 185.70000000018626
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 30,
+      "p95": 32,
+      "max": 61
+    },
+    "effectiveFps": 15.657620041753653,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "desktop",
+    "repeticao": 1,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 68.40000000037253,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "canvas": [
+      1272,
+      712
+    ],
+    "updates": 86,
+    "ticks": 100,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.899999999441206,
+      "p95": 52.799999999813735,
+      "max": 1689.3999999994412
+    },
+    "stepMs": {
+      "n": 86,
+      "p50": 0.09999999962747097,
+      "p95": 0.2999999998137355,
+      "max": 7.300000000745058
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.6000000005587935,
+      "p95": 5.7000000001862645,
+      "max": 7.1000000005587935
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 28,
+      "p95": 56,
+      "max": 73
+    },
+    "effectiveFps": 20.223810165836515,
+    "heapBytes": 21700000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "desktop",
+    "repeticao": 2,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 49.10000000055879,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "canvas": [
+      1272,
+      712
+    ],
+    "updates": 72,
+    "ticks": 85,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.699999999254942,
+      "p95": 29.799999999813735,
+      "max": 1433.7999999998137
+    },
+    "stepMs": {
+      "n": 72,
+      "p50": 0,
+      "p95": 0.19999999925494194,
+      "max": 2.3999999994412065
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.6000000005587935,
+      "p95": 4.6000000005587935,
+      "max": 35.39999999944121
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 30,
+      "p95": 59,
+      "max": 79
+    },
+    "effectiveFps": 24.632564249930883,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "desktop",
+    "repeticao": 3,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 130.29999999981374,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "canvas": [
+      1272,
+      712
+    ],
+    "updates": 92,
+    "ticks": 108,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.700000000186265,
+      "p95": 78.19999999925494,
+      "max": 3422.0999999996275
+    },
+    "stepMs": {
+      "n": 92,
+      "p50": 0.10000000055879354,
+      "p95": 0.40000000037252903,
+      "max": 1.300000000745058
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.6999999992549419,
+      "p95": 1.3999999994412065,
+      "max": 5.2999999998137355
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 27,
+      "p95": 63,
+      "max": 69
+    },
+    "effectiveFps": 12.78363694471077,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "desktop",
+    "repeticao": 1,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 152.70000000018626,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "canvas": [
+      1272,
+      712
+    ],
+    "updates": 95,
+    "ticks": 112,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.800000000745058,
+      "p95": 66.6000000005588,
+      "max": 3541
+    },
+    "stepMs": {
+      "n": 95,
+      "p50": 0.19999999925494194,
+      "p95": 0.900000000372529,
+      "max": 2.2000000001862645
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.7000000001862645,
+      "p95": 5.2999999998137355,
+      "max": 11.799999999813735
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 27,
+      "p95": 54,
+      "max": 62
+    },
+    "effectiveFps": 12.355085147128946,
+    "heapBytes": 21700000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "desktop",
+    "repeticao": 2,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 136.70000000018626,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1280,
+      720
+    ],
+    "dpr": 1,
+    "canvas": [
+      1272,
+      712
+    ],
+    "updates": 92,
+    "ticks": 110,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.700000000186265,
+      "p95": 79.09999999962747,
+      "max": 2308.5999999996275
+    },
+    "stepMs": {
+      "n": 92,
+      "p50": 0.10000000055879354,
+      "p95": 0.40000000037252903,
+      "max": 2.199999999254942
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.7999999998137355,
+      "p95": 1.5,
+      "max": 6.900000000372529
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 27,
+      "p95": 53,
+      "max": 62
+    },
+    "effectiveFps": 16.788852202138656,
+    "heapBytes": 21700000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "desktop",
+    "repeticao": 3,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 60.299999999813735,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1024,
+      768
+    ],
+    "dpr": 1.5,
+    "canvas": [
+      1524,
+      1140
+    ],
+    "updates": 122,
+    "ticks": 136,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.700000000186265,
+      "p95": 144.29999999981374,
+      "max": 2735.0999999996275
+    },
+    "stepMs": {
+      "n": 122,
+      "p50": 0,
+      "p95": 0.10000000055879354,
+      "max": 1.099999999627471
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.599999999627471,
+      "p95": 1.3999999994412065,
+      "max": 6.6000000005587935
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 25,
+      "p95": 52,
+      "max": 60
+    },
+    "effectiveFps": 12.902670852866027,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "tablet",
+    "repeticao": 1,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 63,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1024,
+      768
+    ],
+    "dpr": 1.5,
+    "canvas": [
+      1524,
+      1140
+    ],
+    "updates": 107,
+    "ticks": 120,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.700000000186265,
+      "p95": 111.20000000018626,
+      "max": 2553.699999999255
+    },
+    "stepMs": {
+      "n": 107,
+      "p50": 0,
+      "p95": 0.20000000018626451,
+      "max": 3.2000000001862645
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.599999999627471,
+      "p95": 3,
+      "max": 14.700000000186265
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 25,
+      "p95": 52,
+      "max": 63
+    },
+    "effectiveFps": 14.28605442986611,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "tablet",
+    "repeticao": 2,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 62,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1024,
+      768
+    ],
+    "dpr": 1.5,
+    "canvas": [
+      1524,
+      1140
+    ],
+    "updates": 133,
+    "ticks": 147,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.899999999441206,
+      "p95": 152.40000000037253,
+      "max": 2784.5
+    },
+    "stepMs": {
+      "n": 133,
+      "p50": 0,
+      "p95": 0.19999999925494194,
+      "max": 0.7000000001862645
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.599999999627471,
+      "p95": 1.1000000005587935,
+      "max": 13.5
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 25,
+      "p95": 49,
+      "max": 58
+    },
+    "effectiveFps": 12.10238618714505,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "tablet",
+    "repeticao": 3,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 120,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1024,
+      768
+    ],
+    "dpr": 1.5,
+    "canvas": [
+      1524,
+      1140
+    ],
+    "updates": 129,
+    "ticks": 147,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.799999999813735,
+      "p95": 121.8999999994412,
+      "max": 4270.200000000186
+    },
+    "stepMs": {
+      "n": 129,
+      "p50": 0.10000000055879354,
+      "p95": 0.39999999944120646,
+      "max": 2.2999999998137355
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.7000000001862645,
+      "p95": 4.7000000001862645,
+      "max": 8.099999999627471
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 24,
+      "p95": 48,
+      "max": 53
+    },
+    "effectiveFps": 9.66183574879227,
+    "heapBytes": 20500000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "tablet",
+    "repeticao": 1,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 125.20000000018626,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1024,
+      768
+    ],
+    "dpr": 1.5,
+    "canvas": [
+      1524,
+      1140
+    ],
+    "updates": 130,
+    "ticks": 148,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.799999999813735,
+      "p95": 116.09999999962747,
+      "max": 3793.7999999998137
+    },
+    "stepMs": {
+      "n": 130,
+      "p50": 0.10000000055879354,
+      "p95": 0.5,
+      "max": 2.400000000372529
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.7000000001862645,
+      "p95": 4,
+      "max": 6.400000000372529
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 24,
+      "p95": 48,
+      "max": 53
+    },
+    "effectiveFps": 10.369679058433809,
+    "heapBytes": 20500000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "tablet",
+    "repeticao": 2,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 159.8999999994412,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      1024,
+      768
+    ],
+    "dpr": 1.5,
+    "canvas": [
+      1524,
+      1140
+    ],
+    "updates": 129,
+    "ticks": 149,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.800000000745058,
+      "p95": 167,
+      "max": 4214.299999999814
+    },
+    "stepMs": {
+      "n": 129,
+      "p50": 0.10000000055879354,
+      "p95": 0.2999999998137355,
+      "max": 1.099999999627471
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.599999999627471,
+      "p95": 1.099999999627471,
+      "max": 2.900000000372529
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 24,
+      "p95": 38,
+      "max": 48
+    },
+    "effectiveFps": 9.517917479656296,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "tablet",
+    "repeticao": 3,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 50.200000000186265,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "canvas": [
+      764,
+      1672
+    ],
+    "updates": 89,
+    "ticks": 102,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.799999999813735,
+      "p95": 49,
+      "max": 2103.2000000001863
+    },
+    "stepMs": {
+      "n": 89,
+      "p50": 0,
+      "p95": 0.20000000018626451,
+      "max": 0.7000000001862645
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.599999999627471,
+      "p95": 1.5,
+      "max": 20.199999999254942
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 23,
+      "p95": 36,
+      "max": 42
+    },
+    "effectiveFps": 17.727877086718866,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "mobile",
+    "repeticao": 1,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 53.200000000186265,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "canvas": [
+      764,
+      1672
+    ],
+    "updates": 96,
+    "ticks": 110,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.799999999813735,
+      "p95": 85.5,
+      "max": 2493.100000000559
+    },
+    "stepMs": {
+      "n": 96,
+      "p50": 0,
+      "p95": 0.19999999925494194,
+      "max": 0.6000000005587935
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.6000000005587935,
+      "p95": 1.3999999994412065,
+      "max": 22.299999999813735
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 20,
+      "p95": 34,
+      "max": 42
+    },
+    "effectiveFps": 15.611177603162352,
+    "heapBytes": 18200000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "mobile",
+    "repeticao": 2,
+    "pageErrors": []
+  },
+  {
+    "count": 1,
+    "seed": 93,
+    "initMs": 50.799999999813735,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "canvas": [
+      764,
+      1672
+    ],
+    "updates": 101,
+    "ticks": 114,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.799999999813735,
+      "p95": 74.70000000018626,
+      "max": 1982.7999999998137
+    },
+    "stepMs": {
+      "n": 101,
+      "p50": 0,
+      "p95": 0.20000000018626451,
+      "max": 0.7000000001862645
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.5,
+      "p95": 1.099999999627471,
+      "max": 6
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 22,
+      "p95": 36,
+      "max": 43
+    },
+    "effectiveFps": 17.554125219426567,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 1,
+    "profile": "mobile",
+    "repeticao": 3,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 174.30000000074506,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "canvas": [
+      764,
+      1672
+    ],
+    "updates": 106,
+    "ticks": 123,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.799999999813735,
+      "p95": 94.1000000005588,
+      "max": 3033
+    },
+    "stepMs": {
+      "n": 106,
+      "p50": 0.19999999925494194,
+      "p95": 0.599999999627471,
+      "max": 1.5
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.7000000001862645,
+      "p95": 1.5,
+      "max": 7.599999999627471
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 25,
+      "p95": 26,
+      "max": 27
+    },
+    "effectiveFps": 12.904335856848935,
+    "heapBytes": 18200000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "mobile",
+    "repeticao": 1,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 142,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "canvas": [
+      764,
+      1672
+    ],
+    "updates": 115,
+    "ticks": 133,
+    "frameMs": {
+      "n": 60,
+      "p50": 16.799999999813735,
+      "p95": 101.70000000018626,
+      "max": 3010
+    },
+    "stepMs": {
+      "n": 115,
+      "p50": 0.10000000055879354,
+      "p95": 0.39999999944120646,
+      "max": 2
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.7000000001862645,
+      "p95": 3.2999999998137355,
+      "max": 5.7000000001862645
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 20,
+      "p95": 26,
+      "max": 30
+    },
+    "effectiveFps": 12.761070228423662,
+    "heapBytes": 19300000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "mobile",
+    "repeticao": 2,
+    "pageErrors": []
+  },
+  {
+    "count": 8,
+    "seed": 93,
+    "initMs": 121.29999999981374,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "viewport": [
+      390,
+      844
+    ],
+    "dpr": 2,
+    "canvas": [
+      764,
+      1672
+    ],
+    "updates": 119,
+    "ticks": 137,
+    "frameMs": {
+      "n": 60,
+      "p50": 17.59999999962747,
+      "p95": 113.09999999962747,
+      "max": 2801.2000000001863
+    },
+    "stepMs": {
+      "n": 119,
+      "p50": 0.10000000055879354,
+      "p95": 0.40000000037252903,
+      "max": 1.2999999998137355
+    },
+    "drawMs": {
+      "n": 60,
+      "p50": 0.6999999992549419,
+      "p95": 1.400000000372529,
+      "max": 5.800000000745058
+    },
+    "drawCalls": {
+      "n": 60,
+      "p50": 20,
+      "p95": 26,
+      "max": 30
+    },
+    "effectiveFps": 13.09328968903437,
+    "heapBytes": 20500000,
+    "visibility": "visible",
+    "alive": 8,
+    "profile": "mobile",
+    "repeticao": 3,
+    "pageErrors": []
+  }
+]

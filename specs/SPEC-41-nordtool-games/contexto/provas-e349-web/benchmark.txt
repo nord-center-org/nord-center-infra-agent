@@ -1,0 +1,53 @@
+import { criarMotorCaos } from "../src/react-app/components/games/jogos/caos/motorCaos";
+import { iniciarLaco } from "../src/react-app/components/games/motor2d/laco";
+import { avatarPadrao } from "../src/react-app/utils/avatar";
+import { som } from "../src/react-app/components/games/audio/sintetizador";
+import type { Entrada } from "../src/react-app/utils/games/bombas";
+import type { VagaJogo } from "../src/react-app/components/games/comum/MolduraPartida";
+
+const qs=new URLSearchParams(location.search);
+const count=Number(qs.get("count")||1);
+const seed=Number(qs.get("seed")||93);
+const host=document.getElementById("motor") as HTMLDivElement;
+som.definirMudo(true);
+const slots:VagaJogo[]=Array.from({length:count},(_,i)=>({nome:"QA "+(i+1),bot:i?"medio":null,avatar:avatarPadrao(i+1)}));
+const noop=()=>{};
+const glinfo={draws:0};
+const glp=WebGL2RenderingContext.prototype;
+for(const name of ["drawArrays","drawElements","drawArraysInstanced","drawElementsInstanced"] as const){
+  const original=glp[name] as (...args:unknown[])=>void;
+  Object.defineProperty(glp,name,{configurable:true,writable:true,value:function(this:WebGL2RenderingContext,...args:unknown[]){glinfo.draws++;return original.apply(this,args)}});
+}
+const t0=performance.now();
+const motor=criarMotorCaos(host,slots,"fuga","noite",{morte:noop,vibrarLocal:noop,privado:noop});
+const realRandom=Math.random;
+Math.random=()=>seed/1e9;
+try{motor.iniciarRodada()}finally{Math.random=realRandom}
+const initMs=performance.now()-t0;
+let ticks=0, frame=0, updates=0, last=performance.now(), warmup=12;
+let sampleStart=0;
+const stepMs:number[]=[],drawMs:number[]=[],frameMs:number[]=[],drawCalls:number[]=[];
+const input:Entrada[]=slots.map(()=>({direcao:null,a:false,b:false}));
+const canvas=host.querySelector("canvas")!;
+const gl=canvas.getContext("webgl2")!;
+const ext=gl.getExtension("WEBGL_debug_renderer_info");
+const renderer=ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER);
+const stats=(xs:number[])=>{const a=[...xs].sort((a,b)=>a-b);const q=(p:number)=>a[Math.max(0,Math.ceil(a.length*p)-1)]??null;return {n:a.length,p50:q(.5),p95:q(.95),max:a.at(-1)??null}};
+let done=false;
+const loop=iniciarLaco(()=>{
+  const start=performance.now();
+  input[0]={direcao:ticks%240<40?"direita":ticks%240>=120&&ticks%240<160?"esquerda":null,a:ticks%150<35,b:false};
+  const result=motor.passo(input);ticks++;
+  if(frame>=warmup){stepMs.push(performance.now()-start);updates++}
+  if(result)motor.iniciarRodada();
+},(alpha,dt)=>{
+  const now=performance.now();glinfo.draws=0;
+  motor.desenhar(alpha,dt,"jogando",null);
+  if(frame===warmup)sampleStart=now;
+  if(frame>=warmup){frameMs.push(now-last);drawMs.push(performance.now()-now);drawCalls.push(glinfo.draws)}
+  last=now;frame++;
+  if(!done&&frame>=warmup+60){done=true;const end=performance.now();const memory=(performance as unknown as {memory?:{usedJSHeapSize:number}}).memory?.usedJSHeapSize??null;
+    (window as unknown as {report:unknown}).report={count,seed,initMs,renderer,viewport:[innerWidth,innerHeight],dpr:devicePixelRatio,canvas:[canvas.width,canvas.height],updates,ticks,frameMs:stats(frameMs),stepMs:stats(stepMs),drawMs:stats(drawMs),drawCalls:stats(drawCalls),effectiveFps:60*1000/(end-sampleStart),heapBytes:memory,visibility:document.visibilityState,alive:motor.placar().jogadores.filter(j=>j.vivo).length};
+    setTimeout(()=>{loop.parar()},0);
+  }
+});
