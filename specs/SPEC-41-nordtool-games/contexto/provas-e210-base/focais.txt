@@ -1,0 +1,13 @@
+✔ masmorra sorteada: início, chefe no fim do caminho, sala da chave e portas dos dois lados (12.011801ms)
+✔ Desafio Diário: mesma masmorra no mesmo dia (1.344296ms)
+✔ sala nova tranca com monstros; espada derruba; limpar abre e dá pontos (3.673611ms)
+✔ chefe só com a chave; fantasma volta quando a sala é limpa; todos fantasmas = fim (1.671838ms)
+✔ 4 bots Difícil avançam pela masmorra (pegam a chave e chegam longe) (69.277192ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 367.015567
