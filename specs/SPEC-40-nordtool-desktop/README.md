@@ -99,7 +99,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E074 | Player de estudo: repetir trecho, velocidade fina, marcadores e captura de quadro | frontend | planejada | — | — | — | — |
 | E075 | Gravador de tela, webcam e microfone, com cenas básicas e replay | frontend | planejada | — | — | — | — |
 | E076 | Integração com o OBS instalado para o uso avançado | frontend | planejada | — | — | — | — |
-| E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | planejada | — | — | — | — |
+| E077 | Visualizador DXF com camadas, zoom e medição de distância e área | frontend | em-andamento | zzNICK | `feature-spec-40-e077-visualizador-dxf` | — | 2027-01-01 |
 | E078 | Leitura de DWG no mesmo visualizador | frontend | planejada | — | — | — | — |
 | E079 | Anotar a planta com medidas, comentários e fotos, e exportar em PDF ligado à obra | frontend | planejada | — | — | — | — |
 | E080 | Visualizador IFC com as propriedades dos elementos | frontend | planejada | — | — | — | — |
