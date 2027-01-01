@@ -1,4 +1,4 @@
-# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 25%
+# SPEC-40 — NordTool Desktop/Apk: Web, Apk e Exe · 26%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -124,7 +124,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E099 | Editor de código leve e abrir o projeto no VS Code | frontend | planejada | — | — | — | — |
 | E100 | Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL | frontend | planejada | — | — | — | — |
 | E101 | Laboratório em um clique: máquina virtual descartável para testar arquivo ou programa | frontend | planejada | — | — | — | — |
-| E102 | Catálogo local de ISOs com verificação de hash | frontend | em-andamento | zzNICK | `feature-spec-40-e102-catalogo-iso` | — | 2027-01-01 |
+| E102 | Catálogo local de ISOs com verificação de hash | frontend | concluida | zzNICK | `feature-spec-40-e102-catalogo-iso` | [nord-tool-frontend#644](https://github.com/nord-center-org/nord-tool-frontend/pull/644) | 2027-01-01 |
 | E103 | Pendrive bootável a partir de ISO, com travas de segurança | frontend | planejada | — | — | — | — |
 | E104 | Várias ISOs no mesmo pendrive | frontend | planejada | — | — | — | — |
 | E105 | Mídia de recuperação do NordTool, com backup de drivers e arquivos e restauração guiada | frontend | planejada | — | — | — | — |
