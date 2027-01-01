@@ -14,3 +14,7 @@ Reserva #551, squash 0c3d570. Candidato frontend 2acbd2eaa1ee94b7dd1b2ee2ce8f537
 - Perfis 5/5: [Baixa](provas-e106-modelos/perfil-baixa.png) 81.748/520.000 pixels, Média 507.300/850.000, Alta 1.129.349/1.130.000, [Ultra](provas-e106-modelos/perfil-ultra.png) 2.397.465/2.400.000, automático baixa 93.203/520.000 após dt sintético. Hash de estado igual, gl.getError=0, limpeza dos canvas. Não equivale ao benchmark físico.
 
 Aceite formal depende de E104/E105, revisão/merge autorizado, Develop e validação de desempenho nos aparelhos físicos. Não contabilizar como concluída ou publicada.
+
+## Recuperação para promoção parcial — 31/12 21h05 BRT
+
+CenaSpaceRun.ts da E106 recuperada exatamente (blob `ca37a7006e760d24536e3f5db958d40cca906935`), sobre o blob E105 `c251d7b22745515b41f6979b51e11c695b842e7c` já integrado em `e0eab1fe9bcb64518aab91f75342b4adf4936a4b`. O candidato integral #556 não alterou o blob inicial da E104; não se altera seu pin. Promoção somente após CD anterior, CI e revisão exata, mantendo E106 parcial até E105/aceites finais. Capturas e procedência acima foram preservadas, nenhuma nova imagem externa.
