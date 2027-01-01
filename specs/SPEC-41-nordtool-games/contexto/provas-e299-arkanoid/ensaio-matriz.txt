@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {criarEstadoArk,passoArk,entradaNpcArk,memoriaArkNpc,ARK_DURACAO} from './src/react-app/utils/games/arkanoid.ts';
+import {quadroArk,aplicarQuadroArk,visaoArk} from './src/react-app/utils/games/visaoArk.ts';
+const modos=['duelo','muralha','copa'] as const, niveis=['facil','medio','dificil'] as const;
+let estados=0,partidas=0,passos=0,privados=0;
+for(const modo of modos) for(const n of [1,2,4,8]) {
+ const e=criarEstadoArk({jogadores:n,modo}); assert.equal(e.jogadores.length,n);
+ for(const p of e.jogadores){assert.equal(p.vidas,3);assert.equal(p.blocos.length,45);assert.equal(p.blocos.filter(b=>b.indestrutivel).length,3); p.pontos=90000+p.id;}
+ for(let i=0;i<n;i++){const q=quadroArk(e,i)!;assert.equal(q.vaga,i);assert.equal(q.nave[2],90000+i);const b=criarEstadoArk({jogadores:n,modo});const a=aplicarQuadroArk(b,i,q)!;assert.equal(visaoArk(a,i).jogadores[0].id,i);assert.equal(a.jogadores[i].pontos,90000+i);assert.equal(visaoArk(a,i).jogadores.length,1); for(let j=0;j<n;j++)if(j!==i){assert.equal(aplicarQuadroArk(b,j,q),null);assert.equal(a.jogadores[j].pontos,0);}privados++;}
+ estados++;
+ for(const nivel of niveis){
+  let a=criarEstadoArk({jogadores:n,modo}),mem=a.jogadores.map(()=>memoriaArkNpc());
+  const step=()=>{a=passoArk(a,a.jogadores.map((p,i)=>entradaNpcArk(p,a.passo,nivel,mem[i])));};
+  for(let i=0;i<300&&!a.terminou;i++)step();
+  const snap=JSON.stringify({a,mem});for(let i=0;i<300&&!a.terminou;i++)step();
+  const expected=JSON.stringify({a,mem});({a,mem}=JSON.parse(snap));for(let i=0;i<300&&!a.terminou;i++)step();assert.equal(JSON.stringify({a,mem}),expected);
+  while(!a.terminou&&a.passo<ARK_DURACAO)step();
+  assert.ok(a.terminou);assert.ok(a.vencedor!==null&&a.vencedor>=0&&a.vencedor<n);assert.ok(a.jogadores.every(p=>p.pontos>=0&&p.vidas>=0&&p.vidas<=3));
+  assert.equal(passoArk(a,[]),a);partidas++;passos+=a.passo;
+  console.log(JSON.stringify({modo,n,nivel,passos:a.passo,vencedor:a.vencedor,pontos:a.jogadores.map(p=>p.pontos),vidas:a.jogadores.map(p=>p.vidas)}));
+ }
+}
+const c=criarEstadoArk({modo:'copa',jogadores:2});for(const b of c.jogadores[0].blocos)if(!b.indestrutivel)b.hp=0;const ce=passoArk(c,[]);assert.equal(ce.terminou,true);assert.equal(ce.restante,7199);
+const m=criarEstadoArk({modo:'muralha',jogadores:2});for(const b of m.jogadores[0].blocos)if(!b.indestrutivel)b.hp=0;const me=passoArk(m,[]);assert.equal(me.terminou,true);assert.equal(me.jogadores[0].pontos,250);assert.equal(me.jogadores[1].pontos,0);
+const e=criarEstadoArk({modo:'duelo',jogadores:1});const q=quadroArk(e,0)!;q.passo=300;q.restante=6900;const newer=aplicarQuadroArk(e,0,q)!;const regress=aplicarQuadroArk(newer,0,quadroArk(e,0))!;assert.equal(regress.passo,0);
+console.log(JSON.stringify({estados,partidas,passos,privados,replay:partidas,achados:{copaEncerraAntesDoTempo:ce.restante,coopBonus:[...me.jogadores.map(p=>p.pontos)],quadroObsoletoAceito:regress.passo}}));

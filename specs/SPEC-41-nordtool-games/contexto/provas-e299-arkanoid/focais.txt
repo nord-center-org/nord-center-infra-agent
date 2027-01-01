@@ -1,0 +1,14 @@
+✔ inicia até oito pistas com vidas e formação de blocos (2.339531ms)
+✔ ação lança bola e a barra move dentro dos limites (1.151393ms)
+✔ o limite rápido é de 120 segundos e desempata pela pontuação (0.38755ms)
+✔ o estado final não muda depois da partida (2.534357ms)
+✔ bot prevê retorno com rebote e reage sem seguir cada frame (1.286672ms)
+✔ Arkanoid: celular recebe somente sua pista e preserva a vaga original (1.581576ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.890358
