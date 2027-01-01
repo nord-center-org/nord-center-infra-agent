@@ -488,6 +488,16 @@ Abrir e extrair ZIP, 7z, RAR e TAR pelo menu de contexto do Windows 11.
 
 Fica a correção 5, a reativação, só com a revisão dele.
 
+**Acréscimo (01/01, segunda revisão do Bento na correção 2):** frontend, branch `fix-spec-40-e020-tar-tipos`, em rascunho e empilhada sobre o #578.
+- **Antes de extrair:** a listagem detalhada do tar é conferida item por item. Só passam arquivos comuns e pastas; ligação simbólica, ligação física, aparelho ou linha que não dá para ler recusam o arquivo inteiro. A soma dos tamanhos declarados precisa caber no teto antes de gravar qualquer coisa.
+- **Nomes:** também recusa nomes que o Windows confunde (terminados em ponto ou espaço, CON, NUL, COM1 e parecidos, e os caracteres que o Windows não aceita).
+- **Depois de extrair:** a conferência percorre tudo e falha em qualquer erro de leitura, e recusa pontos de junção e outros pontos de nova análise do NTFS.
+- **Disco:** sem resposta do Windows sobre o espaço livre, a operação não começa; durante a operação, pouco espaço livre para o tar.
+- **Uma por vez:** só uma operação com arquivo compactado roda no programa de cada vez.
+
+- **Mesmo conteúdo do começo ao fim:** o arquivo é copiado para um temporário próprio e travado só para leitura. A listagem, a listagem detalhada e a extração leem essa cópia, nunca o caminho original, e o resumo da cópia é conferido de novo antes de publicar.
+Os testes rodaram com o tar GNU e com o libarchive, que é o tar do Windows. A contenção segue ligada.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E021 — Compactar em 7z e ZIP com senha AES-256, volumes e teste de integridade
