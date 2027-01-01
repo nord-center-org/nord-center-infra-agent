@@ -2,7 +2,7 @@
 
 <!-- Gerado por scripts/specs/games-aceites.mjs a partir da ficha, plano, matriz e aceites-dados.json. Não editar à mão. -->
 
-**53/353 etapas concluídas** · 70 em andamento · 0 descartadas (353 cadastradas).
+**53/353 etapas concluídas** · 71 em andamento · 0 descartadas (353 cadastradas).
 
 A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livres são históricos e datados; o status atual vem da ficha. Evidência parcial não conta como etapa final; PR de reserva, teste simulado ou candidato local não é publicação. Dependências, critérios e rollback previsto não significam rollback executado. A [matriz E007](../../features/games/inventario-33-jogos.md) liga nomes aos IDs estáveis.
 
@@ -268,7 +268,7 @@ A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livr
 | E256 | Truco — Unidade 6: Entrada e sala | Fase 6 | Truco | planejada | Não reservado | E255 | Sem PR concluído | Critério: partida no multitap e online nos modos do jogo, mão privada só no aparelho da vaga. Aceite específico: TV sem mão privada; servidor valida. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E257 | Truco — Conferência visual (checklist) | Fase 6 | Truco | planejada | Não reservado | E256 | Sem PR concluído | Critério: todos os itens marcados sim. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E258 | Truco — Unidade 7: Prova | Fase 6 | Truco | planejada | Não reservado | E257 | Sem PR concluído | Critério: Nicolas aprova a captura. Aceite específico: TV sem mão privada; servidor valida. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
-| E259 | Dominó — Unidade 1: Base e direção | Fase 6 | Dominó | planejada | Não reservado | — | Sem PR concluído | Critério: ficha no painel, nada que a Copa consertou volta a quebrar. Preservar: toque na peça e na ponta, duplas, corrida até 50. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
+| E259 | Dominó — Unidade 1: Base e direção | Fase 6 | Dominó | em-andamento | Bento | — | Sem PR concluído | Critério: ficha no painel, nada que a Copa consertou volta a quebrar. Preservar: toque na peça e na ponta, duplas, corrida até 50. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E260 | Dominó — Jogabilidade da ficha: incrementos e lacunas | Fase 6 | Dominó | planejada | Não reservado | P2, E259 | Sem PR concluído | Critério: lacunas fechadas e conferidas no código, regras e modos da develop preservados, e o que diverge da develop fica como proposta até a decisão do Nicolas (P2). | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E261 | Dominó — Unidade 2: Luz e clima | Fase 6 | Dominó | planejada | Não reservado | E260 | Sem PR concluído | Critério: captura antes/depois na mesma semente, fps dentro da meta nos 3 aparelhos. Foco do jogo: peças de osso ou resina, sombras de contato. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E262 | Dominó — Unidade 3: Materiais e modelos | Fase 6 | Dominó | planejada | Não reservado | E261 | Sem PR concluído | Critério: nada de forma básica colada, peso dentro do orçamento, procedência registrada. Foco do jogo: peças de osso ou resina, sombras de contato. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
