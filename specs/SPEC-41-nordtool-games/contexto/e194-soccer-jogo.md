@@ -1,6 +1,6 @@
 # E194 — Street Soccer: jogabilidade e HUD
 
-Reserva [#688](https://github.com/nord-center-org/nord-center-infra-agent/pull/688) integrada `f17f67d4640522e817678294849ef2b17b90dd92`. PR [FE #618](https://github.com/nord-center-org/nord-tool-frontend/pull/618), head `a6a40d7371047810e5f54808b9c89eceed0572fa` tree `773271173c8e73dacc0dd1167c9433f7317b5786`; base pós-Parkour `6b9c259b73f0ef9167fa77216ad78638c86ffd0f`. Prova local; sem publicação.
+Reserva [#688](https://github.com/nord-center-org/nord-center-infra-agent/pull/688) integrada `f17f67d4640522e817678294849ef2b17b90dd92`. PR [FE #618](https://github.com/nord-center-org/nord-tool-frontend/pull/618), head `a6a40d7371047810e5f54808b9c89eceed0572fa` tree `773271173c8e73dacc0dd1167c9433f7317b5786`; base pós-Parkour `6b9c259b73f0ef9167fa77216ad78638c86ffd0f`. Após rebase Wi-Fi Desktop #613, head `0fffc18e215aa30c3032325859efb1730e3ec977` tree `28f28c274436d134ac35b43488bb66ce618f56ea`, suite 1947/1947 UTC, TSC/lint zero e mesmos seis blobs. Integrada `db2d3f28786a22f3d1ab982d54c94e53b7ffd77f`, CI53108995034 + docs/limite e Codex exatos verdes, [CD53109559751](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53109559751) seis jobs verdes incluindo Railway. Seis blobs conferidos no Develop.
 
 ## P2 e correções
 

@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 10%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 11%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -212,8 +212,8 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E183 | Hot Potato — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E184 | Hot Potato — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E185 | Parkour — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e185-parkour-base` | [nord-center-infra-agent#681](https://github.com/nord-center-org/nord-center-infra-agent/pull/681) | 2027-01-01 |
-| E186 | Parkour — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e186-parkour-jogo` | — | 2027-01-01 |
-| E187 | Parkour — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
+| E186 | Parkour — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e186-parkour-jogo` | [nord-tool-frontend#617](https://github.com/nord-center-org/nord-tool-frontend/pull/617), [nord-center-infra-agent#691](https://github.com/nord-center-org/nord-center-infra-agent/pull/691) | 2027-01-01 |
+| E187 | Parkour — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e187-parkour-luz` | — | 2027-01-01 |
 | E188 | Parkour — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E189 | Parkour — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E190 | Parkour — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
@@ -227,7 +227,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E198 | Fifa Street (Street Soccer) — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E199 | Fifa Street (Street Soccer) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E200 | Fifa Street (Street Soccer) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
-| E201 | Metal Slug (Stray Bullet) — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E201 | Metal Slug (Stray Bullet) — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e201-straybullet-base` | [nord-center-infra-agent#694](https://github.com/nord-center-org/nord-center-infra-agent/pull/694) | 2027-01-01 |
 | E202 | Metal Slug (Stray Bullet) — Jogabilidade da ficha: incrementos e lacunas | frontend | planejada | — | — | — | — |
 | E203 | Metal Slug (Stray Bullet) — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E204 | Metal Slug (Stray Bullet) — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |

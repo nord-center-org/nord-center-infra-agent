@@ -1405,6 +1405,10 @@ Analisador de Wi-Fi: redes, sinal, canal, interferência e recomendação.
 
 **Entrega em andamento (01/01, zzNICK):** na branch `feature-spec-40-e091-wifi`, adiantada porque só lê. O Exe lista as redes Wi-Fi ao redor pela API nativa do Windows (WLAN), sem programa de fora: nome, sinal, canal, faixa (2,4 ou 5 GHz) e segurança, marcando a rede conectada. A tela mostra a ocupação de cada canal e recomenda o menos disputado de cada faixa. Não conecta, não muda nada e não guarda senha; como não há motor externo, o teste de contrato do motor não se aplica, e o teste de falha cobre o Wi-Fi desligado ou ausente.
 
+**Entrega (01/01, zzNICK):** frontend #613. Módulo `wifi` da ponte só com `sistema.ler` e comando `wifi_ler`; tela em Ferramentas → Analisador de Wi-Fi. No Windows 11 24H2 o Wi-Fi pede a permissão de localização; sem ela, a tela diz onde ligar. A sugestão de trocar de canal só aparece com diferença clara.
+
+**Revisão (01/01, zzNICK):** depois da revisão cruzada do Bento, só o ponto com o BSSID da conexão atual aparece conectado, e a segurança é afirmada apenas no ponto aberto e no conectado (pelos atributos da conexão). Os outros pontos mostram "(estimada pelo nome)" ou "Protegida, não confirmada". Busca negada pelo Windows vira aviso de que a lista é a última. O teste com uma placa Wi-Fi real segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E092 — Teste de rede com ping, velocidade, histórico e diagnóstico guiado
@@ -1418,6 +1422,10 @@ Teste de rede com ping, velocidade, histórico e diagnóstico guiado.
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
+
+**Plano (01/01, zzNICK):** em duas partes, para cada uma caber em um PR.
+- **Parte 1, diagnóstico guiado e ping (Exe):** módulo `rede` da ponte só com `rede`. O Exe mede o ping (ICMP do próprio Windows, sem programa de fora) até o roteador, o servidor de DNS e um endereço público, confere se um nome resolve e diz em palavras simples onde a conexão para (Wi-Fi ou cabo, roteador, DNS ou internet). O histórico fica só no aparelho, no armazenamento local do app, com as últimas medições.
+- **Parte 2, velocidade:** depende de um servidor para baixar e subir dados. Pela recomendação da equipe (autorização do Nicolas de 2026-12-18 para decisões de dono): usar um endpoint público e gratuito de teste de velocidade, sem conta e sem custo, dizendo na tela qual serviço recebe o teste e só rodando quando a pessoa apertar o botão; nunca o servidor do NordTool, para não gerar custo de tráfego. O serviço escolhido entra no PR da parte 2, com o motivo.
 
 ## E093 — Telefonia SIP embutida
 
