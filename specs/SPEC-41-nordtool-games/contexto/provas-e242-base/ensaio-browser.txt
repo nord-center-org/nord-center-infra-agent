@@ -1,0 +1,17 @@
+import {criarMotorCozinha} from "./src/react-app/components/games/jogos/cozinha/motorCozinha";
+import {avatarDaVaga} from "./src/react-app/components/games/central/sprites";
+import {decodificarEstadoNativo} from "./src/react-app/components/games/comum/estadoSlotNativo";
+import {sementeDoRng} from "./src/react-app/utils/games/rngEstado";
+import type {EstadoCozinha,ModoCozinha,TemaCozinha} from "./src/react-app/utils/games/cozinha";
+const q=new URLSearchParams(location.search),caixa=document.querySelector<HTMLDivElement>("#caixa")!,n=Number(q.get("n")||8),tema=(q.get("tema")||"bistro") as TemaCozinha,modo=(q.get("modo")||"coop") as ModoCozinha;
+const vagas=Array.from({length:n},(_,i)=>({nome:["Nicolas","Helena","Helena","QA","Bento","Rodolfo","Tomas","Clara"][i],avatar:avatarDaVaga(i,null),bot:"dificil" as const}));
+try{
+const fabrica=()=>criarMotorCozinha(caixa,vagas,modo,tema,{morte:()=>{},vibrarLocal:()=>{},privado:()=>{}});
+let m=fabrica();const random=Math.random;Math.random=()=>6/1e9;m.iniciarRodada();Math.random=random;
+const draw=()=>m.desenhar(1,1/60,"jogando",null);
+const step=(ticks:number)=>{for(let i=0;i<ticks;i++){m.passo([]);if(i%20===0)draw();}};
+const quadro=()=>{const s=m.slot!.salvar() as {corpo:string};const e=(decodificarEstadoNativo(s.corpo) as {estado:EstadoCozinha}).estado;return JSON.stringify({...e,sorteio:sementeDoRng(e.sorteio)});};
+const attrs=()=>{const c=caixa.querySelector<HTMLCanvasElement>("canvas")!,e=JSON.parse(quadro());const cards=Array.from(caixa.querySelectorAll("div[style*='min-width']")) as HTMLElement[];return {modo:e.modo,tema:e.tema,cozinhas:e.cozinhas,passo:e.passo,jogadores:e.cozinheiros.length,pontos:e.pontos,pedidos:e.pedidos.length,texto:caixa.innerText,pixels:c.width*c.height,gl:c.getContext("webgl2")?.getError(),cards:cards.length,fora:cards.filter(x=>{const r=x.getBoundingClientRect();return r.left<0||r.right>innerWidth||r.bottom>innerHeight||r.top<0}).length,placar:m.placar()};};
+const slotReplay=()=>{const s=m.slot!.salvar();step(240);const final=quadro();m.destruir();m=fabrica();const ok=m.slot!.carregar(s);step(240);return {ok,igual:final===quadro()};};
+draw();Object.assign(window,{qa:{attrs,step,draw,quadro,slotReplay,resize:()=>{m.redimensionar();draw()},destroy:()=>m.destruir()}});
+}catch(e){Object.assign(window,{qaErro:String(e)})}
