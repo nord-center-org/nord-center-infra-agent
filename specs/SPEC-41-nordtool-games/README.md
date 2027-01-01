@@ -351,7 +351,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E322 | Duelo ao Meio-Dia — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E323 | Duelo ao Meio-Dia — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E324 | Relíquias do Vórtice — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e324-reliquias-base` | [nord-center-infra-agent#865](https://github.com/nord-center-org/nord-center-infra-agent/pull/865) | 2027-01-01 |
-| E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e325-reliquias-jogo` | — | 2027-01-01 |
+| E325 | Relíquias do Vórtice — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e325-reliquias-jogo` | [nord-tool-frontend#686](https://github.com/nord-center-org/nord-tool-frontend/pull/686), [nord-center-infra-agent#877](https://github.com/nord-center-org/nord-center-infra-agent/pull/877) | 2027-01-01 |
 | E326 | Relíquias do Vórtice — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E327 | Relíquias do Vórtice — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E328 | Relíquias do Vórtice — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
@@ -368,7 +368,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E339 | Telemetria com consentimento | backend, frontend | planejada | — | — | — | — |
 | E340 | Peso e carga | frontend | planejada | — | — | — | — |
 | E341 | Teste de carga das salas | backend, frontend | planejada | — | — | — | — |
-| E342 | QA automatizado | frontend | planejada | — | — | — | — |
+| E342 | QA automatizado | frontend | em-andamento | Bento | `feature-spec-41-e342-qa-automatizado` | — | 2027-01-01 |
 | E343 | Playtest físico | frontend | planejada | — | — | — | — |
 | E344 | Validação visual e acessibilidade | frontend | planejada | — | — | — | — |
 | E345 | Revisão de marcas | infra | planejada | — | — | — | — |
