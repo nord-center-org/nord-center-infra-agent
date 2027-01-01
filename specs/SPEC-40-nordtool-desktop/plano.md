@@ -1238,6 +1238,8 @@ Visualizador DXF com camadas, zoom e medição de distância e área.
 
 **Plano da entrega (01/01, zzNICK):** leitor de DXF próprio, em TypeScript e sem biblioteca nova, que abre o arquivo no próprio aparelho (Exe, Web e Apk) e desenha linhas, polilinhas, círculos, arcos e textos. A tela lista as camadas com a cor de cada uma, para ligar e desligar, e tem zoom pela roda ou pelos botões, arrastar e enquadrar tudo. A medição de distância soma os trechos clicados e a de área fecha o polígono, as duas na unidade do desenho ($INSUNITS) e puxando para a ponta mais próxima. Só mostra: nada é gravado. DWG fica para a E078, e blocos (INSERT) e cotas ficam para uma parte 2 se a primeira não bastar nos arquivos reais.
 
+**Entrega (01/01, zzNICK):** frontend #631, mesclado (squash `2b4f0dd`) com CI e Codex verdes. Tela em Ferramentas → Visualizador DXF (`/ferramentas/visualizador-dxf`), no Exe, no Web e no Apk, com o leitor próprio `utils/dxf.ts`: linhas, polilinhas, círculos, arcos e textos, camadas para ligar e desligar, zoom, arrastar, Ver tudo e medição de distância, área e perímetro na unidade do $INSUNITS. Blocos, cotas e hachuras ainda não aparecem, e a tela conta quantos itens ficaram de fora. O teste com uma planta real de obra segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E078 — Leitura de DWG no mesmo visualizador
@@ -1286,6 +1288,8 @@ Comparar revisões de planta, sobrepondo versões e destacando a diferença.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+
+**Plano da entrega (01/01, zzNICK):** dentro do Visualizador DXF da E077. Com uma planta aberta, Comparar com outra revisão abre a segunda no próprio aparelho e sobrepõe as duas: o que não mudou fica cinza, o que saiu fica vermelho e o que entrou fica verde, com a contagem de cada grupo e a opção de esconder cada um. A comparação é pela forma e pela posição de cada item, com tolerância de 1 milésimo da unidade, e não depende da ordem nem do sentido em que a linha foi desenhada; trocar um item de camada sem mexer nele não conta como mudança. Medição, camadas e zoom seguem funcionando na sobreposição. Só mostra: nada é gravado.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 

@@ -1,0 +1,15 @@
+✔ trivyignore exige justificativa e validade de até 30 dias (455.933117ms)
+✔ uso errado sai com 2 (156.996232ms)
+ℹ tests 2002
+ℹ suites 0
+ℹ pass 2002
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44957.506957
+npm notice
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
