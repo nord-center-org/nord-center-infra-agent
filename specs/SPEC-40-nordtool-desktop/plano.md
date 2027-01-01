@@ -1175,6 +1175,8 @@ Exportar relatórios e planilhas em XLSX e PDF com acabamento.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #654, mesclado (squash `f0468e5`) com CI e Codex verdes. O formato único de PDF e planilha está em `utils/tabelaExportar.ts` e `utils/tabelaXlsx.ts`, e o Painel de hardware e o Catálogo de ISOs já exportam em PDF e XLSX. A etapa segue em andamento até a parte 2.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #655, mesclado (squash `a65a99b`) com CI e Codex verdes. Os marcadores do Player de estudo, a última tela que só exportava CSV, agora saem em PDF, XLSX ou CSV no mesmo formato. Com as duas partes, a E070 fica concluída.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E071 — Editor de imagem com camadas, para anotar foto de obra e fazer capas
