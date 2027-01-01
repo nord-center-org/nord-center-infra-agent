@@ -77,7 +77,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E052 | Sensores em tempo real: temperaturas, ventoinhas e voltagens, com ícone na bandeja | frontend | planejada | — | — | — | — |
 | E053 | Saúde SMART dos discos com alerta para fazer backup | frontend | planejada | — | — | — | — |
 | E054 | Teste de velocidade do disco com perfis | frontend | planejada | — | — | — | — |
-| E055 | Inventário completo exportável em HTML e CSV | frontend | planejada | — | — | — | — |
+| E055 | Inventário completo exportável em HTML e CSV | frontend | em-andamento | zzNICK | `feature-spec-40-e055-inventario` | — | 2027-01-01 |
 | E056 | Sobreposição de desempenho e alertas de temperatura | frontend | planejada | — | — | — | — |
 | E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | planejada | — | — | — | — |
 | E058 | Backup versionado e cifrado para HD externo ou NAS, com restauração testada | frontend | planejada | — | — | — | — |
