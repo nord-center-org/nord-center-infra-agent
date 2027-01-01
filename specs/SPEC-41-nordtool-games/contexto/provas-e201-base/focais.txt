@@ -1,0 +1,14 @@
+✔ arena cria lutadores com elementos, energia, vidas e tempo Copa (1.509339ms)
+✔ ataque próximo causa dano e carrega energia (0.745596ms)
+✔ 100 de energia transforma com invulnerabilidade (0.202478ms)
+✔ o limite da Copa é 99 segundos e encerra a partida (0.23136ms)
+✔ bots da arena deixam de pular no primeiro frame e têm pausas reais entre ataques (2.82919ms)
+✔ arena: ação humana é preservada e o CPU é reproduzível (1.026249ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 241.655514
