@@ -37,4 +37,4 @@ alta {'clima': 'Crepúsculo do templo', 'qualidade': 'alta', 'pixels': 718542}
 2/2 perfis explícitos, estado igual, zero pageerror
 ```
 
-Pendente CI/revisão/CD do candidato frontend.
+FE [#603](https://github.com/nord-center-org/nord-tool-frontend/pull/603) integrado em `1d68360f81b2a4b622398fcc73bca2ce7d76901c`, CI e revisão Codex exata sem apontamentos; [CD Railway 53087013809](https://github.com/nord-center-org/nord-tool-frontend/actions/runs/53087013809) seis jobs verdes. Três blobs do squash conferidos idênticos aos validados: motorFps `0d4c69f87cc4f6333927fcf173e361be70ea6505`, luzFps `b3297b145c186df54c723a82428deb5ff7fd7c46`, fps.test `1cbb149b90fa6d9245cd2ec60a40330140a23d77`. A E138 continua em andamento: FPS nos três aparelhos físicos não aferido.
