@@ -1,0 +1,25 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json,time
+out=Path('/tmp/e349-proof')
+profiles=[('tablet-lowdpr',1024,768,1),('mobile-lowdpr',390,844,1)]
+results=[]
+with sync_playwright() as p:
+ for name,w,h,dpr in profiles:
+  for count in [8]:
+   for rep in range(3):
+    b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--single-process','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-timer-throttling'])
+    try:
+     pg=b.new_page(viewport={'width':w,'height':h},device_scale_factor=dpr)
+     errors=[]; pg.on('pageerror',lambda e:errors.append(str(e)))
+     pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith(('http://127.0.0.1:5197','data:','blob:')) else r.abort())
+     pg.goto(f'http://127.0.0.1:5197/.qa-e349/?count={count}&seed=93',wait_until='domcontentloaded')
+     pg.wait_for_function('window.report || false',timeout=90000)
+     r=pg.evaluate('window.report');r.update(profile=name,repeticao=rep+1,pageErrors=errors);assert not errors,errors
+     assert r['drawCalls']['p50']>0 and r['updates']>0 and r['frameMs']['n']==60
+     if rep==0:pg.screenshot(path=str(out/f'{name}-{count}.jpg'),type='jpeg',quality=86)
+     results.append(r)
+     (out/'mitigacao.json').write_text(json.dumps(results,indent=2))
+     print(name,count,rep+1,round(r['effectiveFps'],2),r['drawMs']['p95'],r['stepMs']['p95'],r['drawCalls']['p50'],flush=True)
+    finally:b.close()
+print('OK', len(results),flush=True)
