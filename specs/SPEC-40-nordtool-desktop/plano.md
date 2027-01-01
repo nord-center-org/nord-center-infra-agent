@@ -1289,6 +1289,8 @@ Comparar revisões de planta, sobrepondo versões e destacando a diferença.
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 
+**Plano da entrega (01/01, zzNICK):** dentro do Visualizador DXF da E077. Com uma planta aberta, Comparar com outra revisão abre a segunda no próprio aparelho e sobrepõe as duas: o que não mudou fica cinza, o que saiu fica vermelho e o que entrou fica verde, com a contagem de cada grupo e a opção de esconder cada um. A comparação é pela forma e pela posição de cada item, com tolerância de 1 milésimo da unidade, e não depende da ordem nem do sentido em que a linha foi desenhada; trocar um item de camada sem mexer nele não conta como mudança. Medição, camadas e zoom seguem funcionando na sobreposição. Só mostra: nada é gravado.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E082 — Croqui 2D leve sobre a planta, para medição
