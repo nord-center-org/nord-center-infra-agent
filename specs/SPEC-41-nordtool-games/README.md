@@ -277,7 +277,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E248 | Overcooked (Chaotic Kitchen) — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
 | E249 | Overcooked (Chaotic Kitchen) — Unidade 7: Prova | frontend | planejada | — | — | — | — |
 | E250 | Fechar lote 4 | frontend | planejada | — | — | — | — |
-| E251 | Truco — Unidade 1: Base e direção | frontend | planejada | — | — | — | — |
+| E251 | Truco — Unidade 1: Base e direção | frontend | em-andamento | Bento | `feature-spec-41-e251-truco-base` | — | 2027-01-01 |
 | E252 | Truco — Unidade 2: Luz e clima | frontend | planejada | — | — | — | — |
 | E253 | Truco — Unidade 3: Materiais e modelos | frontend | planejada | — | — | — | — |
 | E254 | Truco — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
