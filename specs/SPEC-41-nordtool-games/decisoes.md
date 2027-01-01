@@ -172,3 +172,11 @@ Reserva #625 integrada, diagnóstico #627 `fd603bcc330ecffb2325099ac8bb47cfb988c
 ## Registro de execução E129 — Last Horde jogabilidade (01/01/2027, 00h27 BRT)
 
 Reserva #624, FE #599 integrado `24df7ac0f10f7694f0fede402ce84a7249a2067e`, CD 53081279126 seis jobs verdes; provas infra #630 `d74164a3a0c72f1e41f8aafd898cea199c8db542`. Contrato FPS independe da GPU; suprimentos/HUD/nomes no mesmo mapa, 240 ticks ativos e 120 neutros iguais com/sem GPU, teto 26, revive 8 vagas, quatro portas fixas, nenhum uso de câmera do aparelho. P2 preserva quatro modos e todas as regras; divergências da ficha documentadas [E129](contexto/e129-horda-jogabilidade.md). Unidades de arte/câmera, rede e prova física continuam separadas.
+
+## Registro de execução E137 — Pixel Shot jogabilidade (01/01/2027, 00h49 BRT)
+
+Reserva #629, FE #600 integrado `2befd4344029f69c4b229e6f42297e8fb51c73e4`, CD 53083584013 seis verdes, infra #635 `1cf90bd351a656f1e202e4a5f8e864ccbc43c1be`. Sem WebGL inicial ou perda de contexto a partida continua no mapa 2D, com visibilidade conservadora quando privado, nomes e HUD, sem alterar simulação, quatro modos ou saves. 12 focais, 1.897 suíte, 240 ticks ativos em três pares iguais, 18 resizes e 3 recoveries. P2 separa propostas; segurança de rede e ranking não inferida por teste local. [Provas](contexto/e137-fps-jogabilidade.md).
+
+## Registro de execução E144 — Great Colossus base e direção (01/01/2027, 00h52 BRT)
+
+Reserva #634 e doc #636 `5b5f87861fad67982d43102c2ccc94935e0b8054` integrados. Base Develop sem executável alterado, mantém coop, competitivo, Rush três chefes, aviso/escudo/esquiva. 36 partidas encerradas, 16 vitórias, 20 derrotas (Rush 0/12 natural; 12/12 transições sintéticas distintas), 3 pares Chromium e 18 resizes sem mudar estado. Bugs reais e divergências P2 registrados em [E144](contexto/e144-colossus-base.md); arte, equilíbrio, rede e prova física não encerrados.
