@@ -1762,6 +1762,8 @@ Painéis de integração: Defender, cofre de senhas e contas conectadas.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #666, mesclado (squash `ed7d52d`) com CI e Codex verdes. Ferramentas → Integrações junta o Defender e o cofre do Windows (no Exe, com os comandos que já existiam, sem mostrar o token) e os links de integração da conta, com o último uso e destaque para os parados há mais de 60 dias. A etapa segue em andamento até a parte 2 (ações no painel).
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #668, mesclado (squash `999253e`) com CI e Codex verdes. O painel ganhou Revogar em cada link, Abrir a Segurança do Windows (pelo atalho do menu Iniciar, com os comandos da paleta que já existiam) e Esquecer este computador (o Sair da conta, que limpa o cofre), cada um com confirmação na tela. Com as duas partes, a E111 fica concluída.
+
 ## E112 — Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação…
 
 Lugia Nexus, Ftoo, Strap, AsterPro, Veyon e Adobe: etapas próprias, depois da confirmação do uso.
