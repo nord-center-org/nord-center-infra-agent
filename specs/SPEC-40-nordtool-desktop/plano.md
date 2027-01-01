@@ -749,6 +749,8 @@ Captura de região ou janela com anotação.
 
 **Plano da entrega (01/01, zzNICK):** Ferramentas → Captura anotada pega a tela ou uma janela pelo seletor do próprio sistema (Exe e Web; no Apk, pelo print colado ou por uma imagem aberta), recorta a região com o mouse e anota com seta, retângulo, destaque, texto e números em sequência, em cinco cores, com desfazer e refazer. O resultado sai em PNG baixado, copiado para a área de transferência ou aberto no editor de imagem do NordTool. Nada é enviado: a captura fica no aparelho até você baixar ou copiar. O `arq.escrever` fica só no download de um arquivo novo. A captura com rolagem, o histórico e o envio para a obra ficam na E040.
 
+**Entrega (01/01, zzNICK):** frontend #645, mesclado (squash `9e16d93`) com CI e Codex verdes. Ferramentas → Captura anotada captura a tela ou uma janela pelo seletor do sistema, ou usa um print colado ou uma imagem aberta; recorta a região arrastada e anota com seta, retângulo, destaque, texto e números em sequência, em cinco cores, com Ctrl+Z e Ctrl+Y. Sai em PNG baixado, copiado ou aberto no editor de imagem. O teste da captura no Exe do PC e do print colado no celular segue pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E040 — Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool
