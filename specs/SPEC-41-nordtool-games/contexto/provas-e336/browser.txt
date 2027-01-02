@@ -1,0 +1,2 @@
+PASS { width: 1280, height: 800 } [["L2",true],["L2",false],["L2",true],["L2",false]] reset right/trigger -1, zero errors
+PASS { width: 390, height: 844 } [["L2",true],["L2",false],["L2",true],["L2",false]] reset right/trigger -1, zero errors
