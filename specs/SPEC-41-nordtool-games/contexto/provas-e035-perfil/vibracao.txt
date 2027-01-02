@@ -1,0 +1,1 @@
+PASS toque real CDP, vibrate API simulada A/B/A chamadas de direção 0 2 0
