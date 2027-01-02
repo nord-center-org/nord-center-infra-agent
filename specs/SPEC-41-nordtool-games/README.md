@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 22%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 23%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -49,7 +49,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E020 | Partículas e efeitos | frontend | em-andamento | Bento | `docs-spec-41-e020-particulas` | — | 2026-12-31 |
 | E021 | Som original | frontend | em-andamento | Bento | `feature-spec-41-e021-som` | — | 2026-12-31 |
 | E022 | Rig de câmera | frontend | concluida | Bento | `docs-spec-41-e022-camera` | [nord-tool-frontend#567](https://github.com/nord-center-org/nord-tool-frontend/pull/567) | 2026-12-31 |
-| E023 | HUD e UI padrão | frontend | em-andamento | Bento | `feature-spec-41-e023-hud` | — | 2026-12-31 |
+| E023 | HUD e UI padrão | frontend | concluida | Bento | `feature-spec-41-e023-hud` | [nord-tool-frontend#739](https://github.com/nord-center-org/nord-tool-frontend/pull/739), [nord-tool-frontend#742](https://github.com/nord-center-org/nord-tool-frontend/pull/742), [nord-center-infra-agent#973](https://github.com/nord-center-org/nord-center-infra-agent/pull/973), [nord-center-infra-agent#976](https://github.com/nord-center-org/nord-center-infra-agent/pull/976) | 2027-01-02 |
 | E024 | Medidor de desempenho | frontend | em-andamento | Bento | `docs-spec-41-e024-desempenho` | — | 2026-12-31 |
 | E025 | Prints automáticos | frontend | em-andamento | Bento | `test-spec-41-e025-prints` | — | 2026-12-31 |
 | E026 | Kit empacotado | frontend | planejada | — | — | — | — |
