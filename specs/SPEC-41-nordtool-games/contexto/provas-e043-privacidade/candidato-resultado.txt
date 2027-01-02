@@ -1,0 +1,13 @@
+PASS relay estrito sem difusão privada, duas vagas, reconexão {"game":"cartas","frames":12,"hands":2,"broadcastPrivate":[],"posts":0,"errs":[],"external":[]}
+PASS relay estrito sem difusão privada, duas vagas, reconexão {"game":"naval","frames":12,"hands":0,"broadcastPrivate":[],"posts":0,"errs":[],"external":[]}
+PASS relay estrito sem difusão privada, duas vagas, reconexão {"game":"truco","frames":12,"hands":8,"broadcastPrivate":[],"posts":0,"errs":[],"external":[]}
+ℹ tests 2353
+ℹ pass 2353
+ℹ fail 0
+ℹ skipped 0
+npm notice New major version of npm available! 11.21.3 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
