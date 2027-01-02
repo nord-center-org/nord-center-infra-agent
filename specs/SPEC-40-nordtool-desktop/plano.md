@@ -853,6 +853,8 @@ Zonas de janela e áreas de trabalho que abrem um conjunto de apps.
 
 **Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `zonas` (`janelas`) lista as janelas abertas e as áreas úteis dos monitores (sem a barra de tarefas), e a tela Ferramentas > Zonas de janela põe uma janela escolhida em cada zona de um desenho (duas metades, três colunas, principal e lateral, principal e duas laterais, quatro quartos), conferindo antes que a janela ainda é do mesmo programa. Parte 2: as áreas de trabalho, que guardam o desenho com os programas e abrem o conjunto já arrumado (`processos`), junto dos perfis da E048. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (02/01, zzNICK):** frontend #717, mesclado (squash `689c85c`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Zonas de janela arruma as janelas escolhidas nos cinco desenhos, no monitor escolhido. Ficam a parte 2 (áreas de trabalho que abrem o conjunto de apps) e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E044 — Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows…
