@@ -1,0 +1,2 @@
+ERRORS []
+PASS: motor real Truco em MolduraPartida, 4 jogadores locais, durante partida desconecta/retorna controle de modelo único em outro índice e entra novo controle em espera; mesmo objeto canvas, zero pageerror.

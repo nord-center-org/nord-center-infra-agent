@@ -1,0 +1,1 @@
+PASS: 0/1/2/4/8 devices, same initial model, remote priority, three distinct live bindings, right stick ignored, unplug neutral, new pad queued, ambiguous reconnection explicitly reclaimed in reverse index order, no session reset, zero pageerror
