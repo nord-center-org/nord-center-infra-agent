@@ -39,7 +39,7 @@ try {
   await page.goto('http://127.0.0.1:4181/gestao/games?aba=biblioteca',{waitUntil:'domcontentloaded'});
   const card=page.getByLabel('Bombardeio',{exact:true}).first();await card.waitFor();await card.focus();await page.keyboard.press('Enter');await page.getByRole('button',{name:'Jogar agora',exact:true}).click();
   await page.getByLabel('Menu de Bombardeio',{exact:true}).waitFor();await page.getByRole('button',{name:/história/i}).focus();await page.keyboard.press('Enter');await page.getByRole('button',{name:'Iniciar nova campanha'}).focus();await page.keyboard.press('Enter');await page.locator('[data-games-arena] canvas:visible').first().waitFor();
-  await page.waitForTimeout(4000);console.log('arena',w,h,(await page.locator('[data-games-arena]').innerText()).slice(0,500));
+  if(await page.getByRole("button",{name:"Fechar guia"}).isVisible())await page.getByRole("button",{name:"Fechar guia"}).click();await page.waitForTimeout(4500);console.log('arena',w,h,(await page.locator('[data-games-arena]').innerText()).slice(0,500));
   const settings=page.getByRole('button',{name:'Configurações do jogo',exact:true});await settings.click();
   await page.getByRole('tab',{name:'Saves',exact:true}).click();
   const save=page.getByRole('button',{name:'Salvar no Slot 1'});await save.waitFor();await save.click({timeout:10000});await page.getByText('Partida salva no Slot 1.').waitFor();
