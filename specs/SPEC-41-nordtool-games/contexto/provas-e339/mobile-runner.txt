@@ -1,0 +1,45 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+const page=await br.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,ignoreHTTPSErrors:true});
+const posts=[],gets=[],errs=[],external=[];
+page.on('pageerror',e=>errs.push(e.message));
+await page.addInitScript(()=>{
+ const user={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:['GAMES','GAMES_EMULACAO'].map(cdModulo=>({cdModulo,cdAcao:'ADMIN'}))};
+ sessionStorage.setItem('@NordTool:sessao',JSON.stringify({token:'qa-only-mocked-not-valid',expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:user}));
+ localStorage.setItem('@NordTool:tutorial_visto:9999','1');localStorage.setItem('nordtool:exibicao-avatar','2d');
+});
+await page.routeWebSocket('**/*',ws=>{
+ if(!ws.url().includes('qa.invalid'))return ws.close();
+ ws.onMessage(()=>{});
+ setTimeout(()=>ws.send(JSON.stringify({t:'sala',anfitriao:true,jogadores:[]})),200);
+});
+await page.route('**/*',async route=>{
+ const u=new URL(route.request().url());
+ if(u.hostname!=='qa.invalid'){external.push(u.hostname);return route.abort()}
+ if(u.pathname.startsWith('/api/')){
+  let body=[];
+  if(u.pathname.endsWith('/games/salas')&&route.request().method()==='POST')body={codigo:'QAT1',jogo:'bombas',vaga:0,anfitriao:true,bilhete:'qa-fixture-only'};
+  if(u.pathname.endsWith('/games/telemetria')){
+   if(route.request().method()==='POST'){
+    posts.push({body:route.request().postDataJSON(),auth:route.request().headers().authorization});
+    if(posts.length===1)return route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({mensagem:'simulated'})});
+    body=null;
+   } else {gets.push(1);body=[{jogo:'bombas',tela:'computador',relatos:5,mediaFpsMedianas:55,mediaFpsPior5:42,mediaCargasMedianasMs:1500,partidas:5,quedas:1}]}
+  }
+  if(u.pathname.endsWith('/sac/novidades'))body={chamados:[],abertos:null};
+  if(u.pathname.includes('/avatar/')||u.pathname.endsWith('/avatar'))body=null;
+  if(u.pathname.includes('/auth/me'))body={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:[{cdModulo:'GAMES',cdAcao:'ADMIN'}]};
+  return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({body})});
+ }
+ let f='/tmp/e339-build'+(u.pathname==='/'?'/index.html':u.pathname);
+ if(!fs.existsSync(f)||!fs.statSync(f).isFile()){if(route.request().resourceType()==='document')f='/tmp/e339-build/index.html';else return route.abort()}
+ return route.fulfill({path:f});
+});
+await page.goto('https://qa.invalid/gestao/games');
+const h=page.getByRole('heading',{name:'Desempenho dos jogos'});await h.waitFor({timeout:30000});
+assert.equal(gets.length,0);await page.getByRole('button',{name:'Consultar métricas'}).click();const linha=page.getByText('5 relatos · 5 fins observados · 1 falhas');await linha.waitFor();
+await linha.scrollIntoViewIfNeeded();await page.screenshot({path:'/tmp/e339-painel-mobile.jpg',type:'jpeg',quality:75});
+const largura=await page.evaluate(()=>({viewport:innerWidth,scroll:document.documentElement.scrollWidth}));assert.equal(largura.viewport,largura.scroll);
+console.log('PASS mobile',JSON.stringify({gets:gets.length,posts:posts.length,errs,external:external.length,largura}));assert.equal(errs.length,0);
+}finally{await br.close()}
