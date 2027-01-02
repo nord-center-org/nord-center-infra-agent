@@ -1,0 +1,9 @@
+menu [
+  'Jogar online',
+  'Modo história',
+  'Opções da partida',
+  'Salas disponíveis',
+  'Voltar à biblioteca'
+]
+arena visible
+PASS controle virtual: A ativou botão focado e B fechou menu {"errs":[],"external":0}

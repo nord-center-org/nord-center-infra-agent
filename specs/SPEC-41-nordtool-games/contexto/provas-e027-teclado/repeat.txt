@@ -1,0 +1,11 @@
+menu [
+  'Jogar online',
+  'Modo história',
+  'Opções da partida',
+  'Salas disponíveis',
+  'Voltar à biblioteca'
+]
+arena visible
+keyboard [{"code":"Enter","prevented":false,"target":"Configurações do jogo"},{"code":"Space","prevented":false,"target":"Configurações do jogo"},{"code":"Enter","prevented":true,"target":"Campo do jogo"},{"code":"Space","prevented":true,"target":"Campo do jogo"},{"code":"ArrowLeft","prevented":true,"target":"Campo do jogo"}]
+held UI key cannot enter gameplay; new press works
+PASS {"events":[{"code":"Enter","prevented":false,"target":"Configurações do jogo"},{"code":"Space","prevented":false,"target":"Configurações do jogo"},{"code":"Enter","prevented":true,"target":"Campo do jogo"},{"code":"Space","prevented":true,"target":"Campo do jogo"},{"code":"ArrowLeft","prevented":true,"target":"Campo do jogo"}],"errs":[],"external":0}

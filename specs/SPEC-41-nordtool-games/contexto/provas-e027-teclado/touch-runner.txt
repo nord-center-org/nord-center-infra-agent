@@ -1,0 +1,70 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+const page=await br.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,ignoreHTTPSErrors:true});
+const posts=[],gets=[],errs=[],external=[];
+page.on('pageerror',e=>errs.push(e.message));
+await page.addInitScript(()=>{
+ const user={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:['GAMES','GAMES_EMULACAO'].map(cdModulo=>({cdModulo,cdAcao:'ADMIN'}))};
+ sessionStorage.setItem('@NordTool:sessao',JSON.stringify({token:'qa-only-mocked-not-valid',expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:user}));
+ localStorage.setItem('@NordTool:tutorial_visto:9999','1');localStorage.setItem('nordtool:exibicao-avatar','2d');
+});
+await page.routeWebSocket('**/*',ws=>{
+ if(!ws.url().includes('qa.invalid'))return ws.close();
+ ws.onMessage(()=>{});
+ setTimeout(()=>ws.send(JSON.stringify({t:'sala',anfitriao:true,jogadores:[]})),200);
+});
+await page.route('**/*',async route=>{
+ const u=new URL(route.request().url());
+ if(u.hostname!=='qa.invalid'){external.push(u.hostname);return route.abort()}
+ if(u.pathname.startsWith('/api/')){
+  let body=[];
+  if(u.pathname.endsWith('/games/salas')&&route.request().method()==='POST')body={codigo:'QAT1',jogo:'bombas',vaga:0,anfitriao:true,bilhete:'qa-fixture-only'};
+  if(u.pathname.endsWith('/games/telemetria')){
+   if(route.request().method()==='POST'){
+    posts.push({body:route.request().postDataJSON(),auth:route.request().headers().authorization});
+    if(posts.length===1)return route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({mensagem:'simulated'})});
+    body=null;
+   } else {gets.push(1);body=[{jogo:'bombas',tela:'computador',relatos:5,mediaFpsMedianas:55,mediaFpsPior5:42,mediaCargasMedianasMs:1500,partidas:5,quedas:1}]}
+  }
+  if(u.pathname.endsWith('/sac/novidades'))body={chamados:[],abertos:null};
+  if(u.pathname.includes('/avatar/')||u.pathname.endsWith('/avatar'))body=null;
+  if(u.pathname.includes('/auth/me'))body={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:[{cdModulo:'GAMES',cdAcao:'ADMIN'}]};
+  return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({body})});
+ }
+ let f='/tmp/e027-build'+(u.pathname==='/'?'/index.html':u.pathname);
+ if(!fs.existsSync(f)||!fs.statSync(f).isFile()){if(route.request().resourceType()==='document')f='/tmp/e027-build/index.html';else return route.abort()}
+ return route.fulfill({path:f});
+});
+const key=async l=>{await l.waitFor({timeout:30000});await l.focus();await page.keyboard.press('Enter');};
+await page.goto('https://qa.invalid/gestao/games?aba=biblioteca');
+await page.locator('.ng-central-fixa').waitFor({timeout:30000});
+const card=()=>page.getByLabel('Bombardeio',{exact:true});
+await key(card());
+await key(page.getByRole('button',{name:'Jogar agora',exact:true}));
+await page.getByRole('navigation',{name:'Selecionar opção'}).waitFor({timeout:30000});
+console.log('menu',await page.getByRole('navigation',{name:'Selecionar opção'}).getByRole('button').allTextContents());
+await key(page.getByRole('button',{name:/história/i}));
+await key(page.getByRole('button',{name:'Iniciar nova campanha'}));
+await page.locator('[data-games-arena]').waitFor({timeout:30000});
+console.log('arena visible');
+const guide=page.getByRole('button',{name:'Vamos jogar!'});await guide.waitFor({timeout:20000});await guide.click();await page.waitForTimeout(3000);
+const dpad=page.getByRole('group',{name:'Analógico flutuante',exact:true,includeHidden:true});await dpad.waitFor({state:'attached'});
+const rec=await dpad.boundingBox();assert.ok(rec&&rec.width>50&&rec.height>50);
+const cdp=await page.context().newCDPSession(page);
+const x=Math.floor(rec.x+rec.width*.40),y=Math.floor(rec.y+rec.height*.60);
+await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:1}]});
+await page.waitForTimeout(300);
+assert.equal(await dpad.getAttribute('data-arrastando'),'');
+await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+80,y,id:1}]});
+await page.waitForTimeout(150);const t1=await dpad.locator('.ng-touch-stick').getAttribute('style');
+await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-20,y,id:1}]});
+await page.waitForTimeout(150);const t2=await dpad.locator('.ng-touch-stick').getAttribute('style');
+assert.notEqual(t1,t2);await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+await page.waitForTimeout(150);assert.equal(await dpad.getAttribute('data-arrastando'),null);
+await page.locator('[data-face=A]').tap();
+await page.getByRole('button',{name:'Configurações do jogo',exact:true}).tap();await page.locator('dialog[open]').waitFor();
+await page.getByRole('button',{name:'Fechar configurações'}).tap();
+assert.equal(errs.length,0);assert.equal(external.length,0);
+console.log('PASS',JSON.stringify({rec,t1,t2,errs,external:external.length}));
+}finally{await br.close()}
