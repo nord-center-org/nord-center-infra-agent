@@ -1,0 +1,10 @@
+KART race after selections Volta 1/3
+PASS kart 800 360 {"box":{"x":0,"y":0,"width":800,"height":360},"errors":[],"externals":[]}
+FOUR labels [
+  'Nicolau Duarte 🤖 · 5',
+  'Nicolau Costa · 5',
+  'Nicolau Duarte 🤖 · 5',
+  'Nicolau Costa · 5',
+  'Nicolau Duarte 🤖 · 5'
+]
+PASS cartas 390 844 {"box":{"x":0,"y":0,"width":390,"height":844},"errors":[],"externals":[]}

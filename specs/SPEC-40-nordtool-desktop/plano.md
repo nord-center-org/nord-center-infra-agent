@@ -1200,6 +1200,8 @@ Botões do mouse por programa, com camadas e macros.
 
 **Plano da entrega (02/01, zzNICK):** pela resposta do Nicolas de 02/01 ("Pode fazer"). Parte 1: no Exe, o módulo novo `botoes` (`entrada` e `processos`) guarda até 40 regras em `botoes-mouse.json`: por programa (o nome do arquivo .exe) ou para todos, o botão lateral de trás, o da frente ou o do meio manda um atalho de teclado ou não faz nada, como o X-Mouse Button Control. Um gancho de mouse do Windows fica ligado só enquanto a pessoa deixa a função ligada e há regras, e olha só esses três botões, nunca o movimento nem o teclado. A regra do programa da frente ganha da regra de todos. Tela em Ferramentas > Botões do mouse. Parte 1a traz o Exe e a 1b a tela, para caber no limite de 500 linhas. Camadas (segurar um botão muda a função dos outros) e ligar um botão a uma macro da E062 ficam para uma parte 2.
 
+**Entrega da parte 1 (02/01, zzNICK):** frontend #740 (parte 1a, o Exe, squash `91922ac`) e #741 (parte 1b, a tela, squash `3a29e5a`), mesclados com CI, o exe de teste e o Codex verdes. Ferramentas > Botões do mouse monta as regras por programa para os botões laterais e o do meio e liga a troca. Fica o passo 2, a rodada no PC do Nicolas, pendente. Camadas e ligar um botão a uma macro da E062 ficam para a parte 2.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E066 — Painel de periféricos de mouse, teclado e headset

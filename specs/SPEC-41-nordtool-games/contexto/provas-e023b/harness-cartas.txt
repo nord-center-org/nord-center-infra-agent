@@ -1,0 +1,27 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import './src/react-app/index.css';
+import BombasTaticas from './src/react-app/components/games/jogos/bombas/BombasTaticas';
+import KartTurbo from './src/react-app/components/games/jogos/kart/KartTurbo';
+import CartasDaVirada from './src/react-app/components/games/jogos/cartas/CartasDaVirada';
+import {iniciarEntrada,registrarEntrada} from './src/react-app/utils/games/entradaAtiva';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import type {VagaJogo} from './src/react-app/components/games/comum/MolduraPartida';
+const args=new URLSearchParams(location.search),game=args.get('game')??'bombas';
+const nomes=['Nicolau Costa','Nicolau Duarte','Bento','Tomás','Clara','Rodolfo','Lívia','Aurélio'];
+const vagas:VagaJogo[]=nomes.map((nome,i)=>({nome,bot:i===0?null:'medio',avatar:avatarDaVaga(i,null)}));
+localStorage.setItem('@NordGames:arena:mudo','true');
+localStorage.setItem('nord-bombas-guia-v27','visto');
+const seen=new Map<HTMLCanvasElement,number>(); const draws:{id:number,width:number,height:number,text:string,max?:number}[]=[];
+const oldGet=HTMLCanvasElement.prototype.getContext;
+if(args.get('mode')==='2d') HTMLCanvasElement.prototype.getContext=function(t:string,...rest:unknown[]){if(t.includes('webgl'))return null;return Reflect.apply(oldGet,this,[t,...rest])} as typeof oldGet;
+const oldFill=CanvasRenderingContext2D.prototype.fillText;
+CanvasRenderingContext2D.prototype.fillText=function(text:string,x:number,y:number,maxWidth?:number){
+  if(!seen.has(this.canvas))seen.set(this.canvas,seen.size+1);
+  if(draws.length<50000 && (game!=='cartas' || /Toque|escolhe|joga|passa|Nicolau|Tudo pronto/i.test(String(text))))draws.push({id:seen.get(this.canvas)!,width:this.canvas.width,height:this.canvas.height,text:String(text),max:maxWidth});
+  if(maxWidth===undefined)oldFill.call(this,text,x,y);else oldFill.call(this,text,x,y,maxWidth);
+};
+Object.assign(window,{qaDraws:draws,qaSwap:(n:string,i=0)=>{vagas[i].nome=n; vagas[i].avatar=avatarDaVaga((i+n.length%6+1)%8,null)},qaNomes:()=>vagas.map(v=>v.nome)});
+if(game==='cartas'){iniciarEntrada(true,0);Object.assign(window,{qaModo:(tipo:'touch'|'desktop'|'gamepad')=>tipo==='gamepad'?(registrarEntrada({tipo:'pad-conexao',quantidade:1}),registrarEntrada({tipo:'pad-acao'})):registrarEntrada({tipo})});}
+const common={vagas,vitoriasParaVencer:3,onSair:()=>{}};
+createRoot(document.getElementById('root')!).render(game==='kart'?<KartTurbo {...common} modo="gp" pista="verde"/>:game==='cartas'?<CartasDaVirada {...common} modo={args.get("modo")==="classico"?"classico":"rapido"} mesa="feltro"/>:<BombasTaticas {...common} inicioDireto modo="sobrevivencia" bioma="fabrica"/>);

@@ -1,0 +1,34 @@
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+try{
+ for(const [game,w,h] of [['kart',800,360],['cartas',390,844]]){
+  const ctx=await br.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,deviceScaleFactor:1,reducedMotion:'reduce'});
+  const page=await ctx.newPage(),errors=[],externals=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4185')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))externals.push(r.url())});
+  await page.goto('http://127.0.0.1:4185/qa-e023b.html?game='+game,{waitUntil:'domcontentloaded'});
+  const arena=page.locator('[data-games-arena]').first(),canvas=arena.locator('canvas:visible').first();await canvas.waitFor({timeout:60000});
+  if(game==='kart'){
+    await page.getByText('Circuito do Lago',{exact:true}).first().waitFor({timeout:60000});
+    const campo=page.locator('[data-joystick-campo]');await campo.focus();
+    await page.keyboard.down('z');await page.waitForTimeout(900);await page.keyboard.up('z');
+    await page.getByText('Escolha seu kart',{exact:true}).first().waitFor({timeout:90000});
+    await page.keyboard.down('z');await page.waitForTimeout(900);await page.keyboard.up('z');
+    await page.waitForFunction(()=>Array.from(document.querySelectorAll('[data-info]')).some(x=>/volta\s*1\//i.test(x.textContent??"")),{},{timeout:90000});
+    await page.waitForTimeout(6000);
+    const corner=await page.locator('[data-info]').first().innerText();assert.match(corner,/volta/i);
+    console.log('KART race after selections',corner);
+  }else{
+    await page.waitForFunction(()=>window.qaDraws?.some(x=>x.text==='Tudo pronto'),{},{timeout:90000});
+    await page.waitForTimeout(5000);
+    const labels=await page.evaluate(()=>window.qaDraws.filter(x=>x.text.includes('Nicolau')).slice(-5).map(x=>x.text));
+    assert.ok(labels.length>0);console.log('FOUR labels',labels);
+  }
+  assert.equal(await arena.locator('ul[data-games-placar]').count(),0);
+  const box=await canvas.boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=w+1&&box.y+box.height<=h+1);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),w);
+  assert.deepEqual(errors,[]);assert.deepEqual(externals,[]);
+  await page.screenshot({path:'/tmp/e023b-proof/'+game+'-partida.png'});
+  console.log('PASS',game,w,h,JSON.stringify({box,errors,externals}));
+  await ctx.close();
+ }
+}finally{await br.close()}
