@@ -694,6 +694,8 @@ Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauraç�
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #716, mesclado (squash `f4566d3`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Ajustes do Windows aplica os 10 ajustes da conta um a um ou de uma vez pelo modo Seguro, e Desfazer põe de volta o valor guardado. Ficam a parte 2 (ajustes com administrador e ponto de restauração) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #749, mesclado (squash `edee460`) com CI, o exe de teste e o Codex verdes. A tela ganhou o modo Avançado, com quatro políticas do Windows para todos os usuários, numa lista fechada: só o diagnóstico obrigatório, sem histórico de atividades, sem os widgets de notícias e sem a Cortana. Cada aplicação passa pelo auxiliar de administrador da E008 (ação fechada `ajustes-maquina`), que cria antes um ponto de restauração e não grava nada se o ponto falhar. O valor de antes fica guardado para o Desfazer. Fica o passo 2, a rodada no PC do Nicolas, pendente, agora também com um ajuste do modo Avançado aplicado e desfeito.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E034 — Saúde do PC em uma tela: disco, inicialização, atualizações e Defender
