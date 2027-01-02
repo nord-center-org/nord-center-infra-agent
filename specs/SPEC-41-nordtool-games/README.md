@@ -372,7 +372,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E343 | Playtest físico | frontend | em-andamento | Bento | `feature-spec-41-e343-playtest-fisico` | — | 2027-01-01 |
 | E344 | Validação visual e acessibilidade | frontend | planejada | — | — | — | — |
 | E345 | Revisão de marcas | infra | planejada | — | — | — | — |
-| E346 | Release seguro | frontend, infra | planejada | — | — | — | — |
+| E346 | Release seguro | frontend, infra | em-andamento | Bento | `feature-spec-41-e346-release-seguro` | — | 2027-01-02 |
 | E347 | Lançamento da demo | frontend | planejada | — | — | — | — |
 | E348 | Operação contínua | frontend | em-andamento | Bento | `feature-spec-41-e348-operacao` | — | 2027-01-01 |
 | E349 | Prova de necessidade e escolha (Godot) | Godot (novo), frontend | em-andamento | Bento | `feature-spec-41-e349-godot-condicional` | — | 2027-01-01 |
