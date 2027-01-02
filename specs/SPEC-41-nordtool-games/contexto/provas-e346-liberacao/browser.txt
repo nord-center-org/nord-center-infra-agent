@@ -1,0 +1,142 @@
+biblioteca default-final 9999 [ 'Bombardeio', 'Nord Kart', 'Truco' ] 62
+ficha
+home
+copa
+salas
+api GET /api/v1/nord-tool/games/salas
+api GET /api/v1/nord-tool/games/salas/snes
+salas-body Jogos Nord
+
+Bombardeio · Fixture bombas
+
+1/8 · Aguardando jogadores
+
+Ingressar
+
+Nord Kart · Fixture kart
+
+1/8 · Aguardando jogadores
+
+Ingressar
+
+Truco · Fixture truco
+
+1/8 · Aguardando jogadores
+
+Ingressar
+Salas disponíveis
+
+Entre em partidas de Super Nintendo sem digitar código ou crie outra sala para o seu grupo.
+
+Ninguém jogando agora. Abra um jogo de Super Nintendo na Biblioteca para começar.
+tela
+api POST /api/v1/nord-tool/games/salas
+tela radios [
+  'Wilddraw',          'Bombardeio',
+  'Splef Paf',         'Tetris',
+  'Duelo ao Meio-Dia', 'Four Colors',
+  'Fast and Furious',  'Great Colossus',
+  'Fire Pick',         'Chaotic Kitchen',
+  'Pixel Shot',        'Tank war',
+  'Nord Kart',         'Dinamite Rush',
+  'Deep fishing',      'Tower Defense',
+  'Worms',             'Space Run',
+  'Usurper',           'Dungeon Knight',
+  'Last Horde',        'Naval war',
+  'Truco',             'Dominó',
+  'Hot Potato',        'Arkanoid',
+  'Nord Grand Prix',   'Parkour',
+  'Street Soccer',     'Stray Bullet',
+  '1945',              'Relíquias do Vórtice',
+  'New Business'
+]
+created [ 'bombas' ]
+PASS {"build":"default-final","id":9999,"w":1280,"h":800,"bombas":true,"kart":true,"library":62,"created":["bombas"],"errs":[],"external":[],"posts":0,"recentsPreserved":3}
+biblioteca fixture-final 9999 [ 'Truco' ] 58
+ficha
+home
+copa
+salas
+api GET /api/v1/nord-tool/games/salas
+api GET /api/v1/nord-tool/games/salas/snes
+salas-body Jogos Nord
+
+Truco · Fixture truco
+
+1/8 · Aguardando jogadores
+
+Ingressar
+Salas disponíveis
+
+Entre em partidas de Super Nintendo sem digitar código ou crie outra sala para o seu grupo.
+
+Ninguém jogando agora. Abra um jogo de Super Nintendo na Biblioteca para começar.
+tela
+api POST /api/v1/nord-tool/games/salas
+tela radios [
+  'Wilddraw',        'Splef Paf',
+  'Tetris',          'Duelo ao Meio-Dia',
+  'Four Colors',     'Fast and Furious',
+  'Great Colossus',  'Fire Pick',
+  'Chaotic Kitchen', 'Pixel Shot',
+  'Tank war',        'Dinamite Rush',
+  'Deep fishing',    'Tower Defense',
+  'Worms',           'Space Run',
+  'Usurper',         'Dungeon Knight',
+  'Last Horde',      'Naval war',
+  'Truco',           'Dominó',
+  'Hot Potato',      'Arkanoid',
+  'Nord Grand Prix', 'Parkour',
+  'Street Soccer',   'Stray Bullet',
+  '1945',            'Relíquias do Vórtice',
+  'New Business'
+]
+created [ 'limiar' ]
+PASS {"build":"fixture-final","id":9999,"w":390,"h":844,"bombas":false,"kart":false,"library":58,"created":["limiar"],"errs":[],"external":[],"posts":0,"recentsPreserved":3}
+biblioteca fixture-final 9992 [ 'Nord Kart', 'Truco' ] 60
+ficha
+home
+copa
+salas
+api GET /api/v1/nord-tool/games/salas
+api GET /api/v1/nord-tool/games/salas/snes
+salas-body Jogos Nord
+
+Nord Kart · Fixture kart
+
+1/8 · Aguardando jogadores
+
+Ingressar
+
+Truco · Fixture truco
+
+1/8 · Aguardando jogadores
+
+Ingressar
+Salas disponíveis
+
+Entre em partidas de Super Nintendo sem digitar código ou crie outra sala para o seu grupo.
+
+Ninguém jogando agora. Abra um jogo de Super Nintendo na Biblioteca para começar.
+tela
+api POST /api/v1/nord-tool/games/salas
+tela radios [
+  'Wilddraw',             'Splef Paf',
+  'Tetris',               'Duelo ao Meio-Dia',
+  'Four Colors',          'Fast and Furious',
+  'Great Colossus',       'Fire Pick',
+  'Chaotic Kitchen',      'Pixel Shot',
+  'Tank war',             'Nord Kart',
+  'Dinamite Rush',        'Deep fishing',
+  'Tower Defense',        'Worms',
+  'Space Run',            'Usurper',
+  'Dungeon Knight',       'Last Horde',
+  'Naval war',            'Truco',
+  'Dominó',               'Hot Potato',
+  'Arkanoid',             'Nord Grand Prix',
+  'Parkour',              'Street Soccer',
+  'Stray Bullet',         '1945',
+  'Relíquias do Vórtice', 'New Business'
+]
+created [ 'limiar' ]
+PASS {"build":"fixture-final","id":9992,"w":1280,"h":800,"bombas":false,"kart":true,"library":60,"created":["limiar"],"errs":[],"external":[],"posts":0,"recentsPreserved":3}

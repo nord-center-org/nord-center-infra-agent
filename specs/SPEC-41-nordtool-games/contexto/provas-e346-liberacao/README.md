@@ -1,0 +1,12 @@
+# E346 — liberação de catálogo por lote (parcial)
+
+Reserva #961. FE #733 head ebdf6df09373182b56f2a8636d84eb9cf92892e4, árvore 833e0f0cc01757f09edd1b6c492f8201e945a696, base #732 publicada 2325bcb9. Configuração pública de build, VITE_NORDGAMES_AMBIENTE=producao + VITE_NORDGAMES_LIBERACAO JSON por ID (ligado boolean, lote inteiro 0-100). Ausente mantém catálogo atual; Develop não aplica flags, build Railway develop com modo produção é recusado. Nunca incluir dados pessoais/segredos. Nenhum valor operational configurado, nenhum deploy de produção. Para mudar exige build/publicação autorizada; não é alternância remota sem build e não é autorização de servidor. Não altera saves/favoritos/recents armazenados. 
+
+Vitrine única por conta aplicada a biblioteca e filtros, destaques, prateleiras/atalhos, recentes, ficha, deep link de menu, Copa e salas nativas (listagem), Modo Tela/novas partidas. Filtro não substitui permissões de backend nem revoga sessões privadas ativas. Teste intermediário detectou prateleiras exibindo títulos não liberados, embora clique fosse guardado. Corrigido propagando catálogo para Launcher e Prateleira; log de reprodução preservado.
+
+2313/2313 UTC, TSC0, ESLint zero errors (warning preexistente useEffect em Games), dois builds Vite completos. Primeira tentativa build concorrente fixture recusada pelo lock; execução sequencial0. Build com lote101 e com Railway Develop + modo produção rejeitados. Runner Chromium com API local simulada (sem conta real), default desktop 31 jogos; fixture Bombardeio desligado e Kart37%: conta fictícia9999 hash39 fora, 29; 9992 hash6 dentro, 30. Navegação teclado na ficha Truco, homepage/recents/Copa/salas/Modo Tela e deep links bloqueados; 3/3, zero pageerrors/externas/telemetria, 3 recents originais preservados. Na configuração restrita cria apenas sala mock liberada limiar, não é teste multiplayer real. Logs de primeira navegação abortada eram do runner (corrigido com links reais e retry de navegação), não alteração da app. 
+
+E346 parcial: #733 publicado no Develop; smoke autenticado real e APK assinado ainda não confirmados para este head. Não promover produção, não alterar operação ou afirmar físico. #732 rollback publicado CD53274155640 6/6; prova #963.
+
+
+Publicação: frontend #733 squash ae65db62a94eaaf7131e80aa0a2985dd76757090, CI 53274934682/695/621 green (job de documentação reexecutado após a branch irmã), revisão Codex exata sem apontamentos, CD 53277422205 6/6 verde (Railway 164993555551). Sem alteração de produção. Infra #963 rollback já mesclado 0e4741f5.

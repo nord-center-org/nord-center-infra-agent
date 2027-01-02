@@ -1,0 +1,67 @@
+import {createServer} from 'node:http';
+import {readFileSync, statSync,existsSync} from 'node:fs';
+import {resolve,extname} from 'node:path';
+import {gzipSync} from 'node:zlib';
+import {WebSocketServer} from 'ws';
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+let root='/tmp/e346flags-default';const cache=new Map();
+const user={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:['GAMES','GAMES_EMULACAO'].map(cdModulo=>({cdModulo,cdAcao:'ADMIN'}))};
+let posts=0;let created=[];let traffic={total:0,jsCss:0,n:0};
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.wasm':'application/wasm','.ico':'image/x-icon'};
+const server=createServer((req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ if(u.pathname.startsWith('/api/')){if(u.pathname.includes('/games/salas'))console.log('api',req.method,u.pathname);
+  let body=[];if(req.method==='POST'&&u.pathname.endsWith('/games/telemetria')) posts++;
+  if(u.pathname.endsWith('/games/salas')&&req.method==='GET')body=['bombas','kart','truco'].map((jogo,i)=>({codigo:'QA'+i,jogo,jogadores:1,espectadores:0,anfitriaoConectado:true,emPartida:false,anfitriaoNome:'Fixture '+jogo,maxJogadores:8}));
+  if(u.pathname.endsWith('/games/salas')&&req.method==='POST'){ let s='';req.on('data',d=>s+=d);req.on('end',()=>{const jogo=JSON.parse(s).jogo;created.push(jogo);res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({body:{codigo:'QAT1',jogo,vaga:0,anfitriao:true,bilhete:'qa-fixture-only'}}));});return;}
+  if(u.pathname.endsWith('/games/favoritos'))body=['bombas','kart','truco'];
+  if(u.pathname.endsWith('/sac/novidades'))body={chamados:[],abertos:null};
+  if(u.pathname.includes('/avatar/')||u.pathname.endsWith('/avatar'))body=null;
+  if(u.pathname.includes('/auth/me'))body=user;
+  res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({body}));return;
+ }
+ let p=resolve(root,'.'+decodeURIComponent(u.pathname));if(!p.startsWith(root+'/')&&p!==root){res.writeHead(403);res.end();return;}
+ if(!existsSync(p)||!statSync(p).isFile()){if(req.headers.accept?.includes('text/html'))p=root+'/index.html';else{res.writeHead(404);res.end();return}}
+ let a=cache.get(p);if(!a){const raw=readFileSync(p),type=mime[extname(p)]??'application/octet-stream';const gz=/^(text\/|application\/(json|wasm))/.test(type)?gzipSync(raw):null;a={raw,type,gz,mtime:statSync(p).mtime.toUTCString()};cache.set(p,a)}
+ const use=!!a.gz&&req.headers['accept-encoding']?.includes('gzip');
+ const headers={'Content-Type':a.type,'Last-Modified':a.mtime,'Vary':'Accept-Encoding','Content-Length':(use?a.gz:a.raw).length};
+ if(p.endsWith('/index.html')||p.endsWith('/tema-inicial.js'))headers['Cache-Control']='no-cache';
+ if(use)headers['Content-Encoding']='gzip';const data=use?a.gz:a.raw;traffic.total+=data.length;traffic.n++;if(/\.(js|css)$/.test(p))traffic.jsCss+=data.length;res.writeHead(200,headers);res.end(data);
+});
+const wss=new WebSocketServer({server});wss.on('connection',s=>setTimeout(()=>s.send(JSON.stringify({t:'sala',anfitriao:true,jogadores:[]})),200));
+await new Promise(r=>server.listen(4182,'127.0.0.1',r));
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+
+try {
+ for (const [build,id,w,h,bombas,kart] of [['default-final',9999,1280,800,true,true],['fixture-final',9999,390,844,false,false],['fixture-final',9992,1280,800,false,true]]) {
+ root='/tmp/e346flags-'+build;user.id=id;cache.clear();created=[];posts=0;
+ const ctx=await br.newContext({viewport:{width:w,height:h},hasTouch:w<500,isMobile:w<500,deviceScaleFactor:1});
+ const page=await ctx.newPage(), errs=[],external=[];page.setDefaultTimeout(12000);
+ page.on('pageerror',e=>errs.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4182')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))external.push(r.url())});
+ await page.addInitScript(u=>{sessionStorage.setItem('@NordTool:sessao',JSON.stringify({token:'qa-only-mocked-not-valid',expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:u}));localStorage.setItem('@NordTool:tutorial_visto:'+u.id,'1');localStorage.setItem('nordtool:exibicao-avatar','2d');localStorage.setItem('nord-games-recentes-v1:'+u.id,JSON.stringify(['bombas','kart','truco'].map(chave=>({chave:'nativo-'+chave,tipo:'nord',nome:chave}))));}, {...user,id});
+ const go=async(s)=>{try{await page.goto('http://127.0.0.1:4182/gestao/games'+s,{waitUntil:'domcontentloaded'});}catch(e){if(!String(e).includes('ERR_ABORTED'))throw e;await page.waitForTimeout(400);await page.goto('http://127.0.0.1:4182/gestao/games'+s,{waitUntil:'domcontentloaded'});}await page.locator('.ng-central-fixa').waitFor({timeout:15000});};
+ await go('?aba=biblioteca');
+ await page.getByLabel('Truco',{exact:true}).first().waitFor();
+ const arr=await page.locator('.ng-bib-grade-scroll button[aria-label]').evaluateAll(xs=>xs.map(x=>x.getAttribute('aria-label')));
+ console.log('biblioteca',build,id,arr.filter(x=>x==='Bombardeio'||x==='Nord Kart'||x==='Truco'),arr.length);
+ assert.equal(arr.includes('Bombardeio'),bombas);assert.equal(arr.includes('Nord Kart'),kart);
+ assert.equal(arr.includes('Truco'),true);
+ console.log('ficha');await page.getByLabel('Truco',{exact:true}).first().focus();await page.keyboard.press('Enter');await page.getByRole('button',{name:'Jogar agora',exact:true}).waitFor();await page.getByRole('button',{name:'Fechar prévia'}).click();await page.locator('dialog[open]').waitFor({state:'hidden'});
+ console.log('home');await page.getByRole('link',{name:'Início',exact:true}).click();await page.getByRole('button',{name:'Configurar Copa',exact:true}).waitFor();
+ const home=await page.locator('.ng-central-conteudo').innerText();assert.equal(home.includes('Bombardeio'),bombas);assert.equal(home.includes('Nord Kart'),kart);
+ console.log('copa');await page.getByRole('button',{name:'Configurar Copa',exact:true}).click();await page.getByText('Escolher os jogos do sorteio',{exact:true}).click();const copa=await page.getByRole('dialog').innerText();assert.equal(copa.includes('Bombardeio'),bombas);assert.equal(copa.includes('Nord Kart'),kart);
+ await page.getByRole('button',{name:'Fechar configuração da Copa'}).click();await page.getByRole('dialog',{name:'Configurar Copa'}).waitFor({state:'hidden'});
+ console.log('salas');await page.getByRole('link',{name:'Salas disponíveis',exact:true}).click();await page.waitForTimeout(1500);console.log('salas-body', (await page.locator('.ng-central-conteudo').innerText()).slice(0,600));const salas=page.getByRole('region',{name:'Salas dos jogos Nord'});await salas.getByText(/Truco · Fixture truco/).waitFor();const st=await salas.innerText();assert.equal(st.includes('Bombardeio'),bombas);assert.equal(st.includes('Nord Kart'),kart);
+ if(!bombas){await go('?jogo=bombas&aba=biblioteca');assert.equal(await page.getByLabel('Menu de Bombardeio',{exact:true}).count(),0);}
+ if(!kart){await go('?jogo=kart&aba=biblioteca');assert.equal(await page.getByLabel('Menu de Nord Kart',{exact:true}).count(),0);}
+ console.log('tela');await page.getByRole('link',{name:'Biblioteca',exact:true}).click();await page.getByRole('button',{name:'Configurações do emulador',exact:true}).click();await page.getByRole('button',{name:/Coop local · Modo Tela/}).click();const tela=page.getByRole('dialog',{name:'Modo Tela'});await tela.waitFor();
+ const grupos=tela.getByRole('radiogroup',{name:'Jogo',exact:true});await grupos.waitFor();const radios=await grupos.getByRole('radio').allTextContents();console.log('tela radios',radios);assert.equal(radios.includes('Bombardeio'),bombas);assert.equal(radios.includes('Nord Kart'),kart);await page.waitForTimeout(500);
+ await page.getByRole('button',{name:'Sair do Modo Tela'}).click();
+ console.log('created',created);assert.equal(created.some(x=>x==='bombas'),bombas);assert.equal(created.some(x=>x==='kart')&&!kart,false);
+ assert.equal(errs.length,0);assert.equal(external.length,0);assert.equal(posts,0);
+ const raw=await page.evaluate(id=>JSON.parse(localStorage.getItem('nord-games-recentes-v1:'+id)),id);assert.equal(raw.length,3);
+ console.log('PASS',JSON.stringify({build,id,w,h,bombas,kart,library:arr.length,created,errs,external,posts,recentsPreserved:raw.length}));await ctx.close();
+ }
+}finally{await br.close();wss.close();server.close()}
