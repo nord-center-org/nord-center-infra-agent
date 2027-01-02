@@ -640,6 +640,8 @@ Desinstalador com busca de resíduos revisável e em lote.
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `desinstalador` (`sistema.ler` e `admin`) lista os programas das listas de desinstalação do Windows com tamanho, data e pasta, com busca e ordem, e abre o desinstalador gravado pelo próprio programa para os que a pessoa marcar, um por vez, esperando cada um fechar; o comando é lido de novo do registro pelo id, nunca vem da tela, e o MsiExec com /I vira /X. Parte 2: depois de desinstalar, a busca de resíduos (pastas em Arquivos de Programas e AppData e chaves do registro com o nome do programa), revisável item a item e mandada para a Lixeira (`arq.lixeira`). Pela mensagem do Nicolas de 02/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #707, mesclado (squash `a634513`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Desinstalador lista os programas com busca e ordem e abre o desinstalador de cada um marcado, um por vez; cancelar a confirmação do Windows para a fila. Ficam a parte 2 (busca de resíduos) e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E031 — Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer
