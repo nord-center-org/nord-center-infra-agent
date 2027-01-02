@@ -1,0 +1,3 @@
+PASS relay estrito sem difusão privada, duas vagas, reconexão {"game":"cartas","frames":12,"hands":2,"broadcastPrivate":[],"posts":0,"errs":[],"external":[]}
+PASS relay estrito sem difusão privada, duas vagas, reconexão {"game":"naval","frames":12,"hands":0,"broadcastPrivate":[],"posts":0,"errs":[],"external":[]}
+PASS relay estrito sem difusão privada, duas vagas, reconexão {"game":"truco","frames":12,"hands":6,"broadcastPrivate":[],"posts":0,"errs":[],"external":[]}
