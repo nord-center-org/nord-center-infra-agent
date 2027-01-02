@@ -1,0 +1,21 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+ const page=await br.newPage({viewport,hasTouch:true,isMobile:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+ await page.route('**/*',async route=>{const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();let file='/tmp/input-ux-game-build'+(u.pathname==='/'?'/index.html':u.pathname);if(!fs.existsSync(file))file='/tmp/nordgames/input-ux/public'+u.pathname;return fs.existsSync(file)&&fs.statSync(file).isFile()?route.fulfill({path:file}):route.abort()});
+ await page.goto('http://qa.invalid/');await page.locator('[data-flutuante]').waitFor();await page.waitForTimeout(3500);
+ await page.evaluate(()=>window.pad.conectar(true));await page.locator('[data-dormindo]').waitFor();
+ const zone=await page.locator('.ng-touch-dpad[data-dinamico]').boundingBox();const check=(v,m)=>{if(!v)throw Error(m)};
+ await page.evaluate(()=>window.oldCanvas=document.querySelector('[data-games-arena] canvas'));
+ await page.mouse.click(36,zone.y+zone.height*.5);check(await page.locator('[data-dormindo]').count()===1,'mouse pass through remains hidden');
+ const s=await page.context().newCDPSession(page),touch=(type,points)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:points});
+ const x=40,y=zone.y+zone.height*.4;await touch('touchStart',[{id:1,x,y}]);await page.waitForTimeout(130);
+ check(await page.locator('[data-arrastando]').count()===1,'first touch captures immediately');
+ check(await page.locator('[data-dormindo]').count()===0,'touch overlay visible');
+ await touch('touchMove',[{id:1,x:x+80,y}]);await page.waitForTimeout(100);check(await page.locator('[data-arrastando]').count()===1,'drag continues');
+ await touch('touchEnd',[]);await page.waitForTimeout(120);check(await page.locator('[data-arrastando]').count()===0,'release');
+ await page.evaluate(()=>window.pad.ler(null,1,0));await page.waitForTimeout(160);await page.evaluate(()=>window.pad.ler(null,0,0));await page.waitForTimeout(160);
+ check(await page.locator('[data-dormindo]').count()===1,'gamepad recovers hidden zone');
+ check(await page.evaluate(()=>window.oldCanvas===document.querySelector('[data-games-arena] canvas')),'same canvas');check(!errs.length,JSON.stringify(errs));
+ console.log('PASS',JSON.stringify({viewport,zone,errs}));await page.screenshot({path:'/tmp/input-ux-game-'+viewport.width+'.jpg',type:'jpeg',quality:85});await page.close();
+}}finally{await br.close()}

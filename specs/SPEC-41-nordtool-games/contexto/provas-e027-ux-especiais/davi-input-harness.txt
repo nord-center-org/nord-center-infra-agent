@@ -1,0 +1,17 @@
+import React,{useState,useRef,useEffect} from 'react';import {createRoot} from 'react-dom/client';import {BrowserRouter} from 'react-router';import '@/react-app/index.css';
+import NavegacaoEntradaGlobal from '@/react-app/components/NavegacaoEntradaGlobal';
+import ParkourGatos from '@/react-app/components/davi/ParkourGatos';
+import Joystick from '@/react-app/components/davi/Joystick';
+import {useControles,lerEntrada} from '@/react-app/components/davi/controles';
+import {useEntradaAtiva} from '@/react-app/hooks/useEntradaAtiva';
+let conectado=false,axes=[0,0,0,0],buttons=Array.from({length:17},()=>({pressed:false,value:0,touched:false}));
+Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>conectado?[{index:0,id:'QA HID',mapping:'standard',connected:true,axes,buttons,timestamp:performance.now()}]:[]});
+(window as any).pad={conectar(v:boolean){conectado=v;window.dispatchEvent(new Event(v?'gamepadconnected':'gamepaddisconnected'));},ler(a:number|null,x=0,y=0,rx=0){buttons=buttons.map((b,i)=>({...b,pressed:i===a,value:i===a?1:0}));axes=[x,y,rx,0];}};
+function Probe(){
+ const canvas=useRef<HTMLCanvasElement>(null),c=useControles(true,canvas),modo=useEntradaAtiva();
+ const [entrada,setEntrada]=useState(lerEntrada(c.current));const [interagir,setInteragir]=useState(0);
+ useEffect(()=>{const t=setInterval(()=>{setEntrada(lerEntrada(c.current));setInteragir(c.current.interagir);},33);return()=>clearInterval(t);},[c]);
+ return <><div data-joystick-campo style={{position:'relative',height:'65dvh',background:'#175'}}><canvas id="davi" ref={canvas} tabIndex={0} data-gamepad-proprio data-gamepad-foco style={{width:'100%',height:'100%'}}/><Joystick controles={c} arena interagir dormindo={modo!=='touch'}/></div><pre id="entrada">{JSON.stringify({...entrada,interagir})}</pre></>;
+}
+function App(){const [real,setReal]=useState(false),[n,setN]=useState(0);return <BrowserRouter><NavegacaoEntradaGlobal/><button id="menu" onClick={()=>setN(n+1)}>Menu</button><span id="n">{n}</span><button id="real" onClick={()=>setReal(true)}>Puleiro real</button>{real?<ParkourGatos onJogar={()=>{}} />:<Probe/>}</BrowserRouter>}
+createRoot(document.getElementById("root")!).render(<App/>);

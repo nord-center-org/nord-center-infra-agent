@@ -1,0 +1,1 @@
+PASS: Davi shared hook A/B/Start, no duplicate global action, axes left/right, first touch, real Parkour canvas, zero pageerror

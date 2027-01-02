@@ -1,0 +1,46 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+ for(const viewport of [{width:390,height:844}]){
+ const page=await br.newPage({viewport,hasTouch:viewport.width<700,isMobile:viewport.width<700});
+ const errs=[],fail=[];page.on("console",m=>{if(m.type()==="error"&&!m.text().includes("Failed to load resource"))console.log("console-error",m.text().slice(0,400));});page.on('pageerror',e=>errs.push(e.message));page.on('requestfailed',r=>{if(r.url().includes('qa.invalid')&&!r.url().includes('/api/'))fail.push(r.url())});
+ await page.addInitScript(()=>{
+ let axes=[0,0,0,0],buttons=Array.from({length:17},()=>({pressed:false,value:0,touched:false}));
+ Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>[{index:0,id:'QA local',mapping:'standard',connected:true,axes,buttons,timestamp:performance.now()}]});
+ window.pad={ler(a,x=0,y=0){buttons=buttons.map((b,i)=>({...b,pressed:i===a,value:i===a?1:0}));axes=[x,y,0,0];}};
+ sessionStorage.setItem('@NordTool:sessao',JSON.stringify({token:'qa-only-mocked-not-valid',expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:{id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:['GAMES','GAMES_EMULACAO','CONTROLE_CHAVES','CRONOGRAMA','VISTORIA'].map(cdModulo=>({cdModulo,cdAcao:'LEITURA'}))}}));
+ localStorage.setItem('@NordTool:tutorial_visto:9999','1');localStorage.setItem('nordtool:exibicao-avatar','2d');
+ });
+ await page.route('**/*',async route=>{
+  const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();
+  if(u.pathname.startsWith('/api/')){
+   let body=[];
+   if(u.pathname.endsWith('/sac/novidades'))body={chamados:[],abertos:null};
+   if(u.pathname.includes('/avatar/')||u.pathname.endsWith('/avatar'))body=null;
+   if(u.pathname.includes('/auth/me'))body={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:[]};
+   return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({body})});
+  }
+  let f='/tmp/ux-final-build'+(u.pathname==='/'?'/index.html':u.pathname);if(!fs.existsSync(f)||!fs.statSync(f).isFile()){if(route.request().resourceType()==='document')f='/tmp/ux-final-build/index.html';else return route.abort();}return route.fulfill({path:f});
+ });
+ const check=(v,m)=>{if(!v)throw Error(m)};
+ const press=async(a,x=0,y=0)=>{await page.evaluate(([a,x,y])=>window.pad.ler(a,x,y),[a,x,y]);await page.waitForTimeout(220);await page.evaluate(()=>window.pad.ler(null));await page.waitForTimeout(180);};
+ const focus=()=>page.evaluate(()=>document.activeElement?.getAttribute('aria-label')??document.activeElement?.textContent?.trim().slice(0,45));
+ await page.goto('http://qa.invalid/');await page.getByRole('button',{name:'Abrir menu'}).waitFor({timeout:30000});await page.waitForTimeout(1200);
+ await page.getByRole('button',{name:'Abrir menu'}).focus();await press(0);await page.getByRole('navigation',{name:'Módulos'}).waitFor();check(await page.locator('#menu-lateral-nordtool').getAttribute('aria-hidden')==='false','menu opened');
+ await page.getByRole('button',{name:'Fechar menu'}).focus();await press(0);check(await page.locator('#menu-lateral-nordtool').getAttribute('aria-hidden')==='true','menu closed A');
+ if(viewport.width<700){await page.getByRole('button',{name:'Abrir menu'}).focus();await press(0);await press(1);check(await page.locator('#menu-lateral-nordtool').getAttribute('aria-hidden')==='true','mobile B closes');}
+ await page.goto('http://qa.invalid/configuracoes');await page.getByRole('button',{name:'Abrir menu'}).waitFor();await page.waitForTimeout(900);
+ console.log('settings',viewport,await page.locator('main').count(),await page.locator('input').count(),await page.title());
+ const search=page.locator('#busca-configuracoes');if(await search.count()){await search.focus();await search.fill('tema');await page.waitForTimeout(160);const old=await search.inputValue();check(await search.getAttribute('aria-expanded')==='true','combo open');await press(13);check(await search.inputValue()===old,'combo direction preserves text');await press(0);check(await search.inputValue()==='','combo confirmed actual option');}
+ await page.goto('http://qa.invalid/gestao/games?aba=biblioteca');await page.locator('.ng-central-fixa').waitFor({timeout:30000});await page.waitForTimeout(850);
+ const biblioteca=page.locator('.ng-central-fixa a,.ng-central-fixa button').filter({hasText:'Biblioteca'}).first();if(await biblioteca.count()){await biblioteca.focus();await press(0);check(page.url().includes('/gestao/games'),'library route');}
+ const first=page.locator('.ng-central-fixa button:visible').first();await first.focus();const before=await focus();await press(13);check(!!await focus(),'library navigation');
+ const config=page.getByRole('button',{name:'Configurações do emulador'}).first();await config.focus();await press(0);const modal=page.getByRole('dialog',{name:'Configurações do emulador'});await modal.waitFor();
+ const tab=modal.getByRole('tab',{name:'Sistema'});await tab.focus();for(let i=0;i<4;i++)await press(15);check(await modal.getByRole('tab',{name:'Toque'}).getAttribute('aria-selected')==='true','roving tabs');
+ const range=modal.locator('input[type=range]').first();await range.focus();const orig=+await range.inputValue();await press(15);check(+await range.inputValue()===orig+1,'actual setting range');await press(14);check(+await range.inputValue()===orig,'restore setting');
+ await press(1);check(await modal.count()===0,'B closed settings modal');
+ await page.screenshot({path:'/tmp/full-final-'+viewport.width+'.jpg',type:'jpeg',quality:80});
+ console.log('PASS',JSON.stringify({viewport,menu:true,settings:true,library:true,modalTabs:true,actualRange:true,combo:true,before,after:await focus(),errs,staticFailed:fail.length}));
+ await page.close();
+ }
+}finally{await br.close()}

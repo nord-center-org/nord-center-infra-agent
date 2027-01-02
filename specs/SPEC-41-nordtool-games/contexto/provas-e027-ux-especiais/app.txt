@@ -1,0 +1,4 @@
+settings { width: 1280, height: 720 } 1 8 NordTool
+PASS {"viewport":{"width":1280,"height":720},"menu":true,"settings":true,"library":true,"modalTabs":true,"actualRange":true,"combo":true,"before":"Configurações do emulador","after":"D-pad / analógico: navegar · A confirmar · B ","errs":[],"staticFailed":0}
+settings { width: 390, height: 844 } 1 8 NordTool
+PASS {"viewport":{"width":390,"height":844},"menu":true,"settings":true,"library":true,"modalTabs":true,"actualRange":true,"combo":true,"before":"Configurações do emulador","after":"D-pad / analógico: navegar · A confirmar · B ","errs":[],"staticFailed":0}

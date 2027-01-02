@@ -1,0 +1,2 @@
+settings { width: 390, height: 844 } 1 8 NordTool
+PASS {"viewport":{"width":390,"height":844},"menu":true,"settings":true,"library":true,"globalFromLibrary":true,"touchTargets":true,"modalTabs":true,"actualRange":true,"combo":true,"before":"Configurações do emulador","after":"D-pad / analógico: navegar · A confirmar · B ","errs":[],"staticFailed":0}
