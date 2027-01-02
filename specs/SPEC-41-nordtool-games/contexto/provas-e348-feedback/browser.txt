@@ -1,0 +1,2 @@
+{"viewport":{"width":1280,"height":720},"result":"PASS: categoria, whitelist, cópia e fallback","errs":[]}
+{"viewport":{"width":390,"height":844},"result":"PASS: categoria, whitelist, cópia e fallback","errs":[]}

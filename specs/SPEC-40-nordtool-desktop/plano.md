@@ -623,6 +623,8 @@ Limpeza de cache e temporários com prévia item a item e registro.
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `limpeza` (`arq.ler` e `arq.lixeira`) lista item a item os temporários e caches da conta, sem admin (Temp da conta, despejos de travamento, relatórios de erro do Windows e cache do DirectX), do maior para o menor, e manda para a Lixeira do Windows só o que a pessoa marcar; itens mexidos nas últimas 24 horas, atalhos e junções ficam de fora, e cada limpeza entra no registro da ponte. Parte 2: as pastas que pedem admin (Temp do Windows, cache do Windows Update), com pedido de elevação a cada vez. Pela mensagem do Nicolas de 02/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #705, mesclado (squash `215adac`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Limpeza de temporários lista item a item e manda para a Lixeira só o que a pessoa marca e confirma; o Exe confere cada item de novo antes. Ficam a parte 2 (pastas que pedem admin) e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E030 — Desinstalador com busca de resíduos revisável e em lote
@@ -634,6 +636,9 @@ Desinstalador com busca de resíduos revisável e em lote.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC dele, como manda o critério de pronto ao fim de cada fase: desinstalar pelo NordTool um programa que ele não usa, conferir que saiu da lista do Windows e que o registro da ponte anotou. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `desinstalador` (`sistema.ler` e `admin`) lista os programas das listas de desinstalação do Windows com tamanho, data e pasta, com busca e ordem, e abre o desinstalador gravado pelo próprio programa para os que a pessoa marcar, um por vez, esperando cada um fechar; o comando é lido de novo do registro pelo id, nunca vem da tela, e o MsiExec com /I vira /X. Parte 2: depois de desinstalar, a busca de resíduos (pastas em Arquivos de Programas e AppData e chaves do registro com o nome do programa), revisável item a item e mandada para a Lixeira (`arq.lixeira`). Pela mensagem do Nicolas de 02/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
