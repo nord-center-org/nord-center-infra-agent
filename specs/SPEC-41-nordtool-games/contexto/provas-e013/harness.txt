@@ -1,0 +1,9 @@
+import React from 'react';import {createRoot} from 'react-dom/client';import './src/react-app/index.css';
+import MolduraPartida,{type VagaJogo} from './src/react-app/components/games/comum/MolduraPartida';
+import {criarMotorBombas} from './src/react-app/components/games/jogos/bombas/motorBombas';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {chaveAparelho} from './src/react-app/components/games/render/qualidadeNordRender';
+const vagas:VagaJogo[]=['Lívia','Helena','Bento','Tomás'].map((nome,i)=>({nome,bot:'medio',avatar:avatarDaVaga(i,null)}));
+Object.assign(window,{qaKey:chaveAparelho(navigator.userAgent,screen.width,screen.height,devicePixelRatio||1)});
+localStorage.setItem('@NordGames:arena:mudo','true');localStorage.setItem('nordtool:exibicao-avatar','3d');
+createRoot(document.getElementById('root')!).render(<MolduraPartida titulo="Bombardeio" modoRotulo="QA local" detalhe="Avaliação do perfil" vagas={vagas} vitoriasParaVencer={3} bpm={0} telaLimpa botoes={{a:'A',b:'B'}} ajudaTeclado="" onSair={()=>{}} criarMotor={(el,h)=>criarMotorBombas(el,vagas,'sobrevivencia','fabrica',h)}/>);
