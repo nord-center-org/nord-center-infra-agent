@@ -1,0 +1,8 @@
+Tree b14f52035b421aa691f0f660f9efaa8a82acd203 sobre #759; FPS e Kart guest A WebGL, atraso sintético 100ms, Kart menu pronto/participa [true,false], só A validado em corrida, não segundo jogador. Rebase #760 e teste reduzido/stale ainda pendentes.
+/tmp/e044-new-fps.log:PASS antecipação visual no espelho real {"game":"fps","valor":0.13632729933067655,"frames":126,"posts":0,"errs":[],"external":[]}
+/tmp/e044-new-kart.log:Kart real start {"pronto":[true,false],"participa":[true,false]}
+/tmp/e044-new-kart.log:PASS antecipação visual no espelho real {"game":"kart","valor":0.10410448312524391,"frames":434,"posts":0,"errs":[],"external":[]}
+ℹ tests 2356
+ℹ pass 2356
+ℹ fail 0
+✓ built in 7.88s

@@ -6,7 +6,7 @@ import {WebSocketServer} from 'ws';
 import {chromium} from 'playwright-core';
 import c from '@sparticuz/chromium';
 import assert from 'node:assert/strict';
-const root='/tmp/nordgames/fe044/dist',cache=new Map();
+const root=process.env.QA_DIST??'/tmp/nordgames/fe044/dist',cache=new Map();
 const users={host:{id:9900,nome:"Anfitriao QA"},a:{id:9901,nome:"Rapido QA"},b:{id:9902,nome:"Lento QA"}};
 for(const [k,u] of Object.entries(users))Object.assign(u,{email:k+"@example.invalid",perfil:"QA",permissoes:["GAMES","GAMES_EMULACAO"].map(cdModulo=>({cdModulo,cdAcao:"ADMIN"}))});
 const vaga={host:0,a:1,b:2};
@@ -83,6 +83,19 @@ try{
 
  const hasState=d=>game==="fps"?Array.isArray(d.s?.soldados):Array.isArray(d.s?.karts);
  await until(()=>["a","b"].every(k=>frames.filter(x=>x.dst===k&&hasState(x.d)).length>=6),45000);
+ if(game==="kart"){
+   const atual=()=>frames.filter(x=>x.dst==="a"&&hasState(x.d)).at(-1)?.d.s?.extra;
+   const press=async p=>{await p.bringToFront();await p.keyboard.down("z");await p.waitForTimeout(220);await p.keyboard.up("z");await p.waitForTimeout(350);};
+   // Real public input only. Start requires a track selection and each participating racer to confirm.
+   for(let tent=0;tent<12&&atual()?.garagem?.ativa;tent++){
+     const e=atual(), g=e?.garagem;
+     if(g?.etapa==="cenario"){const chooser=indices.get("a")===0?a:indices.get("b")===0?b:h;await press(chooser);continue;}
+     for(const [k,p] of [["a",a],["b",b]]){const i=indices.get(k);if(Number.isInteger(i)&&!atual()?.garagem?.pronto?.[i])await press(p);}
+     const assentos=[indices.get("a"),indices.get("b")];if(!assentos.includes(0)&&!atual()?.garagem?.pronto?.[0])await press(h);
+   }
+   await until(()=>atual()&&!atual().garagem.ativa&&atual().garagem.largada===0,30000);
+   console.log("Kart real start",JSON.stringify({pronto:atual().garagem.pronto,participa:atual().participa}));
+ }
  await a.bringToFront();
  const ver=a.getByRole("button",{name:"Ver o jogo aqui",exact:true});if(await ver.isVisible())await ver.click();
  await a.screenshot({path:"/tmp/e044-proof/"+game+"-espelho-debug.png"});
