@@ -85,7 +85,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E060 | Transferência local entre PC e celular, sem conta e sem cabo | frontend | planejada | — | — | — | — |
 | E061 | Auto-clique com atalho para ligar e desligar | frontend | em-andamento | zzNICK | `feature-spec-40-e061-autoclique` | — | 2027-01-02 |
 | E062 | Gravador de macros de mouse e teclado, com edição e repetição | frontend | planejada | — | — | — | — |
-| E063 | Atalhos globais e ações visuais sem código, com agendamento | frontend | planejada | — | — | — | — |
+| E063 | Atalhos globais e ações visuais sem código, com agendamento | frontend | em-andamento | zzNICK | `feature-spec-40-e063-atalhos-acoes` | — | 2027-01-02 |
 | E064 | Remapear o teclado com backup e desfazer | frontend | planejada | — | — | — | — |
 | E065 | Botões do mouse por programa, com camadas e macros | frontend | planejada | — | — | — | — |
 | E066 | Painel de periféricos de mouse, teclado e headset | frontend | em-andamento | zzNICK | `feature-spec-40-e066-perifericos` | — | 2027-01-01 |
