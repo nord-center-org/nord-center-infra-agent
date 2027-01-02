@@ -1,0 +1,28 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+ const page=await br.newPage({viewport:{width:844,height:650},hasTouch:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+ await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();const file='/tmp/players-build'+(u.pathname==='/'?'/index.html':u.pathname);return fs.existsSync(file)?route.fulfill({path:file}):route.abort()});
+ await page.goto('http://qa.invalid/');await page.locator('#lobby').waitFor();const txt=async(id)=>Number(await page.locator('#'+id).textContent());
+ const set=async(ps)=>{await page.evaluate(ps=>window.hid.set(ps),ps);await page.waitForTimeout(220);};
+ const move=async(i,x,y,a=false,rx=0)=>{await page.evaluate(([i,x,y,a,rx])=>window.hid.move(i,x,y,a,rx),[i,x,y,a,rx]);await page.waitForTimeout(110);};
+ const e=async()=>JSON.parse(await page.locator('#entrada').textContent());
+ const p=(index,id=index<2?'same':'id'+index)=>({index,id});
+ const check=(cond,msg)=>{if(!cond)throw Error(msg)};
+ check(await txt('lobby')===1,'mouse/touch/keyboard=1');
+ for(const n of [1,2,4,8]){await set(Array.from({length:n},(_,i)=>p(i)));check(await txt('lobby')===n,'auto '+n);}
+ await page.locator('#remote').click();check(await txt('lobby')===5,'remote precedence');await page.locator('#soloremote').click();check(await txt('lobby')===8,'restore');
+ await set([p(0),p(1),p(2)]);await page.locator('#start').click();await page.waitForTimeout(200);check(await txt('ativos')===3,'start 3');
+ await move(0,1,0);await move(1,-1,0);await move(2,0,-1);let entradas=await e();check(entradas[0].direcao==='direita'&&entradas[1].direcao==='esquerda'&&entradas[2].direcao==='cima','independent directions '+JSON.stringify(entradas));
+ await move(0,0,0,false,1);check((await e())[0].direcao===null,'right analog not move');
+ const ticks=await txt('ticks');await set([p(2),p(7)]);check(await txt('ativos')===3&&await txt('ticks')>ticks,'hotplug no restart');check((await e())[0].direcao===null&&(await e())[1].direcao===null,'missing neutral');check(await page.getByText(/aguardando a próxima partida/).count()===1,'new queued');
+ await set([p(2),p(7),p(4,'same'),p(5,'same')]);check(await txt('pending')===2,'ambiguous reconnect pending');
+ await move(4,1,0);await move(5,-1,0);check((await e())[0].direcao===null&&(await e())[1].direcao===null,'ambiguous no input');
+ await page.getByRole('button',{name:'Recuperar vaga 1'}).click();await move(5,0,0,true);await move(5,0,0,false);await move(5,1,0);
+ check((await e())[0].direcao==='direita'&&(await e())[1].direcao===null,'P1 reclaimed '+JSON.stringify(await e()));
+ await move(4,0,0,true);await move(4,0,0,false);await move(4,0,1);
+ check((await e())[1].direcao==='baixo'&&(await e())[0].direcao==='direita','P2 reclaimed '+JSON.stringify(await e()));
+ check(await txt('ativos')===3&&await txt('ticks')>ticks,'same game, no restart after reclaim');
+ if(errs.length)throw Error(errs.join(';'));console.log('PASS: 0/1/2/4/8 devices, same initial model, remote priority, three distinct live bindings, right stick ignored, unplug neutral, new pad queued, ambiguous reconnection explicitly reclaimed in reverse index order, no session reset, zero pageerror');
+ await page.screenshot({path:'/tmp/players-nav.png'});
+}finally{await br.close()}
