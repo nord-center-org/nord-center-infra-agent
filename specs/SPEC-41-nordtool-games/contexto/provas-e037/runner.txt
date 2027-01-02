@@ -1,0 +1,34 @@
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+try{
+ for(const [game,w,h] of [['bombas',1280,800],['cartas',390,844],['kart',800,360]]){
+  const ctx=await br.newContext({viewport:{width:w,height:h},hasTouch:w<900,isMobile:w<900,deviceScaleFactor:1,reducedMotion:'reduce'});
+  const page=await ctx.newPage(),errors=[],externals=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4184')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))externals.push(r.url())});
+  page.on('console',m=>{if(m.type()==='error'||m.text().startsWith('resultado'))console.log(game,m.type(),m.text().slice(0,300))});
+  await page.goto('http://127.0.0.1:4184/qa-e037.html?game='+game,{waitUntil:'domcontentloaded'});
+  await page.getByText('Fim da partida',{exact:true}).waitFor({timeout:120000});
+  const results=await page.evaluate(()=>({rs:window.qaResults,ms:window.qaMotorResults,starts:window.qaStarts}));
+  console.log(game, 'first',JSON.stringify(results));
+  assert.equal(results.rs.length,1);
+  const {vencedor}=results.rs[0],motor=results.ms[0];assert.equal(vencedor,motor.vencedor);
+  let overlay=page.locator('[data-nord-menu-pausa]');let desc=await overlay.innerText();
+  assert.match(desc,vencedor===null?/Empate!/:new RegExp(['Lívia','Helena','Bento','Tomás'][vencedor]+' venceu!'));
+  assert.ok(!/\bP[1-4]\b/.test(desc),desc);
+  await page.getByRole('button',{name:'Revanche',exact:true}).scrollIntoViewIfNeeded();
+  await page.screenshot({path:'/tmp/e037-browser/'+game+'-fim.png'});
+  await page.getByRole('button',{name:'Revanche',exact:true}).click();
+  await page.getByText('Fim da partida',{exact:true}).waitFor({state:'hidden'});
+  await page.getByText('Fim da partida',{exact:true}).waitFor({timeout:120000});
+  const after=await page.evaluate(()=>({rs:window.qaResults,ms:window.qaMotorResults,starts:window.qaStarts}));
+  assert.equal(after.rs.length,2);assert.equal(after.starts,results.starts+1);assert.equal(after.rs[1].vencedor,after.ms[1].vencedor);
+  assert.equal(after.rs[1].rodadas,1);
+  assert.equal(after.rs[1].vitorias.reduce((a,b)=>a+b,0),after.ms[1].vencedor===null?0:1);
+  if(after.ms[1].pontos)assert.deepEqual(after.rs[1].pontos,after.ms[1].pontos);
+  desc=await overlay.innerText();for(const nome of ['Lívia','Helena','Bento','Tomás'])assert.ok(desc.includes(nome),desc);
+  console.log('PASS',game,w,h,JSON.stringify(after),JSON.stringify({errors,externals}));assert.equal(errors.length,0);assert.equal(externals.length,0);await ctx.close();
+ }
+}finally{await br.close()}
