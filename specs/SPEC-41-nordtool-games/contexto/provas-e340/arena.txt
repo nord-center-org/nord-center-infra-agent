@@ -1,0 +1,7 @@
+labels ["Bombardeio","Favoritar Bombardeio","Last Horde","Favoritar Last Horde","Nord Kart","Favoritar Nord Kart"]
+cold Bombardeio 3721
+ficha 76
+menu 151
+arena 6064 { total: 900733, jsCss: 264856, n: 31 }
+RESULT {"name":"Bombardeio","coldLibraryMs":3721,"hotCardMs":76,"hotMenuMs":151,"hotCardPlusMenuMs":227,"arenaVisibleMs":6064,"arenaDelta":{"total":900733,"jsCss":264856,"n":31},"coldBytes":{"total":1442122,"jsCss":477078,"n":41},"menuDelta":{"total":0,"jsCss":0,"n":0},"errs":[],"external":[],"posts":0}
+PASS [{"name":"Bombardeio","coldLibraryMs":3721,"hotCardMs":76,"hotMenuMs":151,"hotCardPlusMenuMs":227,"arenaVisibleMs":6064,"arenaDelta":{"total":900733,"jsCss":264856,"n":31},"coldBytes":{"total":1442122,"jsCss":477078,"n":41},"menuDelta":{"total":0,"jsCss":0,"n":0},"errs":[],"external":[],"posts":0}]

@@ -1,0 +1,44 @@
+opt-in passed
+menu [
+  'Jogar online',
+  'Modo história',
+  'Opções da partida',
+  'Salas disponíveis',
+  'Voltar à biblioteca'
+]
+arena visible
+dialog open NORD GAMES
+
+Configurações do emulador
+Sistema
+Vídeo
+Áudio
+Controles
+Toque
+Saves
+Rede
+Bombardeio · Campanha · A última centelha
+
+9 fases · 3 chefes · Start entra usando 1 vida extra · Sala QAT1 · 3:57 restantes
+
+QA: Em missão
+Aperte Start: Start para entrar
+Aperte Start: Start para entrar
+Aperte Start: Start para entrar
+Aperte Start: Start para entrar
+Aperte Start: Start para entrar
+Aperte Start: Start para entrar
+Aperte Start: Start para entrar
+Pausar
+Sair do jogo
+Voltar ao jogo
+metrics FPS mediano
+6
+FPS 5º percentil
+2
+Primeiro desenho
+1037 ms
+Fins observados / falhas
+0 / 0
+account isolation/manual send/retry/revoke passed {"jogo":"bombas","tela":"tablet","fpsMediana":6,"fpsPior5":2,"cargaMsMediana":1037,"partidas":0,"quedas":0,"idEnvio":"76d056d1-5631-456c-9687-b168f7c50b47","consentimento":true}
+PASS {"posts":2,"gets":1,"errs":[],"external":0}

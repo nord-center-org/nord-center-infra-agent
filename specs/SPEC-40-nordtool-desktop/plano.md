@@ -1073,6 +1073,8 @@ Energia: planos, limite de bateria, “não dormir” e brilho por monitor.
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #718, mesclado (squash `069866d`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Energia troca o plano de energia e liga o não dormir por um tempo ou até desligar. Ficam a parte 2 (brilho por monitor) e o passo 3, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #724, mesclado (squash `ae7cab1`) com CI, o exe de teste e o Codex verdes. Em Ferramentas > Energia, cada monitor externo com DDC/CI ganha uma barra de brilho (0 a 100%); monitor sem DDC/CI, como a tela do notebook, aparece sem controle. Com a parte 1, a E057 fica completa do lado da IA, com o limite de bateria registrado como fora. Fica o passo 3, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E058 — Backup versionado e cifrado para HD externo ou NAS, com restauração testada
@@ -1126,6 +1128,8 @@ Auto-clique com atalho para ligar e desligar.
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #719, mesclado (squash `08334c7`) com CI, o exe de teste e o Codex verdes. No Windows, Ferramentas > Auto click clica onde o mouse está, com o Ctrl+Alt+K para começar e parar e o canto de cima à esquerda como trava. Ficam a parte 2 (pontos fixos e a tecla do atalho) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #726, mesclado (squash `64d615f`) com CI, o exe de teste e o Codex verdes. O auto click do Windows aceita até 20 pontos marcados: cada clique leva o mouse ao próximo ponto, e mexer no mouse no meio para na hora. A tecla do atalho à escolha, que o plano da entrega punha na parte 2, fica para uma parte 3. Fica o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E062 — Gravador de macros de mouse e teclado, com edição e repetição
@@ -1156,6 +1160,8 @@ Atalhos globais e ações visuais sem código, com agendamento.
 **Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `acoes` (`atalho`, `entrada` para digitar e `processos` para abrir) guarda até 30 atalhos em `acoes.json` nas configurações do NordTool. Cada um junta Ctrl, Alt, Shift ou Win com uma letra, um número ou F1 a F12 e abre um programa, uma pasta, um arquivo ou um site (sem parâmetros), ou digita um texto de até 2000 letras depois que as teclas do atalho são soltas. Scripts e instaladores (.bat, .cmd, .ps1, .vbs, .js, .msi, .reg, .scr, .hta e parecidos) não abrem por atalho, e as combinações do próprio NordTool (Alt+Espaço, Win+Ctrl+T, Ctrl+Alt+K e o atalho da bandeja) ficam de fora. Cada atalho usado entra no registro da ponte. Parte 2: agendar ações (hora e dias da semana) e juntar várias ações num atalho. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #721, mesclado (squash `06b2b8a`) com CI, o exe de teste e o Codex verdes. Ferramentas > Atalhos e ações cria atalhos globais que abrem um programa, uma pasta, um arquivo ou um site, ou digitam um texto pronto. Ficam a parte 2 (agendamento e várias ações num atalho) e o passo 2, a rodada no PC do Nicolas, pendente.
+
+**Entrega da parte 2 (02/01, zzNICK):** frontend #725, mesclado (squash `d840116`) com CI, o exe de teste e o Codex verdes. Uma ação de abrir pode ter horário e dias da semana, com ou sem atalho, e roda sozinha enquanto o NordTool estiver aberto. Digitar ficou fora da agenda, porque escreveria no programa da frente sem ninguém olhando. Juntar várias ações num atalho fica para depois, se o Nicolas quiser. Fica o passo 2, a rodada no PC do Nicolas, pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 

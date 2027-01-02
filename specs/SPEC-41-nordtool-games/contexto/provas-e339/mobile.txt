@@ -1,0 +1,1 @@
+PASS mobile {"gets":1,"posts":0,"errs":[],"external":0,"largura":{"viewport":390,"scroll":390}}
