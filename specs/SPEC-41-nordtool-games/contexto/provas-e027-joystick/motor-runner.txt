@@ -1,0 +1,26 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try {
+ for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+  const page=await br.newPage({viewport,hasTouch:true,isMobile:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+  await page.route('**/*',async route=>{
+    const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();
+    if(u.pathname==='/games-player/gamepad-shell.css')return route.fulfill({path:'/tmp/nordgames/controles/public/games-player/gamepad-shell.css',contentType:'text/css'});
+    const file='/tmp/joystick-game-build'+(u.pathname==='/'?'/index.html':u.pathname);
+    if(!fs.existsSync(file))return route.abort();await route.fulfill({path:file});
+  });
+  await page.goto('http://qa.invalid/');await page.locator('[data-flutuante]').waitFor({timeout:30000});
+  await page.waitForTimeout(3200);
+  const arena=await page.locator('[data-games-arena]').boundingBox(),zone=await page.getByRole('group',{name:'Analógico flutuante'}).boundingBox();
+  if(!arena||!zone||zone.height<arena.height*.90||Math.abs(zone.width-arena.width/2)>3)throw Error("campo "+JSON.stringify({arena,zone}));
+  const cdp=await page.context().newCDPSession(page);
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:1,x:40,y:zone.y+zone.height*.35}]});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:1,x:zone.width*.8,y:zone.y+zone.height*.55}]});
+  await page.waitForTimeout(100);
+  if(!(await page.locator('[data-arrastando]').count()))throw Error('joystick indisponível na partida');
+  await page.screenshot({path:'/tmp/joy-motor-'+viewport.width+'.jpg',type:'jpeg',quality:86});
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  if(errs.length)throw Error(errs.join(';'));
+  console.log(JSON.stringify({viewport,arena,zone,canvas:await page.locator('canvas').count(),errs}));await page.close();
+ }
+}finally{await br.close()}

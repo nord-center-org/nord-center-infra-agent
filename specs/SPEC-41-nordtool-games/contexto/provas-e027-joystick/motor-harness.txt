@@ -1,0 +1,7 @@
+import React from 'react';import {createRoot} from 'react-dom/client';
+import '@/react-app/index.css';
+import VazaBlefe from '@/react-app/components/games/jogos/truco/VazaBlefe';
+import {avatarDaVaga} from '@/react-app/components/games/central/sprites';
+const vagas=[{nome:"QA0",bot:null,avatar:avatarDaVaga(0,null)},{nome:"QA1",bot:"medio" as const,avatar:avatarDaVaga(1,null)}];
+localStorage.setItem("nordtool:exibicao-avatar","2d");
+createRoot(document.getElementById("root")!).render(<VazaBlefe vagas={vagas} modo="paulista" vitoriasParaVencer={1} telaLimpa onSair={()=>{}}/>);

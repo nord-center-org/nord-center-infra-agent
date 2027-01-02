@@ -1,0 +1,12 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import ControleVirtual from '@/react-app/components/games/entrada/ControleVirtual';
+import {Controles} from '@/react-app/components/games/entrada/entrada';
+import {carregarConfig,salvarConfig} from '@/react-app/utils/games/configControles';
+const controle=new Controles();
+const root=createRoot(document.getElementById('root')!);
+root.render(<div style={{position:'relative',width:'100vw',height:'100dvh',overflow:'hidden',background:'linear-gradient(160deg,#204229,#192832)'}}>
+  <div style={{position:'absolute',right:40,top:100,color:'white'}} id="camera">câmera direita</div>
+  <ControleVirtual controles={controle} rotuloA="Atacar" rotuloB="Esquivar" sobreposto/>
+</div>);
+(window as any).qa={controle,config:(dinamica:boolean)=>salvarConfig({...carregarConfig(),baseAnalogico:dinamica?"dinamica":"fixa"}),desmontar:()=>root.unmount()};
