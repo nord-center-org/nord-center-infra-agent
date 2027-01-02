@@ -1,0 +1,5 @@
+PASS convite autenticado, compartilhamento/copia/cancelamento/manual, WhatsApp apenas link, convidado conectado, sem conta vai ao login {"url":"http://127.0.0.1:4190/gestao/games/controle?sala=QAT4","convites":[{"title":"Bombardeio no NordTool","text":"Bora jogar Bombardeio? Abre o link no celular ou digita o código QAT4 em Games → Controle.","url":"http://127.0.0.1:4190/gestao/games/controle?sala=QAT4"}],"whats":"https://wa.me/?text=Bora%20jogar%20Bombardeio%3F%20Abre%20o%20link%20no%20celular%20ou%20digita%20o%20c%C3%B3digo%20QAT4%20em%20Games%20%E2%86%92%20Controle.%20http%3A%2F%2F127.0.0.1%3A4190%2Fgestao%2Fgames%2Fcontrole%3Fsala%3DQAT4","posts":0,"errs":[],"external":[]}
+ℹ tests 2348
+ℹ pass 2348
+ℹ fail 0
+✖ 10 problems (0 errors, 10 warnings)
