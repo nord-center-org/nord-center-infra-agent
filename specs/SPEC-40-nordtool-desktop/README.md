@@ -86,7 +86,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E061 | Auto-clique com atalho para ligar e desligar | frontend | em-andamento | zzNICK | `feature-spec-40-e061-autoclique` | — | 2027-01-02 |
 | E062 | Gravador de macros de mouse e teclado, com edição e repetição | frontend | em-andamento | zzNICK | `feature-spec-40-e062-macros` | — | 2027-01-02 |
 | E063 | Atalhos globais e ações visuais sem código, com agendamento | frontend | em-andamento | zzNICK | `feature-spec-40-e063-atalhos-acoes` | — | 2027-01-02 |
-| E064 | Remapear o teclado com backup e desfazer | frontend | planejada | — | — | — | — |
+| E064 | Remapear o teclado com backup e desfazer | frontend | em-andamento | zzNICK | `feature-spec-40-e064-teclado` | — | 2027-01-02 |
 | E065 | Botões do mouse por programa, com camadas e macros | frontend | planejada | — | — | — | — |
 | E066 | Painel de periféricos de mouse, teclado e headset | frontend | em-andamento | zzNICK | `feature-spec-40-e066-perifericos` | — | 2027-01-01 |
 | E067 | Caixa de PDF sobre o editor atual: juntar, dividir, comprimir, converter, proteger e lote | frontend | em-andamento | zzNICK | `feature-spec-40-e067-caixa-pdf` | — | 2027-01-01 |
