@@ -2,7 +2,7 @@
 
 <!-- Gerado por scripts/specs/games-aceites.mjs a partir da ficha, plano, matriz e aceites-dados.json. Não editar à mão. -->
 
-**77/353 etapas concluídas** · 74 em andamento · 0 descartadas (353 cadastradas).
+**77/353 etapas concluídas** · 75 em andamento · 0 descartadas (353 cadastradas).
 
 A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livres são históricos e datados; o status atual vem da ficha. Evidência parcial não conta como etapa final; PR de reserva, teste simulado ou candidato local não é publicação. Dependências, critérios e rollback previsto não significam rollback executado. A [matriz E007](../../features/games/inventario-33-jogos.md) liga nomes aos IDs estáveis.
 
@@ -357,7 +357,7 @@ A [ficha](README.md) é a única fonte de status e PRs entregues. Registros livr
 | E345 | Revisão de marcas | Fase 8 | plataforma | planejada | Não reservado | P11 | Sem PR concluído | Critério: catálogo sem risco de marca (decisão do Nicolas). | Previsto: reverter isoladamente o PR documental, sem apagar histórico. |
 | E346 | Release seguro | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: develop com smoke real; produção só com autorização separada. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E347 | Lançamento da demo | Fase 8 | plataforma | planejada | Não reservado | P10 | Sem PR concluído | Critério: demo no ar (decisão do Nicolas sobre pronto). | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
-| E348 | Operação contínua | Fase 8 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: regressão em jogo publicado reabre a etapa. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
+| E348 | Operação contínua | Fase 8 | plataforma | em-andamento | Bento | — | Sem PR concluído | Critério: regressão em jogo publicado reabre a etapa. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E349 | Prova de necessidade e escolha (Godot) | Fase 9 | plataforma | em-andamento | Bento | P9; Parcial: GPU física e custo/hardware reais não medidos. P9 navegador primeiro; não abrir Godot E350–E353. Não contar esta etapa até prova/decisão completa. | Sem PR concluído; Registro histórico (2027-01-01 20h35 BRT): [Relatório Web/Godot e provas](contexto/e349-viabilidade-godot.md), infra #906 89880a0, reserva #900. | Critério: relatório com números (decisão do Nicolas).; 24 ensaios software WebGL2 1440 quadros, 2424 passos, três perfis lógicos, 1/8 vagas; DPR1 melhora mediana 8 vagas tablet 9,66→19,78 e celular 12,90→25,85 FPS simulados. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E350 | Protótipo no PC Lugia (Godot) | Fase 9 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: roda no PC Lugia. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
 | E351 | Ponte com a sala (Godot) | Fase 9 | plataforma | planejada | Não reservado | — | Sem PR concluído | Critério: celulares da sala viram os controles. | Previsto: flag/revert isolado do PR, preservar saves/dados; testar antes de release. |
