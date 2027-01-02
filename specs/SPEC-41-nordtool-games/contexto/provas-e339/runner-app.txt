@@ -1,0 +1,73 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+const page=await br.newPage({viewport:{width:1280,height:800},ignoreHTTPSErrors:true});
+const posts=[],gets=[],errs=[],external=[];
+page.on('pageerror',e=>errs.push(e.message));
+await page.addInitScript(()=>{
+ const user={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:['GAMES','GAMES_EMULACAO'].map(cdModulo=>({cdModulo,cdAcao:'ADMIN'}))};
+ sessionStorage.setItem('@NordTool:sessao',JSON.stringify({token:'qa-only-mocked-not-valid',expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:user}));
+ localStorage.setItem('@NordTool:tutorial_visto:9999','1');localStorage.setItem('nordtool:exibicao-avatar','2d');
+});
+await page.routeWebSocket('**/*',ws=>{
+ if(!ws.url().includes('qa.invalid'))return ws.close();
+ ws.onMessage(()=>{});
+ setTimeout(()=>ws.send(JSON.stringify({t:'sala',anfitriao:true,jogadores:[]})),200);
+});
+await page.route('**/*',async route=>{
+ const u=new URL(route.request().url());
+ if(u.hostname!=='qa.invalid'){external.push(u.hostname);return route.abort()}
+ if(u.pathname.startsWith('/api/')){
+  let body=[];
+  if(u.pathname.endsWith('/games/salas')&&route.request().method()==='POST')body={codigo:'QAT1',jogo:'bombas',vaga:0,anfitriao:true,bilhete:'qa-fixture-only'};
+  if(u.pathname.endsWith('/games/telemetria')){
+   if(route.request().method()==='POST'){
+    posts.push({body:route.request().postDataJSON(),auth:route.request().headers().authorization});
+    if(posts.length===1)return route.fulfill({status:503,contentType:'application/json',body:JSON.stringify({mensagem:'simulated'})});
+    body=null;
+   } else {gets.push(1);body=[{jogo:'bombas',tela:'computador',relatos:5,mediaFpsMedianas:55,mediaFpsPior5:42,mediaCargasMedianasMs:1500,partidas:5,quedas:1}]}
+  }
+  if(u.pathname.endsWith('/sac/novidades'))body={chamados:[],abertos:null};
+  if(u.pathname.includes('/avatar/')||u.pathname.endsWith('/avatar'))body=null;
+  if(u.pathname.includes('/auth/me'))body={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:[{cdModulo:'GAMES',cdAcao:'ADMIN'}]};
+  return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({body})});
+ }
+ let f='/tmp/e339-build'+(u.pathname==='/'?'/index.html':u.pathname);
+ if(!fs.existsSync(f)||!fs.statSync(f).isFile()){if(route.request().resourceType()==='document')f='/tmp/e339-build/index.html';else return route.abort()}
+ return route.fulfill({path:f});
+});
+const key=async l=>{await l.waitFor({timeout:30000});await l.focus();await page.keyboard.press('Enter');};
+await page.goto('https://qa.invalid/gestao/games?aba=biblioteca');
+await page.locator('.ng-central-fixa').waitFor({timeout:30000});
+const card=()=>page.getByLabel('Bombardeio',{exact:true});
+await key(card());await key(page.getByText('Relatar problema no jogo',{exact:true}));
+const consent=page.getByRole('checkbox',{name:/Permitir medições locais/});await consent.waitFor();
+assert.equal(await consent.isChecked(),false);assert.equal(posts.length,0);await consent.check();assert.equal(posts.length,0);
+console.log('opt-in passed',await page.locator('textarea').count(),await page.getByRole('button').allTextContents());
+await key(page.getByRole('button',{name:'Jogar agora',exact:true}));
+await page.getByRole('navigation',{name:'Selecionar opção'}).waitFor({timeout:30000});
+console.log('menu',await page.getByRole('navigation',{name:'Selecionar opção'}).getByRole('button').allTextContents());
+await key(page.getByRole('button',{name:/história/i}));
+await key(page.getByRole('button',{name:'Iniciar nova campanha'}));
+await page.locator('[data-games-arena]').waitFor({timeout:30000});
+console.log('arena visible');
+const guide=page.getByRole('button',{name:'Vamos jogar!'});await guide.waitFor({timeout:20000});await guide.click();await page.waitForTimeout(3000);
+await page.waitForTimeout(4500);assert.equal(posts.length,0);
+await page.screenshot({path:'/tmp/e339-game.jpg',type:'jpeg',quality:75});
+await key(page.getByRole('button',{name:'Configurações do jogo',exact:true}));await page.getByRole('dialog',{name:'Configurações do emulador'}).waitFor();await key(page.getByRole('button',{name:'Sair do jogo',exact:true}).first());
+await page.locator('.ng-central-fixa').waitFor({timeout:30000});await key(card());await key(page.getByText('Relatar problema no jogo',{exact:true}));
+const send=page.getByRole('button',{name:'Consentir e enviar métricas'});await send.waitFor({timeout:10000});
+assert.equal(posts.length,0);console.log('metrics',await page.locator('dl').last().innerText());
+await key(send);const retry=page.getByRole('button',{name:'Tentar enviar novamente'});await retry.waitFor();await key(retry);
+await page.getByRole('button',{name:'Métricas enviadas'}).waitFor();assert.equal(posts.length,2);assert.deepEqual(posts[0],posts[1]);
+assert.deepEqual(Object.keys(posts[0].body).sort(),['cargaMsMediana','consentimento','fpsMediana','fpsPior5','idEnvio','jogo','partidas','quedas','tela'].sort());
+assert.equal(posts[0].body.consentimento,true);assert.equal(posts[0].body.jogo,'bombas');
+await page.screenshot({path:'/tmp/e339-relato.jpg',type:'jpeg',quality:75});
+await consent.uncheck();assert.equal(await send.count(),0);assert.equal(posts.length,2);
+console.log('manual send/retry/revoke passed',JSON.stringify(posts[0].body));
+await page.goto('https://qa.invalid/gestao/games');await page.getByRole('heading',{name:'Desempenho dos jogos'}).waitFor({timeout:30000});assert.equal(gets.length,0);
+await key(page.getByRole('button',{name:'Consultar métricas'}));await page.getByText('5 relatos · 5 fins observados · 1 falhas').waitFor();assert.equal(gets.length,1);
+await page.screenshot({path:'/tmp/e339-painel.jpg',type:'jpeg',quality:75});
+console.log('PASS',JSON.stringify({posts:posts.length,gets:gets.length,errs,external:external.length}));
+assert.equal(errs.length,0)
+}finally{await br.close()}

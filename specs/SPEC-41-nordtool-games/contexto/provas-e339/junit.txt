@@ -1,0 +1,34 @@
+╷
+├─ JUnit Platform Suite ✔
+├─ JUnit Jupiter ✔
+│  ├─ GameTelemetriaServiceImplTest ✔
+│  │  ├─ requerPermissaoAntesDeLerOuReceber() ✔
+│  │  ├─ cotaEIdempotenciaSemVazarRelato() ✔
+│  │  └─ exigeConsentimentoDadosEIdAutenticado() ✔
+│  ├─ GameTelemetriaRecebimentoTest ✔
+│  │  ├─ cincoContasDistintasNaoCincoRelatos() ✔
+│  │  ├─ exigeContaAutenticadaConsentimentoEUuid() ✔
+│  │  ├─ idempotenciaCotaEExpiracao() ✔
+│  │  └─ dadosVolateisExpiramSemNovaEntrada() ✔
+│  └─ GameTelemetriaAgregadosTest ✔
+│     ├─ colunasOpcionaisExigemCincoContasQueRealmenteMediram() ✔
+│     ├─ consentimentoObrigatorioEChavesRestritas() ✔
+│     ├─ limitaChavesERejeitaVazio() ✔
+│     ├─ informacoesDeUmUnicoRelatoNaoAparecemPorDiferenca() ✔
+│     └─ painelAgregaSemExporRelatoIndividual() ✔
+└─ JUnit Vintage ✔
+
+Test run finished after 490 ms
+[         6 containers found      ]
+[         0 containers skipped    ]
+[         6 containers started    ]
+[         0 containers aborted    ]
+[         6 containers successful ]
+[         0 containers failed     ]
+[        12 tests found           ]
+[         0 tests skipped         ]
+[        12 tests started         ]
+[         0 tests aborted         ]
+[        12 tests successful      ]
+[         0 tests failed          ]
+
