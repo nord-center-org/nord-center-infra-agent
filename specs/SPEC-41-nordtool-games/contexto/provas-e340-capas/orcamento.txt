@@ -1,0 +1,57 @@
+## Orçamento de JS e CSS gzip dos games (etapa 307)
+
+Só scripts e estilos. Modelos, texturas, áudio e tempo de abrir são medidos no aparelho real, na etapa 310.
+
+Orçamento pela meta da etapa 307: carga fria até 8 s e quente até 2 s num celular com 4G lento (1,6 Mbps, cerca de 200 KB/s). Sobra 1/4 do tempo para abrir e montar a cena, então fria até 1200 KB gzip e quente até 300 KB gzip.
+
+| Jogo | Componente | Fria (KB gzip) | Quente (KB gzip) | Orçamento fria/quente | Situação |
+|---|---|---:|---:|---:|---|
+| bombas | 3 entradas | 720 | 258 | 1200/300 | ok |
+| kart | 3 entradas | 717 | 254 | 1200/300 | ok |
+| horda | 2 entradas | 709 | 246 | 1200/300 | ok |
+| masmorra | 2 entradas | 706 | 243 | 1200/300 | ok |
+| defesa | 2 entradas | 704 | 241 | 1200/300 | ok |
+| chefao | 2 entradas | 702 | 240 | 1200/300 | ok |
+| fps | 2 entradas | 701 | 238 | 1200/300 | ok |
+| coroa | 2 entradas | 701 | 238 | 1200/300 | ok |
+| caos | 2 entradas | 701 | 238 | 1200/300 | ok |
+| micro | 4 entradas | 699 | 237 | 1200/300 | ok |
+| futebol | 2 entradas | 698 | 236 | 1200/300 | ok |
+| hexagonos | 2 entradas | 698 | 236 | 1200/300 | ok |
+| batata | 2 entradas | 697 | 235 | 1200/300 | ok |
+| parkour | 2 entradas | 697 | 234 | 1200/300 | ok |
+| truco | 2 entradas | 691 | 228 | 1200/300 | ok |
+| fighter | 2 entradas | 691 | 228 | 1200/300 | ok |
+| espacial | 2 entradas | 689 | 227 | 1200/300 | ok |
+| cozinha | 2 entradas | 688 | 226 | 1200/300 | ok |
+| pescaria | 2 entradas | 688 | 225 | 1200/300 | ok |
+| limiar | 2 entradas | 688 | 225 | 1200/300 | ok |
+| runGun | 2 entradas | 686 | 224 | 1200/300 | ok |
+| mineracao | 2 entradas | 686 | 224 | 1200/300 | ok |
+| domino | 2 entradas | 684 | 222 | 1200/300 | ok |
+| tycoon | 2 entradas | 681 | 219 | 1200/300 | ok |
+| naval | 2 entradas | 673 | 210 | 1200/300 | ok |
+| tanques | 2 entradas | 673 | 210 | 1200/300 | ok |
+| ritmo | 2 entradas | 671 | 208 | 1200/300 | ok |
+| encaixe | 2 entradas | 670 | 208 | 1200/300 | ok |
+| torres | 2 entradas | 670 | 208 | 1200/300 | ok |
+| arkanoid | 2 entradas | 669 | 207 | 1200/300 | ok |
+| cartas | 2 entradas | 492 | 29 | 1200/300 | ok |
+| duelo | 2 entradas | 485 | 22 | 1200/300 | ok |
+| reliquia | 2 entradas | 482 | 19 | 1200/300 | ok |
+
+Todos dentro do orçamento.
+
+### O que mais pesa na base (app e página Games)
+
+| Arquivo | KB gzip |
+|---|---:|
+| assets/app-YWSuWwQX.js | 317 |
+| assets/Games-CGj7dssU.js | 68 |
+| assets/app-BvHK5lWr.css | 33 |
+| assets/Espelho--B39Beui.js | 30 |
+| assets/Games-Dj98kAtm.css | 6 |
+| assets/runGun-B-fAtqIb.js | 3 |
+| assets/discoPs2-BmA6o0Hx.js | 1 |
+| assets/modulepreload-polyfill-BonPLR5H.js | 0 |
+
