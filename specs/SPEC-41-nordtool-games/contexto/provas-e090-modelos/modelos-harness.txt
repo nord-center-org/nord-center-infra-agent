@@ -1,0 +1,14 @@
+import * as T from "three";
+import {criarModelosCarroCaos,geometriaPredioCaos,geometriaCopaCaos,texturaFachadaCaos,texturaAsfaltoCaos,geometriaPavimentoCaos} from "../src/react-app/components/games/jogos/caos/modelosCaos";
+const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.shadowMap.enabled=true;
+document.body.append(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color("#455f80");
+const camera=new T.PerspectiveCamera(38,innerWidth/innerHeight,.1,100);camera.position.set(8,7,11);camera.lookAt(0,.2,0);
+scene.add(new T.HemisphereLight("#e9f4ff","#66717a",2));const sun=new T.DirectionalLight("#fff5e6",3);sun.position.set(4,7,5);sun.castShadow=true;scene.add(sun);
+const mat=(color:string)=>new T.MeshStandardMaterial({color,roughness:.3,metalness:.35});
+const vidro=mat("#2f4a64"), metal=mat("#adb7c2"), modelos=criarModelosCarroCaos(vidro,metal);
+for(const [i,tipo] of (["rua","policia","sucata"] as const).entries()){const g=modelos.criar(tipo,mat(["#d53c26","#edf2f6","#82533a"][i]));g.position.set(0,0,(i-1)*2.4);scene.add(g)}
+const road=new T.Mesh(geometriaPavimentoCaos(12,10),new T.MeshStandardMaterial({map:texturaAsfaltoCaos(),color:"#777d85",roughness:.8}));road.rotation.x=-Math.PI/2;road.receiveShadow=true;scene.add(road);
+const fachada=texturaFachadaCaos(),building=new T.Mesh(geometriaPredioCaos(1),new T.MeshStandardMaterial({map:fachada,color:"#cad2bd",roughness:.9}));building.scale.set(2.6,3,2.6);building.position.set(-3.5,1.5,0);building.castShadow=true;scene.add(building);
+const tree=new T.Mesh(geometriaCopaCaos(1),new T.MeshStandardMaterial({color:"#568e60"}));tree.position.set(3,0,-3);tree.castShadow=true;scene.add(tree);
+renderer.render(scene,camera);(window as unknown as {qa:unknown}).qa={draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,types:3};

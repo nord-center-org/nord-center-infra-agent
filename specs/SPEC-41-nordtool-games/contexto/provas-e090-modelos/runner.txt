@@ -1,0 +1,21 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+out=Path('/tmp/e090-proof2')
+cases=[('modelos',1200,720),('centro',1280,720),('porto',390,844),('noite',844,390),('overview',1280,720)]
+with sync_playwright() as p:
+ for city,w,h in cases:
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--single-process','--disable-dev-shm-usage','--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+  try:
+   pg=b.new_page(viewport={'width':w,'height':h});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith(('http://127.0.0.1:5201','data:','blob:')) else r.abort())
+   path='models.html' if city=='modelos' else '?city='+('centro&overview=1' if city=='overview' else city)
+   pg.goto(f'http://127.0.0.1:5201/.qa-e090/{path}',wait_until='domcontentloaded')
+   pg.wait_for_function('window.qa',timeout=90000)
+   if city=='modelos':
+    info=pg.evaluate('qa');assert info['draws']>10 and info['triangles']>500 and info['types']==3,info
+   else:assert pg.evaluate('qa.equal()');info=pg.evaluate('qa.visible()');assert len(info)==1 and info[0]['mode']=='3d'
+   pg.screenshot(path=str(out/f'{city}.jpg'),type='jpeg',quality=85)
+   if city!='modelos':pg.evaluate('qa.destroy()');assert pg.locator('#motor canvas,#motor [data-caos-hud]').count()==0
+   assert not errs,errs
+   print(city,'PASS',info,flush=True)
+  finally:b.close()
