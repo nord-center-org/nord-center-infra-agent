@@ -661,6 +661,8 @@ Inicialização: atrasar em vez de só desativar, com descrição simples e desf
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #711, mesclado (squash `f0aa9ce`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Inicialização lista o que abre com o Windows, com uma frase simples para os itens comuns, e desliga ou religa os itens da conta como o Gerenciador de Tarefas. Ficam as partes 2 (itens de todos os usuários, com administrador) e 3 (atrasar) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 3 (01/01, zzNICK):** frontend #713, mesclado (squash `2ddfb54`) com CI, o exe de teste e o Codex verdes. Cada item da conta pode ser atrasado de 2 a 30 minutos: fica desligado no Windows, e o NordTool, quando é aberto pelo próprio Windows na entrada, abre o item depois, com o comando gravado naquela hora e só se ele continua desligado no Windows. A parte 2 (itens de todos os usuários, com administrador) fica para depois, junto com o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E032 — Atualizador de programas sobre o WinGet, com prévia
