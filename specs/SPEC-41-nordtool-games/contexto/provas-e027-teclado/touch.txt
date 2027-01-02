@@ -1,0 +1,9 @@
+menu [
+  'Jogar online',
+  'Modo história',
+  'Opções da partida',
+  'Salas disponíveis',
+  'Voltar à biblioteca'
+]
+arena visible
+PASS {"rec":{"x":0,"y":0,"width":195,"height":844},"t1":"transform: translate(calc(-50% + 37.7953px), calc(-50% + 0px));","t2":"transform: translate(calc(-50% - 37.7953px), calc(-50% + 0px));","errs":[],"external":0}
