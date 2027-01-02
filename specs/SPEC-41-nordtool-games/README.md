@@ -64,7 +64,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E035 | Preferências e acessibilidade | frontend | concluida | Bento | `feature-spec-41-e035-acessibilidade` | [nord-tool-frontend#745](https://github.com/nord-center-org/nord-tool-frontend/pull/745), [nord-center-infra-agent#980](https://github.com/nord-center-org/nord-center-infra-agent/pull/980) | 2027-01-02 |
 | E036 | Salvar e retomar | frontend | concluida | Bento | `docs-spec-41-e036-slots` | [nord-tool-frontend#581](https://github.com/nord-center-org/nord-tool-frontend/pull/581) | 2026-12-31 |
 | E037 | Fim de partida | frontend | concluida | Bento | `docs-spec-41-e037-fim-partida` | [nord-tool-frontend#734](https://github.com/nord-center-org/nord-tool-frontend/pull/734), [nord-center-infra-agent#966](https://github.com/nord-center-org/nord-center-infra-agent/pull/966) | 2027-01-02 |
-| E038 | Contrato de sessão | backend, frontend | em-andamento | Bento | `feature-spec-41-e038-sessao` | — | 2026-12-31 |
+| E038 | Contrato de sessão | backend, frontend | concluida | Bento | `feature-spec-41-e038-sessao` | [nord-tool-backend#279](https://github.com/nord-center-org/nord-tool-backend/pull/279), [nord-tool-frontend#753](https://github.com/nord-center-org/nord-tool-frontend/pull/753), [nord-center-infra-agent#993](https://github.com/nord-center-org/nord-center-infra-agent/pull/993) | 2027-01-02 |
 | E039 | Salas que não somem | backend, frontend | planejada | — | — | — | — |
 | E040 | Entrar por link | backend, frontend | em-andamento | Bento | `feature-spec-41-e040-convite` | — | 2026-12-31 |
 | E041 | Lista de salas e amigos | backend, frontend | em-andamento | Bento | `feature-spec-41-e041-lista-salas` | — | 2026-12-31 |
