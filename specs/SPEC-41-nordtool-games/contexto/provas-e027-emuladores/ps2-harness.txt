@@ -1,0 +1,10 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="/ps2Player.css">
+<main id="player" class="jogando mostrar-controle"><section class="palco"><canvas id="outputCanvas" width="512" height="480"></canvas><div id="toque" class="ng-ps2-shell" data-joystick-dinamico></div></section><dialog id="ajustes"></dialog></main>
+<script type="module">
+import {configurarJoystick,instalarJoystickFlutuante} from '/games-player/joystick-flutuante.mjs';
+const area=document.querySelector('#toque'),painel=document.querySelector('#ajustes'),cfg=configurarJoystick({painel,area,chave:'qa-ps2'});
+window.vetores={E:[0,0],D:[0,0]};
+for(const lado of ['E','D']){const a=document.createElement('div');a.dataset.joystickLado=lado;area.append(a);instalarJoystickFlutuante({area:a,config:cfg,ativo:()=>cfg().dinamico,emitir:(_,x,y)=>window.vetores[lado]=[x,y]});}
+const acao=document.createElement('div');acao.dataset.grupo='acao';const b=document.createElement('button');b.textContent='×';b.dataset.posicao='baixo';acao.append(b);area.append(acao);window.acao=false;b.addEventListener('pointerdown',e=>{b.setPointerCapture(e.pointerId);window.acao=true;});b.addEventListener('pointerup',()=>window.acao=false);
+</script>

@@ -1,0 +1,12 @@
+ℹ tests 2282
+ℹ suites 3
+ℹ pass 2282
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54092.019767
+suite=0
+app=0
+node=0
+lint=0
