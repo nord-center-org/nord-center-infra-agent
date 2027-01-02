@@ -1,0 +1,161 @@
+labels ["Bombardeio","Favoritar Bombardeio","Last Horde","Favoritar Last Horde","Nord Kart","Favoritar Nord Kart"]
+cold Bombardeio 3594
+touch-hit {"x":104.5,"y":780.9921875,"r":{"x":20,"y":668.328125,"w":169,"h":225.328125},"hit":"<h2 id=\"games-biblioteca\" class=\"text-xl font-black text-white\">Biblioteca de jogos</h2>","own":false}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.tap: Timeout 10000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Bombardeio', { exact: true }).first()[22m
+[2m    - locator resolved to <button type="button" aria-label="Bombardeio" class="block w-full overflow-hidden rounded-2xl text-left ring-1 ring-white/10 transition duration-200 hover:-translate-y-1.5 hover:ring-2 hover:ring-cyan-300 hover:shadow-[0_0_34px_rgba(34,211,238,.45)] focus-visible:ring-4 focus-visible:ring-cyan-300">…</button>[22m
+[2m  - attempting tap action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <p role="alert" class="text-sm text-amber-200">O armazenamento da biblioteca não está disponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <h2 id="games-biblioteca" class="text-xl font-black text-white">Biblioteca de jogos</h2> from <div class="ng-bib-cabeca flex flex-wrap items-center justify-between gap-3">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 20ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <p role="alert" class="text-sm text-amber-200">O armazenamento da biblioteca não está disponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 100ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <div class="transition-all duration-300 h-full px-3 pb-6 pt-16 sm:px-4 md:pl-20 md:pr-20 md:pt-6">…</div> intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 100ms[22m
+[2m    4 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p role="status" class="text-xs text-white/65">O catálogo compartilhado de PS2 está indisponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <h2 id="games-biblioteca" class="text-xl font-black text-white">Biblioteca de jogos</h2> from <div class="ng-bib-cabeca flex flex-wrap items-center justify-between gap-3">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <p role="alert" class="text-sm text-amber-200">O armazenamento da biblioteca não está disponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m      - waiting for element to be visible, enabled and stable[22m
+[2m      - element is visible, enabled and stable[22m
+[2m      - scrolling into view if needed[22m
+[2m      - done scrolling[22m
+[2m      - <div class="transition-all duration-300 h-full px-3 pb-6 pt-16 sm:px-4 md:pl-20 md:pr-20 md:pt-6">…</div> intercepts pointer events[22m
+[2m    - retrying tap action[22m
+[2m      - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <p role="status" class="text-xs text-white/65">O catálogo compartilhado de PS2 está indisponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 500ms[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is visible, enabled and stable[22m
+[2m    - scrolling into view if needed[22m
+[2m    - done scrolling[22m
+[2m    - <h2 id="games-biblioteca" class="text-xl font-black text-white">Biblioteca de jogos</h2> from <div class="ng-bib-cabeca flex flex-wrap items-center justify-between gap-3">…</div> subtree intercepts pointer events[22m
+[2m  - retrying tap action[22m
+[2m    - waiting 500ms[22m
+
+    at /tmp/e340-browser/touch-card.mjs:48:531 {
+  log: [
+    "  - waiting for getByLabel('Bombardeio', { exact: true }).first()",
+    '    - locator resolved to <button type="button" aria-label="Bombardeio" class="block w-full overflow-hidden rounded-2xl text-left ring-1 ring-white/10 transition duration-200 hover:-translate-y-1.5 hover:ring-2 hover:ring-cyan-300 hover:shadow-[0_0_34px_rgba(34,211,238,.45)] focus-visible:ring-4 focus-visible:ring-cyan-300">…</button>',
+    '  - attempting tap action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <p role="alert" class="text-sm text-amber-200">O armazenamento da biblioteca não está disponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events',
+    '  - retrying tap action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <h2 id="games-biblioteca" class="text-xl font-black text-white">Biblioteca de jogos</h2> from <div class="ng-bib-cabeca flex flex-wrap items-center justify-between gap-3">…</div> subtree intercepts pointer events',
+    '  - retrying tap action',
+    '    - waiting 20ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <p role="alert" class="text-sm text-amber-200">O armazenamento da biblioteca não está disponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events',
+    '  - retrying tap action',
+    '    - waiting 100ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <div class="transition-all duration-300 h-full px-3 pb-6 pt-16 sm:px-4 md:pl-20 md:pr-20 md:pt-6">…</div> intercepts pointer events',
+    '  - retrying tap action',
+    '    - waiting 100ms',
+    '    4 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <p role="status" class="text-xs text-white/65">O catálogo compartilhado de PS2 está indisponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <h2 id="games-biblioteca" class="text-xl font-black text-white">Biblioteca de jogos</h2> from <div class="ng-bib-cabeca flex flex-wrap items-center justify-between gap-3">…</div> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <p role="alert" class="text-sm text-amber-200">O armazenamento da biblioteca não está disponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 500ms',
+    '      - waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <div class="transition-all duration-300 h-full px-3 pb-6 pt-16 sm:px-4 md:pl-20 md:pr-20 md:pt-6">…</div> intercepts pointer events',
+    '    - retrying tap action',
+    '      - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <p role="status" class="text-xs text-white/65">O catálogo compartilhado de PS2 está indisponível…</p> from <div class="ng-bib-avisos">…</div> subtree intercepts pointer events',
+    '  - retrying tap action',
+    '    - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <h2 id="games-biblioteca" class="text-xl font-black text-white">Biblioteca de jogos</h2> from <div class="ng-bib-cabeca flex flex-wrap items-center justify-between gap-3">…</div> subtree intercepts pointer events',
+    '  - retrying tap action',
+    '    - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,16 @@
+labels ["Bombardeio","Favoritar Bombardeio","Last Horde","Favoritar Last Horde","Nord Kart","Favoritar Nord Kart"]
+cold Bombardeio 3705
+ficha 161
+menu 189
+RESULT {"name":"Bombardeio","coldLibraryMs":3705,"hotCardMs":161,"hotMenuMs":189,"hotCardPlusMenuMs":350,"arenaVisibleMs":null,"coldBytes":{"total":1442122,"jsCss":477078,"n":41},"menuDelta":{"total":0,"jsCss":0,"n":0},"errs":[],"external":[],"posts":0}
+labels ["Bombardeio","Favoritar Bombardeio","Last Horde","Favoritar Last Horde","Nord Kart","Favoritar Nord Kart"]
+cold Nord Kart 3597
+ficha 114
+menu 150
+RESULT {"name":"Nord Kart","coldLibraryMs":3597,"hotCardMs":114,"hotMenuMs":150,"hotCardPlusMenuMs":264,"arenaVisibleMs":null,"coldBytes":{"total":1343881,"jsCss":478662,"n":42},"menuDelta":{"total":3163,"jsCss":3163,"n":1},"errs":[],"external":[],"posts":0}
+labels ["Bombardeio","Favoritar Bombardeio","Last Horde","Favoritar Last Horde","Nord Kart","Favoritar Nord Kart"]
+cold Last Horde 3735
+ficha 112
+menu 116
+RESULT {"name":"Last Horde","coldLibraryMs":3735,"hotCardMs":112,"hotMenuMs":116,"hotCardPlusMenuMs":228,"arenaVisibleMs":null,"coldBytes":{"total":1342297,"jsCss":477078,"n":41},"menuDelta":{"total":0,"jsCss":0,"n":0},"errs":[],"external":[],"posts":0}
+PASS [{"name":"Bombardeio","coldLibraryMs":3705,"hotCardMs":161,"hotMenuMs":189,"hotCardPlusMenuMs":350,"arenaVisibleMs":null,"coldBytes":{"total":1442122,"jsCss":477078,"n":41},"menuDelta":{"total":0,"jsCss":0,"n":0},"errs":[],"external":[],"posts":0},{"name":"Nord Kart","coldLibraryMs":3597,"hotCardMs":114,"hotMenuMs":150,"hotCardPlusMenuMs":264,"arenaVisibleMs":null,"coldBytes":{"total":1343881,"jsCss":478662,"n":42},"menuDelta":{"total":3163,"jsCss":3163,"n":1},"errs":[],"external":[],"posts":0},{"name":"Last Horde","coldLibraryMs":3735,"hotCardMs":112,"hotMenuMs":116,"hotCardPlusMenuMs":228,"arenaVisibleMs":null,"coldBytes":{"total":1342297,"jsCss":477078,"n":41},"menuDelta":{"total":0,"jsCss":0,"n":0},"errs":[],"external":[],"posts":0}]
