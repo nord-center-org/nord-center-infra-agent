@@ -1,0 +1,23 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const browser=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true,timeout:30000});
+const scripts={};
+for(const v of ['before','after'])scripts[v]=fs.readFileSync('/tmp/e253-'+v+'/assets/'+fs.readdirSync('/tmp/e253-'+v+'/assets').find(f=>f.endsWith('.js')),'utf8');
+try{
+ for(const [tema,modo,viewport,fallback] of [['feltro','paulista',{width:1280,height:720},false],['noite','mineiro',{width:390,height:844},false],['feltro','rapido',{width:844,height:390},true],['noite','paulista',{width:390,height:844},true]]){
+  const estados=[];
+  for(const v of ['before','after']){
+   const page=await browser.newPage({viewport});const errs=[];page.on('pageerror',e=>errs.push(e.message));page.on('console',m=>{if(m.type()==='error'&&/THREE|shader/i.test(m.text()))errs.push(m.text().slice(0,160));});
+   await page.setContent('<body style="margin:0;background:#101010"><div id="caixa" style="position:relative;width:100vw;height:100vh"></div></body>');
+   await page.addScriptTag({content:scripts[v]});
+   await page.evaluate(([tema,modo,fallback])=>window.setup(tema,modo,fallback),[tema,modo,fallback]);
+   await page.evaluate(async()=>{for(let i=0;i<3;i++){await new Promise(requestAnimationFrame);window.qa.repintar();}});await page.waitForTimeout(100);
+   const result=await page.evaluate(()=>({visual:window.qa.visual,estado:window.qa.estado,clima:window.qa.clima,privado:window.qa.privado}));
+   estados.push(result.estado);await page.screenshot({path:'/tmp/e253-'+tema+'-'+modo+'-'+v+'.jpg',type:'jpeg',quality:86});
+   const restantes=await page.evaluate(()=>window.qa.finalizar());
+   console.log(JSON.stringify({tema,modo,viewport,v,visual:result.visual,privado:result.privado,restantes,errs}));
+   if(errs.some(e=>!fallback||!e.includes("Error creating WebGL context."))||restantes)process.exitCode=1;await page.close();
+  }
+  console.log("estado idêntico "+tema+"/"+modo+" "+(estados[0]===estados[1]));
+  if(estados[0]!==estados[1])process.exitCode=1;
+ }
+}finally{await browser.close()}

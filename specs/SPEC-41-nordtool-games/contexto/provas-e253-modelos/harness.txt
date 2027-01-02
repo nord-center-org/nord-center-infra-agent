@@ -1,0 +1,28 @@
+import { criarMotorTruco } from "@/react-app/components/games/jogos/truco/motorTruco";
+import { desserializar } from "@/react-app/utils/games/espelho";
+const setup=(tema:string,modo:"paulista"|"mineiro"|"rapido",fallback:boolean)=>{
+ if(fallback){
+   const get=HTMLCanvasElement.prototype.getContext;
+   HTMLCanvasElement.prototype.getContext=function(tipo:string,...args:unknown[]){
+     if(tipo.startsWith('webgl'))return null;
+     return Reflect.apply(get,this,[tipo,...args]);
+   } as typeof get;
+ }
+ const caixa=document.querySelector<HTMLDivElement>('#caixa')!;
+ const time=Date.now;Date.now=()=>93;
+ const vagas=Array.from({length:4},(_,i)=>({nome:"QA"+i,bot:i===0?null:"medio",privada:i===0}));
+ const motor=criarMotorTruco(caixa,vagas as never,modo,{morte(){},vibrarLocal(){},privado(){}},tema);
+ Date.now=time;
+ const entrada=()=>({direcao:null,a:false,b:false});
+ for(let i=0;i<96;i++)motor.passo(Array.from({length:4},(_,k)=>({...entrada(),a:k===0&&i===1})));
+ const estado=JSON.stringify(motor.quadro!(-1));
+ for(let i=0;i<6;i++)motor.desenhar(0,1/60,"jogando",null);
+ const c=caixa.querySelector<HTMLCanvasElement>('canvas[aria-label="Mesa de Truco"]')!;
+ const privado=desserializar(motor.quadro!(0)) as {maos:unknown[][]};
+ const publico=desserializar(motor.quadro!(-1)) as {maos:unknown[][]};
+ const visual=c.dataset.visual;
+ if(estado!==JSON.stringify(motor.quadro!(-1))||publico.maos.some(m=>m.length)||privado.maos.slice(1).some(m=>m.length))throw Error("estado/privacidade");
+ if(visual!==(fallback?"2d":"3d"))throw Error("render "+visual);
+ (window as any).qa={visual,estado,clima:c.dataset.clima,privado:privado.maos[0].length,repintar(){motor.redimensionar();motor.desenhar(0,1/60,"jogando",null);},finalizar(){motor.destruir();return caixa.querySelectorAll("canvas").length}};
+};
+(window as any).setup=setup;

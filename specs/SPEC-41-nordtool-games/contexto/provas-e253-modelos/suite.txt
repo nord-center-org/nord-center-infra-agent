@@ -1,0 +1,13 @@
+ℹ tests 2257
+ℹ suites 3
+ℹ pass 2257
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54728.82663
+0
+0
+Última revisão das posições de pintas: focais 4/4, lint focado exit 0, browser final2 exit 0. CI e rebase final pendentes.
+
+Rebase final 2261/2261 UTC, TSC app/node/lint0, árvore3b1ac8b, FE#706 exact CI/Codex, CD53228287411 6/6 Railway164836580678; gzip676/227KB (1200/300).

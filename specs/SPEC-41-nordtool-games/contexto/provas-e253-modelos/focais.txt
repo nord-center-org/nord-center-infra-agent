@@ -1,0 +1,12 @@
+✔ carta: corpo chanfrado com espessura e superfície de papel plana dentro do contorno (11.497114ms)
+✔ mesa: perfil contínuo com cima e base, UV finito e limitado (5.284589ms)
+✔ papel: textura original determinística opaca, sem dados de carta ou jogador (4.126564ms)
+✔ pintas impressas correspondem ao valor sem alterar o domínio (0.640894ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.808794
