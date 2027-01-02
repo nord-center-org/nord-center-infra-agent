@@ -1,0 +1,5 @@
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.352 s -- in br.com.nord_tool_backend.support.GameSalaWebSocketHandlerTest
+[INFO] Tests run: 53, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.907 s -- in br.com.nord_tool_backend.service.impl.GameSalaServiceImplTest
+[INFO] Tests run: 59, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  26.482 s
