@@ -64,18 +64,18 @@ const br=await chromium.launch({executablePath:await c.executablePath(),args:[..
 try{
  const ctx=await br.newContext({viewport:{width:1280,height:800}}),errs=[],external=[];
  const make=async(key,viewport)=>{const p=await ctx.newPage();await p.setViewportSize(viewport);p.on("pageerror",e=>errs.push(key+":"+e.message));p.on("request",r=>{if(!["http://127.0.0.1:4188","data:","blob:"].some(x=>r.url().startsWith(x)))external.push(r.url())});
- await p.addInitScript(({u,key})=>{sessionStorage.setItem("@NordTool:sessao",JSON.stringify({token:"qa-"+key,expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:u}));localStorage.setItem("@NordTool:tutorial_visto:"+u.id,"1");localStorage.setItem("nordtool:exibicao-avatar","2d");Object.defineProperty(window,"RTCPeerConnection",{value:undefined,configurable:true});},{u:users[key],key});return p};
+ await p.addInitScript(({u,key})=>{sessionStorage.setItem("@NordTool:sessao",JSON.stringify({token:"qa-"+key,expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:u}));localStorage.setItem("@NordTool:tutorial_visto:"+u.id,"1");localStorage.setItem("nordtool:exibicao-avatar","2d");localStorage.setItem("nord-bombas-guia-v27","visto");Object.defineProperty(window,"RTCPeerConnection",{value:undefined,configurable:true});},{u:users[key],key});return p};
  const h=await make("host",{width:1280,height:800});await h.goto("http://127.0.0.1:4188/gestao/games?aba=biblioteca",{waitUntil:"domcontentloaded"});
  await h.getByRole("button",{name:"Configurações do emulador"}).first().click({timeout:60000});await h.getByRole("button",{name:/Coop local.*Modo Tela/}).click({timeout:20000});
  await h.getByLabel("Código da sala",{exact:true}).waitFor({timeout:30000});assert.equal(await h.getByLabel("Código da sala",{exact:true}).textContent(),"QAT2");
  const a=await make("a",{width:390,height:844});await a.goto("http://127.0.0.1:4188/gestao/games/controle?sala=QAT2",{waitUntil:"domcontentloaded"});
  const b=await make("b",{width:390,height:844});await b.goto("http://127.0.0.1:4188/gestao/games/controle?sala=QAT2",{waitUntil:"domcontentloaded"});
- await h.bringToFront();await h.getByText(/Rapido: d+ ms/).waitFor({timeout:60000});await h.getByText(/Lento: d+ ms/).waitFor({timeout:30000});
+ await h.bringToFront();await h.getByText(/Rapido: [0-9]+ ms/).waitFor({timeout:60000});await h.getByText(/Lento: [0-9]+ ms/).waitFor({timeout:30000});
  await h.getByText("Atraso acima de 50 ms. A rede pode afetar os controles.").waitFor();
  const values=await h.getByLabel("Latência por celular").innerText();
  await h.screenshot({path:"/tmp/e030-proof/lobby-rtt.png"});
  silenciarB=true;await h.getByText(/Lento: sem resposta/).waitFor({timeout:15000});await h.screenshot({path:"/tmp/e030-proof/perda.png"});
- silenciarB=false;await h.getByText(/Lento: d+ ms/).waitFor({timeout:15000});
+ silenciarB=false;await h.getByText(/Lento: [0-9]+ ms/).waitFor({timeout:15000});
  await h.getByRole("button",{name:"Começar",exact:true}).click();await h.getByRole("button",{name:"Configurações do jogo"}).first().waitFor({timeout:35000});
  await h.waitForTimeout(4000);await h.getByRole("button",{name:"Configurações do jogo"}).first().click();await h.getByRole("tab",{name:"Rede"}).click();
  await h.getByLabel("Diagnóstico por vaga").waitFor();await h.screenshot({path:"/tmp/e030-proof/rede-partida.png"});
