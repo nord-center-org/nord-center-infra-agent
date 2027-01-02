@@ -1,0 +1,16 @@
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--single-process','--disable-dev-shm-usage'])
+ try:
+  pg=b.new_page(reduced_motion='no-preference');errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+  pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith(('http://127.0.0.1:5202','data:','blob:')) else r.abort())
+  pg.goto('http://127.0.0.1:5202/.qa-e091/prefs.html',wait_until='domcontentloaded');pg.wait_for_function('!!(window.qa?.get && window.qa?.set && window.qa?.switchAccount)',timeout=60000)
+  assert pg.evaluate('qa.get()')=={'movimento':False,'flash':False}
+  pg.evaluate('qa.set(101,true,false)');assert pg.evaluate('qa.get()')=={'movimento':True,'flash':False}
+  pg.evaluate('qa.set(102,false,true)');assert pg.evaluate('qa.get()')=={'movimento':True,'flash':False}
+  pg.evaluate('qa.switchAccount(102)');pg.wait_for_function('!qa.get().movimento && qa.get().flash')
+  pg.evaluate('qa.set(101,true,true)');assert pg.evaluate('qa.get()')=={'movimento':False,'flash':True}
+  pg.emulate_media(reduced_motion='reduce');pg.wait_for_function('qa.get().movimento && qa.get().flash')
+  assert not errs,errs
+  print('preferências PASS alteração ao vivo, troca de conta, isolamento e mídia reduzida',flush=True)
+ finally:b.close()

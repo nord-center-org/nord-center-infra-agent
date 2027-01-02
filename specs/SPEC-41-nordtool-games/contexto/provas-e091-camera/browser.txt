@@ -1,0 +1,6 @@
+centro PASS 216 ticks estado igual; jogador projetado {'x': 0, 'y': 0, 'z': 0.9753531478751999, 'fov': 55, 'position': [18.313043299051724, 8.886304523576973, 30.116848167900667], 'car': [18, 30.61040911964091]}
+porto PASS 216 ticks estado igual; jogador projetado {'x': 0, 'y': 0, 'z': 0.9753531478751999, 'fov': 55, 'position': [18.313043299051724, 8.886304523576973, 30.116848167900667], 'car': [18, 30.61040911964091]}
+noite PASS 216 ticks estado igual; jogador projetado {'x': 0, 'y': 0, 'z': 0.9753531478751999, 'fov': 55, 'position': [18.313043299051724, 8.886304523576973, 30.116848167900667], 'car': [18, 30.61040911964091]}
+overview PASS 216 ticks estado igual; jogador projetado {'x': -0.2859435575784849, 'y': 0.3686192539056446, 'z': 0.8195196026675945, 'fov': 55, 'position': [77, 185.04693275900007, 161.47794756389135], 'car': [18, 30.61040911964091]}
+
+Primeira chamada da fixture de preferências expirou no polling; repetida isolada com predicado booleano, ver prefs.txt.
