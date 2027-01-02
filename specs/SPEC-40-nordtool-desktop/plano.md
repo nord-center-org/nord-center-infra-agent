@@ -1128,6 +1128,8 @@ Auto-clique com atalho para ligar e desligar.
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #719, mesclado (squash `08334c7`) com CI, o exe de teste e o Codex verdes. No Windows, Ferramentas > Auto click clica onde o mouse está, com o Ctrl+Alt+K para começar e parar e o canto de cima à esquerda como trava. Ficam a parte 2 (pontos fixos e a tecla do atalho) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #726, mesclado (squash `64d615f`) com CI, o exe de teste e o Codex verdes. O auto click do Windows aceita até 20 pontos marcados: cada clique leva o mouse ao próximo ponto, e mexer no mouse no meio para na hora. A tecla do atalho à escolha, que o plano da entrega punha na parte 2, fica para uma parte 3. Fica o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E062 — Gravador de macros de mouse e teclado, com edição e repetição
