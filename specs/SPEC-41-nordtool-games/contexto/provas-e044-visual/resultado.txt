@@ -1,0 +1,15 @@
+Candidate 09aea98e2829918313941a1d0f2defd45ff0d5c3 tree921388389adc15087e0a80249c470ece3cfb1ef9. First attempt failed because guest 'only controls'; corrected ordinary UI; second sampled after reset; final records valid value in waitFunction. Kart still in garage selection: do not accept. Delay100ms simulated; no physical device, no game rule change.
+PASS antecipação visual no espelho real {"game":"fps","valor":0.13632729933067655,"frames":106,"posts":0,"errs":[],"external":[]}
+ℹ tests 2354
+ℹ pass 2354
+ℹ fail 0
+ℹ skipped 0
+✓ built in 8.11s
+
+page.waitForFunction: Timeout 15000ms exceeded.
+    at /tmp/e043-runner/e044-full.mjs:94:24 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0
