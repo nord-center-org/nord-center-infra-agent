@@ -1,0 +1,1 @@
+PASS Truco host + dois celulares QR com privacidade; fixture WebSocket {"maos":{"a":["T:K:ouros","T:J:paus","T:4:paus"],"b":["T:J:copas","T:A:ouros","T:3:espadas"]},"frames":74,"hands":8,"reconexao":"mesma mao","broadcastPrivate":[],"posts":0,"errs":[],"external":[]}
