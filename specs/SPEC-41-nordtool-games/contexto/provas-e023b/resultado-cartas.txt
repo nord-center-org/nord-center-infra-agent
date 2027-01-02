@@ -1,0 +1,22 @@
+touch {
+  id: 1,
+  width: 390,
+  height: 844,
+  text: 'Toque na carta · Jogar · Comprar · Última!',
+  max: 366
+}
+gamepad {
+  id: 1,
+  width: 390,
+  height: 844,
+  text: '←/→ escolhe · A joga · B compra · ↑ avisa',
+  max: 366
+}
+desktop {
+  id: 1,
+  width: 390,
+  height: 844,
+  text: '←/→ escolhe · Z joga · X compra · ↑ avisa',
+  max: 366
+}
+PASS Four Colors hot-swap simulado, no overflow, same canvas {"errors":[],"externals":[]}

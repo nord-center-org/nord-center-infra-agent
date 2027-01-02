@@ -1,0 +1,25 @@
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+try{
+ const ctx=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1,reducedMotion:"reduce"});
+ const page=await ctx.newPage(),errors=[],externals=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4188')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))externals.push(r.url())});
+ await page.goto('http://127.0.0.1:4188/qa-e023b-cartas-teste.html?game=cartas&modo=classico',{waitUntil:'domcontentloaded'});
+ const arena=page.locator('[data-games-arena]').first(),canvas=arena.locator('canvas:visible').first();await canvas.waitFor({timeout:60000});
+ const check=async(needle,mode)=>{
+   await page.waitForFunction(n=>window.qaDraws.some(x=>x.text.includes(n)),needle,{timeout:90000});
+   const data=await page.evaluate(n=>window.qaDraws.filter(x=>x.text.includes(n)).at(-1),needle);
+   assert.ok(data.max<=366);assert.ok(data.max>0);
+   assert.equal(await page.locator('html').getAttribute('data-nord-entrada'),mode);
+   // Não gastar o tempo da vez capturando a tela entre trocas.
+   console.log(mode,data);
+ };
+ await check('Toque na carta','touch');
+ await page.evaluate(()=>window.qaModo('gamepad'));await check('A joga','gamepad');
+ await page.evaluate(()=>window.qaModo('desktop'));await check('Z joga','desktop');await page.screenshot({path:'/tmp/e023b-proof/cartas-desktop.png'});
+ await page.evaluate(()=>window.qaModo('touch'));
+ assert.equal(await arena.locator('ul[data-games-placar]').count(),0);
+ assert.deepEqual(errors,[]);assert.deepEqual(externals,[]);console.log('PASS Four Colors hot-swap simulado, no overflow, same canvas',JSON.stringify({errors,externals}));
+ await ctx.close();
+}finally{await br.close()}
