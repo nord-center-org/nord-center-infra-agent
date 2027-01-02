@@ -1,0 +1,13 @@
+# E339 — Recepção voluntária e painel (candidatos, ainda não publicados)
+
+Reserva E339 já registrada. Backend [#315](https://github.com/nord-center-org/nord-tool-backend/pull/315) head `6b9dc03e6c194510836c1375b4dc3b2080328d3e`; frontend [#720](https://github.com/nord-center-org/nord-tool-frontend/pull/720) head `db082dcf6271bca26003eede78b80299333dddf5` sobre `08334c7aba2864548b8d039f2c5aad892e9686e0`. Ambos rascunhos, não integrados. Não conclui a etapa.
+
+## Tratamento e finalidade
+- Medir desempenho e estabilidade dos jogos: FPS mediano e 5º percentil do próprio relato, tempo até primeiro desenho, fins observados e falhas terminais de reconexão. Não é ranking, economia, perfil comportamental, medição física nem aquisição automática de dados.
+- Consentimento local opt-in por conta, desligado inicialmente, com prévia local e novo clique explícito para enviar. Nada é enviado de forma automática. Revogar descarta registros locais; um agregado já publicado não possui mecanismo de contribuição individual recuperável. Preferência local é eliminável nas configurações do navegador.
+- POST autenticado GAMES LEITURA; GET GAMES ADMIN. Sem nome, IP, jogo de outro participante, identificador de sala, dispositivo ou texto livre no relato. O token de sessão é necessário à autenticação; marca HMAC volátil limita spam e deduplica UUID v4 (até 3 relatos/hora, 10 mil contas e 50 mil entradas). Nenhum dado gravado em BD; perda no reinício e limpeza no primeiro acesso após janela de 24 horas. Não alegar anonimização absoluta.
+- Cada lote e cada métrica opcional exigem cinco contas distintas com contribuição efetiva antes de serem publicados, minimizando diferença de consultas. Médias das medianas dos relatos não são medianas globais. Dados fornecidos pelos clientes não autenticam resultados de jogo.
+- Política de privacidade/cookies deve distinguir telemetria voluntária de rastreamento; texto de consentimento específico na ficha explica finalidade, sessão, janela e opção de revogar. Sem alterar textos legais vigentes sem revisão necessária. Nenhuma migração, custo ou serviço externo.
+
+## Verificação parcial
+Backend compilação Java com dependências oficiais incluindo controllers; 12/12 JUnit focal. Primeiro CI acusou testes fora das pastas autorizadas e SecureRandom de uso único; ambos corrigidos no head atual, nova validação em curso. Frontend 2.296/2.296 UTC, TS app/node, lint 0 erros (10 avisos preexistentes), build aprovado. Chromium app real com API/sala simuladas em andamento. Nenhuma métrica sintética foi enviada ao serviço operacional. Requer CI/revisão exact-head, CD e comprovação de números reais de coleta consentida antes de declarar aceites. Não fechar E339 por teste simulado.
