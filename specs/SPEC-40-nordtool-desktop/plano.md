@@ -659,6 +659,8 @@ Inicialização: atrasar em vez de só desativar, com descrição simples e desf
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `inicializacao` (`sistema.ler` e `sistema.alterar`) lista o que abre com o Windows (chaves Run da conta e da máquina e pastas Inicializar), com o comando e uma frase simples do que cada item faz, e liga ou desliga os itens da conta do mesmo jeito que o Gerenciador de Tarefas (o valor em StartupApproved), sem apagar o comando nem o atalho; religar é o desfazer, e cada mudança entra no registro da ponte. Parte 2: os itens de todos os usuários, pelo auxiliar de administrador (E008). Parte 3: atrasar em vez de desligar (o NordTool abre o item alguns minutos depois de entrar no Windows). Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (01/01, zzNICK):** frontend #711, mesclado (squash `f0aa9ce`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Inicialização lista o que abre com o Windows, com uma frase simples para os itens comuns, e desliga ou religa os itens da conta como o Gerenciador de Tarefas. Ficam as partes 2 (itens de todos os usuários, com administrador) e 3 (atrasar) e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E032 — Atualizador de programas sobre o WinGet, com prévia
