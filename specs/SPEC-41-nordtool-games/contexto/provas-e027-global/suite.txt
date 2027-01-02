@@ -1,0 +1,11 @@
+ℹ tests 2269
+ℹ suites 3
+ℹ pass 2269
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50994.227626
+global-app.status=0
+global-node.status=0
+global-lint.status=0

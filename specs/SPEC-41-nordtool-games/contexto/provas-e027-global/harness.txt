@@ -1,0 +1,19 @@
+import React,{useState,useRef} from 'react';import {createRoot} from 'react-dom/client';import {BrowserRouter} from 'react-router';
+import NavegacaoEntradaGlobal from '@/react-app/components/NavegacaoEntradaGlobal';
+let conectado=false,axes=[0,0,0,0],buttons=Array.from({length:17},()=>({pressed:false,value:0,touched:false}));
+Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>conectado?[{index:0,id:'QA HID',mapping:'standard',connected:true,axes,buttons,timestamp:performance.now()}]:[]});
+(window as any).pad={conectar(v:boolean){conectado=v;window.dispatchEvent(new Event(v?'gamepadconnected':'gamepaddisconnected'));},ler(a:number|null,x=0,y=0,rx=0){buttons=buttons.map((b,i)=>({...b,pressed:i===a,value:i===a?1:0}));axes=[x,y,rx,0];}};
+function App(){
+ const [n,setN]=useState(0),d=useRef<HTMLDialogElement>(null),[proprio,setProprio]=useState(false);
+ return <BrowserRouter><NavegacaoEntradaGlobal/><main style={{padding:20}}>
+  <nav style={{display:'grid',gridTemplateColumns:'150px 150px',gap:20}}>
+   <button id="menu1" type="button" onClick={()=>setN(n+1)}>Início</button>
+   <button id="menu2" type="button" onClick={()=>d.current?.showModal()}>Configurações</button>
+   <button id="menu3" type="button">Biblioteca</button>
+   <button id="menu4" type="button" onClick={()=>setProprio(true)}>Arena própria</button>
+  </nav>
+  <p id="contador">{n}</p><dialog ref={d}><button id="d1" type="button" onClick={()=>setN(n+1)}>Aplicar</button><input id="texto" defaultValue="texto intacto"/><button data-voltar-fechar id="d2" type="button" onClick={()=>d.current?.close()}>Fechar</button></dialog>
+  {proprio&&<div data-gamepad-proprio style={{position:'fixed',inset:0,background:'#333'}}><button id="arena" onClick={()=>setN(n+100)}>Botão próprio</button></div>}
+ </main></BrowserRouter>
+}
+createRoot(document.getElementById('root')!).render(<App/>);
