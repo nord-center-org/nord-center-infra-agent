@@ -56,7 +56,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E027 | NordInput | frontend | em-andamento | Bento | `feature-spec-41-e027-nordinput` | — | 2026-12-31 |
 | E028 | Hub de dispositivos | frontend | concluida | Bento | `feature-spec-41-e028-dispositivos` | [nord-tool-frontend#748](https://github.com/nord-center-org/nord-tool-frontend/pull/748), [nord-center-infra-agent#985](https://github.com/nord-center-org/nord-center-infra-agent/pull/985) | 2027-01-02 |
 | E029 | Canal direto | frontend | em-andamento | Bento | `feature-spec-41-e029-canal-direto` | — | 2026-12-31 |
-| E030 | Diagnóstico de latência | frontend | em-andamento | Bento | `feature-spec-41-e030-latencia` | — | 2026-12-31 |
+| E030 | Diagnóstico de latência | frontend | concluida | Bento | `feature-spec-41-e030-latencia` | [nord-tool-frontend#750](https://github.com/nord-center-org/nord-tool-frontend/pull/750), [nord-center-infra-agent#988](https://github.com/nord-center-org/nord-center-infra-agent/pull/988) | 2027-01-02 |
 | E031 | Celular por QR | frontend | em-andamento | Bento | `docs-spec-41-e031-qr-privacidade` | — | 2026-12-31 |
 | E032 | App Android como controle Bluetooth | frontend | planejada | — | — | — | — |
 | E033 | Multitap local | frontend | em-andamento | Bento | `feature-spec-41-e033-multitap-dinamico` | — | 2027-01-01 |
