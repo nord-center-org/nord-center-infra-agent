@@ -1,0 +1,66 @@
+import {createServer} from 'node:http';
+import {readFileSync, statSync,existsSync} from 'node:fs';
+import {resolve,extname} from 'node:path';
+import {gzipSync} from 'node:zlib';
+import {WebSocketServer} from 'ws';
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const root='/tmp/mobile-build',cache=new Map();
+const user={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:['GAMES','GAMES_EMULACAO'].map(cdModulo=>({cdModulo,cdAcao:'ADMIN'}))};
+let posts=0;let traffic={total:0,jsCss:0,n:0};
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.wasm':'application/wasm','.ico':'image/x-icon'};
+const server=createServer((req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ if(u.pathname.startsWith('/api/')){
+  let body=[];if(req.method==='POST'&&u.pathname.endsWith('/games/telemetria')) posts++;
+  if(u.pathname.endsWith('/games/salas')&&req.method==='POST')body={codigo:'QAT1',jogo:'bombas',vaga:0,anfitriao:true,bilhete:'qa-fixture-only'};
+  if(u.pathname.endsWith('/sac/novidades'))body={chamados:[],abertos:null};
+  if(u.pathname.includes('/avatar/')||u.pathname.endsWith('/avatar'))body=null;
+  if(u.pathname.includes('/auth/me'))body=user;
+  res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({body}));return;
+ }
+ let p=resolve(root,'.'+decodeURIComponent(u.pathname));if(!p.startsWith(root+'/')&&p!==root){res.writeHead(403);res.end();return;}
+ if(!existsSync(p)||!statSync(p).isFile()){if(req.headers.accept?.includes('text/html'))p=root+'/index.html';else{res.writeHead(404);res.end();return}}
+ let a=cache.get(p);if(!a){const raw=readFileSync(p),type=mime[extname(p)]??'application/octet-stream';const gz=/^(text\/|application\/(json|wasm))/.test(type)?gzipSync(raw):null;a={raw,type,gz,mtime:statSync(p).mtime.toUTCString()};cache.set(p,a)}
+ const use=!!a.gz&&req.headers['accept-encoding']?.includes('gzip');
+ const headers={'Content-Type':a.type,'Last-Modified':a.mtime,'Vary':'Accept-Encoding','Content-Length':(use?a.gz:a.raw).length};
+ if(p.endsWith('/index.html')||p.endsWith('/tema-inicial.js'))headers['Cache-Control']='no-cache';
+ if(use)headers['Content-Encoding']='gzip';const data=use?a.gz:a.raw;traffic.total+=data.length;traffic.n++;if(/\.(js|css)$/.test(p))traffic.jsCss+=data.length;res.writeHead(200,headers);res.end(data);
+});
+const wss=new WebSocketServer({server});wss.on('connection',s=>setTimeout(()=>s.send(JSON.stringify({t:'sala',anfitriao:true,jogadores:[]})),200));
+await new Promise(r=>server.listen(4181,'127.0.0.1',r));
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+const results=[];
+try{
+ for(const [w,h,touch] of [[390,844,true],[800,360,true],[1280,800,false]]){
+  const context=await br.newContext({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
+  const page=await context.newPage();const errs=[],external=[];
+  page.on('pageerror',e=>errs.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4181')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))external.push(r.url())});
+  await page.addInitScript(u=>{sessionStorage.setItem('@NordTool:sessao',JSON.stringify({token:'qa-only-mocked-not-valid',expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:u}));localStorage.setItem('@NordTool:tutorial_visto:9999','1');localStorage.setItem('nordtool:exibicao-avatar','2d');
+    window.qaPad={index:0,id:'QA Virtual Pad',connected:true,mapping:'standard',timestamp:0,buttons:Array.from({length:17},()=>({pressed:false,touched:false,value:0})),axes:[0,0,0,0]};window.qaPadConnected=false;Object.defineProperty(navigator,'getGamepads',{value:()=>window.qaPadConnected?[window.qaPad,null,null,null]:[null,null,null,null],configurable:true});
+  },user);
+  await page.goto('http://127.0.0.1:4181/gestao/games?aba=biblioteca',{waitUntil:'domcontentloaded'});
+  const moldura=page.locator('.ng-central-moldura');await moldura.waitFor();const card=page.getByLabel('Bombardeio',{exact:true}).first();await card.waitFor();
+  const metrics=()=>page.evaluate(()=>{const rect=s=>{let e=document.querySelector(s),r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,b:r.bottom,scroll:e.scrollTop,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight,row:getComputedStyle(e).gridRowStart}};return {header:rect('.ng-central-cabeca'),nav:rect('.ng-central-nav'),marker:rect('.ng-central-vinculos'),main:rect('.ng-central-conteudo'),grade:rect('.ng-bib-grade-scroll'),rows:getComputedStyle(document.querySelector('.ng-central-moldura')).gridTemplateRows,win:[innerWidth,innerHeight]}});
+  await page.waitForTimeout(250);const before=await metrics();console.log('layout',w,h,JSON.stringify(before));assert.equal(before.main.row,'4');assert.equal(before.marker.row,'3');assert.ok(before.main.h>0);assert.ok(before.grade.h>20);assert.ok(before.main.y>=before.nav.b-1);assert.ok(before.main.b<=h+1);
+  // Scroll only the grade; top-level header and navigation stay fixed.
+  await page.locator('.ng-bib-grade-scroll').evaluate(el=>{el.scrollTop=el.scrollHeight});await page.waitForTimeout(100);const afterScroll=await metrics();assert.ok(afterScroll.grade.scroll>0);assert.ok(Math.abs(afterScroll.header.y-before.header.y)<=1);assert.ok(Math.abs(afterScroll.nav.y-before.nav.y)<=1);assert.ok(Math.abs(afterScroll.main.y-before.main.y)<=1);
+  await page.locator('.ng-bib-grade-scroll').evaluate(el=>{el.scrollTop=0});
+  // Fixture layout for long status messages, isolated to browser; does not fake connection state.
+  await page.locator('.ng-central-vinculos').evaluate(el=>{const n=document.createElement('div');n.id='qa-warning';n.setAttribute('role','status');n.textContent='Controle desconectado. '.repeat(22);el.append(n);});
+  const warning=await metrics();assert.ok(warning.marker.h<=Math.max(28,Math.min(.13*h,110))+2);assert.ok(warning.main.h>20);assert.ok(Math.abs(warning.header.y-before.header.y)<=1);
+  await page.locator('#qa-warning').evaluate(el=>el.remove());
+  await card.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));await page.waitForTimeout(80);
+  const hit=await card.evaluate(el=>{const r=el.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;return {x,y,own:el.contains(document.elementFromPoint(x,y))}});
+  assert.equal(hit.own,true);await page.screenshot({path:'/tmp/mobile-'+w+'x'+h+'.jpg',type:'jpeg',quality:75});
+  if(touch)await card.tap({timeout:10000});else await card.click({timeout:10000});
+  await page.getByRole('button',{name:'Jogar agora',exact:true}).waitFor();await page.getByRole('button',{name:'Fechar prévia'}).click();await page.locator('dialog[open]').waitFor({state:'hidden'});
+  await card.focus();await page.keyboard.press('Enter');await page.getByRole('button',{name:'Jogar agora',exact:true}).waitFor();await page.getByRole('button',{name:'Fechar prévia'}).click();
+  let pad=false;
+  if(!touch){await page.evaluate(()=>{window.qaPadConnected=true});await page.waitForTimeout(700);await card.focus();await page.evaluate(()=>{window.qaPad.buttons[0]={pressed:true,touched:true,value:1}});await page.waitForTimeout(350);await page.evaluate(()=>{window.qaPad.buttons[0]={pressed:false,touched:false,value:0}});await page.getByRole('button',{name:'Jogar agora',exact:true}).waitFor({timeout:10000});await page.waitForTimeout(350);await page.evaluate(()=>{window.qaPad.buttons[1]={pressed:true,touched:true,value:1}});await page.waitForTimeout(350);await page.evaluate(()=>{window.qaPad.buttons[1]={pressed:false,touched:false,value:0}});await page.locator('dialog[open]').waitFor({state:'hidden',timeout:10000});pad=true}
+  assert.equal(errs.length,0);assert.equal(external.length,0);assert.equal(posts,0);
+  let result={w,h,touch,hit,before,afterScroll,warning,pad,keyboard:true,errs,external};console.log('PASS',JSON.stringify(result));results.push(result);await context.close();
+ }
+ console.log('ALL PASS',JSON.stringify(results.map(x=>({w:x.w,h:x.h,pad:x.pad,contentHeight:x.before.main.h,gridHeight:x.before.grade.h,warningHeight:x.warning.marker.h,scroll:x.afterScroll.grade.scroll}))));
+}finally{await br.close();wss.close();server.close()}
