@@ -1118,6 +1118,9 @@ Auto-clique com atalho para ligar e desligar.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 Nicolas confere no PC: o auto click do Windows clica no lugar do mouse no intervalo escolhido, o Ctrl+Alt+K começa e para de outro programa e levar o mouse ao canto de cima à esquerda para na hora. Confirmado: pendente.
+
+**Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `autoclique` (`entrada` e `atalho`) clica onde o mouse está com `SendInput`, no intervalo de 20 ms a 1 hora, com o botão esquerdo, direito ou do meio, clique simples ou duplo e limite opcional de cliques. O atalho Ctrl+Alt+K (só quando a pessoa liga na tela, e só se a combinação estiver livre) começa e para de qualquer programa; pelo botão da tela, o primeiro clique vem 3 segundos depois. Trava de segurança: o mouse no canto de cima à esquerda da tela para na hora. Cada ligar e desligar entra no registro da ponte. A tela é a mesma do auto click do Apk (E114): no Windows mostra o painel do Exe. Parte 2: clicar em pontos fixos e escolher a tecla do atalho; o gravador de macros é a E062. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
