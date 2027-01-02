@@ -9,3 +9,17 @@
 joystick-final-app.status=0
 joystick-node.status=0
 joystick-lint.status=0
+
+Rebase exato cd696f6 (squash 9136d46):
+ℹ tests 2269
+ℹ suites 3
+ℹ pass 2269
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51630.574231
+joystick-rebase-app=0
+joystick-rebase-node=0
+joystick-rebase-lint=0
+joystick-rebase-suite=0
