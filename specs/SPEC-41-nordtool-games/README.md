@@ -59,7 +59,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E030 | Diagnóstico de latência | frontend | em-andamento | Bento | `feature-spec-41-e030-latencia` | — | 2026-12-31 |
 | E031 | Celular por QR | frontend | em-andamento | Bento | `docs-spec-41-e031-qr-privacidade` | — | 2026-12-31 |
 | E032 | App Android como controle Bluetooth | frontend | planejada | — | — | — | — |
-| E033 | Multitap local | frontend | planejada | — | — | — | — |
+| E033 | Multitap local | frontend | em-andamento | Bento | `feature-spec-41-e033-multitap-dinamico` | — | 2027-01-01 |
 | E034 | Telas | frontend | concluida | Bento | `feature-spec-41-e034-telas` | [nord-tool-frontend#481](https://github.com/nord-center-org/nord-tool-frontend/pull/481), [nord-tool-frontend#494](https://github.com/nord-center-org/nord-tool-frontend/pull/494), [nord-center-infra-agent#485](https://github.com/nord-center-org/nord-center-infra-agent/pull/485) | 2026-12-31 |
 | E035 | Preferências e acessibilidade | frontend | em-andamento | Bento | `feature-spec-41-e035-acessibilidade` | — | 2026-12-31 |
 | E036 | Salvar e retomar | frontend | concluida | Bento | `docs-spec-41-e036-slots` | [nord-tool-frontend#581](https://github.com/nord-center-org/nord-tool-frontend/pull/581) | 2026-12-31 |

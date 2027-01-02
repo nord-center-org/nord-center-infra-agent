@@ -731,6 +731,8 @@
 
 **Aceite:** piloto jogável nos 4 meios sem código específico.
 
+**Prioridade de Nicolas (01/01 22h22 BRT):** ampliar para navegação global NordTool e joystick flutuante, conforme spec.md E027. Partes pequenas: 1) fonte de modalidade/hot-swap e navegação global espacial com isolamento dos jogos/modais; 2) joystick dinâmico comum (raio, zona morta, pointerId, cancelamento, guia), integrar na tela do jogo e QR; 3) migrar controles especiais e validar teclado, touch, gamepad, físico separado. Testar troca de entrada sem recarga, foco/voltar/confirmar em menu, modal/lista/formulário, reversão e multitouch. Não declarar cobertura universal sem verificar os módulos e os controles especiais.
+
 ## E028 — Hub de dispositivos
 
 **Hub de dispositivos** — Identidade estável por sessão, remapeamento salvo, deadzone, curvas, vibração. Aceite: dois controles trocam de ordem sem trocar vagas
@@ -742,6 +744,8 @@
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** dois controles trocam de ordem sem trocar vagas.
+
+**Ampliação:** hot-swap contínuo e prioridade por entrada ativa; identidade por vaga não muda com alteração de índice ou desconexão. D-pad/analógico esquerdo para navegação; direito só em jogos que o usam, independente.
 
 ## E029 — Canal direto
 
@@ -803,6 +807,8 @@
 
 **Aceite:** 4 controles e 2 celulares na mesma tela em até 10 s.
 
+**Ampliação (Nicolas 01/01 22h22):** detectar entradas ativas, configurar automaticamente fluxo, HUD e bindings de uma para até oito vagas, com entrada segura por janela do modo e sem roubo de vaga/reinício. Teste real de reconexão e controle físico separado de fixture.
+
 ## E034 — Telas
 
 **Telas** — Compartilhada, privada e híbrida; split opcional de 2 a 4 na TV. Aceite: Four Colors, Arkanoid e Kart com 2 telas
@@ -826,6 +832,8 @@
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas, com o teste do aceite.
 
 **Aceite:** perfil salvo por conta e aparelho.
+
+**Ampliação E027/E028:** modalidade ativa global sem recarregar, prompts, alvos touch, foco visível, preferência do joystick flutuante (DynamicOrigin, tamanho, deadzone, opacidade), teclado nativo e navegação assistida através de modais sem capturar inputs de texto.
 
 ## E036 — Salvar e retomar
 
