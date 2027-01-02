@@ -365,7 +365,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E336 | Ponte de inputs | frontend | planejada | — | — | — | — |
 | E337 | Coop e online na emulação | frontend | concluida | Bento | `feature-spec-41-e337-emulacao-online` | [nord-tool-frontend#692](https://github.com/nord-center-org/nord-tool-frontend/pull/692), [nord-center-infra-agent#899](https://github.com/nord-center-org/nord-center-infra-agent/pull/899) | 2027-01-01 |
 | E338 | Aceite de emulação | frontend | concluida | Bento | `feature-spec-41-e338-matriz-emulacao` | [nord-tool-frontend#693](https://github.com/nord-center-org/nord-tool-frontend/pull/693), [nord-center-infra-agent#903](https://github.com/nord-center-org/nord-center-infra-agent/pull/903) | 2027-01-01 |
-| E339 | Telemetria com consentimento | backend, frontend | planejada | — | — | — | — |
+| E339 | Telemetria com consentimento | backend, frontend | em-andamento | Bento | `feature-spec-41-e339-telemetria` | — | 2027-01-01 |
 | E340 | Peso e carga | frontend | planejada | — | — | — | — |
 | E341 | Teste de carga das salas | backend, frontend | concluida | Bento | `feature-spec-41-e341-carga-salas` | [nord-tool-backend#275](https://github.com/nord-center-org/nord-tool-backend/pull/275), [nord-center-infra-agent#890](https://github.com/nord-center-org/nord-center-infra-agent/pull/890) | 2027-01-01 |
 | E342 | QA automatizado | frontend | concluida | Bento | `feature-spec-41-e342-qa-automatizado` | [nord-tool-frontend#688](https://github.com/nord-center-org/nord-tool-frontend/pull/688), [nord-center-infra-agent#883](https://github.com/nord-center-org/nord-center-infra-agent/pull/883) | 2027-01-01 |
