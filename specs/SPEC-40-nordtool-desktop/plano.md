@@ -686,6 +686,9 @@ Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauraç�
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC dele, como manda o critério de pronto ao fim de cada fase: aplicar o modo Seguro pelo NordTool, conferir no Explorador e no Iniciar, e desfazer um ajuste. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `ajustes` (`sistema.ler` e `sistema.alterar`) com uma lista fechada de 10 ajustes da conta da pessoa (HKCU), todos do modo Seguro: mostrar extensões e arquivos ocultos, abrir o Explorador em Este Computador, tirar sugestões e anúncios do Iniciar, das dicas e da tela de bloqueio, não instalar apps sugeridos sozinho, busca só no computador (sem Bing), ID de publicidade e diagnósticos para sugestões. Antes de mudar, o NordTool guarda o valor de antes (ou que não havia valor) e o desfazer põe de volta exatamente aquilo; cada mudança entra no registro da ponte. Parte 2: os ajustes que pedem administrador (modo Avançado), sempre com o ponto de restauração do auxiliar (E008) antes. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
