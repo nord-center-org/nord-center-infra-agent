@@ -1,0 +1,3 @@
+## E027 — ajuste de aceite do teclado (#723)
+
+Candidato FE a5981440877baa7e57bb91aace5d7f4ffa88247e, árvore d900a276bd27909ca7e3c5c7302a619982f5d7b3, base 217134d (#722). Não publicado. 2.296/2.296 testes UTC, build (TypeScript + Vite) verde. Chromium real app, 1280×800, API/WS simulados isolados qa.invalid: Bombardeio 1/9. Enter/Space focados em Configurações abrem modal sem preventDefault; campo aberto e focado retém Enter/Space/seta para motor. Clique abre normalmente, zero pageerrors/externas. Não prova dispositivos físicos, nem toda a interface. Prioridade do Nicolas 01/01 às 22h22. E339 #720 deve publicar antes de integrar ajuste e sincronizar a base; validar gamepad/toque e retestar candidate final. Não alterar regras/slots de jogo.
