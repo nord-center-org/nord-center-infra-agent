@@ -686,6 +686,11 @@ Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauraç�
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC dele, como manda o critério de pronto ao fim de cada fase: aplicar o modo Seguro pelo NordTool, conferir no Explorador e no Iniciar, e desfazer um ajuste. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `ajustes` (`sistema.ler` e `sistema.alterar`) com uma lista fechada de 10 ajustes da conta da pessoa (HKCU), todos do modo Seguro: mostrar extensões e arquivos ocultos, abrir o Explorador em Este Computador, tirar sugestões e anúncios do Iniciar, das dicas e da tela de bloqueio, não instalar apps sugeridos sozinho, busca só no computador (sem Bing), ID de publicidade e diagnósticos para sugestões. Antes de mudar, o NordTool guarda o valor de antes (ou que não havia valor) e o desfazer põe de volta exatamente aquilo; cada mudança entra no registro da ponte. Parte 2: os ajustes que pedem administrador (modo Avançado), sempre com o ponto de restauração do auxiliar (E008) antes. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
+
+**Entrega da parte 1 (02/01, zzNICK):** frontend #716, mesclado (squash `f4566d3`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Ajustes do Windows aplica os 10 ajustes da conta um a um ou de uma vez pelo modo Seguro, e Desfazer põe de volta o valor guardado. Ficam a parte 2 (ajustes com administrador e ponto de restauração) e o passo 2, a rodada no PC do Nicolas, pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -844,6 +849,11 @@ Zonas de janela e áreas de trabalho que abrem um conjunto de apps.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC dele, como manda o critério de pronto ao fim de cada fase: arrumar janelas reais nos desenhos pelo NordTool, nos dois monitores se houver. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `zonas` (`janelas`) lista as janelas abertas e as áreas úteis dos monitores (sem a barra de tarefas), e a tela Ferramentas > Zonas de janela põe uma janela escolhida em cada zona de um desenho (duas metades, três colunas, principal e lateral, principal e duas laterais, quatro quartos), conferindo antes que a janela ainda é do mesmo programa. Parte 2: as áreas de trabalho, que guardam o desenho com os programas e abrem o conjunto já arrumado (`processos`), junto dos perfis da E048. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
+
+**Entrega da parte 1 (02/01, zzNICK):** frontend #717, mesclado (squash `689c85c`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Zonas de janela arruma as janelas escolhidas nos cinco desenhos, no monitor escolhido. Ficam a parte 2 (áreas de trabalho que abrem o conjunto de apps) e o passo 2, a rodada no PC do Nicolas, pendente.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
@@ -1056,6 +1066,8 @@ Energia: planos, limite de bateria, “não dormir” e brilho por monitor.
 1. 👤 **Nicolas:** responder a P6 (PC principal (Acer Nitro) e ramal SIP) em [decisoes.md](decisoes.md). Conferir: a resposta está registrada com data e login. **Confirmado:** sim (2026-12-31, zzNICK)
 2. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
 3. 👤 **Nicolas:** rodada no PC ou no celular dele com os arquivos reais, como manda o critério de pronto ao fim de cada fase. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `energia` (`sistema.ler` e `sistema.alterar`, sem administrador) lista os planos de energia do Windows, troca o ativo por um da lista e liga o "não dormir" (o PC e, se escolhido, a tela não apagam) até desligar ou por 30 minutos a 4 horas, enquanto o NordTool está aberto; cada troca entra no registro da ponte. Parte 2: brilho por monitor (DDC/CI nos monitores externos e o brilho do Windows no notebook). O limite de carga da bateria depende do programa do fabricante (no Acer Nitro, o NitroSense) e não tem um jeito comum no Windows: fica registrado como fora, com a recomendação de usar o programa do fabricante. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 3.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 

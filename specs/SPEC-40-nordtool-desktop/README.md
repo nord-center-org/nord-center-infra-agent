@@ -55,7 +55,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E030 | Desinstalador com busca de resíduos revisável e em lote | frontend | em-andamento | zzNICK | `feature-spec-40-e030-desinstalador` | — | 2027-01-02 |
 | E031 | Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | frontend | em-andamento | zzNICK | `feature-spec-40-e031-inicializacao` | — | 2027-01-02 |
 | E032 | Atualizador de programas sobre o WinGet, com prévia | frontend | planejada | — | — | — | — |
-| E033 | Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | frontend | planejada | — | — | — | — |
+| E033 | Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | frontend | em-andamento | zzNICK | `feature-spec-40-e033-ajustes` | — | 2027-01-02 |
 | E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | em-andamento | zzNICK | `feature-spec-40-e034-saude-pc` | — | 2027-01-01 |
 | E035 | Gerenciador de processos em linguagem simples, com prévia ao encerrar | frontend | em-andamento | zzNICK | `feature-spec-40-e035-processos` | — | 2027-01-01 |
 | E036 | Clipboard com histórico pesquisável, fixar e etiquetar, cifrado, com prazo e sem guardar… | frontend | em-andamento | zzNICK | `feature-spec-40-e036-clipboard` | — | 2027-01-01 |
@@ -65,7 +65,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | em-andamento | zzNICK | `feature-spec-40-e040-historico-captura` | — | 2027-01-01 |
 | E041 | Gravação curta da tela em MP4 ou GIF | frontend | concluida | zzNICK | `feature-spec-40-e041-gravacao-tela` | [nord-tool-frontend#646](https://github.com/nord-center-org/nord-tool-frontend/pull/646) | 2027-01-01 |
 | E042 | Fixar janela no topo com atalho | frontend | concluida | zzNICK | `feature-spec-40-e042-fixar-topo` | [nord-tool-frontend#616](https://github.com/nord-center-org/nord-tool-frontend/pull/616) | 2027-01-01 |
-| E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | planejada | — | — | — | — |
+| E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | em-andamento | zzNICK | `feature-spec-40-e043-zonas` | — | 2027-01-02 |
 | E044 | Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows… | frontend | planejada | — | — | — | — |
 | E045 | Dock própria e grupos de ícones na área de trabalho | frontend | planejada | — | — | — | — |
 | E046 | Papel de parede animado que pausa em jogo e na bateria, em vários monitores | frontend | planejada | — | — | — | — |
@@ -79,7 +79,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E054 | Teste de velocidade do disco com perfis | frontend | em-andamento | zzNICK | `feature-spec-40-e054-velocidade-disco` | — | 2027-01-01 |
 | E055 | Inventário completo exportável em HTML e CSV | frontend | concluida | zzNICK | `feature-spec-40-e055-inventario` | [nord-tool-frontend#610](https://github.com/nord-center-org/nord-tool-frontend/pull/610) | 2027-01-01 |
 | E056 | Sobreposição de desempenho e alertas de temperatura | frontend | planejada | — | — | — | — |
-| E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | planejada | — | — | — | — |
+| E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | em-andamento | zzNICK | `feature-spec-40-e057-energia` | — | 2027-01-02 |
 | E058 | Backup versionado e cifrado para HD externo ou NAS, com restauração testada | frontend | planejada | — | — | — | — |
 | E059 | Sincronização contínua entre os PCs do Nicolas, sem nuvem central | frontend | planejada | — | — | — | — |
 | E060 | Transferência local entre PC e celular, sem conta e sem cabo | frontend | planejada | — | — | — | — |
