@@ -1,0 +1,24 @@
+✔ origem dinâmica, saturação, inversão sem levantar (1.273823ms)
+✔ raio CSS aproximado, deadzone calibrável, preferência fixa preservada (0.18337ms)
+✔ mapeamento genérico desconhecido não movimenta a câmera, padrão mantém eixo direito (0.440949ms)
+✔ mantém a seleção explícita mesmo quando há outro controle (1.245482ms)
+✔ reconhece o mesmo controle quando muda de índice (0.206604ms)
+✔ usa um controle disponível se o preferido não está conectado (0.12966ms)
+✔ não confunde controles idênticos com a escolha anterior (0.125825ms)
+✔ prefere layout padrão em modo automático e tolera preferência corrompida (0.272201ms)
+✔ SNES recebe o analógico na cruz, com diagonal e zona morta (0.428039ms)
+✔ PS2 mantém vetores dos dois sticks separados da cruz (0.19694ms)
+✔ calibração de eixo genérico e inversão vertical (0.173966ms)
+✔ hot-swap do mesmo id não reaproveita eixo direito do layout padrão (0.36078ms)
+✔ gatilhos padrão têm limiar independente e não movimentam câmera (0.363605ms)
+✔ gatilhos genéricos calibrados são independentes de Select/Start (0.168829ms)
+✔ reset de perfil genérico exige calibração de câmera e gatilhos (0.20365ms)
+✔ preferências do layout padrão não migram para genérico ambíguo (0.31969ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 92.9523

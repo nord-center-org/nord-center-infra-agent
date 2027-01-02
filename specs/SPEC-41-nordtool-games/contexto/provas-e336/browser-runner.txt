@@ -1,0 +1,37 @@
+import {createServer} from 'node:http';
+import {readFileSync} from 'node:fs';
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const module=readFileSync('/tmp/nordgames/fe/public/games-player/gamepad.mjs');
+const html='<fieldset id="pad"></fieldset><script type="module">import {instalarGamepads} from "/gamepad.mjs";window.events=[];window.pad={id:"QA mesmo ID",index:0,mapping:"standard",connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};Object.defineProperty(navigator,"getGamepads",{value:()=>[window.pad]});window.handle=instalarGamepads({painel:document.querySelector("#pad"),mapa:{rxLeft:"cam",select:"select",l2:"L2",r2:"R2"},emitir:(...e)=>events.push(e),ativo:()=>true});</script>';
+const server=createServer((req,res)=>{res.writeHead(200,{'content-type':req.url==='/gamepad.mjs'?'text/javascript':'text/html'});res.end(req.url==='/gamepad.mjs'?module:html)});
+await new Promise(r=>server.listen(4190,'127.0.0.1',r));
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+ for(const vp of [{width:1280,height:800},{width:390,height:844}]){
+ const ctx=await br.newContext({viewport:vp,hasTouch:vp.width<500});
+ const p=await ctx.newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://127.0.0.1:4190'); await p.waitForFunction(()=>!!window.handle);
+ await p.waitForTimeout(100);
+ const btn=(idx,v)=>p.evaluate(([idx,v])=>window.pad.buttons[idx]={pressed:v===1,value:v},[idx,v]);
+ const log=()=>p.evaluate(()=>events.slice());
+ await btn(6,0.8); await p.waitForTimeout(100); assert.deepEqual(await log(),[['L2',true]]);
+ await p.evaluate(()=>{window.pad={...window.pad,mapping:"",axes:[0,0,-1,1,0,0]};});
+ await p.waitForTimeout(100); assert.deepEqual(await log(),[['L2',true],['L2',false]]);
+ await p.getByText('Calibrar eixos e zona morta').click();
+ await p.getByLabel('Gatilho L2 / LT').selectOption('8');
+ await btn(6,0);await p.waitForTimeout(100);
+ await btn(8,1);await p.waitForTimeout(100);
+ assert.deepEqual((await log()).slice(-1),[['L2',true]]);
+ await btn(8,0);await p.waitForTimeout(100);
+ await p.getByRole('button',{name:'Restaurar calibração padrão'}).click();
+ assert.equal(await p.getByLabel('Gatilho L2 / LT').inputValue(),'-1');
+ assert.equal(await p.getByLabel('Direito X').inputValue(),'-1');
+ await btn(6,1);await p.waitForTimeout(100);
+ assert.deepEqual((await log()).slice(-1),[['L2',false]]);
+ assert.equal(errs.length,0);
+ console.log('PASS',vp,JSON.stringify(await log()),'reset right/trigger -1, zero errors');
+ await ctx.close();
+ }
+} finally { await br.close();server.close(); }
