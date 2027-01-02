@@ -84,7 +84,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E059 | Sincronização contínua entre os PCs do Nicolas, sem nuvem central | frontend | planejada | — | — | — | — |
 | E060 | Transferência local entre PC e celular, sem conta e sem cabo | frontend | planejada | — | — | — | — |
 | E061 | Auto-clique com atalho para ligar e desligar | frontend | em-andamento | zzNICK | `feature-spec-40-e061-autoclique` | — | 2027-01-02 |
-| E062 | Gravador de macros de mouse e teclado, com edição e repetição | frontend | planejada | — | — | — | — |
+| E062 | Gravador de macros de mouse e teclado, com edição e repetição | frontend | em-andamento | zzNICK | `feature-spec-40-e062-macros` | — | 2027-01-02 |
 | E063 | Atalhos globais e ações visuais sem código, com agendamento | frontend | em-andamento | zzNICK | `feature-spec-40-e063-atalhos-acoes` | — | 2027-01-02 |
 | E064 | Remapear o teclado com backup e desfazer | frontend | planejada | — | — | — | — |
 | E065 | Botões do mouse por programa, com camadas e macros | frontend | planejada | — | — | — | — |
