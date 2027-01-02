@@ -1705,6 +1705,8 @@ Editor de código leve e abrir o projeto no VS Code.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #653, mesclado (squash `752ec8f`) com CI e Codex verdes. Ferramentas → Editor de código abre texto e código de até 5 MB, com números de linha, achar e trocar, recuo e linha e coluna, e grava na mesma codificação e fim de linha, no próprio arquivo quando o aparelho deixa ou numa cópia baixada. A etapa segue em andamento até a parte 2. O teste com um .bat e um .ini antigos do PC segue pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #759, mesclado (squash `84bfe69`) com CI, o exe de teste e o Codex verdes. No Exe com o VS Code instalado, a tela do editor abre a pasta do projeto no VS Code: o módulo novo `vscode` (`processos`) procura o `Code.exe` só onde o instalador da Microsoft o põe e abre a pasta conferida como argumento, sem shell. Com as duas partes entregues, fica a rodada no PC do Nicolas pendente, agora também abrindo uma pasta no VS Code.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas, teste de contrato e de falha do motor externo.
 
 ## E100 — Painel de máquinas virtuais do VirtualBox, Hyper-V e WSL
