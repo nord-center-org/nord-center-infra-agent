@@ -1803,6 +1803,8 @@ Painel de monitor seguro: resolução, escala, frequência e perfis por monitor.
 
 **Entrega da parte 2 (02/01, zzNICK):** frontend #747, mesclado (squash `8b776f5`) com CI, o exe de teste e o Codex verdes. Ferramentas > Monitores troca a resolução e a frequência de cada monitor, só entre os modos que ele mesmo lista: o modo novo vale na hora sem ir para o registro do Windows, e volta sozinho em 15 segundos sem confirmação; Manter grava no registro. O módulo `monitores` ganhou `sistema.alterar`. Pela mensagem do Nicolas de 02/01 ("Pode seguir mesmo sem meus testes"), ficam os perfis por monitor numa próxima parte e a rodada no PC do Nicolas pendente: trocar o modo, deixar voltar sozinho, trocar de novo e apertar Manter.
 
+**Entrega da parte 3 (02/01, zzNICK):** frontend #751, mesclado (squash `4bae7cf`) com CI, o exe de teste e o Codex verdes. Ferramentas > Monitores ganhou os perfis: até 10, cada um com o modo de cada monitor ligado na hora de salvar. Aplicar troca só os monitores que estão em outro modo, conferindo cada um contra o que ele aceita agora, e tudo volta sozinho em 15 segundos sem confirmação, como na parte 2; um monitor do perfil que não está ligado fica de fora. Com as três partes entregues, fica a rodada no PC do Nicolas pendente, agora também com um perfil salvo e aplicado.
+
 ## E107 — Resolução personalizada, com backup e restauração
 
 Resolução personalizada, com backup e restauração.
