@@ -375,3 +375,8 @@ Reserva #885, FE #692 squash `20ee839f9aa1338594a2213cc889a19b33a4f438`, CD53214
 - **E090 (2027-01-01):** Modelos e materiais originais publicados, orçamento incremental e gzip verificados. O inventário integral de mídia E005 e FPS físico E089 não estão encerrados. [Provas](contexto/e090-caos-modelagem.md).
 
 - **E091 (2027-01-01):** Câmera contínua, visibilidade do carro e animações vinculadas ao estado real publicadas. Preferências por conta preservadas, sem mudança de regras. [Provas](contexto/e091-caos-camera.md).
+
+
+## Prioridade de controles globais e joystick — Nicolas, 01/01/2027 22h22 BRT
+
+Pedido explícito: controles em todo NordTool, não apenas NordGames; hot-swap sem reiniciar; adaptação gamepad, touch, desktop; quantidade de jogadores e vínculos dinâmicos. Joystick com origem exata, clamped follow, zona livre, deadzone 12%, raio adaptativo, pointerId e guia discreto. Cobertura anterior E027/E028/E033/E035 e E031 era parcial e focada em jogos. Ampliação sem criar duplicatas nem renumerar 353 etapas; prioridade até as entregas de controle, depois retomar E339 (monitor local preservado) e E348/TODO anterior. Regras P2, privacidade e segurança dos joins permanecem. Físico separado da simulação.
