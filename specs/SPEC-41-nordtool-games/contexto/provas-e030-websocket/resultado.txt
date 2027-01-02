@@ -1,0 +1,1 @@
+PASS UI host/guest reais, WebSocket fixture local atraso sintético/queda/retorno {"values":"Rapido: 25 ms (p95 32) · 6 perdidas\nLento: 176 ms (p95 176) · 6 perdidas · atraso alto","rede":"Rapido: 29 ms (p95 62) · 6 perdidas\nLento: 179 ms (p95 196) · 14 perdidas · atraso alto","probes":51,"ecos":39,"posts":0,"errs":[],"external":[]}
