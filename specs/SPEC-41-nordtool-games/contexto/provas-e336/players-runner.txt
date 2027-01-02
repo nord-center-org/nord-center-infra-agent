@@ -1,0 +1,34 @@
+import {createServer} from 'node:http';
+import {existsSync,readFileSync,statSync} from 'node:fs';
+import {resolve,extname} from 'node:path';
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const root='/tmp/e336-build',mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.png':'image/png','.wasm':'application/wasm'};
+const headers=[...readFileSync('/tmp/nordgames/fe/Caddyfile','utf8').matchAll(/Content-Security-Policy "([^"]+)"/g)].map(x=>x[1]);
+const server=createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1');if(u.pathname==='/qa'){res.writeHead(200,{'content-type':'text/html'});res.end('<iframe style="width:100vw;height:100vh;border:0" src="/games-player/snes/index.html?jogo=00000000-0000-0000-0000-000000000001#online=00000000000000000000000000000001"></iframe>');return;}const f=resolve(root,'.'+u.pathname);if(!f.startsWith(root+'/')||!existsSync(f)||!statSync(f).isFile())return res.writeHead(404).end();if(u.pathname.startsWith('/games-player/ps2/')){res.setHeader('Cross-Origin-Embedder-Policy','require-corp');res.setHeader('Cross-Origin-Opener-Policy','same-origin');res.setHeader('Content-Security-Policy',headers[1]);}if(u.pathname.startsWith('/games-player/snes/'))res.setHeader('Content-Security-Policy',headers[0]);res.writeHead(200,{'content-type':mime[extname(f)]??'application/octet-stream'});res.end(readFileSync(f));});
+await new Promise(r=>server.listen(4193,'127.0.0.1',r));
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try {
+ for(const sistema of ['snes','ps2']){
+ const ctx=await br.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ const page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));
+ await page.addInitScript(()=>{window.qaPad={id:'QA HID',mapping:'standard',index:0,connected:true,axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};Object.defineProperty(navigator,'getGamepads',{value:()=>[window.qaPad]});});
+ await page.goto('http://127.0.0.1:4193/'+(sistema==='snes'?'qa':'games-player/ps2/index.html'));let p=page;if(sistema==='snes'){await page.locator('iframe').waitFor();p=await page.locator('iframe').contentFrame();p=page.frames().find(f=>f.url().includes('/games-player/snes/'));assert.ok(p);}
+ await p.getByRole('button',{name:'Configurações do jogo'}).click();
+ await p.getByRole('tab',{name:'Controles',exact:true}).click();
+ await p.getByText('Calibrar eixos e zona morta').click();
+ const l2=p.getByLabel('Gatilho L2 / LT'); const rx=p.getByLabel('Direito X');
+ assert.equal(await l2.inputValue(),'6');assert.equal(await rx.inputValue(),'2');
+ await p.evaluate(()=>{window.qaPad={...window.qaPad,mapping:'',axes:[0,0,-1,1,0,0]}});
+ await p.waitForFunction(()=>Array.from(document.querySelectorAll('.gp-option select')).some(s=>s.parentElement.textContent.includes('Gatilho L2')&&s.value==='-1'));
+ assert.equal(await rx.inputValue(),'-1');
+ await l2.selectOption('11');
+ assert.equal(await l2.inputValue(),'11');
+ await p.getByRole('button',{name:'Restaurar calibração padrão'}).click();
+ assert.equal(await l2.inputValue(),'-1');assert.equal(await rx.inputValue(),'-1');
+ await p.getByRole('button',{name:'Voltar ao jogo'}).click();
+ assert.equal(errs.length,0);console.log('PASS',sistema,'real build/configuração, standard→generic, calibração/reset, zero pageerrors; sem jogo/ROM');
+ await ctx.close();
+ }
+}finally{await br.close();server.close()}

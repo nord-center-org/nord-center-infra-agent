@@ -1,0 +1,2 @@
+PASS snes real build/configuração, standard→generic, calibração/reset, zero pageerrors; sem jogo/ROM
+PASS ps2 real build/configuração, standard→generic, calibração/reset, zero pageerrors; sem jogo/ROM
