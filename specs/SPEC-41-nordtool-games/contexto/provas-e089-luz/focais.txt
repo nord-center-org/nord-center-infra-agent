@@ -1,0 +1,11 @@
+✔ janelas da cidade são determinísticas, ficam nas fachadas e não consomem sorteio (62.64206ms)
+✔ presets variam luz e clima sem mexer na grade (2.543049ms)
+✔ fachadas baixas não recebem janela acima do teto; três climas liberam decoração instanciada (1.599182ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.765121
