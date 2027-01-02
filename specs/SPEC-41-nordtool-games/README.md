@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 24%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 25%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -67,7 +67,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E038 | Contrato de sessão | backend, frontend | concluida | Bento | `feature-spec-41-e038-sessao` | [nord-tool-backend#279](https://github.com/nord-center-org/nord-tool-backend/pull/279), [nord-tool-frontend#753](https://github.com/nord-center-org/nord-tool-frontend/pull/753), [nord-center-infra-agent#993](https://github.com/nord-center-org/nord-center-infra-agent/pull/993) | 2027-01-02 |
 | E039 | Salas que não somem | backend, frontend | planejada | — | — | — | — |
 | E040 | Entrar por link | backend, frontend | em-andamento | Bento | `feature-spec-41-e040-convite` | — | 2026-12-31 |
-| E041 | Lista de salas e amigos | backend, frontend | em-andamento | Bento | `feature-spec-41-e041-lista-salas` | — | 2026-12-31 |
+| E041 | Lista de salas e amigos | backend, frontend | concluida | Bento | `feature-spec-41-e041-lista-salas` | [nord-tool-backend#316](https://github.com/nord-center-org/nord-tool-backend/pull/316), [nord-tool-frontend#755](https://github.com/nord-center-org/nord-tool-frontend/pull/755), [nord-center-infra-agent#998](https://github.com/nord-center-org/nord-center-infra-agent/pull/998) | 2027-01-02 |
 | E042 | Ciclo de vida | backend, frontend | em-andamento | Bento | `feature-spec-41-e042-ciclo-sala` | — | 2026-12-31 |
 | E043 | Turnos e informação privada | backend, frontend | em-andamento | Bento | `feature-spec-41-e043-turnos-privados` | — | 2026-12-31 |
 | E044 | Tempo real | backend, frontend | em-andamento | Bento | `feature-spec-41-e044-tempo-real` | — | 2026-12-31 |
