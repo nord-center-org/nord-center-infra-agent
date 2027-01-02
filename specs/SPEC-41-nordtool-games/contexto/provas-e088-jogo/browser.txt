@@ -1,0 +1,5 @@
+desktop host entregas PASS desalocação e HUD/placar
+mobile host corrida PASS desalocação e HUD/placar
+landscape host fuga PASS desalocação e HUD/placar
+mirror mirror entregas PASS desalocação e HUD/placar
+spectator spectator fuga PASS desalocação e HUD/placar

@@ -369,3 +369,5 @@ Reserva #897, [roteiro e matriz de pendências](contexto/e343-playtest-fisico.md
 Reserva #885, FE #692 squash `20ee839f9aa1338594a2213cc889a19b33a4f438`, CD53214161020 seis verdes, infra #899 `03e818f20ae92f181ec12a02f1d07c202a585ddc`. PS2 explícito online incompatível e Solo preservado; SNES catálogo disponível sob flag, local/desativado indisponível. 5 focais, 18 Chromium UI simulados e 8 paridade, 2218/2218 UTC TSC/lint0 e paridade 3678/3678. [Provas](contexto/e337-emulacao-online.md). E334 determinismo real; E336/E343 físico e E338 matriz separados.
 
 - **E338 (2027-01-01):** Matriz pública em Develop com CD verde, provas SNES/PS2 e limites de compatibilidade explícitos. Não confundir teste lógico com hardware físico. [Evidência](contexto/e338-matriz-emulacao.md).
+
+- **E088 (2027-01-01):** Implementações de colisão, objetivos e HUD publicadas no Develop; P2 preservado, demais unidades e prova física seguem separadas. [Evidência](contexto/e088-caos-jogabilidade.md).

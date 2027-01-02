@@ -1,0 +1,19 @@
+import "../src/react-app/index.css";
+import {criarMotorCaos} from "../src/react-app/components/games/jogos/caos/motorCaos";
+import {avatarPadrao} from "../src/react-app/utils/avatar";
+import {som} from "../src/react-app/components/games/audio/sintetizador";
+import type {VagaJogo} from "../src/react-app/components/games/comum/MolduraPartida";
+import {serializar} from "../src/react-app/utils/games/espelho";
+import {novaPartidaCaos,type ModoCaos} from "../src/react-app/utils/games/caos";
+const params=new URLSearchParams(location.search), modo=(params.get("mode")||"entregas") as ModoCaos;
+const tipo=params.get("tipo")||"host";
+const slots:VagaJogo[]=Array.from({length:8},(_,i)=>({nome:"QA "+(i+1),bot:tipo==="spectator"||tipo==="mirror"?null:i?"medio":null,avatar:avatarPadrao(i+1),...(tipo==="mirror"&&i===3?{privada:true}:{})}));
+som.definirMudo(true);const noop=()=>{};
+const caixa=document.querySelector<HTMLDivElement>("#motor")!;
+const m=criarMotorCaos(caixa,slots,modo,"centro",{morte:noop,vibrarLocal:noop,privado:noop});
+const original=Math.random;Math.random=()=>93/1e9;try{m.iniciarRodada()}finally{Math.random=original}
+if(tipo==="host")for(let i=0;i<104;i++)m.passo(slots.map((_,j)=>({direcao:j===0&&i%50<12?"direita":null,a:j===0&&i%30<10,b:false})));
+else {const e=novaPartidaCaos({modo,cidade:"centro",semente:93,jogadores:slots.map(v=>({bot:v.bot}))});e.carros[3].nitro=.37;e.carros[3].lataria=68;e.carros[3].vel=.25;m.aplicar!(serializar(e),[])}
+m.desenhar(1,.016,"jogando",null);
+const api={destroy:()=>m.destruir(),redimensionar:()=>{m.redimensionar();m.desenhar(1,.016,"jogando",null)}};
+(window as unknown as {qa:unknown}).qa=api;
