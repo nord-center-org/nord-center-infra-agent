@@ -1,0 +1,20 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+try{
+for(const [w,h,touch] of [[1280,800,false],[390,844,true]]){
+const ctx=await br.newContext({viewport:{width:w,height:h},screen:{width:w,height:h},isMobile:touch,hasTouch:touch,deviceScaleFactor:1});
+const p=await ctx.newPage(),errors=[],externals=[];p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4184')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))externals.push(r.url())});
+const arena=p.locator('canvas[aria-label="Arena 3D do Bombardeio"]');const url='http://127.0.0.1:4184/qa-e013.html';
+await p.goto(url,{waitUntil:'domcontentloaded'});await arena.waitFor({timeout:60000});
+const abrir=async()=>{await p.getByRole('button',{name:'Configurações do jogo'}).click();await p.getByRole('tab',{name:'Vídeo'}).click();};
+const perfil=()=>p.getByLabel('Qualidade gráfica',{exact:true});
+await abrir();await perfil().selectOption('baixa');await p.getByRole('button',{name:'Voltar ao jogo'}).click();await p.waitForFunction(()=>document.querySelector('canvas[aria-label="Arena 3D do Bombardeio"]')?.dataset.qualidade==='baixa');
+await p.screenshot({path:'/tmp/e013-baixa-'+w+'.png'});
+await abrir();await perfil().selectOption('ultra');await p.getByRole('button',{name:'Voltar ao jogo'}).click();await p.waitForFunction(()=>document.querySelector('canvas[aria-label="Arena 3D do Bombardeio"]')?.dataset.qualidade==='ultra');
+await p.screenshot({path:'/tmp/e013-ultra-'+w+'.png'});
+const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem(window.qaKey)));assert.deepEqual(stored,{nivel:'ultra',manual:true});
+await p.reload({waitUntil:'domcontentloaded'});await arena.waitFor({timeout:60000});assert.equal(await arena.getAttribute('data-qualidade'),'ultra');
+await abrir();assert.equal(await perfil().inputValue(),'ultra');await p.screenshot({path:'/tmp/e013-menu-'+w+'.png'});
+await perfil().selectOption('auto');await p.getByRole('button',{name:'Voltar ao jogo'}).click();await p.waitForFunction(()=>{const v=JSON.parse(localStorage.getItem(window.qaKey));return v?.manual===false&&!v.pendente},{timeout:60000});const auto=await p.evaluate(()=>JSON.parse(localStorage.getItem(window.qaKey)));assert.notEqual(auto.nivel,'ultra');assert.equal(auto.manual,false);assert.equal(await arena.getAttribute('data-qualidade'),auto.nivel);assert.deepEqual(errors,[]);assert.deepEqual(externals,[]);
+console.log('PASS',w,h,{stored,auto,errors,externals});await ctx.close();}
+}finally{await br.close()}

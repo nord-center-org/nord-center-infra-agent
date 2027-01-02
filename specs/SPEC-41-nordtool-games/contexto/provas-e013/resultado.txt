@@ -1,0 +1,15 @@
+PASS 1280 800 {
+  stored: { nivel: 'ultra', manual: true },
+  auto: { nivel: 'baixa', manual: false },
+  errors: [],
+  externals: []
+}
+PASS 390 844 {
+  stored: { nivel: 'ultra', manual: true },
+  auto: { nivel: 'baixa', manual: false },
+  errors: [],
+  externals: []
+}
+ℹ tests 2321
+ℹ pass 2321
+ℹ fail 0
