@@ -6,4 +6,7 @@ Vitrine única por conta aplicada a biblioteca e filtros, destaques, prateleiras
 
 2313/2313 UTC, TSC0, ESLint zero errors (warning preexistente useEffect em Games), dois builds Vite completos. Primeira tentativa build concorrente fixture recusada pelo lock; execução sequencial0. Build com lote101 e com Railway Develop + modo produção rejeitados. Runner Chromium com API local simulada (sem conta real), default desktop 31 jogos; fixture Bombardeio desligado e Kart37%: conta fictícia9999 hash39 fora, 29; 9992 hash6 dentro, 30. Navegação teclado na ficha Truco, homepage/recents/Copa/salas/Modo Tela e deep links bloqueados; 3/3, zero pageerrors/externas/telemetria, 3 recents originais preservados. Na configuração restrita cria apenas sala mock liberada limiar, não é teste multiplayer real. Logs de primeira navegação abortada eram do runner (corrigido com links reais e retry de navegação), não alteração da app. 
 
-E346 parcial: #733 aguardando aprovação/CD; smoke real publicado e APK assinado ainda não confirmados para este head. Não promover produção, não alterar operação ou afirmar físico. #732 rollback publicado CD53274155640 6/6; prova #963.
+E346 parcial: #733 publicado no Develop; smoke autenticado real e APK assinado ainda não confirmados para este head. Não promover produção, não alterar operação ou afirmar físico. #732 rollback publicado CD53274155640 6/6; prova #963.
+
+
+Publicação: frontend #733 squash ae65db62a94eaaf7131e80aa0a2985dd76757090, CI 53274934682/695/621 green (job de documentação reexecutado após a branch irmã), revisão Codex exata sem apontamentos, CD 53277422205 6/6 verde (Railway 164993555551). Sem alteração de produção. Infra #963 rollback já mesclado 0e4741f5.
