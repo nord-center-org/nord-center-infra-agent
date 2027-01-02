@@ -1,0 +1,12 @@
+✔ janelas da cidade são determinísticas, ficam nas fachadas e não consomem sorteio (90.786149ms)
+✔ presets variam luz e clima sem mexer na grade (2.276187ms)
+✔ fachadas baixas não recebem janela acima do teto; três climas liberam decoração instanciada (1.630266ms)
+✔ molduras chanfradas têm vidro menor e ambos os buffers são descartados (5.828309ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 271.44165

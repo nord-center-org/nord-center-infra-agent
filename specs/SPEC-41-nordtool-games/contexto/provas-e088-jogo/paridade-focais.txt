@@ -1,0 +1,27 @@
+✔ cidade em grade: prédios fora das ruas e carros nascendo na rua (1.977929ms)
+✔ acelera sozinho, ↓ freia e o prédio segura o carro (7.704491ms)
+✔ Fuga: a estrela sobe a cada 30 s com mais viaturas; parado com viatura colada é preso (43.885681ms)
+✔ Entrega: pega a encomenda passando por cima e entrega no destino (0.825214ms)
+✔ Derby: batida tira lataria e quem fica sem lataria sai (2.545042ms)
+✔ bots nos quatro modos, de 1 a 8: a partida acaba e pontua (1288.583407ms)
+✔ contato de oito carros não empurra ninguém através do prédio, cidade ou arena (53.567555ms)
+✔ bots completam objetivos solos sem mudar a meta ou o número de postos e entregas (311.051327ms)
+✔ HUD lê o alvo da vaga, velocidade, nitro e lataria sem alterar partida (1.692309ms)
+✔ HUD de corrida e fuga distingue posto concluído de perseguidores (0.403934ms)
+✔ carros exatamente coincidentes se separam sem fabricar impacto ou dano (0.509479ms)
+✔ rota visual contorna prédios pelo centro da rua e nunca altera simulação (20.196714ms)
+✔ rota direta na rua é curta; objetivo ausente ou carro fora não cria guia (0.318629ms)
+✔ entrada Caos preserva pulso discreto, limita eixos e permite freio + esterço (0.980913ms)
+✔ oito vagas nos quatro modos: eixos cardinais são equivalentes ao legado (148.693082ms)
+✔ oito vagas com diagonais simultâneas não atravessam prédio nem limite (750.071859ms)
+✔ quadro público de oito vagas em Fuga cabe no relay sem cortar eventos (429.233819ms)
+✔ slot Caos retoma RNG, carros, objetivos e continuidade em quatro modos (363.776412ms)
+✔ prova Caos: partidas completas de oito bots, retomadas e sem atravessar prédios (9216.061874ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12872.539769

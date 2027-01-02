@@ -1,0 +1,30 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+out=Path('/tmp/e089-proof2')
+cases=[('centro',1280,720,False),('porto',390,844,False),('noite',844,390,False),('fallback',390,844,True)]
+with sync_playwright() as p:
+ for city,w,h,off in cases:
+  args=['--no-sandbox','--single-process','--disable-dev-shm-usage']+(['--disable-webgl'] if off else ['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+  b=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=args)
+  try:
+   pg=b.new_page(viewport={'width':w,'height':h});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)))
+   pg.route('**/*',lambda r:r.continue_() if r.request.url.startswith(('http://127.0.0.1:5200','data:','blob:')) else r.abort())
+   pg.goto(f'http://127.0.0.1:5200/.qa-e089/?city={"porto" if off else city}',wait_until='domcontentloaded')
+   pg.wait_for_function('window.qa',timeout=90000)
+   assert pg.evaluate('qa.equal()')
+   modes=pg.evaluate('qa.visible()')
+   assert len(modes)==1 and modes[0]['mode']==('2d' if off else '3d'),modes
+   pg.screenshot(path=str(out/f'{city}.jpg'),type='jpeg',quality=85)
+   if city=='centro':
+    assert pg.evaluate('qa.hasExtension')
+    pg.evaluate('qa.lose()');pg.wait_for_timeout(300);assert pg.evaluate('qa.run(40)');assert pg.evaluate('qa.visible()[0].mode')=='2d'
+    pg.screenshot(path=str(out/'perda.jpg'),type='jpeg',quality=85)
+    pg.evaluate('qa.restore()')
+    pg.wait_for_function('qa.draw(); qa.visible()[0]?.mode==="3d"',timeout=10000)
+    assert pg.evaluate('qa.run(40)')
+    pg.screenshot(path=str(out/'restauro.jpg'),type='jpeg',quality=85)
+   if off:assert pg.evaluate('qa.run(40)')
+   assert not errs,errs
+   pg.evaluate('qa.destroy()');assert pg.locator('#motor canvas,#motor [data-caos-hud]').count()==0
+   print(city,'PASS estado idêntico ao núcleo, render',modes,'descarte',flush=True)
+  finally:b.close()

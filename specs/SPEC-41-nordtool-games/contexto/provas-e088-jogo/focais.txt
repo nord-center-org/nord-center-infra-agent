@@ -1,0 +1,21 @@
+✔ cidade em grade: prédios fora das ruas e carros nascendo na rua (2.93115ms)
+✔ acelera sozinho, ↓ freia e o prédio segura o carro (9.898735ms)
+✔ Fuga: a estrela sobe a cada 30 s com mais viaturas; parado com viatura colada é preso (36.116335ms)
+✔ Entrega: pega a encomenda passando por cima e entrega no destino (0.641643ms)
+✔ Derby: batida tira lataria e quem fica sem lataria sai (2.585892ms)
+✔ bots nos quatro modos, de 1 a 8: a partida acaba e pontua (1155.600067ms)
+✔ contato de oito carros não empurra ninguém através do prédio, cidade ou arena (40.892158ms)
+✔ bots completam objetivos solos sem mudar a meta ou o número de postos e entregas (301.911369ms)
+✔ HUD lê o alvo da vaga, velocidade, nitro e lataria sem alterar partida (1.123822ms)
+✔ HUD de corrida e fuga distingue posto concluído de perseguidores (0.253152ms)
+✔ carros exatamente coincidentes se separam sem fabricar impacto ou dano (0.182469ms)
+✔ rota visual contorna prédios pelo centro da rua e nunca altera simulação (14.159402ms)
+✔ rota direta na rua é curta; objetivo ausente ou carro fora não cria guia (0.278559ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1810.535628

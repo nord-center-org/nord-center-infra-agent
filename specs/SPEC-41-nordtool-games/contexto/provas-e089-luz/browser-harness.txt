@@ -1,0 +1,24 @@
+import "../src/react-app/index.css";
+import {criarMotorCaos} from "../src/react-app/components/games/jogos/caos/motorCaos";
+import {avatarPadrao} from "../src/react-app/utils/avatar";
+import {som} from "../src/react-app/components/games/audio/sintetizador";
+import type {VagaJogo} from "../src/react-app/components/games/comum/MolduraPartida";
+import {serializar} from "../src/react-app/utils/games/espelho";
+import {novaPartidaCaos,passoCaos,type CidadeCaos} from "../src/react-app/utils/games/caos";
+const cidade=(new URLSearchParams(location.search).get("city")||"centro") as CidadeCaos;
+const vagas:VagaJogo[]=Array.from({length:8},(_,i)=>({nome:"QA "+(i+1),bot:i?"medio":null,avatar:avatarPadrao(i+1)}));
+som.definirMudo(true);const noop=()=>{};
+const caixa=document.querySelector<HTMLDivElement>("#motor")!;
+const m=criarMotorCaos(caixa,vagas,"entregas",cidade,{morte:noop,vibrarLocal:noop,privado:noop});
+const original=Math.random;Math.random=()=>93/1e9;try{m.iniciarRodada()}finally{Math.random=original}
+const pure=novaPartidaCaos({modo:"entregas",cidade,semente:93,jogadores:vagas.map(v=>({bot:v.bot}))});
+let tick=0;
+function draw(){m.desenhar(1,.016,"jogando",null)}
+function run(n:number){for(let i=0;i<n;i++){const entrada=vagas.map((_,j)=>({direcao:j===0&&tick%50<12?"direita" as const:null,a:j===0&&tick%30<10,b:false}));m.passo(entrada);passoCaos(pure,entrada);tick++} draw();return equal()}
+function equal(){return JSON.stringify(m.quadro!(0))===JSON.stringify(serializar({...pure,eventos:[]}))}
+const canvas=caixa.querySelector<HTMLCanvasElement>('[data-caos-render="3d"]');
+const ext=canvas?.getContext("webgl2")?.getExtension("WEBGL_lose_context");
+const visible=()=>Array.from(caixa.querySelectorAll<HTMLCanvasElement>("[data-caos-render]")).filter(c=>c.style.display!=="none").map(c=>({mode:c.dataset.caosRender,w:c.width,h:c.height}));
+run(96);
+const api={run,draw,equal,visible,lose:()=>ext?.loseContext(),restore:()=>ext?.restoreContext(),destroy:()=>m.destruir(),hasExtension:!!ext};
+(window as unknown as {qa:unknown}).qa=api;

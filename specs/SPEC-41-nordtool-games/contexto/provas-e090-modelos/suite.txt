@@ -10,4 +10,17 @@ e090-rebase2-app-status: 0
 e090-rebase2-node-status: 0
 e090-rebase2-lint-status: 0
 
-CI e CD pendentes.
+Rebase #696 Android: seis blobs do jogo iguais.
+ℹ tests 2240
+ℹ suites 3
+ℹ pass 2240
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49536.865118
+e090-rebase3-app-status: 0
+e090-rebase3-node-status: 0
+e090-rebase3-lint-status: 0
+
+CI exact head 69adba9 53219968209: peso jogos job164807976337: | caos | 2 entradas | 681 | 234 | 1200/300 | ok |. Codex sem achados; CD53220630955 6/6 verde, Railway164811952933 sucesso.

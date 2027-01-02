@@ -114,7 +114,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E085 | Ranking, missões e Diário | backend, frontend | planejada | — | — | — | — |
 | E086 | Teste de primeira vez | frontend | planejada | — | — | — | — |
 | E087 | Fast and Furious — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e087-caos-base` | [nord-center-infra-agent#501](https://github.com/nord-center-org/nord-center-infra-agent/pull/501) | 2026-12-31 |
-| E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | em-andamento | Bento | `feature-spec-41-e088-caos-jogabilidade` | — | 2026-12-31 |
+| E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e088-caos-jogabilidade` | [nord-tool-frontend#695](https://github.com/nord-center-org/nord-tool-frontend/pull/695), [nord-center-infra-agent#909](https://github.com/nord-center-org/nord-center-infra-agent/pull/909) | 2027-01-01 |
 | E089 | Fast and Furious — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e089-caos-luz-clima` | — | 2026-12-31 |
 | E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e090-caos-modelagem` | — | 2026-12-31 |
 | E091 | Fast and Furious — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e091-caos-camera` | — | 2026-12-31 |
@@ -374,7 +374,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E345 | Revisão de marcas | infra | planejada | — | — | — | — |
 | E346 | Release seguro | frontend, infra | planejada | — | — | — | — |
 | E347 | Lançamento da demo | frontend | planejada | — | — | — | — |
-| E348 | Operação contínua | frontend | planejada | — | — | — | — |
+| E348 | Operação contínua | frontend | em-andamento | Bento | `feature-spec-41-e348-operacao` | — | 2027-01-01 |
 | E349 | Prova de necessidade e escolha (Godot) | Godot (novo), frontend | em-andamento | Bento | `feature-spec-41-e349-godot-condicional` | — | 2027-01-01 |
 | E350 | Protótipo no PC Lugia (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
 | E351 | Ponte com a sala (Godot) | Godot (novo), frontend | planejada | — | — | — | — |
