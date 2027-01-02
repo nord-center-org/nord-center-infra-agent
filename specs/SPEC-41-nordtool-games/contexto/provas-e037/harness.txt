@@ -1,0 +1,26 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import './src/react-app/index.css';
+import MolduraPartida, {type ResultadoPartida,type VagaJogo,type MotorJogo} from './src/react-app/components/games/comum/MolduraPartida';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import {criarMotorBombas} from './src/react-app/components/games/jogos/bombas/motorBombas';
+import {criarMotorKart} from './src/react-app/components/games/jogos/kart/motorKart';
+import {criarMotorCartas} from './src/react-app/components/games/jogos/cartas/motorCartas';
+const game=new URLSearchParams(location.search).get('game');
+const nomes=['Lívia','Helena','Bento','Tomás'];
+const vagas:VagaJogo[]=nomes.map((nome,i)=>({nome,bot:'medio',avatar:avatarDaVaga(i,null)}));
+const results:ResultadoPartida[]=[];
+Object.assign(window,{qaResults:results,qaStarts:0,qaMotorResults:[]});
+localStorage.setItem('@NordGames:arena:mudo','true');
+localStorage.setItem('nordtool:exibicao-avatar','2d');
+createRoot(document.getElementById('root')!).render(<MolduraPartida titulo={game!} modoRotulo="QA local" detalhe="Motor real, relógio acelerado" vagas={vagas}
+ vitoriasParaVencer={3} umaRodada bpm={0} telaLimpa contagemNoMotor={game==='kart'||game==='cartas'} controlesNaMesa={game==='cartas'}
+ botoes={{a:'A',b:'B'}} ajudaTeclado="" onSair={()=>{}} onFim={r=>{results.push(r); console.log('resultado',JSON.stringify(r))}}
+ criarMotor={(el,h)=>{
+   const m:MotorJogo=game==='kart'?criarMotorKart(el,vagas,'gp','verde',h):game==='cartas'?criarMotorCartas(el,vagas,'rapido','feltro',h,true):criarMotorBombas(el,vagas,'sobrevivencia','fabrica',h);
+   const p=m.passo.bind(m),inicio=m.iniciarRodada.bind(m);
+   m.iniciarRodada=()=>{(window as any).qaStarts++;inicio()};
+   m.passo=(e)=>{for(let i=0;i<80;i++){const fim=p(e);if(fim){(window as any).qaMotorResults.push(fim);return fim}}return null};
+   return m;
+ }}/>
+);

@@ -1,0 +1,18 @@
+bombas log resultado {"vencedor":0,"vitorias":[1,0,0,0],"rodadas":1,"retomadaDeSlot":false}
+bombas first {"rs":[{"vencedor":0,"vitorias":[1,0,0,0],"rodadas":1,"retomadaDeSlot":false}],"ms":[{"vencedor":0,"time":null,"definitiva":false}],"starts":1}
+bombas log resultado {"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"retomadaDeSlot":false}
+PASS bombas 1280 800 {"rs":[{"vencedor":0,"vitorias":[1,0,0,0],"rodadas":1,"retomadaDeSlot":false},{"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"retomadaDeSlot":false}],"ms":[{"vencedor":0,"time":null,"definitiva":false},{"vencedor":1,"time":null,"definitiva":false}],"starts":2} {"errors":[],"externals":[]}
+cartas log resultado {"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[0,80,0,0],"retomadaDeSlot":false}
+cartas first {"rs":[{"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[0,80,0,0],"retomadaDeSlot":false}],"ms":[{"vencedor":1,"pontos":[0,80,0,0],"classificacao":["Helena","Tomás","Lívia","Bento"]}],"starts":1}
+cartas log resultado {"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[0,52,0,0],"retomadaDeSlot":false}
+PASS cartas 390 844 {"rs":[{"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[0,80,0,0],"retomadaDeSlot":false},{"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[0,52,0,0],"retomadaDeSlot":false}],"ms":[{"vencedor":1,"pontos":[0,80,0,0],"classificacao":["Helena","Tomás","Lívia","Bento"]},{"vencedor":1,"pontos":[0,52,0,0],"classificacao":["Helena","Tomás","Lívia","Bento"]}],"starts":2} {"errors":[],"externals":[]}
+kart log resultado {"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[6,10,5,8],"retomadaDeSlot":false}
+kart first {"rs":[{"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[6,10,5,8],"retomadaDeSlot":false}],"ms":[{"vencedor":1,"pontos":[6,10,5,8]}],"starts":1}
+kart log resultado {"vencedor":2,"vitorias":[0,0,1,0],"rodadas":1,"pontos":[6,5,10,8],"retomadaDeSlot":false}
+PASS kart 800 360 {"rs":[{"vencedor":1,"vitorias":[0,1,0,0],"rodadas":1,"pontos":[6,10,5,8],"retomadaDeSlot":false},{"vencedor":2,"vitorias":[0,0,1,0],"rodadas":1,"pontos":[6,5,10,8],"retomadaDeSlot":false}],"ms":[{"vencedor":1,"pontos":[6,10,5,8]},{"vencedor":2,"pontos":[6,5,10,8]}],"starts":2} {"errors":[],"externals":[]}
+ℹ tests 2317
+ℹ pass 2317
+ℹ fail 0
+09a5be7460158ffb91e7bd1150e25be849134b87b5d808e5d016b01adca9675b  /tmp/e037-browser/bombas-fim.webp
+27310771066b9cdcd9e7849cda7ea68ce43520cef52314efe4bb3f2e601d8850  /tmp/e037-browser/cartas-fim.webp
+b8c6377c7434f7a16dff7d6ac4733f38d77e26885a4ba21e3dbb7c4b35b647a3  /tmp/e037-browser/kart-fim.webp
