@@ -1,0 +1,24 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+ const page=await br.newPage({viewport:{width:844,height:650},hasTouch:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+ await page.route('**/*',async route=>{const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();let f='/tmp/davi-input-build'+(u.pathname==='/'?'/index.html':u.pathname);if(!fs.existsSync(f))f='/tmp/nordgames/input-ux/public'+u.pathname;return fs.existsSync(f)&&fs.statSync(f).isFile()?route.fulfill({path:f}):route.abort()});
+ await page.goto('http://qa.invalid/');await page.locator('#davi').waitFor();
+ const check=(v,m)=>{if(!v)throw Error(m)},entrada=async()=>JSON.parse(await page.locator('#entrada').textContent());
+ await page.locator('#menu').focus();await page.evaluate(()=>window.pad.conectar(true));await page.waitForTimeout(180);
+ const press=async(a,x=0,y=0,rx=0)=>{await page.evaluate(([a,x,y,rx])=>window.pad.ler(a,x,y,rx),[a,x,y,rx]);await page.waitForTimeout(180);};
+ const release=async()=>{await page.evaluate(()=>window.pad.ler(null));await page.waitForTimeout(150);};
+ await press(0);await release();check(await page.locator('#n').textContent()==='1','menu confirmation');
+ await page.locator('#davi').focus();await page.waitForTimeout(140);await press(null,1,0);check((await entrada()).dir>.9,'left stick move');await release();check((await entrada()).dir===0,'release');
+ await press(null,0,0,1);check((await entrada()).dir===0,'right ignored');await release();
+ await press(0);check((await entrada()).pular,'A jump');await release();
+ await press(1);await release();check((await entrada()).interagir===1,'B interact once');check(await page.locator('#n').textContent()==='1','no global action');
+ await press(9);await release();check(await page.evaluate(()=>document.activeElement.id)!=='davi','Start relinquishes focus');
+ await page.locator('#menu').focus();await press(0);await release();check(await page.locator('#n').textContent()==='2','menu recovers');
+ const zone=await page.locator('.ng-touch-dpad[data-dinamico]').boundingBox(),s=await page.context().newCDPSession(page);let x=40,y=zone.y+zone.height*.45;
+ await s.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{id:1,x,y}]});await page.waitForTimeout(140);check(await page.locator('[data-arrastando]').count()===1,'first touch');
+ await s.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{id:1,x:x+90,y}]});await page.waitForTimeout(140);check((await entrada()).dir>.9,'touch same stick');
+ await s.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await page.waitForTimeout(140);check((await entrada()).dir===0,'touch neutral');
+ await page.locator('#real').click();await page.locator('canvas[aria-label*="Puleiro"]').waitFor();await page.locator('canvas[aria-label*="Puleiro"]').focus();await page.waitForTimeout(400);await press(1);await release();await press(null,1,0);await release();
+ check(!errs.length,JSON.stringify(errs));await page.screenshot({path:'/tmp/davi-input.png'});console.log('PASS: Davi shared hook A/B/Start, no duplicate global action, axes left/right, first touch, real Parkour canvas, zero pageerror');
+}finally{await br.close()}

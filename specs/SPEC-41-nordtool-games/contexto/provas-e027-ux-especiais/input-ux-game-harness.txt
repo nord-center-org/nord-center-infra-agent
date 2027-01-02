@@ -1,0 +1,11 @@
+import React from 'react';import {createRoot} from 'react-dom/client';import {BrowserRouter} from 'react-router';
+import '@/react-app/index.css';
+import VazaBlefe from '@/react-app/components/games/jogos/truco/VazaBlefe';
+import {avatarDaVaga} from '@/react-app/components/games/central/sprites';
+import NavegacaoEntradaGlobal from '@/react-app/components/NavegacaoEntradaGlobal';
+let conectado=false,axes=[0,0,0,0],buttons=Array.from({length:17},()=>({pressed:false,value:0,touched:false}));
+Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>conectado?[{index:0,id:'QA HID',mapping:'standard',connected:true,axes,buttons,timestamp:performance.now()}]:[]});
+(window as any).pad={conectar(v:boolean){conectado=v;window.dispatchEvent(new Event(v?'gamepadconnected':'gamepaddisconnected'));},ler(a:number|null,x=0,y=0,rx=0){buttons=buttons.map((b,i)=>({...b,pressed:i===a,value:i===a?1:0}));axes=[x,y,rx,0];}};
+const vagas=[{nome:"QA0",bot:null,avatar:avatarDaVaga(0,null)},{nome:"QA1",bot:"medio" as const,avatar:avatarDaVaga(1,null)}];
+localStorage.setItem("nordtool:exibicao-avatar","2d");
+createRoot(document.getElementById("root")!).render(<BrowserRouter><NavegacaoEntradaGlobal/><VazaBlefe vagas={vagas} modo="paulista" vitoriasParaVencer={1} telaLimpa onSair={()=>{}}/></BrowserRouter>);

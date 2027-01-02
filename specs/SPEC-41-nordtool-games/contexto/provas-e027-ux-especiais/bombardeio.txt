@@ -1,0 +1,2 @@
+keyboard and first touch P1 {"inicial":1,"teclado":1.4200000000000004,"tocado":0.7599999999999998}
+PASS: seis vagas no motor Bombardeio (4 HID virtuais, 2 pacotes celulares simulados), 6 donos distintos, sem erros {"ids":[0,1,2,3,4,5],"n":49}

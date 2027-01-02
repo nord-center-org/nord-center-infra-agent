@@ -1,0 +1,2 @@
+PASS {"viewport":{"width":390,"height":844},"zone":{"x":0,"y":0,"width":195,"height":844},"errs":[]}
+PASS {"viewport":{"width":844,"height":390},"zone":{"x":0,"y":0,"width":422,"height":390},"errs":[]}
