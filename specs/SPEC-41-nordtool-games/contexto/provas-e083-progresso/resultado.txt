@@ -1,0 +1,17 @@
+Frontend #760 head c496e35fe39095b86fe2c8b4679777465dcfb967 árvore fa1821b8dab0ef429862e7750691aed4adea0d53 (APK-only rebase). Backend #319 head 938f750f0c7438e2384ee89d4bc3c83da7f8fb22.
+PASS XP da conta volta após fechar/reabrir e reload; falha/retry e segunda conta isolada {"leituras":["host","host","host","b","b"],"posts":0,"errs":[],"external":[]}
+ℹ tests 2355
+ℹ pass 2355
+ℹ fail 0
+ℹ skipped 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  48.135 s
+[INFO] Finished at: 2027-01-02T11:32:01-03:00
+[INFO] ------------------------------------------------------------------------
+✖ 10 problems (0 errors, 10 warnings)
+✓ built in 8.81s
+
+Revalidação do head d883a9f1e3efab7d2a71c0b9b5eaa3b6c9b9119c sobre #759, árvore d66742c2b4a2a843feecb676c80168ca1839fb1a: 2355/2355, build e lint 0 erros, 10 avisos; PASS mesma conta 3 GET e segunda conta 2 GET, 0 POST/erros/externos. Backend CD 53311683703 7/7; frontend CD 53313500031 6/6. Nenhum dado ou segredo real.

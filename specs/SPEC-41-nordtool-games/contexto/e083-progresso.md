@@ -1,0 +1,21 @@
+# E083 — Progresso global (preparação verificada)
+
+Reserva #498 integrada. BE 051440369223e0461b743aea6e04f3534067dd81 (test-spec-41-e083-progresso-back-prep, base e19288d); FE 319097afce7cd97602a9182404a35aa31776de06 (test-spec-41-e083-progresso-front-prep, sobre E082 654c229). Nenhum merge de código em Develop.
+
+## Decisão e entrega
+Pela recomendação da equipe autorizada pelo Nicolas em 18/12 10:57, XP informativo derivado dos registros existentes: 10 por partida, 25 por vitória e 20 por conquista distinta já ganha, 100 XP por nível (inicia no nível 1). Não moeda, prêmio, vantagem competitiva nem antifraude novo; estágio E085 trata validação de resultados. GET /games/progresso autorizado GAMES leitura, id da sessão autenticada (sem parâmetro de usuário), transação somente leitura sobre totais globais e conquistas persistidas. Saturação no inteiro seguro de JavaScript; nenhuma nova tabela/migração ou gravação.
+Perfil consulta resultado do servidor com abort/no-store, valida envelope, mostra XP/nível/balanço de partidas e vitórias, conquistas ganhas/não ganhas. Em falha não inventa zeros e oferece retry. Sem cálculo local.
+
+## Provas
+- Backend focal 16/16, duas instâncias, titular distinto, nenhuma gravação, limite e dado inconsistente. Maven verify 1422/1422, CQRS/JAR/JaCoCo verdes; PMD 227 avisos informativos, SpotBugs zero; Gitleaks zero.
+- PostgreSQL descartável totalmente local/isolado, porta 55483, marcador exclusivo, duas contas fictícias e 4 partidas em 3 jogos + 1 conquista. Usando GameRepositoryImpl, SqlQueries e GameServiceImpl reais: conta 701 XP100/nível2; 802 XP10/nível1; registros permanecem 4/1. Reinício completo do cluster QA e nova conexão/instância repetiram mesmas assertivas (2/2); cluster parado ao concluir. Fixture/teste de QA preservados separados, sem acesso ao banco NordTool, sem DDL real.
+- FE Chromium simulado desktop1280/mobile390: reabrir página/diálogo recupera XP240 conta QA7; trocar para QA8 com resposta anterior atrasada e HTTP503 mostra falha sem dado velho, retry recupera XP45; somente GET, sem overflow/pageerror. 2/2, 2/2 focais, 1746/1746 regressão, lint 0 erros/10 avisos, build/orçamento/Gitleaks zero. Revisão independente sem P1/P2.
+
+## Aceite restante
+Integrar backend primeiro, depois frontend E082/E083 com fila anterior resolvida, testar endpoint real autenticado após fechar/reabrir app e confirmar números/estado em dispositivos reais. Não confundir QA isolado com Deploy. Não fazer migração ou atribuir vantagem de XP antes das regras E085. Só concluir com PRs aceitos e prova em Develop.
+## Retomada 02/01 — base atual e UI independente
+
+Backend rebase sobre #318 (c9bf809ceb3ab4e2572c8e8f7d242ab690a1c232), árvore a8814e96f5d496b0aeb3217fca5c7faa4474818d: 70/70 testes GameServiceImpl e GameSalaServiceImpl Java21/Maven offline; sem alterar regras/economia. Frontend E083 sobre candidato E043: exibe progresso no Início sem depender da implementação E082. Componente com chave da conta, abort, no-store e validação. Build real e Chromium com REST fixture: 240 XP/nível 3, três consultas mesma conta (fechar/reabrir/reload), segunda conta 503 sem dados antigos, retry 55 XP, sem POST de telemetria, erros JS ou conexões externas. Desktop e mobile simulados. Rascunho até CI, revisão, CD backend antes frontend e prova de aceite. Não encerrar etapa só por fixture. Sem DDL, segredos, custos ou produção.
+
+## Publicação e revalidação — 02/01
+Backend #319 integrado em fb5d387611929aac5ac4517073f17545eba5f8bc, CD 53311683703 7/7. Frontend #760 integrado em 4160b7edc1e7d6f66bae63a23b06707678910dfd, árvore d66742c2b4a2a843feecb676c80168ca1839fb1a, CD 53313500031 6/6. Rebase disjunto sobre #759, seis blobs da funcionalidade idênticos. Revalidação build, lint 0 erros/10 avisos, 2355/2355 UTC; app real em Chromium e API isolada, mesma conta com 240 XP após fechar/reabrir/reload (três GET), segunda conta 503 sem resultado anterior e retry 55 XP (dois GET), zero POST telemetria/erros JS/conexões externas. As capturas e o runner anteriores permanecem referência. Não equivale a autenticação em Develop/dispositivo físico. Etapa permanece em andamento até evidência de persistência em sessão real, sem gravar por conta do usuário.
