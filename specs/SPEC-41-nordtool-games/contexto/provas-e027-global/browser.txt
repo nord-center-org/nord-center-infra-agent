@@ -1,1 +1,1 @@
-PASS: D-pad, left stick, right ignored, A, B modal, text intact, touch/mouse/hot-swap, own game ignored, disconnect, zero pageerror
+PASS: D-pad, left stick, right ignored, A, B modal/legacy panel, text intact, touch/mouse/hot-swap, own game ignored, disconnect, zero pageerror

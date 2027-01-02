@@ -642,6 +642,8 @@ Desinstalador com busca de resíduos revisável e em lote.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #707, mesclado (squash `a634513`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Desinstalador lista os programas com busca e ordem e abre o desinstalador de cada um marcado, um por vez; cancelar a confirmação do Windows para a fila. Ficam a parte 2 (busca de resíduos) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #709, mesclado (squash `e373054`) com CI, o exe de teste e o Codex verdes. Depois da fila, o NordTool procura pelo nome do programa as pastas que sobraram em AppData, AppData\Local\Programs, Arquivos de Programas e ProgramData (na raiz ou dentro da pasta do fabricante), mostra cada uma para revisar e manda para a Lixeira só as da conta que a pessoa deixar marcadas; nomes genéricos nunca viram resto. Ficam para depois: as pastas que pedem administrador (Arquivos de Programas e ProgramData, pelo auxiliar da E008), as chaves que sobram no registro e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E031 — Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer
@@ -653,6 +655,9 @@ Inicialização: atrasar em vez de só desativar, com descrição simples e desf
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC dele, como manda o critério de pronto ao fim de cada fase: desligar um item da conta pelo NordTool, conferir no Gerenciador de Tarefas que aparece desligado, sair e entrar no Windows, e religar. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `inicializacao` (`sistema.ler` e `sistema.alterar`) lista o que abre com o Windows (chaves Run da conta e da máquina e pastas Inicializar), com o comando e uma frase simples do que cada item faz, e liga ou desliga os itens da conta do mesmo jeito que o Gerenciador de Tarefas (o valor em StartupApproved), sem apagar o comando nem o atalho; religar é o desfazer, e cada mudança entra no registro da ponte. Parte 2: os itens de todos os usuários, pelo auxiliar de administrador (E008). Parte 3: atrasar em vez de desligar (o NordTool abre o item alguns minutos depois de entrar no Windows). Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 

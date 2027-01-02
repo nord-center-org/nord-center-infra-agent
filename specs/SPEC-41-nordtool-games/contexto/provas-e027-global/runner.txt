@@ -16,9 +16,12 @@ try{
  await page.touchscreen.tap(25,25);await page.waitForTimeout(100);if(await modo()!=='touch')throw Error('touch');
  await page.mouse.move(300,300);await page.mouse.click(300,300);if(await modo()!=='desktop')throw Error('desktop');
  await page.locator('#menu1').focus();await press(null,1);if(await modo()!=='gamepad'||await foco()!=='menu2')throw Error('left stick');
+ await page.locator('#menu3').click();await page.locator('#painel1').focus();await page.waitForTimeout(100);
+ await press(0);if(!await page.locator('#painel2').count())throw Error('panel action');
+ await press(1);if(await page.locator('#painel2').count())throw Error('panel back');
  await page.locator('#menu4').click();await page.locator('#arena').focus();const before=await page.locator('#contador').textContent();await press(0);
  if(await page.locator('#contador').textContent()!==before)throw Error('dual dispatch arena');
  await page.evaluate(()=>window.pad.conectar(false));await page.waitForTimeout(150);if(await modo()==='gamepad')throw Error('disconnect');
- if(errs.length)throw Error(errs.join(';'));console.log('PASS: D-pad, left stick, right ignored, A, B modal, text intact, touch/mouse/hot-swap, own game ignored, disconnect, zero pageerror');
+ if(errs.length)throw Error(errs.join(';'));console.log('PASS: D-pad, left stick, right ignored, A, B modal/legacy panel, text intact, touch/mouse/hot-swap, own game ignored, disconnect, zero pageerror');
  await page.screenshot({path:'/tmp/global-nav.png'});
 }finally{await br.close()}

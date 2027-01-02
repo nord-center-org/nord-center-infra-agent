@@ -53,7 +53,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E028 | Pular para uma pasta recente nas janelas Abrir e Salvar (opcional) | frontend | planejada | — | — | — | — |
 | E029 | Limpeza de cache e temporários com prévia item a item e registro | frontend | em-andamento | zzNICK | `feature-spec-40-e029-limpeza` | — | 2027-01-02 |
 | E030 | Desinstalador com busca de resíduos revisável e em lote | frontend | em-andamento | zzNICK | `feature-spec-40-e030-desinstalador` | — | 2027-01-02 |
-| E031 | Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | frontend | planejada | — | — | — | — |
+| E031 | Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer | frontend | em-andamento | zzNICK | `feature-spec-40-e031-inicializacao` | — | 2027-01-02 |
 | E032 | Atualizador de programas sobre o WinGet, com prévia | frontend | planejada | — | — | — | — |
 | E033 | Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauração e desfazer | frontend | planejada | — | — | — | — |
 | E034 | Saúde do PC em uma tela: disco, inicialização, atualizações e Defender | frontend | em-andamento | zzNICK | `feature-spec-40-e034-saude-pc` | — | 2027-01-01 |

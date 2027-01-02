@@ -1,0 +1,2 @@
+{"viewport":{"width":390,"height":844},"arena":{"x":0,"y":0,"width":390,"height":844},"zone":{"x":0,"y":0,"width":195,"height":844},"canvas":2,"errs":[]}
+{"viewport":{"width":844,"height":390},"arena":{"x":0,"y":0,"width":844,"height":390},"zone":{"x":0,"y":0,"width":422,"height":390},"canvas":2,"errs":[]}
