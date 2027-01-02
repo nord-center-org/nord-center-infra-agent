@@ -1,0 +1,1 @@
+PASS {"cards":31,"initialCovers":4,"target":"nativo-torres","src":"/games-player/capas/torres.jpg?v=0d34f4d418116052fbbe6019c5d9c3e3d6346409787ee30a112c581f1435248d","errs":[],"external":[]}
