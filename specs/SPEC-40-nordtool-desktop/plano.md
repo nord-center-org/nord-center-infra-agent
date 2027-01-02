@@ -642,6 +642,8 @@ Desinstalador com busca de resíduos revisável e em lote.
 
 **Entrega da parte 1 (01/01, zzNICK):** frontend #707, mesclado (squash `a634513`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Desinstalador lista os programas com busca e ordem e abre o desinstalador de cada um marcado, um por vez; cancelar a confirmação do Windows para a fila. Ficam a parte 2 (busca de resíduos) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (01/01, zzNICK):** frontend #709, mesclado (squash `e373054`) com CI, o exe de teste e o Codex verdes. Depois da fila, o NordTool procura pelo nome do programa as pastas que sobraram em AppData, AppData\Local\Programs, Arquivos de Programas e ProgramData (na raiz ou dentro da pasta do fabricante), mostra cada uma para revisar e manda para a Lixeira só as da conta que a pessoa deixar marcadas; nomes genéricos nunca viram resto. Ficam para depois: as pastas que pedem administrador (Arquivos de Programas e ProgramData, pelo auxiliar da E008), as chaves que sobram no registro e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E031 — Inicialização: atrasar em vez de só desativar, com descrição simples e desfazer
