@@ -1196,6 +1196,9 @@ Botões do mouse por programa, com camadas e macros.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 Nicolas confere no PC: num mouse com botões laterais, fazer o lateral de trás mandar Ctrl+C no Excel e o do meio não fazer nada em todos os programas, salvar ligado e ver as trocas valendo só onde devem; depois desligar e ver os botões como antes. **Confirmado:** pendente
+
+**Plano da entrega (02/01, zzNICK):** pela resposta do Nicolas de 02/01 ("Pode fazer"). Parte 1: no Exe, o módulo novo `botoes` (`entrada` e `processos`) guarda até 40 regras em `botoes-mouse.json`: por programa (o nome do arquivo .exe) ou para todos, o botão lateral de trás, o da frente ou o do meio manda um atalho de teclado ou não faz nada, como o X-Mouse Button Control. Um gancho de mouse do Windows fica ligado só enquanto a pessoa deixa a função ligada e há regras, e olha só esses três botões, nunca o movimento nem o teclado. A regra do programa da frente ganha da regra de todos. Tela em Ferramentas > Botões do mouse. Parte 1a traz o Exe e a 1b a tela, para caber no limite de 500 linhas. Camadas (segurar um botão muda a função dos outros) e ligar um botão a uma macro da E062 ficam para uma parte 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
