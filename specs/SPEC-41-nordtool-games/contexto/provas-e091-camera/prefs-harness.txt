@@ -1,0 +1,10 @@
+import {createRoot} from "react-dom/client";
+import {useState,useEffect} from "react";
+import {AuthContext,type AuthContexto} from "../src/react-app/hooks/useAuth";
+import {useAcessibilidadeMotor} from "../src/react-app/components/games/comum/useAcessibilidadeMotor";
+import {salvarPreferencias,preferenciasPadrao} from "../src/react-app/utils/games/preferenciasGames";
+const api={} as {switchAccount?:(id:number)=>void;get?:()=>{movimento:boolean;flash:boolean};set?: (id:number,m:boolean,f:boolean)=>void};
+function Probe(){const get=useAcessibilidadeMotor();useEffect(()=>{api.get=get;},[get]);return <span>Preferências QA</span>}
+function Root(){const [id,setId]=useState(101);useEffect(()=>{api.switchAccount=setId;api.set=(i,m,f)=>salvarPreferencias(i,{...preferenciasPadrao(false),menosMovimento:m,menosFlash:f});},[]);return <AuthContext.Provider value={{usuario:{id}} as AuthContexto}><Probe/></AuthContext.Provider>}
+createRoot(document.getElementById("root")!).render(<Root/>);
+(window as unknown as {qa:unknown}).qa=api;

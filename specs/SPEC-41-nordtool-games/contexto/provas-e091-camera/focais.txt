@@ -1,0 +1,29 @@
+✔ segmento contra prédio recolhe câmera antes da parede ou escolhe vista elevada (2.387231ms)
+✔ câmera segue posição interpolada sem atraso, FOV por velocidade e movimento reduzido (3.301205ms)
+✔ câmera não atravessa prédios nos trajetos reais de quatro modos (1476.51773ms)
+✔ mesa inteira cabe em retrato, paisagem e desktop sem fog ocultar a cidade (1.875238ms)
+✔ transição parede-vista elevada é contínua entrando e saindo (2.722783ms)
+✔ slot e espelho diferenciam sementes com a mesma quantidade de prédios (1.271339ms)
+✔ mesa conserva precisão de profundidade entre chão e asfalto visíveis (0.25163ms)
+✔ carrocerias originais têm perfis diferentes, normais finitas e dimensões controladas (5.316838ms)
+✔ rodas, carroceria e luzes compartilham malhas e encaixam na carroceria (14.588382ms)
+✔ fachadas chanfradas e terraços instanciados preservam a pegada, sem mexer na cidade (6.639193ms)
+✔ todas as janelas têm suporte na face plana, mesmo com chanfros (20.451213ms)
+✔ piloto no assento fixo respeita seção da cabine, revestimento é determinístico (2.45488ms)
+✔ asfalto mantém escala de microgrão em ruas de comprimentos diferentes (1.452206ms)
+✔ 64 cruzamentos têm UV mundial idêntico para as ruas sobrepostas (2.745858ms)
+✔ rodas animam em sentidos opostos, somente dianteiras esterçam e a suspensão não desloca pneus (5.102143ms)
+✔ padrão segue o pedido do sistema e valor estranho volta ao padrão (1.190581ms)
+✔ perfil salvo por conta (0.283607ms)
+✔ aviso de mudança vai só para quem acompanha a mesma conta (0.239973ms)
+✔ cores seguras e símbolo por vaga (0.129961ms)
+✔ menos flash e no máximo 3 clarões por segundo (0.181227ms)
+✔ foco em grade sem dar a volta (0.134568ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1675.759043

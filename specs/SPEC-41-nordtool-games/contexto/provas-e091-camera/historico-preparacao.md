@@ -1,0 +1,17 @@
+# E091 - Caos: movimento, animação e câmera, preparação
+
+Reserva infra #506, squash cec61882f5f54b3b9fbc6407653f622a5ac237a3. Stack FE E090 26ba74e29128881dcd2a59f66d2ed26d381e855c; depende dessa integração e das anteriores. Não muda hitboxes, RNG/simulação, código de sala, saves ou autoridade.
+
+## Entrega
+
+- Câmera segue a posição interpolada do jogador sem atraso; giro pela menor diferença angular, FOV 55–63 proporcional à velocidade real; modo reduzido não tem tremor ou abertura dinâmica. Caixa de oclusão com margem; distância XZ conservadora calculada em 24 intervalos, desconto de meia amostra para incluir quinas, antecipação de 6m e vista alta com alcance radial seguro. Olhar modulado continuamente pela folga de 1,5m; tremor usa raio real sem repetir elevação. Mesa enquadra 8 cantos do volume em telas variadas e ajusta fog/plano distante.
+- Rodas originais com aro, raios/hub e pneus compartilhados; quatro instâncias por material/carro, giro por velocidade real incluindo ré, esterço dianteiro em curvas, peso/inércia pela velocidade e direção, suspensão do corpo sem deslocar centros das rodas. Piloto e sirene ligados à mesma pose local. Pausa congela giro; movimento reduzido suprime a meta de inclinação/arfagem. Reset visual do slot/rodada/espelho, descarte de instâncias e esfera conservadora para culling, sem alterar estado gravado.
+- Restauração compara geometria de prédios e praças (não apenas contagem); reconstrução recompõe cidade, reinicia câmera e animação, limpa fumaça, marcas e outras instâncias. Arena reaproveita material/geometria. Nenhum asset de terceiros adicionado.
+- Em perseguição, radar preserva leitura de ameaças fora do enquadramento. E092 tratará fumaça sólida excessiva no impacto e P3 preexistente de emissão de drift em pausa.
+
+## Validação
+
+- Testes focais câmera/modelos 14/14, incluindo 96 trajetórias de quatro modos e oito sementes, linha de visão e projeção retrato, max de posição <1,6m e ângulo <10° por tick. Correções da revisão: quina Centro Fuga seed95 tick722 5,124→0,209m; Centro Entregas seed93 tick192 orientação 13,9→3,903°. Revisor independente final 72 trajetórias, 85.545 ticks (inclui holdout 131–134), máximo 1,3293m/8,033°, nenhum raio bloqueado, nenhum P1/P2. Rodas com direção/reverso, pausa, centros e recursos verificados.
+- Slot real: Chromium com motor, seed93→139 com 69 prédios em ambas, vistas diferentes; restaurou seed93 e captura com SHA idêntico, zero pageerror (não é teste no aparelho físico).
+- Browser final 9/9 no motor real: Fuga seed93, seis combinações Centro/Porto/Noite perfil alto 960×540 e baixo 390×844, ticks135/270 com curva, close-up parado, mesa bot-only 2 desktop e 8 retrato, sem pageerror e placares consistentes; frames distintos. SHA256 curva EAB7C931A970117DAF62D23FD67EEFAB3B4DA9FD9502C8B79854C785EBB2CE0F; close-up B1D95880B413C6BA5E727732EBDE861B0FE78517793D8F3C33C5164D0B9F85BE; slot restaurado 3717CA28F159C83F01FA493FD91958DE14143A8BF67594DB863296215D9A582A. Câmera visível, partículas antigas excessivas no impacto serão melhoradas em E092. FPS de aparelho real ainda não aferido.
+- Candidato FE preservado em test-spec-41-e091-caos-camera-prep head 0a06ce5bb4e5a0d6a2beddbb0bdff0e8b7117476. Gate integral 1767/1767, lint 0 erros/10 avisos, build + orçamento Caos 654/233 KiB verdes, Gitleaks 0, diff 378 linhas. Verificação TypeScript final inclui apenas a anotação da união de geometrias. Não marcar concluída: fila FE #496, dependências E088–E090 e teste físico/aceite em Develop.
