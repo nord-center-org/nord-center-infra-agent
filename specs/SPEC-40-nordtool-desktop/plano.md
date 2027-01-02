@@ -1183,6 +1183,8 @@ Remapear o teclado com backup e desfazer.
 
 **Plano da entrega (02/01, zzNICK):** pela resposta do Nicolas de 02/01 ("Pode fazer"). Parte 1: no Exe, o módulo novo `teclado` (`sistema.alterar` e `admin`) lê o "Scancode Map" do Windows (o mesmo mecanismo do SharpKeys) e grava as trocas pelo auxiliar de administrador da E008, que ganha a ação fechada `mapa-teclado`. Só teclas de uma lista fechada entram (Esc, Caps Lock, Ctrl, Shift, Alt, Windows, Menu, Insert, Delete, Backspace, Scroll Lock, Num Lock, Print Screen, Home, End, Page Up, Page Down e F1 a F12), até 20 trocas, e cada uma pode virar outra da lista ou ser desligada; letras e números ficam de fora. Antes de cada troca, o mapa de antes fica em `teclado-anterior.json`, e Desfazer volta para ele; Voltar ao normal apaga o valor. Vale depois de reiniciar o Windows, e um mapa feito por outro programa é mostrado como não reconhecido, sem ser sobrescrito. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (02/01, zzNICK):** frontend #738, mesclado (squash `aabaacc`) com CI, o exe de teste e o Codex verdes. Ferramentas > Remapear o teclado troca ou desliga teclas da lista fechada pelo auxiliar de administrador, com Desfazer e Voltar ao normal. Fica o passo 2, a rodada no PC do Nicolas, pendente. Uma parte 2 pode trazer perfis de teclado, se o Nicolas quiser.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E065 — Botões do mouse por programa, com camadas e macros
