@@ -1141,8 +1141,11 @@ Gravador de macros de mouse e teclado, com edição e repetição.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 Nicolas confere no PC: gravar uma macro com cliques e um atalho em outro programa, parar no Ctrl+Alt+M, conferir que letras digitadas não entraram, repetir e parar mexendo no mouse. **Confirmado:** pendente
 
 **Ajuste (31/12, zzNICK):** pela P10, o gravador junta as funções dos programas de automação do inventário (TinyTask, Macro Recorder e afins): gravar, editar a macro e os pontos de clique, repetir e reconhecer uma imagem na tela para decidir a ação; os robôs da pasta são arquivos desse formato. É o mesmo programa do auto click da E114, adaptado ao Windows.
+
+**Plano da entrega (02/01, zzNICK):** pela resposta do Nicolas de 02/01 ("Pode fazer", gravando só quando ele mandar e sem guardar senhas digitadas). Parte 1a: no Exe, o módulo novo `macros` (`entrada`, `atalho` e `arq.escrever`) grava com ganchos de teclado e mouse do Windows só entre o Gravar e o Ctrl+Alt+M (ou Cancelar, ou 10 minutos). Entram cliques e teclas com Ctrl, Alt ou Win e as teclas especiais (Enter, Tab, Esc, setas, F1 a F24…); letras e números soltos nunca entram, então nenhuma senha digitada fica no arquivo, e texto pronto entra à mão como passo Digitar. Cliques nas janelas do próprio NordTool e eventos simulados por outro programa ficam de fora. As macros ficam em `macros.json` nas configurações; repetir vai de 1 a 1000 vezes, de 0,25x a 4x, e para no canto de cima à esquerda ou se a pessoa mexer no mouse. Parte 1b: a tela Ferramentas > Macros, com gravar, salvar, editar as esperas, tirar passos, acrescentar Digitar e repetir. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
