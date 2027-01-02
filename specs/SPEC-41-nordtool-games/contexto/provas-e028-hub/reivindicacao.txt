@@ -1,0 +1,1 @@
+PASS UI VinculosLocais: A retido ao conectar não reivindica; escolha vaga1→índice1, vaga2→índice0; nenhuma troca silenciosa [{"token":"controle-2","index":0,"id":"QA Igual","pendente":false},{"token":"controle-1","index":1,"id":"QA Igual","pendente":false}]

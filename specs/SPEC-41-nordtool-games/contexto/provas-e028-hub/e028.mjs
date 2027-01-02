@@ -1,0 +1,42 @@
+import {chromium} from "playwright-core";
+import c from "@sparticuz/chromium";
+import assert from "node:assert/strict";
+import {mkdirSync} from "node:fs";
+mkdirSync("/tmp/e028-proof",{recursive:true});
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,"--no-sandbox","--disable-dev-shm-usage","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"],headless:true});
+try{
+ const ctx=await br.newContext({viewport:{width:1280,height:800}}),p=await ctx.newPage(),errs=[],external=[];
+ p.on("pageerror",e=>errs.push(e.message));p.on("request",r=>{if(!/^(http:\/\/127\.0\.0\.1:4195|data:|blob:)/.test(r.url()))external.push(r.url())});
+ await p.goto("http://127.0.0.1:4195/qa-e028.html");
+ await p.getByRole("tab",{name:"Controles"}).click({timeout:60000});
+ await p.getByRole("radio",{name:"Linear",exact:true}).waitFor();
+ const results=await p.evaluate(()=>{
+  const q=window.qa;const A=(index,axes=[0,0,0,0],press=[])=>({index,id:"QA Azul",axes,press}),B=(index,axes=[0,0,0,0],press=[])=>({index,id:"QA Vermelho",axes,press});
+  q.read();q.set([A(0,[.7,0,1,1]),B(1,[0,-.7,-1,1])]);const initial=q.read();
+  q.disconnect(0);q.disconnect(1);q.set([B(0,[0,-.7,0,0],[9]),A(1,[.7,0,0,0],[9])]);const held=q.read();
+  q.set([B(0),A(1)]);q.read();q.set([B(0,[0,-.7,0,0]),A(1,[.7,0,0,0])]);const swap=q.read();
+  q.set([B(0),A(1)]);q.read();q.set([B(0),A(1,[0,0,0,0],[9])]);const start=q.read();
+  const lease=q.lease(1);q.disconnect(1);q.set([B(0),A(1,[0,0,0,0],[9])]);const sameIndex=q.read(),afterLease=q.lease(1);
+  q.set([B(0),A(1)]);q.read();q.set([B(0),A(1,[0,0,0,0],[9])]);const startAgain=q.read();
+  q.set([B(0),{...A(1,[.7,0,0,0],[9]),mapping:""}]);const layoutHeld=q.read();q.set([B(0),{...A(1),mapping:""}]);q.read();q.set([B(0),{...A(1,[.7,0,0,0]),mapping:""}]);const layoutReady=q.read();
+  const vib=q.vibrar(q.tokenB);q.disconnect(0);const noVib=q.vibrar(q.tokenB);
+  q.set([A(1,[0,0,1,-1]),B(0)]);q.read();const rightOnly=q.curva(1);q.set([A(1,[.5,0,1,-1]),B(0)]);
+  return {initial,held,swap,start,sameIndex,startAgain,lease,afterLease,layoutHeld,layoutReady,vib,noVib,haptics:q.haptics,rightOnly,linear:q.curva(1)};
+ });
+ assert.equal(results.initial.entradas[0].direcao,"direita");assert.equal(results.initial.entradas[1].direcao,"cima");
+ assert.ok(results.initial.entradas[0].eixoX>0&&results.initial.entradas[0].eixoX<1);
+ assert.ok(results.held.entradas.every(e=>!e.direcao&&!e.a&&!e.b));assert.deepEqual(results.held.inicios,[]);
+ assert.equal(results.swap.entradas[0].direcao,"direita");assert.equal(results.swap.entradas[1].direcao,"cima");
+ assert.deepEqual(results.start.inicios,[0]);assert.deepEqual(results.sameIndex.inicios,[]);assert.notEqual(results.lease,results.afterLease);assert.deepEqual(results.startAgain.inicios,[0]);
+ assert.equal(results.layoutHeld.entradas[0].direcao,null);assert.deepEqual(results.layoutHeld.inicios,[]);assert.equal(results.layoutReady.entradas[0].direcao,"direita");
+ assert.equal(results.vib,true);assert.equal(results.noVib,false);assert.equal(results.haptics.length,1);assert.equal(results.haptics[0].id,"QA Vermelho");
+ assert.equal(results.rightOnly.direcao,null);
+ await p.getByRole("radio",{name:"Suave",exact:true}).click();let suave=await p.evaluate(()=>window.qa.curva(1).eixoX);
+ await p.getByRole("radio",{name:"Rápida",exact:true}).click();let rapida=await p.evaluate(()=>window.qa.curva(1).eixoX);
+ assert.ok(suave<results.linear.eixoX&&rapida>results.linear.eixoX);
+ await p.screenshot({path:"/tmp/e028-proof/curvas.png"});
+ await p.reload({waitUntil:"domcontentloaded"});const tab=p.getByRole("tab",{name:"Controles"});await tab.waitFor({state:"attached",timeout:60000});await tab.press("Enter",{timeout:60000});assert.equal(await p.getByRole("radio",{name:"Rápida",exact:true}).getAttribute("aria-checked"),"true");
+ assert.deepEqual(errs,[]);assert.deepEqual(external,[]);
+ console.log("PASS entrada real LeitorDaPartida dois controles simulados: troca índice, Start preso, mesmo índice, rumble isolado, eixo direito",JSON.stringify({results,suave,rapida,errs,external}));
+ await ctx.close();
+}finally{await br.close()}
