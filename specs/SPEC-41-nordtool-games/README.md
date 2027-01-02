@@ -30,7 +30,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E001 | Congelar e publicar a base | infra | em-andamento | Bento | `feature-spec-41-e001-base` | — | 2026-12-31 |
 | E002 | Skill de jogos no develop | infra | concluida | Bento | `docs-spec-41-e002-skill-games` | [nord-center-infra-agent#459](https://github.com/nord-center-org/nord-center-infra-agent/pull/459) | 2026-12-31 |
 | E003 | RN-01 e orçamento de peso | infra | concluida | Bento | `docs-spec-41-e003-rn01` | [nord-center-infra-agent#463](https://github.com/nord-center-org/nord-center-infra-agent/pull/463) | 2026-12-31 |
-| E004 | Nomes SPEC-37 | infra | em-andamento | Bento | `feature-spec-41-e004-nomes-games` | — | 2026-12-31 |
+| E004 | Nomes SPEC-37 | infra | concluida | Bento | `feature-spec-41-e004-nomes-games` | [nord-tool-frontend#743](https://github.com/nord-center-org/nord-tool-frontend/pull/743), [nord-center-infra-agent#977](https://github.com/nord-center-org/nord-center-infra-agent/pull/977) | 2027-01-02 |
 | E005 | Origem e licença dos ativos | infra | em-andamento | Bento | `docs-spec-41-e005-origem-ativos` | — | 2026-12-31 |
 | E006 | APK 1.1.0.2 do controle Bluetooth | frontend (Apk), GitHub | planejada | — | — | — | — |
 | E007 | Inventário dos 33 jogos e emuladores | frontend | concluida | Bento | `docs-spec-41-e007-inventario` | [nord-center-infra-agent#443](https://github.com/nord-center-org/nord-center-infra-agent/pull/443), [nord-center-infra-agent#474](https://github.com/nord-center-org/nord-center-infra-agent/pull/474) | 2026-12-31 |
