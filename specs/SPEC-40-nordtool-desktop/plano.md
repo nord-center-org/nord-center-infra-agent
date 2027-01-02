@@ -1069,6 +1069,8 @@ Energia: planos, limite de bateria, “não dormir” e brilho por monitor.
 
 **Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `energia` (`sistema.ler` e `sistema.alterar`, sem administrador) lista os planos de energia do Windows, troca o ativo por um da lista e liga o "não dormir" (o PC e, se escolhido, a tela não apagam) até desligar ou por 30 minutos a 4 horas, enquanto o NordTool está aberto; cada troca entra no registro da ponte. Parte 2: brilho por monitor (DDC/CI nos monitores externos e o brilho do Windows no notebook). O limite de carga da bateria depende do programa do fabricante (no Acer Nitro, o NitroSense) e não tem um jeito comum no Windows: fica registrado como fora, com a recomendação de usar o programa do fabricante. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 3.
 
+**Entrega da parte 1 (02/01, zzNICK):** frontend #718, mesclado (squash `069866d`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Energia troca o plano de energia e liga o não dormir por um tempo ou até desligar. Ficam a parte 2 (brilho por monitor) e o passo 3, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E058 — Backup versionado e cifrado para HD externo ou NAS, com restauração testada
