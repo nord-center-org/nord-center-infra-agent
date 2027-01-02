@@ -1,0 +1,6 @@
+Java 21 / Maven 3.9.11
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.316 s -- in br.com.nord_tool_backend.support.GameSalaWebSocketHandlerTest
+[INFO] Tests run: 52, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.678 s -- in br.com.nord_tool_backend.service.impl.GameSalaServiceImplTest
+[INFO] Tests run: 58, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  14.985 s

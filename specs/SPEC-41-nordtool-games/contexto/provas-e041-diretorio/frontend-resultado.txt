@@ -1,0 +1,5 @@
+PASS diretório real app, filtros, sala privada/offline e identidade de login ocultas, incompatível sem ingressar, entrada mobile direta {"posts":0,"errs":[],"external":[],"url":"http://127.0.0.1:4191/gestao/games/controle?sala=QAT4"}
+ℹ tests 2351
+ℹ pass 2351
+ℹ fail 0
+✖ 10 problems (0 errors, 10 warnings)

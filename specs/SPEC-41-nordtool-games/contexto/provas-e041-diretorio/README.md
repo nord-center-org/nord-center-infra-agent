@@ -1,0 +1,5 @@
+# E041 — Lista de salas, parte backend
+
+Candidato rebase sobre Develop 609c9271616749f599ac39532191c4d11d68a4ec (árvore 5a9abda260753ea0b44cd4245c8e3317f79860a4). Resumo autenticado reutiliza endpoints existentes; acrescenta modo validado (somente mensagem do anfitrião, apagado ao fim) e contrato v1 em salas nativas/SNES. Preserva autorização, capacidade, nomes públicos e escopo de emulação. Não muda banco, custos ou regras da partida.
+
+58/58 testes focais em Java 21 Temurin com Maven 3.9.11, incluindo service, handler e Tomcat WebSocket, sem banco real. Regressão modo válido, tentativa do convidado ignorada, texto inválido e fim limpam modo. Backend [#316](https://github.com/nord-center-org/nord-tool-backend/pull/316) publicado no Develop `f44b53d1391c3b0d4a7ae85c5f631f5284907723` (head `7a339f6873f7c1488e88a418dbbdd71b76b3b91b`, CI 53304369827/807/850 e revisão Codex sem apontamentos). [CD 53304993470](https://github.com/nord-center-org/nord-tool-backend/actions/runs/53304993470) 7/7 confirmado. O aceite de entrada direta está demonstrado na prova frontend. Amigos e latência real são escopos a verificar separadamente, sem alegar teste físico.
