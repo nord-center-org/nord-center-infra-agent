@@ -1,0 +1,75 @@
+biblioteca default 9999 [ 'Bombardeio', 'Nord Kart', 'Truco' ] 62
+ficha
+home
+copa
+salas
+api GET /api/v1/nord-tool/games/salas
+api GET /api/v1/nord-tool/games/salas/snes
+salas-body Jogos Nord
+
+Bombardeio · Fixture bombas
+
+1/8 · Aguardando jogadores
+
+Ingressar
+
+Nord Kart · Fixture kart
+
+1/8 · Aguardando jogadores
+
+Ingressar
+
+Truco · Fixture truco
+
+1/8 · Aguardando jogadores
+
+Ingressar
+Salas disponíveis
+
+Entre em partidas de Super Nintendo sem digitar código ou crie outra sala para o seu grupo.
+
+Ninguém jogando agora. Abra um jogo de Super Nintendo na Biblioteca para começar.
+tela
+api POST /api/v1/nord-tool/games/salas
+tela radios [
+  'Wilddraw',          'Bombardeio',
+  'Splef Paf',         'Tetris',
+  'Duelo ao Meio-Dia', 'Four Colors',
+  'Fast and Furious',  'Great Colossus',
+  'Fire Pick',         'Chaotic Kitchen',
+  'Pixel Shot',        'Tank war',
+  'Nord Kart',         'Dinamite Rush',
+  'Deep fishing',      'Tower Defense',
+  'Worms',             'Space Run',
+  'Usurper',           'Dungeon Knight',
+  'Last Horde',        'Naval war',
+  'Truco',             'Dominó',
+  'Hot Potato',        'Arkanoid',
+  'Nord Grand Prix',   'Parkour',
+  'Street Soccer',     'Stray Bullet',
+  '1945',              'Relíquias do Vórtice',
+  'New Business'
+]
+created [ 'bombas' ]
+PASS {"build":"default","id":9999,"w":1280,"h":800,"bombas":true,"kart":true,"library":62,"created":["bombas"],"errs":[],"external":[],"posts":0,"recentsPreserved":3}
+biblioteca fixture2 9999 [ 'Truco' ] 58
+ficha
+home
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+true !== false
+
+    at file:///tmp/e346flags-browser/runner.mjs:53:75 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: true,
+  expected: false,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
