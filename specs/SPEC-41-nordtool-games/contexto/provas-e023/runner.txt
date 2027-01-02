@@ -1,0 +1,25 @@
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+try{
+ for(const [game,w,h] of [['tank',1280,800],['tank',390,844],['tank',800,360],['mirror',390,844],['cartas',390,844]]){
+  const ctx=await br.newContext({viewport:{width:w,height:h},hasTouch:w<900,isMobile:w<900,deviceScaleFactor:1,reducedMotion:'reduce'});
+  const page=await ctx.newPage(),errors=[],externals=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4184')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))externals.push(r.url())});
+  await page.goto('http://127.0.0.1:4184/qa-e023.html?game='+game,{waitUntil:'domcontentloaded'});
+  const arena=page.locator('[data-games-arena]').last();
+  await arena.locator('canvas:visible').first().waitFor({timeout:60000});
+  await page.waitForTimeout(4000);
+  const values=await arena.evaluate(el=>{const bound=el.getBoundingClientRect(),hud=el.querySelector('ul[data-games-placar]'),slots=[...el.querySelectorAll('[data-games-vaga]')], canvas=[...el.querySelectorAll('canvas')].find(c=>c.getBoundingClientRect().width>0), field=canvas.getBoundingClientRect();return {hud:hud?{width:hud.clientWidth,scroll:hud.scrollWidth,rect:hud.getBoundingClientRect().toJSON()}:null,slots:slots.map(s=>({name:s.getAttribute('aria-label'),rect:s.getBoundingClientRect().toJSON()})),field:field.toJSON(),bound:bound.toJSON(),body:document.documentElement.scrollWidth,buttons:[...el.querySelectorAll('header button')].map(x=>[x.getAttribute('aria-label'),x.getBoundingClientRect().width,x.getBoundingClientRect().height])}});
+  if(game==='cartas'){assert.equal(values.hud,null,'tela limpa não deve ganhar HUD extra');}
+  else{assert.equal(values.slots.length,8);assert.equal(values.hud.width,values.hud.scroll);for(const s of values.slots){assert.ok(s.rect.x>=0 && s.rect.right<=w && s.rect.y>=0 && s.rect.bottom<=h);assert.ok(!/^P\d/.test(s.name),s.name)}assert.match(values.slots[0].name,/Nicolau Costa da Silveira/);if(game==='mirror')assert.match(values.slots[0].name,/Você/);}
+  assert.ok(values.field.width>100 && values.field.height>70,JSON.stringify(values.field));assert.ok(values.body<=w);
+  console.log('METRICS',game,w,h,JSON.stringify(values.buttons));for(const [n,a,b] of values.buttons)assert.ok(a>=44&&b>=44,n+' '+a+'x'+b);
+  assert.deepEqual(errors,[]);assert.deepEqual(externals,[]);
+  await page.screenshot({path:'/tmp/e023-proof/'+game+'-'+w+'x'+h+'.png'});
+  console.log('PASS',game,w,h,JSON.stringify(values),JSON.stringify({errors,externals}));
+  await ctx.close();
+ }
+}finally{await br.close()}

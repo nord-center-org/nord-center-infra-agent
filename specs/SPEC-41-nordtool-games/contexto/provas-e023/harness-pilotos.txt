@@ -1,0 +1,23 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import './src/react-app/index.css';
+import TanquesAco from './src/react-app/components/games/jogos/tanques/TanquesAco';
+import BombasTaticas from './src/react-app/components/games/jogos/bombas/BombasTaticas';
+import KartTurbo from './src/react-app/components/games/jogos/kart/KartTurbo';
+import CartasDaVirada from './src/react-app/components/games/jogos/cartas/CartasDaVirada';
+import TelaEspelho from './src/react-app/components/games/rede/TelaEspelho';
+import {avatarDaVaga} from './src/react-app/components/games/central/sprites';
+import type {VagaJogo} from './src/react-app/components/games/comum/MolduraPartida';
+import type {PartidaEspelho, QuadroEspelho} from './src/react-app/utils/games/espelho';
+const game=new URLSearchParams(location.search).get('game');
+const nomes=['Nicolau Costa da Silveira','Helena','Bento','Tomás','Clara','Rodolfo','Lívia','Aurélio'];
+const vagas:VagaJogo[]=nomes.map((nome,i)=>({nome,bot:i===0?null:'medio',avatar:avatarDaVaga(i,null)}));
+localStorage.setItem('@NordGames:arena:mudo','true');
+localStorage.setItem('nordtool:exibicao-avatar','2d');
+const common={vagas,vitoriasParaVencer:3,onSair:()=>{}};
+const listeners=new Set<(q:QuadroEspelho)=>void>();
+const assinar=(f:(q:QuadroEspelho)=>void)=>{listeners.add(f);return()=>{listeners.delete(f)}};
+const partida:PartidaEspelho={jogo:'tanques',modo:'matamata',cenario:'deserto',vagas,eu:0,vitoriasParaVencer:3,numero:1};
+createRoot(document.getElementById('root')!).render(game==='bombas'?<BombasTaticas {...common} inicioDireto modo="sobrevivencia" bioma="fabrica"/>:game==='kart'?<KartTurbo {...common} modo="gp" pista="verde"/>:game==='cartas'?<CartasDaVirada {...common} modo="rapido" mesa="feltro"/>:
+ <><TanquesAco {...common} modo="matamata" arena="deserto" onQuadros={q=>{if(game==='mirror')for(const f of listeners)f({n:q.n,ev:q.eventos,m:q.meta,s:q.quadro(0)})}}/>
+ {game==='mirror'&&<div style={{position:'fixed',inset:0,zIndex:100,background:'#020617',color:'white'}}><TelaEspelho partida={partida} assinar={assinar}/></div>}</>);
