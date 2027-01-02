@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 21%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 22%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -116,7 +116,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E087 | Fast and Furious — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e087-caos-base` | [nord-center-infra-agent#501](https://github.com/nord-center-org/nord-center-infra-agent/pull/501) | 2026-12-31 |
 | E088 | Fast and Furious — Jogabilidade da ficha: incrementos e lacunas | frontend | concluida | Bento | `feature-spec-41-e088-caos-jogabilidade` | [nord-tool-frontend#695](https://github.com/nord-center-org/nord-tool-frontend/pull/695), [nord-center-infra-agent#909](https://github.com/nord-center-org/nord-center-infra-agent/pull/909) | 2027-01-01 |
 | E089 | Fast and Furious — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e089-caos-luz-clima` | — | 2026-12-31 |
-| E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e090-caos-modelagem` | — | 2026-12-31 |
+| E090 | Fast and Furious — Unidade 3: Materiais e modelos | frontend | concluida | Bento | `feature-spec-41-e090-caos-modelagem` | [nord-tool-frontend#698](https://github.com/nord-center-org/nord-tool-frontend/pull/698), [nord-center-infra-agent#914](https://github.com/nord-center-org/nord-center-infra-agent/pull/914) | 2027-01-01 |
 | E091 | Fast and Furious — Unidade 4: Movimento, animação e câmera | frontend | em-andamento | Bento | `feature-spec-41-e091-caos-camera` | — | 2026-12-31 |
 | E092 | Fast and Furious — Unidade 5: Efeitos e som | frontend | em-andamento | Bento | `feature-spec-41-e092-caos-efeitos` | — | 2026-12-31 |
 | E093 | Fast and Furious — Unidade 6: Entrada e sala | backend, frontend | em-andamento | Bento | `feature-spec-41-e093-caos-entrada` | — | 2026-12-31 |

@@ -371,3 +371,5 @@ Reserva #885, FE #692 squash `20ee839f9aa1338594a2213cc889a19b33a4f438`, CD53214
 - **E338 (2027-01-01):** Matriz pública em Develop com CD verde, provas SNES/PS2 e limites de compatibilidade explícitos. Não confundir teste lógico com hardware físico. [Evidência](contexto/e338-matriz-emulacao.md).
 
 - **E088 (2027-01-01):** Implementações de colisão, objetivos e HUD publicadas no Develop; P2 preservado, demais unidades e prova física seguem separadas. [Evidência](contexto/e088-caos-jogabilidade.md).
+
+- **E090 (2027-01-01):** Modelos e materiais originais publicados, orçamento incremental e gzip verificados. O inventário integral de mídia E005 e FPS físico E089 não estão encerrados. [Provas](contexto/e090-caos-modelagem.md).
