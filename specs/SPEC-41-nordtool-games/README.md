@@ -1,4 +1,4 @@
-# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 23%
+# SPEC-41 — NordTool Games: plataforma e os 33 jogos · 24%
 
 <!-- Ficha da spec. A tabela de etapas é o estado que o CI confere; não mude o nome das colunas. Regras em policies/specs.md. -->
 
@@ -54,7 +54,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E025 | Prints automáticos | frontend | em-andamento | Bento | `test-spec-41-e025-prints` | — | 2026-12-31 |
 | E026 | Kit empacotado | frontend | planejada | — | — | — | — |
 | E027 | NordInput | frontend | em-andamento | Bento | `feature-spec-41-e027-nordinput` | — | 2026-12-31 |
-| E028 | Hub de dispositivos | frontend | em-andamento | Bento | `feature-spec-41-e028-dispositivos` | — | 2026-12-31 |
+| E028 | Hub de dispositivos | frontend | concluida | Bento | `feature-spec-41-e028-dispositivos` | [nord-tool-frontend#748](https://github.com/nord-center-org/nord-tool-frontend/pull/748), [nord-center-infra-agent#985](https://github.com/nord-center-org/nord-center-infra-agent/pull/985) | 2027-01-02 |
 | E029 | Canal direto | frontend | em-andamento | Bento | `feature-spec-41-e029-canal-direto` | — | 2026-12-31 |
 | E030 | Diagnóstico de latência | frontend | em-andamento | Bento | `feature-spec-41-e030-latencia` | — | 2026-12-31 |
 | E031 | Celular por QR | frontend | em-andamento | Bento | `docs-spec-41-e031-qr-privacidade` | — | 2026-12-31 |
