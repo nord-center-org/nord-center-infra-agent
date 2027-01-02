@@ -1,0 +1,26 @@
+import React from 'react';
+import {createRoot} from 'react-dom/client';
+import FichaJogo from '/tmp/nordgames/frontend/src/react-app/components/games/central/FichaJogo';
+import FeedbackJogo from '/tmp/nordgames/frontend/src/react-app/components/games/central/FeedbackJogo';
+createRoot(document.getElementById('root')!).render(<FichaJogo nome="Fast and Furious" subtitulo="Corrida" descricao="Fixture QA" aoFechar={()=>{}} aoJogar={()=>{}}><FeedbackJogo jogo="caos"/></FichaJogo>);
+async function testar(){
+ const aguardar=()=>new Promise(r=>setTimeout(r,100));
+ for(let i=0;i<50&&!document.querySelector('summary');i++)await aguardar();
+ const summary=document.querySelector('summary')!;
+ summary.click();
+ const sel=document.querySelector('select')!;
+ sel.value='reconexao';sel.dispatchEvent(new Event('change',{bubbles:true})); await aguardar();
+ const textarea=document.querySelector('textarea')!;
+ const payload=JSON.parse(textarea.value);
+ if(payload.jogo!=='caos'||payload.categoria!=='reconexao'||payload.metricas!==null) throw Error('payload');
+ const clipboard:string[]=[];
+ Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async (s:string)=>{clipboard.push(s);}}});
+ const btn=[...document.querySelectorAll('button')].find(b=>b.textContent==='Copiar relato')!;
+ btn.click(); await aguardar();
+ if(clipboard[0]!==textarea.value||!document.querySelector('[role=status]')?.textContent?.includes('Relato copiado'))throw Error('copy');
+ Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw Error('fixture denied');}}});
+ btn.click(); await aguardar();
+ if(!document.querySelector('[role=status]')?.textContent?.includes('manualmente')||textarea.selectionEnd!==textarea.value.length)throw Error('manual');
+ document.body.dataset.result='PASS: categoria, whitelist, cópia e fallback';
+}
+testar().catch(e=>document.body.dataset.result='FAIL: '+e.message);

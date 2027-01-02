@@ -1,0 +1,20 @@
+ℹ tests 2256
+ℹ suites 3
+ℹ pass 2256
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46528.530946
+ℹ tests 2257
+ℹ suites 3
+ℹ pass 2257
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54963.95955
+e348-rebase-app.status=0
+e348-rebase-lint.status=0
+e348-rebase-node.status=0
+e348-rebase-suite.status=0
