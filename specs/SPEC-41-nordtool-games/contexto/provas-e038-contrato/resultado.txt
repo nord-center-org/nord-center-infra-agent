@@ -1,0 +1,4 @@
+PASS contrato v1 real app host/guest, cinco recusas, retorno válido {"validRtt":"Rapido: 21 ms (p95 26) · 7 perdidas\nLento: 175 ms (p95 178) · atraso alto","cases":["versao","downgrade","vaga","jogo","rest"],"entradasAntes":0,"posts":0,"errs":[],"external":[]}
+ℹ tests 2348
+ℹ pass 2348
+ℹ fail 0
