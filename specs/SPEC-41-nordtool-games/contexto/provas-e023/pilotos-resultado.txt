@@ -1,0 +1,4 @@
+METRICS bombas 1280 800 []
+PASS bombas 1280 800 {"hud":null,"slots":[],"field":{"x":12,"y":64,"width":1256,"height":724,"top":64,"right":1268,"bottom":788,"left":12},"bound":{"x":0,"y":0,"width":1280,"height":800,"top":0,"right":1280,"bottom":800,"left":0},"body":1280,"buttons":[]} {"errors":[],"externals":[]}
+METRICS kart 800 360 []
+PASS kart 800 360 {"hud":null,"slots":[],"field":{"x":0,"y":0,"width":800,"height":360,"top":0,"right":800,"bottom":360,"left":0},"bound":{"x":0,"y":0,"width":800,"height":360,"top":0,"right":800,"bottom":360,"left":0},"body":800,"buttons":[]} {"errors":[],"externals":[]}
