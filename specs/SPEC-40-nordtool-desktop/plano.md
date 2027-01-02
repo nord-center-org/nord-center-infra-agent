@@ -1849,6 +1849,8 @@ Auto click no app Android: gestos, script, variação aleatória, Parar sempre v
 
 **Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Apk, o serviço de acessibilidade `ServicoAutoClick`, que só despacha gestos (não lê a tela nem recebe eventos, pela D4), roda um roteiro de toques, deslizes e esperas com repetições e variação aleatória de posição e tempo, e mostra o botão Parar sempre na tela; sem o Parar, o roteiro não começa. A ponte da página ganha `autoClickLigado`, `autoClickRodando`, `autoClickAbrirAjustes`, `autoClickIniciar` e `autoClickParar`, e o APK sobe para o versionCode 24. Parte 2: a tela Ferramentas > Auto click, que monta o roteiro e liga o serviço. Parte 3: marcar os pontos tocando na tela e gravar o que a pessoa faz. Parte 4: reconhecer uma imagem na tela para decidir a ação, junto com a E062 do Exe.
 
+**Entrega das partes 1 e 2 (01/01, zzNICK):** a nota do plano da entrega acima é de 01/01 (UTC), não de 02/01. Parte 1: frontend #696, mesclado (squash `2559e2b`) com CI e Codex verdes; o APK 1.9.1.5 (versionCode 24) foi gerado e assinado pelo workflow "APK assinado" na branch, e o Java compilou no CI. Parte 2: frontend #699, mesclado (squash `745874a`) com CI e Codex verdes: a tela Ferramentas > Auto click monta o roteiro, mostra se o serviço está desligado e abre os Ajustes de acessibilidade. Ficam as partes 3 e 4 e o passo 4, a rodada no celular do Nicolas.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E115 — Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e…
