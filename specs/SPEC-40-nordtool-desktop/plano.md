@@ -1073,6 +1073,8 @@ Energia: planos, limite de bateria, “não dormir” e brilho por monitor.
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #718, mesclado (squash `069866d`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Energia troca o plano de energia e liga o não dormir por um tempo ou até desligar. Ficam a parte 2 (brilho por monitor) e o passo 3, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #724, mesclado (squash `ae7cab1`) com CI, o exe de teste e o Codex verdes. Em Ferramentas > Energia, cada monitor externo com DDC/CI ganha uma barra de brilho (0 a 100%); monitor sem DDC/CI, como a tela do notebook, aparece sem controle. Com a parte 1, a E057 fica completa do lado da IA, com o limite de bateria registrado como fora. Fica o passo 3, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E058 — Backup versionado e cifrado para HD externo ou NAS, com restauração testada
