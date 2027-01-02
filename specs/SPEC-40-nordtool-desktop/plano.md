@@ -690,6 +690,8 @@ Ajustes e remoção de excessos do Windows com modo Seguro, ponto de restauraç�
 
 **Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `ajustes` (`sistema.ler` e `sistema.alterar`) com uma lista fechada de 10 ajustes da conta da pessoa (HKCU), todos do modo Seguro: mostrar extensões e arquivos ocultos, abrir o Explorador em Este Computador, tirar sugestões e anúncios do Iniciar, das dicas e da tela de bloqueio, não instalar apps sugeridos sozinho, busca só no computador (sem Bing), ID de publicidade e diagnósticos para sugestões. Antes de mudar, o NordTool guarda o valor de antes (ou que não havia valor) e o desfazer põe de volta exatamente aquilo; cada mudança entra no registro da ponte. Parte 2: os ajustes que pedem administrador (modo Avançado), sempre com o ponto de restauração do auxiliar (E008) antes. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (02/01, zzNICK):** frontend #716, mesclado (squash `f4566d3`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Ajustes do Windows aplica os 10 ajustes da conta um a um ou de uma vez pelo modo Seguro, e Desfazer põe de volta o valor guardado. Ficam a parte 2 (ajustes com administrador e ponto de restauração) e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E034 — Saúde do PC em uma tela: disco, inicialização, atualizações e Defender
