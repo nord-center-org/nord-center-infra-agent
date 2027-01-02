@@ -79,7 +79,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E054 | Teste de velocidade do disco com perfis | frontend | em-andamento | zzNICK | `feature-spec-40-e054-velocidade-disco` | — | 2027-01-01 |
 | E055 | Inventário completo exportável em HTML e CSV | frontend | concluida | zzNICK | `feature-spec-40-e055-inventario` | [nord-tool-frontend#610](https://github.com/nord-center-org/nord-tool-frontend/pull/610) | 2027-01-01 |
 | E056 | Sobreposição de desempenho e alertas de temperatura | frontend | planejada | — | — | — | — |
-| E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | planejada | — | — | — | — |
+| E057 | Energia: planos, limite de bateria, “não dormir” e brilho por monitor | frontend | em-andamento | zzNICK | `feature-spec-40-e057-energia` | — | 2027-01-02 |
 | E058 | Backup versionado e cifrado para HD externo ou NAS, com restauração testada | frontend | planejada | — | — | — | — |
 | E059 | Sincronização contínua entre os PCs do Nicolas, sem nuvem central | frontend | planejada | — | — | — | — |
 | E060 | Transferência local entre PC e celular, sem conta e sem cabo | frontend | planejada | — | — | — | — |
