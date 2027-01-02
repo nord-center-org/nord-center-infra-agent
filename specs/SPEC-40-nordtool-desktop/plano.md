@@ -1153,6 +1153,8 @@ Atalhos globais e ações visuais sem código, com agendamento.
 
 **Plano da entrega (02/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `acoes` (`atalho`, `entrada` para digitar e `processos` para abrir) guarda até 30 atalhos em `acoes.json` nas configurações do NordTool. Cada um junta Ctrl, Alt, Shift ou Win com uma letra, um número ou F1 a F12 e abre um programa, uma pasta, um arquivo ou um site (sem parâmetros), ou digita um texto de até 2000 letras depois que as teclas do atalho são soltas. Scripts e instaladores (.bat, .cmd, .ps1, .vbs, .js, .msi, .reg, .scr, .hta e parecidos) não abrem por atalho, e as combinações do próprio NordTool (Alt+Espaço, Win+Ctrl+T, Ctrl+Alt+K e o atalho da bandeja) ficam de fora. Cada atalho usado entra no registro da ponte. Parte 2: agendar ações (hora e dias da semana) e juntar várias ações num atalho. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (02/01, zzNICK):** frontend #721, mesclado (squash `06b2b8a`) com CI, o exe de teste e o Codex verdes. Ferramentas > Atalhos e ações cria atalhos globais que abrem um programa, uma pasta, um arquivo ou um site, ou digitam um texto pronto. Ficam a parte 2 (agendamento e várias ações num atalho) e o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E064 — Remapear o teclado com backup e desfazer
