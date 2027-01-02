@@ -1,0 +1,17 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+ const page=await br.newPage({viewport:{width:1280,height:720},hasTouch:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+ await page.route('**/*',async route=>{const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();let f='/tmp/mixed-input-build'+(u.pathname==='/'?'/index.html':u.pathname);if(!fs.existsSync(f))f='/tmp/nordgames/players-rebase/public'+u.pathname;return fs.existsSync(f)&&fs.statSync(f).isFile()?route.fulfill({path:f}):route.abort()});
+ await page.goto('http://qa.invalid/');await page.locator('#lobby').waitFor();const t=Date.now();
+ await page.evaluate(()=>window.hid.set(Array.from({length:4},(_,i)=>({index:i,id:'QA'+i}))));
+ await page.waitForFunction(()=>document.querySelector('#lobby')?.textContent==='6');const lobbyMs=Date.now()-t;
+ await page.locator('#start').click();await page.waitForFunction(()=>window.frame?.meta?.fase==='jogando',{},{timeout:30000});const startMs=Date.now()-t;
+ const f=await page.evaluate(()=>window.frame);console.log('start',JSON.stringify({lobbyMs,startMs,ids:f.estado?.jogadores?.map(j=>[j.id,j.nome,j.x,j.y]),shape:Object.keys(f.estado??{})}));
+ await page.evaluate(()=>{for(let i=0;i<4;i++)window.hid.move(i,0,0,true);for(let i=1;i<=2;i++)window.remotas.enviar(i,{x:null,a:true,b:false,p:false});});
+ await page.waitForFunction(()=>new Set(window.frame?.estado?.bombas?.map(b=>b.dono)).size===6,{},{timeout:5000});
+ const q=await page.evaluate(()=>({ids:window.frame.estado.bombas.map(b=>b.dono),n:window.frame.n}));
+ await page.evaluate(()=>{for(let i=0;i<4;i++)window.hid.move(i,0,0,false);for(let i=1;i<=2;i++)window.remotas.soltar(i);});
+ if(errs.length)throw Error(errs.join(';'));await page.screenshot({path:'/tmp/mixed-input-bombardeio.jpg',type:'jpeg',quality:85});
+ console.log('PASS: seis vagas no motor Bombardeio (4 HID virtuais, 2 pacotes celulares simulados), 6 donos distintos, sem erros',JSON.stringify(q));
+}finally{await br.close()}

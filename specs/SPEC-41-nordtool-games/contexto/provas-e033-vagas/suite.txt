@@ -1,16 +1,17 @@
-ℹ tests 2275
+ℹ tests 2276
 ℹ suites 3
-ℹ pass 2275
+ℹ pass 2276
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 50134.96139
-exact-app=0
-exact-lint=0
-exact-suite=0
+ℹ duration_ms 52481.686159
+suite=0
+app=0
 node=0
-/tmp/nordgames/players/src/react-app/pages/Games.tsx
+lint=0
+
+/tmp/nordgames/players-rebase/src/react-app/pages/Games.tsx
   532:3  warning  React Hook useEffect contains a call to 'setPedidoOnline'. Without a list of dependencies, this can lead to an infinite chain of updates. To fix this, pass [pedidoOnline, menuId, salaPronta, humanos, erroSala, iniciarSerieFormula, jogarModo, jogar, fecharSala] as a second argument to the useEffect Hook  react-hooks/exhaustive-deps
 
 ✖ 1 problem (0 errors, 1 warning)

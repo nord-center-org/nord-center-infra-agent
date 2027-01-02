@@ -1,0 +1,27 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+ const page=await br.newPage({viewport:{width:844,height:650},hasTouch:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+ await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();const file='/tmp/global-build'+(u.pathname==='/'?'/index.html':u.pathname);return fs.existsSync(file)?route.fulfill({path:file}):route.abort()});
+ await page.goto('http://qa.invalid/');await page.locator('#menu1').waitFor();
+ const modo=()=>page.locator('html').getAttribute('data-nord-entrada'),foco=()=>page.evaluate(()=>document.activeElement?.id);
+ await page.locator('#menu1').focus();await page.evaluate(()=>window.pad.conectar(true));await page.waitForTimeout(170);
+ const press=async(a,x=0,y=0,rx=0)=>{await page.evaluate(([a,x,y,rx])=>window.pad.ler(a,x,y,rx),[a,x,y,rx]);await page.waitForTimeout(100);await page.evaluate(()=>window.pad.ler(null));await page.waitForTimeout(100);};
+ if(await modo()!=='gamepad')throw Error('connect');
+ await press(null,0,0,1);if(await foco()!=='menu1')throw Error('right axis');
+ await press(15);if(await foco()!=='menu2')throw Error('dpad: '+await foco());
+ await press(0);await page.locator('dialog[open]').waitFor();await page.locator('#texto').focus();
+ await press(0);if(await page.locator('#texto').inputValue()!=='texto intacto')throw Error('text');
+ await press(1);if(await page.locator('dialog[open]').count())throw Error('back');
+ await page.touchscreen.tap(25,25);await page.waitForTimeout(100);if(await modo()!=='touch')throw Error('touch');
+ await page.mouse.move(300,300);await page.mouse.click(300,300);if(await modo()!=='desktop')throw Error('desktop');
+ await page.locator('#menu1').focus();await press(null,1);if(await modo()!=='gamepad'||await foco()!=='menu2')throw Error('left stick');
+ await page.locator('#menu3').click();await page.locator('#painel1').focus();await page.waitForTimeout(100);
+ await press(0);if(!await page.locator('#painel2').count())throw Error('panel action');
+ await press(1);if(await page.locator('#painel2').count())throw Error('panel back');
+ await page.locator('#menu4').click();await page.locator('#arena').focus();const before=await page.locator('#contador').textContent();await press(0);
+ if(await page.locator('#contador').textContent()!==before)throw Error('dual dispatch arena');
+ await page.evaluate(()=>window.pad.conectar(false));await page.waitForTimeout(150);if(await modo()==='gamepad')throw Error('disconnect');
+ if(errs.length)throw Error(errs.join(';'));console.log('PASS: D-pad, left stick, right ignored, A, B modal/legacy panel, text intact, touch/mouse/hot-swap, own game ignored, disconnect, zero pageerror');
+ await page.screenshot({path:'/tmp/global-nav.png'});
+}finally{await br.close()}
