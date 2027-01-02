@@ -1,0 +1,13 @@
+arena 1280 800 1/9 · Usina adormecida · Pátio das faíscas · 3 vidas extras · 0 pts
+3 inimigos · Derrote todos para abrir o portal
+Sem habilidade ativa · quebre caixas para encontrar um ovo, luva ou detonador
+PASS 1280 800 [{"slot":1,"versao":2},{"slot":2,"versao":1}] []
+arena 390 844 1/9 · Usina adormecida · Pátio das faíscas · 3 vidas extras · 0 pts
+3 inimigos · Derrote todos para abrir o portal
+Sem habilidade ativa · quebre caixas para encontrar um ovo, luva ou detonador
+∞
+B
+Ação
+A
+Bomba
+PASS 390 844 [{"slot":1,"versao":2},{"slot":2,"versao":1}] []
