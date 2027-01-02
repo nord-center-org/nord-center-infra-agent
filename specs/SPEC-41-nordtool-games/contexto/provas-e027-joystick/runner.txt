@@ -1,0 +1,39 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+const root='/tmp/joystick-build';
+try{
+ for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+  const page=await br.newPage({viewport,hasTouch:true,isMobile:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+  await page.route('**/*',async route=>{
+    const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();
+    if(u.pathname==='/games-player/gamepad-shell.css')return route.fulfill({path:'/tmp/nordgames/controles/public/games-player/gamepad-shell.css',contentType:'text/css'});
+    const file=root+(u.pathname==='/'?'/index.html':u.pathname);
+    if(!fs.existsSync(file))return route.abort();await route.fulfill({path:file});
+  });
+  await page.goto('http://qa.invalid/');await page.locator('[data-flutuante]').waitFor();
+  const cdp=await page.context().newCDPSession(page);
+  const send=(type,pts)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:pts});
+  const pt=(id,x,y)=>({id,x,y,radiusX:5,radiusY:5});
+  const read=()=>page.evaluate(()=>({...window.qa.controle.virtual,arrastando:!!document.querySelector('[data-arrastando]'),centro:(()=>{const r=document.querySelector('.ng-stick-base').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+r.height/2}})()}));
+  await page.screenshot({path:'/tmp/joy-'+viewport.width+'-idle.png'});
+  let x=55,y=viewport.height*.32;
+  await send('touchStart',[pt(1,x,y)]);await page.waitForTimeout(70);
+  const ini=await read();if(!ini.arrastando||Math.abs(ini.centro.x-x)>2||Math.abs(ini.centro.y-y)>2||ini.eixoX!==0)throw Error('spawn '+JSON.stringify(ini));
+  x=viewport.width*.70;await send('touchMove',[pt(1,x,y)]);await page.waitForTimeout(70);
+  const longa=await read();if(longa.eixoX<.95||!longa.arrastando)throw Error('arrasto '+JSON.stringify(longa));
+  x=longa.centro.x-25;await send('touchMove',[pt(1,x,y)]);await page.waitForTimeout(70);
+  const invertida=await read();if(invertida.eixoX>=0)throw Error('inversao '+JSON.stringify(invertida));
+  const box=await page.getByRole('button',{name:'Atacar'}).boundingBox();const ax=box.x+box.width/2,ay=box.y+box.height/2;
+  await send('touchStart',[pt(1,x,y),pt(2,ax,ay)]);await page.waitForTimeout(70);
+  const dupla=await read();if(!dupla.a||dupla.eixoX>=0)throw Error('multitouch '+JSON.stringify(dupla));
+  await page.screenshot({path:'/tmp/joy-'+viewport.width+'-active.png'});
+  await send('touchEnd',[]);await page.waitForTimeout(70);
+  const fim=await read();if(fim.arrastando||fim.eixoX||fim.eixoY||fim.a)throw Error('neutro '+JSON.stringify(fim));
+  await send('touchStart',[pt(3,viewport.width*.8,viewport.height*.25)]);await page.waitForTimeout(50);
+  if((await read()).arrastando)throw Error('direita roubada');await send('touchEnd',[]);
+  await send('touchStart',[pt(4,60,y)]);await send('touchMove',[pt(4,150,y)]);await send('touchCancel',[]);await page.waitForTimeout(50);
+  const cancel=await read();if(cancel.arrastando||cancel.eixoX||cancel.eixoY)throw Error('cancelamento');
+  if(errs.length)throw Error(errs.join(';'));
+  console.log(JSON.stringify({viewport,ini,longa,invertida,dupla,fim,cancel,errs}));await page.close();
+ }
+}finally{await br.close()}
