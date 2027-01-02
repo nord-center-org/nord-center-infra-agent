@@ -1130,6 +1130,8 @@ Auto-clique com atalho para ligar e desligar.
 
 **Entrega da parte 2 (02/01, zzNICK):** frontend #726, mesclado (squash `64d615f`) com CI, o exe de teste e o Codex verdes. O auto click do Windows aceita até 20 pontos marcados: cada clique leva o mouse ao próximo ponto, e mexer no mouse no meio para na hora. A tecla do atalho à escolha, que o plano da entrega punha na parte 2, fica para uma parte 3. Fica o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 3 (02/01, zzNICK):** frontend #744, mesclado (squash `cd00600`) com CI, o exe de teste e o Codex verdes. No quadro do atalho do auto click do Windows, a pessoa troca o Ctrl+Alt+K por outra combinação (Ctrl, Alt, Shift ou Win mais uma letra, número ou F1 a F12), que fica guardada; combinações de outras funções do NordTool são recusadas, e se a nova já está em uso a antiga continua valendo. No passo 2, a rodada no PC do Nicolas pode conferir também a troca do atalho.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E062 — Gravador de macros de mouse e teclado, com edição e repetição
