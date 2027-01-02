@@ -65,7 +65,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E040 | Captura com rolagem, histórico e envio direto para a obra ou tarefa no NordTool | frontend | em-andamento | zzNICK | `feature-spec-40-e040-historico-captura` | — | 2027-01-01 |
 | E041 | Gravação curta da tela em MP4 ou GIF | frontend | concluida | zzNICK | `feature-spec-40-e041-gravacao-tela` | [nord-tool-frontend#646](https://github.com/nord-center-org/nord-tool-frontend/pull/646) | 2027-01-01 |
 | E042 | Fixar janela no topo com atalho | frontend | concluida | zzNICK | `feature-spec-40-e042-fixar-topo` | [nord-tool-frontend#616](https://github.com/nord-center-org/nord-tool-frontend/pull/616) | 2027-01-01 |
-| E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | planejada | — | — | — | — |
+| E043 | Zonas de janela e áreas de trabalho que abrem um conjunto de apps | frontend | em-andamento | zzNICK | `feature-spec-40-e043-zonas` | — | 2027-01-02 |
 | E044 | Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows… | frontend | planejada | — | — | — | — |
 | E045 | Dock própria e grupos de ícones na área de trabalho | frontend | planejada | — | — | — | — |
 | E046 | Papel de parede animado que pausa em jogo e na bateria, em vários monitores | frontend | planejada | — | — | — | — |
