@@ -1,0 +1,12 @@
+(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - `__dirname` (vite.config.ts:35:60). Use `import.meta.dirname` instead
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
+failed to load config from /tmp/nordgames/fe/vite.config.ts
+error during build:
+  Error: VITE_NORDGAMES_LIBERACAO contém uma entrada inválida.
+      at lerLiberacaoJogos (file:///tmp/nordgames/fe/node_modules/.vite-temp/vite.config.ts.timestamp-1798879800408-602ef816ec0a78.mjs:20:262)
+      at file:///tmp/nordgames/fe/node_modules/.vite-temp/vite.config.ts.timestamp-1798879800408-602ef816ec0a78.mjs:1127:21
+      at loadConfigFromFile (file:///tmp/nordgames/fe/node_modules/vite/dist/node/chunks/node.js:39636:62)
+      at async resolveConfig (file:///tmp/nordgames/fe/node_modules/vite/dist/node/chunks/node.js:39233:22)
+      at async createBuilder (file:///tmp/nordgames/fe/node_modules/vite/dist/node/chunks/node.js:36569:17)
+      at async CAC.<anonymous> (file:///tmp/nordgames/fe/node_modules/vite/dist/node/cli.js:1033:19)
