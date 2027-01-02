@@ -1,0 +1,62 @@
+import {createServer} from 'node:http';
+import {readFileSync, statSync,existsSync} from 'node:fs';
+import {resolve,extname} from 'node:path';
+import {gzipSync} from 'node:zlib';
+import {WebSocketServer} from 'ws';
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const root='/tmp/nordgames/e004/dist',cache=new Map();
+const user={id:9999,nome:'QA Nord',email:'qa@example.invalid',perfil:'QA',permissoes:['GAMES','GAMES_EMULACAO'].map(cdModulo=>({cdModulo,cdAcao:'ADMIN'}))};
+let posts=0;let traffic={total:0,jsCss:0,n:0};
+const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.wasm':'application/wasm','.ico':'image/x-icon'};
+const server=createServer((req,res)=>{
+ const u=new URL(req.url,'http://127.0.0.1');
+ if(u.pathname.startsWith('/api/')){
+  let body=[];if(req.method==='POST'&&u.pathname.endsWith('/games/telemetria')) posts++;
+  if(u.pathname.endsWith('/games/salas')&&req.method==='POST')body={codigo:'QAT1',jogo:'bombas',vaga:0,anfitriao:true,bilhete:'qa-fixture-only'};
+  if(u.pathname.endsWith('/sac/novidades'))body={chamados:[],abertos:null};
+  if(u.pathname.includes('/avatar/')||u.pathname.endsWith('/avatar'))body=null;
+  if(u.pathname.includes('/auth/me'))body=user;
+  res.writeHead(200,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({body}));return;
+ }
+ let p=resolve(root,'.'+decodeURIComponent(u.pathname));if(!p.startsWith(root+'/')&&p!==root){res.writeHead(403);res.end();return;}
+ if(!existsSync(p)||!statSync(p).isFile()){if(req.headers.accept?.includes('text/html'))p=root+'/index.html';else{res.writeHead(404);res.end();return}}
+ let a=cache.get(p);if(!a){const raw=readFileSync(p),type=mime[extname(p)]??'application/octet-stream';const gz=/^(text\/|application\/(json|wasm))/.test(type)?gzipSync(raw):null;a={raw,type,gz,mtime:statSync(p).mtime.toUTCString()};cache.set(p,a)}
+ const use=!!a.gz&&req.headers['accept-encoding']?.includes('gzip');
+ const headers={'Content-Type':a.type,'Last-Modified':a.mtime,'Vary':'Accept-Encoding','Content-Length':(use?a.gz:a.raw).length};
+ if(p.endsWith('/index.html')||p.endsWith('/tema-inicial.js'))headers['Cache-Control']='no-cache';
+ if(use)headers['Content-Encoding']='gzip';const data=use?a.gz:a.raw;traffic.total+=data.length;traffic.n++;if(/\.(js|css)$/.test(p))traffic.jsCss+=data.length;res.writeHead(200,headers);res.end(data);
+});
+const wss=new WebSocketServer({server});wss.on('connection',s=>setTimeout(()=>s.send(JSON.stringify({t:'sala',anfitriao:true,jogadores:[]})),200));
+await new Promise(r=>server.listen(4189,'127.0.0.1',r));
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+
+try{
+ for(const [w,h,touch] of [[390,844,true],[1280,800,false]]){
+  const context=await br.newContext({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch,deviceScaleFactor:1});
+  const page=await context.newPage();const errs=[],external=[];
+  page.on('pageerror',e=>errs.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4189')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))external.push(r.url())});
+  await page.addInitScript(u=>{sessionStorage.setItem('@NordTool:sessao',JSON.stringify({token:'qa-only-mocked-not-valid',expiraEm:new Date(Date.now()+3600000).toISOString(),sessaoExpiraEm:new Date(Date.now()+3600000).toISOString(),inatividadeMinutos:60,usuario:u}));localStorage.setItem('@NordTool:tutorial_visto:9999','1');localStorage.setItem('nordtool:exibicao-avatar','2d');},user);
+  await page.goto('http://127.0.0.1:4189/gestao/games?aba=biblioteca',{waitUntil:'domcontentloaded'});
+  await page.locator('.ng-central-moldura').waitFor({timeout:60000});
+  const nomes=['Redline','Gridlock','Trench: Artillery Tactics','Quebra-Tijolos'];
+  const states=[];
+  for(const nome of nomes){
+   const card=page.getByLabel(nome,{exact:true}).first();
+   await card.waitFor({timeout:30000});await card.scrollIntoViewIfNeeded();
+   if(touch)await card.tap({timeout:15000});else await card.click({timeout:15000});
+   const dialog=page.locator('dialog[open]');
+   await dialog.getByRole('heading',{name:nome,exact:true}).waitFor();
+   const heading=await dialog.getByRole('heading',{name:nome,exact:true}).boundingBox();
+   const box=await dialog.boundingBox(); assert.ok(heading.x>=box.x&&heading.x+heading.width<=box.x+box.width+1);
+   await page.screenshot({path:'/tmp/e004-proof/'+nome.split(':')[0]+'-'+w+'.png'});
+   states.push({nome,box,heading});
+   await dialog.getByRole('button',{name:'Fechar prévia'}).click();
+   await dialog.waitFor({state:'hidden'});
+  }
+  for(const old of ['Fast and Furious','Tetris','Worms','Arkanoid'])assert.equal(await page.getByLabel(old,{exact:true}).count(),0);
+  assert.deepEqual(errs,[]);assert.deepEqual(external,[]);assert.equal(posts,0);
+  console.log('PASS',w,h,JSON.stringify({states,errs,external,posts}));await context.close();
+ }
+}finally{await br.close();wss.close();server.close()}
