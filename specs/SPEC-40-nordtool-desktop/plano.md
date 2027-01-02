@@ -855,6 +855,8 @@ Zonas de janela e áreas de trabalho que abrem um conjunto de apps.
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #717, mesclado (squash `689c85c`) com CI, o exe de teste e o Codex verdes. A tela Ferramentas > Zonas de janela arruma as janelas escolhidas nos cinco desenhos, no monitor escolhido. Ficam a parte 2 (áreas de trabalho que abrem o conjunto de apps) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #722, mesclado (squash `217134d`) com CI, o exe de teste e o Codex verdes. Em Zonas de janela, o desenho com as janelas escolhidas vira uma área de trabalho (até 10, com até 6 programas .exe cada, em `areas-trabalho.json`). Abrir abre os programas fechados, espera a janela de cada um e põe cada uma na sua zona. O módulo `zonas` ganhou a permissão `processos`, como manda a tabela. Fica o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E044 — Barra de tarefas transparente por estado, opcional, que se desliga sozinha se o Windows…
