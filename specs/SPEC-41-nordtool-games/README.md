@@ -279,7 +279,7 @@ O título mostra o progresso em porcentagem (etapas concluídas sobre o total, s
 | E250 | Fechar lote 4 | frontend | planejada | — | — | — | — |
 | E251 | Truco — Unidade 1: Base e direção | frontend | concluida | Bento | `feature-spec-41-e251-truco-base` | [nord-center-infra-agent#787](https://github.com/nord-center-org/nord-center-infra-agent/pull/787) | 2027-01-01 |
 | E252 | Truco — Unidade 2: Luz e clima | frontend | em-andamento | Bento | `feature-spec-41-e252-truco-luz` | — | 2027-01-01 |
-| E253 | Truco — Unidade 3: Materiais e modelos | frontend | em-andamento | Bento | `feature-spec-41-e253-truco-modelos` | — | 2027-01-01 |
+| E253 | Truco — Unidade 3: Materiais e modelos | frontend | concluida | Bento | `feature-spec-41-e253-truco-modelos` | [nord-tool-frontend#706](https://github.com/nord-center-org/nord-tool-frontend/pull/706), [nord-center-infra-agent#928](https://github.com/nord-center-org/nord-center-infra-agent/pull/928) | 2027-01-01 |
 | E254 | Truco — Unidade 4: Movimento, animação e câmera | frontend | planejada | — | — | — | — |
 | E255 | Truco — Unidade 5: Efeitos e som | frontend | planejada | — | — | — | — |
 | E256 | Truco — Unidade 6: Entrada e sala | backend, frontend | planejada | — | — | — | — |
