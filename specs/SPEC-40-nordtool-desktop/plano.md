@@ -663,6 +663,8 @@ Inicialização: atrasar em vez de só desativar, com descrição simples e desf
 
 **Entrega da parte 3 (01/01, zzNICK):** frontend #713, mesclado (squash `2ddfb54`) com CI, o exe de teste e o Codex verdes. Cada item da conta pode ser atrasado de 2 a 30 minutos: fica desligado no Windows, e o NordTool, quando é aberto pelo próprio Windows na entrada, abre o item depois, com o comando gravado naquela hora e só se ele continua desligado no Windows. A parte 2 (itens de todos os usuários, com administrador) fica para depois, junto com o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #746, mesclado (squash `49a2193`) com CI, o exe de teste e o Codex verdes. Os itens de todos os usuários (chave Run da máquina, 64 e 32 bits, e a pasta Inicializar de todos) agora ligam e desligam pela tela, com a confirmação de administrador do Windows a cada mudança: o auxiliar da E008 ganhou a ação fechada `inicio-todos`, que confere de novo que o item existe e só grava o valor em StartupApproved da máquina. Atrasar continua só para os itens da conta. Com as partes 1, 2 e 3 entregues, fica o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E032 — Atualizador de programas sobre o WinGet, com prévia
