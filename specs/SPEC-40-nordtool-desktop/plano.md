@@ -619,6 +619,9 @@ Limpeza de cache e temporários com prévia item a item e registro.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 **Nicolas:** rodada no PC dele com os temporários reais, como manda o critério de pronto ao fim de cada fase: listar, marcar alguns itens, mandar para a Lixeira e restaurar um pela Lixeira. Conferir: rodada anotada no PR da etapa. **Confirmado:** pendente
+
+**Plano da entrega (01/01, zzNICK):** em partes. Parte 1: no Exe, o módulo novo `limpeza` (`arq.ler` e `arq.lixeira`) lista item a item os temporários e caches da conta, sem admin (Temp da conta, despejos de travamento, relatórios de erro do Windows e cache do DirectX), do maior para o menor, e manda para a Lixeira do Windows só o que a pessoa marcar; itens mexidos nas últimas 24 horas, atalhos e junções ficam de fora, e cada limpeza entra no registro da ponte. Parte 2: as pastas que pedem admin (Temp do Windows, cache do Windows Update), com pedido de elevação a cada vez. Pela mensagem do Nicolas de 02/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
