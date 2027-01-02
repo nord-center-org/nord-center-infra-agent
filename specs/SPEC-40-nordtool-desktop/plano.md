@@ -1851,6 +1851,8 @@ Auto click no app Android: gestos, script, variação aleatória, Parar sempre v
 
 **Entrega das partes 1 e 2 (01/01, zzNICK):** a nota do plano da entrega acima é de 01/01 (UTC), não de 02/01. Parte 1: frontend #696, mesclado (squash `2559e2b`) com CI e Codex verdes; o APK 1.9.1.5 (versionCode 24) foi gerado e assinado pelo workflow "APK assinado" na branch, e o Java compilou no CI. Parte 2: frontend #699, mesclado (squash `745874a`) com CI e Codex verdes: a tela Ferramentas > Auto click monta o roteiro, mostra se o serviço está desligado e abre os Ajustes de acessibilidade. Ficam as partes 3 e 4 e o passo 4, a rodada no celular do Nicolas.
 
+**Entrega da parte 3 (01/01, zzNICK):** frontend #701, mesclado (squash `f2ec33f`) com CI e Codex verdes, e o APK 1.9.2.8 (versionCode 25) gerado e assinado pelo CI. Em Ferramentas > Auto click, Marcar na tela põe uma camada por cima do app da vez: cada toque vira toque, cada arraste vira deslize e, se a pessoa quiser, o intervalo vira espera; Concluir volta ao NordTool com os passos no fim do roteiro. Enquanto marca, o app de baixo não recebe os toques, e o serviço segue sem ler a tela (D4). Gravar o que a pessoa faz no próprio app, com os toques passando para ele, pediria ler os eventos da tela e fica fora por causa da D4. Fica a parte 4 (reconhecer uma imagem na tela, junto com a E062) e o passo 4, a rodada no celular do Nicolas.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E115 — Uso offline no Web e no Apk: abrir sem internet, fila de mudanças, conflito com escolha e…
