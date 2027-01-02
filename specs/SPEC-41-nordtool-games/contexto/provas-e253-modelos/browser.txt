@@ -1,0 +1,12 @@
+{"tema":"feltro","modo":"paulista","viewport":{"width":1280,"height":720},"v":"before","visual":"3d","privado":3,"restantes":0,"errs":[]}
+{"tema":"feltro","modo":"paulista","viewport":{"width":1280,"height":720},"v":"after","visual":"3d","privado":3,"restantes":0,"errs":[]}
+estado idêntico feltro/paulista true
+{"tema":"noite","modo":"mineiro","viewport":{"width":390,"height":844},"v":"before","visual":"3d","privado":3,"restantes":0,"errs":[]}
+{"tema":"noite","modo":"mineiro","viewport":{"width":390,"height":844},"v":"after","visual":"3d","privado":3,"restantes":0,"errs":[]}
+estado idêntico noite/mineiro true
+{"tema":"feltro","modo":"rapido","viewport":{"width":844,"height":390},"v":"before","visual":"2d","privado":3,"restantes":0,"errs":["THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."]}
+{"tema":"feltro","modo":"rapido","viewport":{"width":844,"height":390},"v":"after","visual":"2d","privado":3,"restantes":0,"errs":["THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."]}
+estado idêntico feltro/rapido true
+{"tema":"noite","modo":"paulista","viewport":{"width":390,"height":844},"v":"before","visual":"2d","privado":3,"restantes":0,"errs":["THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."]}
+{"tema":"noite","modo":"paulista","viewport":{"width":390,"height":844},"v":"after","visual":"2d","privado":3,"restantes":0,"errs":["THREE.WebGLRenderer: THREE.WebGLRenderer: Error creating WebGL context."]}
+estado idêntico noite/paulista true
