@@ -1,0 +1,28 @@
+import React,{useEffect,useRef,useState} from 'react';import {createRoot} from 'react-dom/client';
+import {useDistribuicaoLocal} from '@/react-app/hooks/useDistribuicaoLocal';
+import {Controles,LeitorDaPartida} from '@/react-app/components/games/entrada/entrada';
+import VinculosLocais from '@/react-app/components/games/entrada/VinculosLocais';
+import {avatarDaVaga} from '@/react-app/components/games/central/sprites';
+import type {VagaJogo} from '@/react-app/components/games/comum/MolduraPartida';
+type Mock={index:number,id:string,connected:boolean,axes:number[],buttons:{pressed:boolean,value:number,touched:boolean}[],mapping:string};
+let lista:Mock[]=[];
+const pad=(index:number,id:string)=>({index,id,connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0,touched:false})),mapping:'standard'});
+Object.defineProperty(navigator,'getGamepads',{configurable:true,value:()=>Array.from({length:16},(_,i)=>lista.find(p=>p.index===i)??null)});
+(window as any).hid={set(ps:{index:number,id:string}[]){const antes=lista;lista=ps.map(p=>antes.find(q=>q.index===p.index&&q.id===p.id)??pad(p.index,p.id));
+ for(const p of antes.filter(p=>!lista.includes(p))){window.dispatchEvent(Object.assign(new Event('gamepaddisconnected'),{gamepad:p}));}
+ for(const p of lista.filter(p=>!antes.includes(p))){window.dispatchEvent(Object.assign(new Event('gamepadconnected'),{gamepad:p}));}},
+ move(i:number,x:number,y:number,a=false,rx=0){const p=lista.find(p=>p.index===i)!;p.axes=[x,y,rx,0];p.buttons[0]={pressed:a,value:a?1:0,touched:a};}};
+function App(){
+ const [remotos,setRemotos]=useState(0),[partida,setPartida]=useState<VagaJogo[]|null>(null);
+ const {distribuicao,tokenPrincipal,alternarPad}=useDistribuicaoLocal(true,remotos);
+ const vagas:VagaJogo[]=[{nome:'Você',bot:null,avatar:avatarDaVaga(0,null),gamepadPrincipal:tokenPrincipal??undefined},...distribuicao.adicionais.map((p,i)=>({nome:'Jogador '+(i+2),bot:null,avatar:avatarDaVaga(i+1,null),gamepad:p.index,gamepadToken:p.token}))];
+ const leitor=useRef<LeitorDaPartida|null>(null);const [entrada,setEntrada]=useState<any[]>([]),[ticks,setTicks]=useState(0);
+ useEffect(()=>{if(!partida)return;const c=new Controles();c.ligar();leitor.current=new LeitorDaPartida(partida,c,0);const t=setInterval(()=>{setEntrada(leitor.current!.ler().entradas);setTicks(t=>t+1);},40);
+ return()=>{clearInterval(t);c.desligar();};},[partida]);
+ return <main><p id="lobby">{vagas.length}</p><p id="pending">{distribuicao.pendentes.length}</p>
+ <p id="indices">{distribuicao.adicionais.map(p=>p.index).join(',')}</p><button id="remote" onClick={()=>setRemotos(3)}>3 remotos</button>
+ <button id="soloremote" onClick={()=>setRemotos(0)}>0 remotos</button><button id="exclude" onClick={()=>alternarPad(distribuicao.adicionais[0].index,false)}>Excluir primeiro adicional</button>
+ <button id="start" onClick={()=>setPartida(vagas)}>Iniciar</button><p id="ativos">{partida?.length??0}</p><p id="ticks">{ticks}</p><pre id="entrada">{JSON.stringify(entrada)}</pre>
+ {partida&&<VinculosLocais vagas={partida}/>}</main>;
+}
+createRoot(document.getElementById('root')!).render(<App/>);

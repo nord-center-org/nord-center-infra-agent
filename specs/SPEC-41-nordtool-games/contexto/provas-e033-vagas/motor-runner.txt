@@ -1,0 +1,20 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{
+ const page=await br.newPage({viewport:{width:844,height:650},hasTouch:true});const errs=[];page.on('pageerror',e=>errs.push(e.stack??e.message));
+ await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();let file='/tmp/players-game-build'+(u.pathname==='/'?'/index.html':u.pathname);if(!fs.existsSync(file))file='/tmp/nordgames/players/public'+u.pathname;return fs.existsSync(file)&&fs.statSync(file).isFile()?route.fulfill({path:file}):route.abort()});
+ await page.goto('http://qa.invalid/');await page.locator('#lobby').waitFor();
+ const set=async(ps)=>{await page.evaluate(ps=>window.hid.set(ps),ps);await page.waitForTimeout(240);};
+ const p=(index,id='id'+index)=>({index,id});const check=(v,m)=>{if(!v)throw Error(m)};
+ await set([p(0),p(1),p(2),p(3)]);check(await page.locator('#lobby').textContent()==='4','four slots');
+ await page.locator('#start').click();await page.locator('[data-games-arena] canvas').first().waitFor({timeout:30000});
+ await page.waitForTimeout(3500);await page.evaluate(()=>window.firstCanvas=document.querySelector('[data-games-arena] canvas'));
+ await set([p(0),p(2),p(3),p(5)]);await page.getByText(/controle desconectado/).first().waitFor();
+ check(await page.getByText(/aguardando a próxima partida/).count()===1,'new gamepad pending');
+ check(await page.evaluate(()=>window.firstCanvas===document.querySelector('[data-games-arena] canvas')),'canvas preserved while unplugging');
+ await set([p(0),p(2),p(3),p(5),p(7,'id1')]);
+ await page.waitForTimeout(400);check(await page.getByText(/controle desconectado/).count()===0,'known controller returned');
+ check(await page.evaluate(()=>window.firstCanvas===document.querySelector('[data-games-arena] canvas')),'canvas preserved after reconnection');
+ await page.screenshot({path:'/tmp/players-real-truco.jpg',type:'jpeg',quality:85});
+ console.log('ERRORS',errs);check(errs.length===0,JSON.stringify(errs));console.log('PASS: motor real Truco em MolduraPartida, 4 jogadores locais, durante partida desconecta/retorna controle de modelo único em outro índice e entra novo controle em espera; mesmo objeto canvas, zero pageerror.');
+}finally{await br.close()}
