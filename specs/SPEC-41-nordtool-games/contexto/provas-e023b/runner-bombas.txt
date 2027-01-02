@@ -1,0 +1,39 @@
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+try{
+ for(const [mode,w,h] of [['3d',1280,800],['2d',390,844]]){
+  const ctx=await br.newContext({viewport:{width:w,height:h},hasTouch:w<900,isMobile:w<900,deviceScaleFactor:1,reducedMotion:'reduce'});
+  const page=await ctx.newPage(),errors=[],externals=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4185')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))externals.push(r.url())});
+  await page.goto('http://127.0.0.1:4185/qa-e023b.html?mode='+mode,{waitUntil:'domcontentloaded'});
+  const hud=page.locator('.text-cyan-100').filter({hasText:'bombas · alcance'}).first();
+  await hud.waitFor({timeout:60000});await page.waitForFunction(()=>{let x=document.querySelector('[aria-label="Tempo restante"]')?.textContent;return /^2:\d\d$/.test(x??"")},{},{timeout:90000});await page.waitForFunction(()=>window.qaDraws?.some(x=>x.text==='Nicolau Costa'),{},{timeout:60000});
+  const canvas=page.locator('canvas:visible').first();await canvas.waitFor();
+  const label=await canvas.getAttribute('aria-label');assert.equal(label.includes('3D'),mode==='3d');
+  const identity=await page.evaluate(()=>window.qaDraws.filter(x=>x.text==='Nicolau Costa').at(-1));assert.equal(identity.width===128&&identity.height===64,mode==='3d');
+  assert.match(await hud.innerText(),/Nicolau Costa/);
+  assert.ok(await page.evaluate(()=>window.qaDraws.some(x=>x.text==='Nicolau Duarte')));
+  await page.screenshot({path:'/tmp/e023b-proof/'+mode+'-antes.png'});
+  await page.evaluate(()=>window.qaSwap('Amara Luz'));
+  await page.waitForFunction(()=>window.qaDraws?.some(x=>x.text==='Amara'),{},{timeout:60000});
+  await page.waitForFunction(()=>document.body.textContent.includes('Amara Luz'));
+  const changed=await page.evaluate(()=>window.qaDraws.filter(x=>x.text==='Amara').at(-1));
+  assert.equal(changed.id,identity.id,'etiqueta reutiliza canvas');
+  assert.ok(changed.max>0);
+  // troca de nome/visual repetida na mesma vaga não cria uma nova etiqueta 3D
+  await page.evaluate(()=>window.qaSwap('P2'));await page.waitForFunction(()=>document.body.textContent.includes('Jogador ·'));
+  await page.evaluate(()=>window.qaSwap('teste@exemplo.invalid'));await page.waitForTimeout(1000);
+  assert.ok(!(await hud.innerText()).includes('@'));
+  await page.evaluate(()=>window.qaSwap('Aurora Vale'));
+  await page.waitForFunction(()=>window.qaDraws.some(x=>x.text==='Aurora'));
+  await page.waitForFunction(()=>document.body.textContent.includes('Aurora Vale'));
+  const after=await page.evaluate(()=>window.qaDraws.filter(x=>['Nicolau Costa','Amara','Aurora'].includes(x.text)).map(x=>({id:x.id,w:x.width,h:x.height,text:x.text,max:x.max})));
+  assert.equal(new Set(after.map(x=>x.id)).size,1);assert.ok(!await page.evaluate(()=>window.qaDraws.some(x=>/^P\d+$/.test(x.text)||x.text.includes('@exemplo.invalid'))));
+  await page.screenshot({path:'/tmp/e023b-proof/'+mode+'-depois.png'});
+  const bounds=await canvas.boundingBox();assert.ok(bounds.width>100&&bounds.height>100&&bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=w+1&&bounds.y+bounds.height<=h+1);
+  assert.deepEqual(errors,[]);assert.deepEqual(externals,[]);
+  console.log('PASS',mode,w,h,JSON.stringify({label,identity,changed,after:after.filter((x,i,a)=>a.findIndex(y=>y.text===x.text)===i),hud:await hud.innerText(),bounds,errors,externals}));
+  await ctx.close();
+ }
+}finally{await br.close()}
