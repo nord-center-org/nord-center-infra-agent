@@ -1159,6 +1159,8 @@ Atalhos globais e ações visuais sem código, com agendamento.
 
 **Entrega da parte 1 (02/01, zzNICK):** frontend #721, mesclado (squash `06b2b8a`) com CI, o exe de teste e o Codex verdes. Ferramentas > Atalhos e ações cria atalhos globais que abrem um programa, uma pasta, um arquivo ou um site, ou digitam um texto pronto. Ficam a parte 2 (agendamento e várias ações num atalho) e o passo 2, a rodada no PC do Nicolas, pendente.
 
+**Entrega da parte 2 (02/01, zzNICK):** frontend #725, mesclado (squash `d840116`) com CI, o exe de teste e o Codex verdes. Uma ação de abrir pode ter horário e dias da semana, com ou sem atalho, e roda sozinha enquanto o NordTool estiver aberto. Digitar ficou fora da agenda, porque escreveria no programa da frente sem ninguém olhando. Juntar várias ações num atalho fica para depois, se o Nicolas quiser. Fica o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E064 — Remapear o teclado com backup e desfazer
