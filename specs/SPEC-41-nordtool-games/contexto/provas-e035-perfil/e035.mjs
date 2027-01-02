@@ -1,0 +1,52 @@
+import {chromium} from 'playwright-core';
+import c from '@sparticuz/chromium';
+import assert from 'node:assert/strict';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:[...c.args,'--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1'],headless:true});
+const open=async(page,game)=>{
+ await page.goto('http://127.0.0.1:4190/qa-e035.html?game='+game,{waitUntil:'domcontentloaded'});
+ await page.getByRole('button',{name:'Configurações do jogo'}).first().waitFor({timeout:60000});
+ await page.getByRole('button',{name:'Configurações do jogo'}).first().click();
+ await page.getByRole('tab',{name:'Áudio'}).click();
+};
+const range=async(page,label,value)=>{const e=page.getByRole('slider',{name:label,exact:true});await e.focus();await e.press('Home');for(let i=0;i<value/5;i++)await e.press('ArrowRight');assert.equal(Number(await e.inputValue()),value)};
+const val=async(page,label)=>Number(await page.getByRole('slider',{name:label,exact:true}).inputValue());
+try{
+ const ctx=await br.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1,reducedMotion:'no-preference'}),page=await ctx.newPage(),errors=[],externals=[];
+ page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4190')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))externals.push(r.url())});
+ await open(page,'tank');await range(page,'Volume geral',45);await range(page,'Música',20);await range(page,'Efeitos',55);await range(page,'Interface',80);await page.getByRole('checkbox',{name:'Silenciar',exact:true}).check();
+ await page.screenshot({path:'/tmp/e035-proof/audio-A.png'});
+ await page.getByRole('tab',{name:'Vídeo'}).click();
+ await page.getByRole('checkbox',{name:'Texto maior no placar'}).check();await page.getByRole('checkbox',{name:'Reduzir movimento'}).check();await page.getByRole('checkbox',{name:'Reduzir clarões'}).check();await page.getByRole('checkbox',{name:'Vibração da conta'}).uncheck();
+ await page.getByRole('combobox',{name:'Paleta do placar'}).selectOption('deuteranopia');
+ await page.screenshot({path:'/tmp/e035-proof/video-A.png'});
+ await page.getByRole('button',{name:'Voltar ao jogo',exact:true}).click();
+ const hud=page.locator('[data-games-vaga]').first();
+ assert.equal(await page.locator('[data-games-vaga]').count(),8);
+ const a=await hud.evaluate(e=>({color:e.style.borderColor,text:e.querySelector('p').textContent,font:getComputedStyle(e.querySelector('p')).fontSize}));
+ assert.equal(a.color,'rgb(230, 159, 0)');assert.match(a.text,/●/);assert.equal(a.font,'14px');
+ await page.screenshot({path:'/tmp/e035-proof/HUD-A.png'});
+ await page.evaluate(()=>window.qaConta(502));await page.getByRole('button',{name:'Configurações do jogo'}).click();await page.getByRole('tab',{name:'Áudio'}).click();
+ assert.equal(await val(page,'Volume geral'),100);assert.equal(await val(page,'Música'),100);assert.equal(await page.getByRole('checkbox',{name:'Silenciar',exact:true}).isChecked(),false);
+ await range(page,'Volume geral',90);await range(page,'Música',70);
+ await page.getByRole('tab',{name:'Vídeo'}).click();assert.equal(await page.getByRole('checkbox',{name:'Texto maior no placar'}).isChecked(),false);assert.equal(await page.getByRole('combobox',{name:'Paleta do placar'}).inputValue(),'nenhum');
+ await page.screenshot({path:'/tmp/e035-proof/video-B.png'});
+ await page.evaluate(()=>window.qaConta(501));await page.getByRole('tab',{name:'Áudio'}).click();
+ assert.equal(await val(page,'Volume geral'),45);assert.equal(await val(page,'Música'),20);assert.equal(await val(page,'Efeitos'),55);assert.equal(await val(page,'Interface'),80);assert.equal(await page.getByRole('checkbox',{name:'Silenciar',exact:true}).isChecked(),true);
+ await page.reload({waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Configurações do jogo'}).click();await page.getByRole('tab',{name:'Áudio'}).click();
+ assert.equal(await val(page,'Volume geral'),45);assert.equal(await val(page,'Música'),20);
+ await page.getByRole('tab',{name:'Vídeo'}).click();assert.equal(await page.getByRole('checkbox',{name:'Texto maior no placar'}).isChecked(),true);assert.equal(await page.getByRole('checkbox',{name:'Reduzir clarões'}).isChecked(),true);
+ const stored=await page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(k=>/^nordgames:(arena:medidas|preferencias|volumes)/.test(k)).map(k=>[k,JSON.parse(localStorage[k])])));
+ assert.equal(stored['nordgames:arena:medidas:v1:conta:501'].volume,45);
+ assert.equal(stored['nordgames:arena:medidas:v1:conta:502'].volume,90);
+ assert.equal(stored['nordgames:volumes:501'].musica,.2);
+ assert.equal(stored['nordgames:volumes:502'].musica,.7);
+ await page.evaluate(()=>window.qaConta(null));await page.getByRole('tab',{name:'Áudio'}).click();
+ assert.equal(await val(page,'Volume geral'),100);assert.equal(await val(page,'Música'),100);
+ console.log('PASS mobile account A B A reload guest',JSON.stringify({hud:a,stored,errors,externals}));assert.deepEqual(errors,[]);assert.deepEqual(externals,[]);await ctx.close();
+ // Isolated browser device has no saved A data, even with the same fixture account.
+ const other=await br.newContext({viewport:{width:1280,height:800},reducedMotion:'no-preference'}),pc=await other.newPage();const errs=[],ext=[];
+ pc.on('pageerror',e=>errs.push(e.message));pc.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:4190')&&!r.url().startsWith('data:')&&!r.url().startsWith('blob:'))ext.push(r.url())});
+ await open(pc,'tank');assert.equal(await val(pc,'Volume geral'),100);assert.equal(await val(pc,'Música'),100);
+ await pc.screenshot({path:'/tmp/e035-proof/audio-outro-aparelho.png'});
+ assert.deepEqual(errs,[]);assert.deepEqual(ext,[]);console.log('PASS desktop fresh device',JSON.stringify({errs,ext}));await other.close();
+}finally{await br.close()}

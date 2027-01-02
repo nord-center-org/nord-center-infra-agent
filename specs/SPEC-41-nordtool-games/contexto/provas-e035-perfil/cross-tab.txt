@@ -1,0 +1,1 @@
+PASS painel→arena, cross-tab conta sem subscrição ativa, 60%, zero erros/externos
