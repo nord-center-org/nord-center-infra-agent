@@ -1,0 +1,39 @@
+import {chromium} from "playwright-core";
+import executable from "@sparticuz/chromium";
+import assert from "node:assert/strict";
+const b=await chromium.launch({executablePath:await executable.executablePath(),args:executable.args,headless:true});
+try{
+ const page=await b.newPage();
+ await page.goto("http://127.0.0.1:5188/robots.txt");
+ const result=await page.evaluate(async () => {
+   const api=await import("/src/react-app/utils/games/slotsPartida.ts");
+   const chave={conta:73999,jogo:"tank"};
+   const v1={slot:1,salvoEm:"2027-01-02T00:00:00.000Z",config:JSON.stringify([1,"regra",3]),dados:{versao:1,estado:{versao:1,corpo:"v1"}}};
+   const db=await new Promise((resolve,reject)=>{const r=indexedDB.open("nord-games-slots",1);r.onupgradeneeded=()=>r.result.createObjectStore("partidas",{keyPath:"id"});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});
+   const raw=async (slot)=>new Promise((resolve,reject)=>{const r=db.transaction("partidas","readonly").objectStore("partidas").get(api.chaveSlot(chave,slot));r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)});
+   const seed=async (r)=>new Promise((resolve,reject)=>{const t=db.transaction("partidas","readwrite");t.objectStore("partidas").put({...r,id:api.chaveSlot(chave,r.slot)});t.oncomplete=resolve;t.onabort=()=>reject(t.error)});
+   const results=[];
+   for(const [label,extra] of [["outer",{dados:{versao:2,estado:{versao:1,corpo:"preserve-outer"}}}],["inner",{dados:{versao:1,estado:{versao:2,corpo:"preserve-inner"}}}],["config",{config:JSON.stringify([2,"regra",3])}]]){
+      const original={...v1,...extra};await seed(original);
+      const before=JSON.stringify(await raw(1)), anterior=(await api.listarSlots(chave))[0];
+      let error=null;try{await api.gravarSlot(chave,{...v1,salvoEm:"2027-01-02T00:01:00.000Z"},anterior);}catch(e){error=e.message;}
+      results.push({label,error,preserved:before===JSON.stringify(await raw(1))});
+   }
+   await seed(v1); const old=(await api.listarSlots(chave))[0];
+   await api.gravarSlot(chave,{...v1,salvoEm:"2027-01-02T00:03:00.000Z"},old);
+   results.push({label:"current write",saved:(await raw(1)).salvoEm==="2027-01-02T00:03:00.000Z"});
+   const stale=(await api.listarSlots(chave))[0];await seed({...v1,salvoEm:"2027-01-02T00:04:00.000Z"});let rejection=false;
+   try{await api.gravarSlot(chave,{...v1,salvoEm:"2027-01-02T00:05:00.000Z"},stale);}catch(e){rejection=true;}
+   results.push({label:"concurrent write",preserved:rejection&&(await raw(1)).salvoEm==="2027-01-02T00:04:00.000Z"}); await seed(v1);const earlier=(await api.listarSlots(chave))[0];
+   await seed({...v1,dados:{versao:2,estado:{versao:1,corpo:"late-future"}}});
+   const before=JSON.stringify(await raw(1));let sameTime=false;
+   try{await api.gravarSlot(chave,{...v1,salvoEm:"2027-01-02T00:06:00.000Z"},earlier);}catch(e){sameTime=true;}
+   results.push({label:"future arrives with same timestamp",preserved:sameTime&&before===JSON.stringify(await raw(1))});
+   let addRejected=false;try{await api.gravarSlot(chave,{...v1,salvoEm:"2027-01-02T00:06:00.000Z"},null);}catch(e){addRejected=true;}
+   results.push({label:"no prior slot cannot overwrite",preserved:addRejected});db.close();return results;
+ });
+ console.log(JSON.stringify(result,null,2));
+ const protect=process.argv.includes("--protected");
+ assert.equal(result.slice(0,3).every(r=>r.preserved),protect);
+ assert.equal(result[3].saved,true);assert.equal(result[4].preserved,true);assert.equal(result[5].preserved,protect);assert.equal(result[6].preserved,true);
+}finally{await b.close();}

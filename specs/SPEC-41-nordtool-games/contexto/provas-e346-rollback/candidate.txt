@@ -1,0 +1,33 @@
+[
+  {
+    "label": "outer",
+    "error": "Save de uma versão mais nova. Atualize o jogo para usar este slot; ele foi preservado.",
+    "preserved": true
+  },
+  {
+    "label": "inner",
+    "error": "Save de uma versão mais nova. Atualize o jogo para usar este slot; ele foi preservado.",
+    "preserved": true
+  },
+  {
+    "label": "config",
+    "error": "Save de uma versão mais nova. Atualize o jogo para usar este slot; ele foi preservado.",
+    "preserved": true
+  },
+  {
+    "label": "current write",
+    "saved": true
+  },
+  {
+    "label": "concurrent write",
+    "preserved": true
+  },
+  {
+    "label": "future arrives with same timestamp",
+    "preserved": true
+  },
+  {
+    "label": "no prior slot cannot overwrite",
+    "preserved": true
+  }
+]

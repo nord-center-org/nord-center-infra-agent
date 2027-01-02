@@ -1,0 +1,25 @@
+[
+  {
+    "label": "outer",
+    "error": null,
+    "preserved": false
+  },
+  {
+    "label": "inner",
+    "error": null,
+    "preserved": false
+  },
+  {
+    "label": "config",
+    "error": null,
+    "preserved": false
+  },
+  {
+    "label": "current write",
+    "saved": true
+  },
+  {
+    "label": "concurrent write",
+    "preserved": true
+  }
+]
