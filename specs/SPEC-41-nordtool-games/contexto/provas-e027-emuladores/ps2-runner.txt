@@ -1,0 +1,18 @@
+import {chromium} from 'playwright-core';import c from '@sparticuz/chromium';import fs from 'node:fs';
+const br=await chromium.launch({executablePath:await c.executablePath(),args:c.args,headless:true});
+try{for(const viewport of [{width:390,height:844},{width:844,height:390}]){
+ const page=await br.newPage({viewport,hasTouch:true,isMobile:true});const errs=[];page.on('pageerror',e=>errs.push(e.message));
+ await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname!=='qa.invalid')return route.abort();const f=u.pathname==='/'?'/tmp/emuladores-harness/ps2.html':u.pathname==='/ps2Player.css'?'/tmp/nordgames/emuladores/src/react-app/games-player/ps2Player.css':'/tmp/nordgames/emuladores/public'+u.pathname;return fs.existsSync(f)&&fs.statSync(f).isFile()?route.fulfill({path:f}):route.abort()});
+ await page.goto('http://qa.invalid/');const left=page.locator('[data-joystick-lado=E]'),right=page.locator('[data-joystick-lado=D]');await left.waitFor();
+ const l=await left.boundingBox(),r=await right.boundingBox(),can=await page.locator('canvas').boundingBox();
+ const check=(v,m)=>{if(!v)throw Error(m)};check(l&&r&&Math.abs(l.width-viewport.width/2)<2&&Math.abs(l.height-viewport.height)<3&&Math.abs(r.height-viewport.height)<3,'zone '+JSON.stringify({l,r}));
+ check(can.height>=viewport.height*.95,'canvas '+JSON.stringify(can));const s=await page.context().newCDPSession(page),touch=(type,points)=>s.send('Input.dispatchTouchEvent',{type,touchPoints:points}),p=(id,x,y)=>({id,x,y}),v=()=>page.evaluate(()=>window.vetores);
+ const x=viewport.width*.20,rx=viewport.width*.75,y=viewport.height*.35;
+ await touch('touchStart',[p(1,x,y),p(2,rx,y)]);await touch('touchMove',[p(1,x+65,y),p(2,rx,y+75)]);await page.waitForTimeout(150);
+ let a=await v();check(a.E[0]>.9&&Math.abs(a.E[1])<.01&&a.D[1]>.9&&Math.abs(a.D[0])<.01,'isolation '+JSON.stringify(a));
+ const b=await page.locator('[data-grupo=acao] button').boundingBox();await touch('touchStart',[p(1,x+65,y),p(2,rx,y+75),p(3,b.x+b.width/2,b.y+b.height/2)]);await page.waitForTimeout(120);
+ check(await page.evaluate(()=>window.acao)&& (await v()).E[0]>.9 && (await v()).D[1]>.9,'action third finger');
+ await page.screenshot({path:'/tmp/ps2-float-'+viewport.width+'.jpg',type:'jpeg',quality:85});
+ await touch('touchEnd',[]);await page.waitForTimeout(100);a=await v();check(a.E.every(n=>!n)&&a.D.every(n=>!n)&&!await page.evaluate(()=>window.acao),'neutral');check(!errs.length,JSON.stringify(errs));
+ console.log('PASS',JSON.stringify({viewport,l,r,can,errs}));await page.close();
+}}finally{await br.close()}

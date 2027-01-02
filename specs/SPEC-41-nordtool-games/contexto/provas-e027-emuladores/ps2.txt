@@ -1,0 +1,2 @@
+PASS {"viewport":{"width":390,"height":844},"l":{"x":1,"y":1,"width":194,"height":842},"r":{"x":195,"y":1,"width":194,"height":842},"can":{"x":0,"y":0,"width":390,"height":844},"errs":[]}
+PASS {"viewport":{"width":844,"height":390},"l":{"x":1,"y":1,"width":421,"height":388},"r":{"x":422,"y":1,"width":421,"height":388},"can":{"x":0,"y":0,"width":844,"height":390},"errs":[]}

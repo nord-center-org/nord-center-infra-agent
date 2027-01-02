@@ -1,0 +1,15 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="/games-player/snes/player.css">
+<main id="player" class="jogando mostrar-controle"><section class="palco"><canvas id="output" width="512" height="480"></canvas><div id="controles"></div></section>
+<dialog id="ajustes"><button type="button" id="one">Ação</button><input id="range" type="range" value="20" step="10" min="0" max="100"><button type="button" id="two">Outro</button><fieldset data-gamepad></fieldset></dialog></main>
+<script type="module">
+import {instalarControleVirtual} from '/games-player/snes/touch-controls.mjs';
+import {instalarGamepads} from '/games-player/gamepad.mjs';
+const player=document.querySelector('#player'),ajustes=document.querySelector('#ajustes'),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');ctx.fillStyle='#20445c';ctx.fillRect(0,0,512,480);
+const pressed=new Set();window.pressed=pressed;let pad=null;
+Object.defineProperty(navigator,'getGamepads',{value:()=>pad?[pad]:[]});
+window.hid={connect(){pad={id:'QA',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0,touched:false}))};window.dispatchEvent(new Event('gamepadconnected'));},press(i,x=0,y=0){pad.buttons=pad.buttons.map((b,j)=>({...b,pressed:j===i,value:j===i?1:0}));pad.axes=[x,y,0,0];}};
+const virtual=instalarControleVirtual({caixa:document.querySelector('#controles'),painel:ajustes,ativo:()=>!ajustes.open&&!player.classList.contains('gamepad-conectado'),emitir:(k,v)=>v?pressed.add(k):pressed.delete(k)});
+const physical=instalarGamepads({painel:ajustes.querySelector('[data-gamepad]'),mapa:{up:'up',down:'down',left:'left',right:'right',south:'a'},ativo:()=>!ajustes.open,emitir:(k,v)=>v?pressed.add(k):pressed.delete(k),aoReconhecer:c=>player.classList.toggle('gamepad-conectado',c),aoAtividade:()=>{player.classList.add('gamepad-conectado');virtual.soltar();},aoAbrirMenu:()=>{virtual.soltar();ajustes.showModal();}});
+player.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&player.classList.contains('gamepad-conectado')){physical.soltar();player.classList.remove('gamepad-conectado')}},true);
+</script>
