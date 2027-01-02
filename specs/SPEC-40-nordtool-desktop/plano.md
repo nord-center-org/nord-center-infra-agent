@@ -1147,6 +1147,8 @@ Gravador de macros de mouse e teclado, com edição e repetição.
 
 **Plano da entrega (02/01, zzNICK):** pela resposta do Nicolas de 02/01 ("Pode fazer", gravando só quando ele mandar e sem guardar senhas digitadas). Parte 1a: no Exe, o módulo novo `macros` (`entrada`, `atalho` e `arq.escrever`) grava com ganchos de teclado e mouse do Windows só entre o Gravar e o Ctrl+Alt+M (ou Cancelar, ou 10 minutos). Entram cliques e teclas com Ctrl, Alt ou Win e as teclas especiais (Enter, Tab, Esc, setas, F1 a F24…); letras e números soltos nunca entram, então nenhuma senha digitada fica no arquivo, e texto pronto entra à mão como passo Digitar. Cliques nas janelas do próprio NordTool e eventos simulados por outro programa ficam de fora. As macros ficam em `macros.json` nas configurações; repetir vai de 1 a 1000 vezes, de 0,25x a 4x, e para no canto de cima à esquerda ou se a pessoa mexer no mouse. Parte 1b: a tela Ferramentas > Macros, com gravar, salvar, editar as esperas, tirar passos, acrescentar Digitar e repetir. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
+**Entrega da parte 1 (02/01, zzNICK):** frontend #735 (o Exe, squash `b95f02e`) e #736 (a tela, squash `8c5423b`), mesclados com CI e Codex verdes (o exe de teste rodou no #735). Ferramentas > Macros grava cliques e atalhos até o Ctrl+Alt+M, sem letras e números soltos, salva com nome, edita esperas e passos, acrescenta Digitar e repete com parada pelo mouse. Fica o passo 2, a rodada no PC do Nicolas, pendente.
+
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
 ## E063 — Atalhos globais e ações visuais sem código, com agendamento
@@ -1177,6 +1179,9 @@ Remapear o teclado com backup e desfazer.
 **Execução:**
 
 1. 🤖 Entregar a etapa por PR, em partes de até 500 linhas: código, testes e a embalagem e as permissões registradas (E002).
+2. 👤 Nicolas confere no PC: trocar Caps Lock por Ctrl (ou desligar o Insert), confirmar o administrador, reiniciar e ver a troca valendo; depois Desfazer, reiniciar e ver o teclado de antes. **Confirmado:** pendente
+
+**Plano da entrega (02/01, zzNICK):** pela resposta do Nicolas de 02/01 ("Pode fazer"). Parte 1: no Exe, o módulo novo `teclado` (`sistema.alterar` e `admin`) lê o "Scancode Map" do Windows (o mesmo mecanismo do SharpKeys) e grava as trocas pelo auxiliar de administrador da E008, que ganha a ação fechada `mapa-teclado`. Só teclas de uma lista fechada entram (Esc, Caps Lock, Ctrl, Shift, Alt, Windows, Menu, Insert, Delete, Backspace, Scroll Lock, Num Lock, Print Screen, Home, End, Page Up, Page Down e F1 a F12), até 20 trocas, e cada uma pode virar outra da lista ou ser desligada; letras e números ficam de fora. Antes de cada troca, o mapa de antes fica em `teclado-anterior.json`, e Desfazer volta para ele; Voltar ao normal apaga o valor. Vale depois de reiniciar o Windows, e um mapa feito por outro programa é mostrado como não reconhecido, sem ser sobrescrito. Pela mensagem do Nicolas de 01/01 ("Pode seguir mesmo sem meus testes"), a entrega segue sem esperar a rodada no PC, que fica pendente no passo 2.
 
 **Aceite:** o critério de pronto do [spec.md](spec.md): CI verde, um PR por etapa, embalagem e permissões registradas.
 
