@@ -380,3 +380,5 @@ Reserva #885, FE #692 squash `20ee839f9aa1338594a2213cc889a19b33a4f438`, CD53214
 ## Prioridade de controles globais e joystick — Nicolas, 01/01/2027 22h22 BRT
 
 Pedido explícito: controles em todo NordTool, não apenas NordGames; hot-swap sem reiniciar; adaptação gamepad, touch, desktop; quantidade de jogadores e vínculos dinâmicos. Joystick com origem exata, clamped follow, zona livre, deadzone 12%, raio adaptativo, pointerId e guia discreto. Cobertura anterior E027/E028/E033/E035 e E031 era parcial e focada em jogos. Ampliação sem criar duplicatas nem renumerar 353 etapas; prioridade até as entregas de controle, depois retomar E339 (monitor local preservado) e E348/TODO anterior. Regras P2, privacidade e segurança dos joins permanecem. Físico separado da simulação.
+
+- **E253 (2027-01-01):** Materiais, mesa torneada e cartas de Truco publicados com procedência e orçamento incremental/gzip verificados. Regras e mãos preservadas; E252 físico e E005 inventário integral separados. [Provas](contexto/e253-truco-modelos.md).
